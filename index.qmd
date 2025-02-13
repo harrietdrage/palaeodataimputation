@@ -1,37 +1,24 @@
 ---
-title: La Palma Earthquakes
+title: Palaeontological data imputation trade-offs
 author:
-  - name: Steve Purves
-    orcid: 0000-0002-0760-5497
+  - name: Harriet B. Drage
+    orcid: 0000-0002-0759-5970
     corresponding: true
-    email: steve@curvenote.com
-    roles:
-      - Investigation
-      - Project administration
-      - Software
-      - Visualization
+    email: harriet.drage@unil.ch
     affiliations:
-      - Curvenote
-  - name: Rowan Cockett
-    orcid: 0000-0002-7859-8394
-    corresponding: false
-    roles: []
-    affiliations:
-      - Curvenote
+      - Institute of Earth Sciences, University of Lausanne, Switzerland
 keywords:
-  - La Palma
-  - Earthquakes
+  - Data imputation
+  - Missing data
+  - Trilobites
+  - Palaeontological data
+  - Occurrence data
 abstract: |
-  In September 2021, a significant jump in seismic activity on the island of La Palma (Canary Islands, Spain) signaled the start of a volcanic crisis that still continues at the time of writing. Earthquake data is continually collected and published by the Instituto Geográphico Nacional (IGN). ...
-plain-language-summary: |
-  Earthquake data for the island of La Palma from the September 2021 eruption is found ...
-key-points:
-  - A web scraping script was developed to pull data from the Instituto Geogràphico Nacional into a machine-readable form for analysis
-  - Earthquake events on La Palma are consistent with the presence of both mantle and crustal reservoirs.
+  Missing data is a notorious problem when considering fossil data for big data analyses of, for example, diversity  trends or morphological evolution in deep time. Mathematical solutions for data imputation offer a solution to deleting samples with missing data, allowing analysis of larger and more diverse datasets. However, data imputation methods are very infrequently used for palaeontological data, and, due to their diverse methodologies, can greatly differ in performance. I compare several commonly used methods of data imputation, plus two recently published methods focusing on complex machine learning techniques. To do this, I used varied datasets of trilobite occurrence, phylogenetic and morphological data, artificially introducing missing data at different proportions and using different methods. I then imputed these missing data using the different methods, comparing the results against the original, complete datasets to estimate their performance under different metrics. X results... ... ... These results demonstrate that data imputation on palaeontological datasets is not only feasible, but can produce high quality results usable for downstream analyses, enabling retaining of larger datasets in a field in which data completeness is a constant concern.
 date: last-modified
 bibliography: references.bib
 citation:
-  container-title: Earth and Space Science
+  container-title: BioRxiv
 number-sections: true
 ---
 
@@ -77,16 +64,16 @@ $$ {#eq-poisson}
 
 where $\lambda$ is the rate of eruptions per year. Using @eq-poisson, the probability of an eruption in the next $t$ years can be calculated.
 
-| Name                 | Year   |
-| -------------------- | ------ |
-| Current              | 2021   |
-| Teneguía             | 1971   |
-| Nambroque            | 1949   |
-| El Charco            | 1712   |
-| Volcán San Antonio   | 1677   |
-| Volcán San Martin    | 1646   |
-| Tajuya near El Paso  | 1585   |
-| Montaña Quemada      | 1492   |
+| Name                | Year |
+|---------------------|------|
+| Current             | 2021 |
+| Teneguía            | 1971 |
+| Nambroque           | 1949 |
+| El Charco           | 1712 |
+| Volcán San Antonio  | 1677 |
+| Volcán San Martin   | 1646 |
+| Tajuya near El Paso | 1585 |
+| Montaña Quemada     | 1492 |
 
 : Recent historic eruptions on La Palma {#tbl-history}
 
@@ -94,7 +81,7 @@ where $\lambda$ is the rate of eruptions per year. Using @eq-poisson, the probab
 
 ![Map of La Palma](images/la-palma-map.png){#fig-map}
 
-La Palma is one of the west most islands in the Volcanic Archipelago of the Canary Islands (@fig-map). 
+La Palma is one of the west most islands in the Volcanic Archipelago of the Canary Islands (@fig-map).
 
 {{< embed notebooks/explore-earthquakes.qmd#fig-spatial-plot >}}
 
@@ -102,10 +89,15 @@ La Palma is one of the west most islands in the Volcanic Archipelago of the Cana
 
 ## Data & Methods {#sec-data-methods}
 
+
+## Results {#sec-results}
+
+
+
+
 ## Conclusion
 
 ## References {.unnumbered}
 
-:::{#refs}
-
+::: {#refs}
 :::
