@@ -13,91 +13,98 @@ keywords:
   - Trilobites
   - Palaeontological data
   - Occurrence data
+  - Machine learning
 abstract: |
   Missing data is a notorious problem when considering fossil data for big data analyses of, for example, diversity  trends or morphological evolution in deep time. Mathematical solutions for data imputation offer a solution to deleting samples with missing data, allowing analysis of larger and more diverse datasets. However, data imputation methods are very infrequently used for palaeontological data, and, due to their diverse methodologies, can greatly differ in performance. I compare several commonly used methods of data imputation, plus two recently published methods focusing on complex machine learning techniques. To do this, I used varied datasets of trilobite occurrence, phylogenetic and morphological data, artificially introducing missing data at different proportions and using different methods. I then imputed these missing data using the different methods, comparing the results against the original, complete datasets to estimate their performance under different metrics. X results... ... ... These results demonstrate that data imputation on palaeontological datasets is not only feasible, but can produce high quality results usable for downstream analyses, enabling retaining of larger datasets in a field in which data completeness is a constant concern.
 date: last-modified
-bibliography: references.bib
+bibliography: ImputationBIB.bib
 citation:
   container-title: BioRxiv
 number-sections: true
 ---
 
-## Introduction
+# Introduction
 
-```{r}
-eruptions <- c(1492, 1585, 1646, 1677, 1712, 1949, 1971, 2021)
-n_eruptions <- length(eruptions)
+Data imputation is... This can be simple or complex, to sophisticated automated machine learning processes.
+
+Why do we want to deal with missing data? Missing data is a frequent concern in palaeontological analyses. We can choose to remove entries with missing data from our datasets, and in some cases this might be the only sensible option, such as in descriptive works where we have incomplete specimens with which to erect a new taxon. However, we may prefer to model, or impute, our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries, given it is frequent with fossil data that we have some information for an entry (e.g., specimen, species, clade) but not all information; this can help ensure the end-dataset and analyses are actually more representative of the real-world. any other reasons...
+
+Many studies have used some form of data imputation, such as @bensonReconstructedEvolutionaryPatterns2022 (state which ones)
+
+A process in which we can use data imputation @fig-process.
+
+In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random, not at random, etc....). I evaluate the data imputation methods for speed, computing power required, and 'success', with success being discussed in terms of both error measures and impact on downstream analyses. This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
+
+```{=html}
+<!--
+![Process](images/fig-imputationprocess.pdf){#fig-process}
+-->
 ```
 
-```{r}
-#| label: fig-timeline
-#| fig-cap: Timeline of recent earthquakes on La Palma
-#| fig-alt: An event plot of the years of the last 8 eruptions on La Palma.
-#| fig-height: 1.5
-#| fig-width: 6
-par(mar = c(3, 1, 1, 1) + 0.1)
-plot(eruptions, rep(0, n_eruptions), 
-  pch = "|", axes = FALSE)
-axis(1)
-box()
-```
+Methods are discussed in @sec-data-methods {{< embed notebooks/explore-earthquakes.qmd#fig-spatial-plot >}}
+
+# Data & Methods {#sec-data-methods}
+
+## Original data
+
+Five datasets were used for imputation testing, chosen because they represent typical data formats and analytical objectives that palaeontologists frequently come across. All datasets comprised trilobite data, in keeping with the expertise of the author, enabling better evaluation of the post-imputation data quality. However, the study results and recommendations are equally applicable to other taxonomic groups and geological times. The datasets are:
+
+1.  **Occurrence data** - a typical occurrence dataset that might be used for analyses of palaeobiodiversity, biogeography, dispersal, etc., downloaded from the Paleobiology Database (PBDB) on 6.11.24. This contains all PBDB records of Ordovician trilobites, totalling 22572 occurrences. To reduce dataset size and focus only data columns genus, species, early geological interval (appearance Stage), maximum age in Ma, minimum age in Ma, order, family, country, latitude, and longitude were retained, and any entries with missing data were removed wholesale. Entries not assigned down to at least genus level and uncertain taxonomic assignments (e.g., 'aff.', genus 'n. sp.', 'cf', etc.) were also deleted. A file representing this dataset but containing the PBDB occurrence numbers is included in Supplementary Data I.
+
+2.  **Geometric morphometric landmark coordinates** – the raw data used for geometric morphometric analyses, obtained from dividing curves into semilandmarks (256 total for each specimen) that represent the cephalic outline of 597 trilobite specimens, originally published by @drage2024. The dataset also contains columns for geological Period, order, family, genus, and species assignment.
+
+3.  **Geometric morphometric principal component coordinates** - the principal component coordinates (for principal components 1 and 2) derived from each cephalic outline in dataset 2, following Procrustes superimposition and principal components analysis, also originally published by @drage2024. The dataset is otherwise the same as for dataset 2, containing the same columns for 597 specimens.
+
+4.  **Traditional morphometric data** - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by @drage2019 and @drage2024a. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium width, pygidium length, cranidium width, cranidium length, and total body length.
+
+5.  **Phylogenetic character matrix of morphological data** - comprising 47 trilobite species described by 76 discrete morphological characters, published by @beech2021. This dataset was not complete (XX proportion of NA character states), as is typical for palaeontological phylogenetic datasets.
+
+Datasets 1--4 are 100% complete, and will have their missing data artificially generated; this enables quantification of the success of the different data imputation methods. This was not the case for dataset 5, therefore efficacy of imputation can only be tested by comparing the results to those using the original incomplete dataset. All pre-imputation datasets are available in Supplementary Data I.
+
+\*I want to have a flow chart which goes through the entire methods process...
+
+## Generation of missing data
+
+To be evaluate the ability of the different methods to successfully impute palaeontological data of different types, we need some test missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original, complete datasets to evaluate efficacy of imputation. 
+Multivariate generation of missing data for each, basically as many variables as is possible and reasonable for palaeontological data. Detail exactly which, maybe in table format...
+
+Missing data can be of three different types: MCAR, MAR and MNAR. (Have emailed the mlim person to ask whether their algo is MCAR or MAR). MNAR I have generated using missMethods R package [@rockelMissMethodsMethodsMissing2020].
+
+## Data imputation methods
+
+Numerous data imputation methods were tested using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. These are mice [@vanbuurenMiceMultivariateImputation2006], mlim [@e.f.haghishMlimSingleMultiple2022], missRanger [@mayerMissRangerFastImputation2017], kNN \[REF\], MIDAS \[REF\] (and missMDA?\*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (version REF) using Anaconda (REF). missForest \[REF\] was originally used in place of missRanger, however, the former cannot handle \>53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in @tbl-methods, with more detail available in the original cited literature.
+
+As an exercise designed to compare imputation methods for the 'average palaeontologist', all imputation analyses were carried out on a MacBook pro rather than a high-powered cluster.
+
+| Name       | Publication | Method |
+|------------|-------------|--------|
+| kNN        |             |        |
+| mice       |             |        |
+| mlim       |             |        |
+| missRanger |             |        |
+| MIDAS      |             |        |
+| missMDA    |             |        |
+
+
+: Comparison of data imputation methods used here. {#tbl-methods}
+
+## Evaluation criteria
+
+Assessed in two ways, calculating values of Root Mean Square Error (RMSE), and using the resulting imputed datasets for typical downstream palaeontological analyses then comparing the results to the original results from the non-imputed datasets.
+
+# Results {#sec-results}
+
+## Occurrence data(set1)
+
+### MCAR data
 
 ```{r}
-#| output: false
-avg_years_between_eruptions <- mean(diff(eruptions[-n_eruptions]))
-avg_years_between_eruptions
+
 ```
 
-Based on data up to and including 1971, eruptions on La Palma happen every `{r} round(avg_years_between_eruptions, 1)` years on average.
+# Conclusion
 
-Studies of the magma systems feeding the volcano, such as @marrero2019, have proposed that there are two main magma reservoirs feeding the Cumbre Vieja volcano; one in the mantle (30-40km depth) which charges and in turn feeds a shallower crustal reservoir (10-20km depth).
-
-Eight eruptions have been recorded since the late 1400s (@fig-timeline).
-
-Data and methods are discussed in @sec-data-methods.
-
-Let $x$ denote the number of eruptions in a year. Then, $x$ can be modeled by a Poisson distribution
-
-$$
-p(x) = \frac{e^{-\lambda} \lambda^{x}}{x !}
-$$ {#eq-poisson}
-
-where $\lambda$ is the rate of eruptions per year. Using @eq-poisson, the probability of an eruption in the next $t$ years can be calculated.
-
-| Name                | Year |
-|---------------------|------|
-| Current             | 2021 |
-| Teneguía            | 1971 |
-| Nambroque           | 1949 |
-| El Charco           | 1712 |
-| Volcán San Antonio  | 1677 |
-| Volcán San Martin   | 1646 |
-| Tajuya near El Paso | 1585 |
-| Montaña Quemada     | 1492 |
-
-: Recent historic eruptions on La Palma {#tbl-history}
-
-@tbl-history summarises the eruptions recorded since the colonization of the islands by Europeans in the late 1400s.
-
-![Map of La Palma](images/la-palma-map.png){#fig-map}
-
-La Palma is one of the west most islands in the Volcanic Archipelago of the Canary Islands (@fig-map).
-
-{{< embed notebooks/explore-earthquakes.qmd#fig-spatial-plot >}}
-
-@fig-spatial-plot shows the location of recent Earthquakes on La Palma.
-
-## Data & Methods {#sec-data-methods}
-
-
-## Results {#sec-results}
-
-
-
-
-## Conclusion
-
-## References {.unnumbered}
+# References {.unnumbered}
 
 ::: {#refs}
 :::
