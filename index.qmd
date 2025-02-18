@@ -25,23 +25,21 @@ number-sections: true
 
 # Introduction
 
-Data imputation is... This can be simple or complex, to sophisticated automated machine learning processes.
+Data imputation is the process of using observed data that is incomplete to create a model for the data, then using that model to generate predictions for the missing data. The methods to create the models and generate data predictions can be simple or complex, up to more contemporary methods that use sophisticated automated machine learning processes (REFS). Simple data imputation is used frequently, such as taking averages for closely related data points, or in the Paleobiology Database (PBDB) where missing ecological modes for species are filled in from higher taxonomic level data. However, it is also/more\* common in palaeontological research, particularly in broad-scale studies, to remove incomplete data entries rather than impute data (REFS).
 
-Why do we want to deal with missing data? Missing data is a frequent concern in palaeontological analyses. We can choose to remove entries with missing data from our datasets, and in some cases this might be the only sensible option, such as in descriptive works where we have incomplete specimens with which to erect a new taxon. However, we may prefer to model, or impute, our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries, given it is frequent with fossil data that we have some information for an entry (e.g., specimen, species, clade) but not all information; this can help ensure the end-dataset and analyses are actually more representative of the real-world. any other reasons...
+Figure(The process in which we can use data imputation @fig-process.)
 
-Many studies have used some form of data imputation, such as @bensonReconstructedEvolutionaryPatterns2022 (state which ones)
+Why would palaeontologists want to deal with missing data, rather than removing incomplete data entries from analyses? Missing data is a frequent concern in palaeontological analyses, given the incomplete nature of the fossil record. This is a result of many biases, such as variation in preservation potential (REF), unequal global outcrop exposure (REF), and unequal sampling effort (i.e., lower in the Global South; REF; see REFS for reviews on sampling). In some cases removing entries (e.g., specimen records) with missing data might be the only sensible option, such as in descriptive works where we only have incomplete specimens with which to erect a new taxon. However, in other cases we may prefer to impute our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries; this can help ensure the end-dataset and analyses are actually more representative of the real-world. \[any other reasons...\]
 
-A process in which we can use data imputation @fig-process.
+Many appropriate palaeontological studies have used some form of data imputation. For example, X using this, X using that... (e.g., @bensonReconstructedEvolutionaryPatterns2022. However, it remains unclear the extent of palaeontological data to which imputation methods are applicable, the trade-offs inherent in the available imputation methods, and the best methods to choose for palaeontological data. \[more here\*\*\*\]
 
-In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random, not at random, etc....). I evaluate the data imputation methods for speed, computing power required, and 'success', with success being discussed in terms of both error measures and impact on downstream analyses. This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
+In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random and not at random). I evaluate the data imputation methods for speed, computing power required, and 'success', with success being evaluated in terms of both error measures and impact on downstream analyses. This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
 
 ```{=html}
 <!--
 ![Process](images/fig-imputationprocess.pdf){#fig-process}
 -->
 ```
-
-Methods are discussed in @sec-data-methods {{< embed notebooks/explore-earthquakes.qmd#fig-spatial-plot >}}
 
 # Data & Methods {#sec-data-methods}
 
@@ -55,7 +53,7 @@ Five datasets were used for imputation testing, chosen because they represent ty
 
 3.  **Geometric morphometric principal component coordinates** - the principal component coordinates (for principal components 1 and 2) derived from each cephalic outline in dataset 2, following Procrustes superimposition and principal components analysis, also originally published by @drage2024. The dataset is otherwise the same as for dataset 2, containing the same columns for 597 specimens.
 
-4.  **Traditional morphometric data** - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by @drage2019 and @drage2024a. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium width, pygidium length, cranidium width, cranidium length, and total body length.
+4.  **Traditional morphometric data** - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by @drage2019 and @drage2024a. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium length, cranidium width, cranidium length, and total body length.
 
 5.  **Phylogenetic character matrix of morphological data** - comprising 47 trilobite species described by 76 discrete morphological characters, published by @beech2021. This dataset was not complete (XX proportion of NA character states), as is typical for palaeontological phylogenetic datasets.
 
@@ -65,62 +63,128 @@ Datasets 1--4 are 100% complete, and will have their missing data artificially g
 
 ## Generation of missing data
 
-To test different imputation methods for palaeontological data of different types, we need some missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original complete datasets to evaluate efficacy of imputation. Missing data can be of three different types (see @vanbuuren2018): Missing Completely at Random (MCAR), ...; Missing at Random (MAR), ...; and Missing not at Random (MNAR),... . I tested datasets (1--4) made incomplete by both MC/AR\*\* data and MNAR data; MCAR\*\* data was generated by using the mlim R package [@e.f.haghishMlimSingleMultiple2022], and MNAR using the missMethods package [@rockelMissMethodsMethodsMissing2020].
+To test different imputation methods for palaeontological data of different types, we need some missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original complete datasets to evaluate efficacy of imputation. Missing data can be of three different types (see @vanbuuren2018): Missing Completely at Random (MCAR), ...; Missing at Random (MAR), ...; and Missing not at Random (MNAR),... . I tested datasets (1--4) made incomplete by both MAR data and MNAR data; MAR data was generated by using the mlim R package [@e.f.haghishMlimSingleMultiple2022], and MNAR using the missMethods package [@rockelMissMethodsMethodsMissing2020].
 
 For each of datasets 1--4, missing data generation was multivariate, with the majority of dataset variables having missing data generated in line with those variables that might be incomplete for palaeontological data. The variables that contained artificial missing data are outlined in @tbl-mdata. Different proportions of missing data were generated and tested for imputation methods; these included 0.05, 0.1, 0.2, 0.3, 0.5, and 0.7 proportions of missingness.
 
-+---------+--------------------+----------------------+
-| Dataset | Complete variables | Incomplete variables |
-+=========+====================+======================+
-| 1       | Genus\             |                      |
-|         | Species            |                      |
-+---------+--------------------+----------------------+
-| 2       |                    |                      |
-+---------+--------------------+----------------------+
-| 3       |                    |                      |
-+---------+--------------------+----------------------+
-| 4       |                    |                      |
-+---------+--------------------+----------------------+
-|         |                    |                      |
-+---------+--------------------+----------------------+
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| Dataset                          | Complete variables                                                                      | Variables with artificially missing data                |
++:=================================+:========================================================================================+:========================================================+
+| 1: occurrence data               | genus\                                                                                  | order\                                                  |
+|                                  | species\                                                                                | family\                                                 |
+|                                  | appearance geological Stage                                                             | country\                                                |
+|                                  |                                                                                         | latitude\                                               |
+|                                  |                                                                                         | longitude\                                              |
+|                                  |                                                                                         | maximum Ma\                                             |
+|                                  |                                                                                         | minimum Ma                                              |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| 2: semilandmark outlines         | genus\                                                                                  | all 256 semilandmarks                                   |
+|                                  | species\                                                                                |                                                         |
+|                                  | geological Period\                                                                      |                                                         |
+|                                  | order\                                                                                  |                                                         |
+|                                  | family                                                                                  |                                                         |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| 3: PC coordinates                | genus\                                                                                  | PC1\                                                    |
+|                                  | species\                                                                                | PC2                                                     |
+|                                  | geological Period\                                                                      |                                                         |
+|                                  | order\                                                                                  |                                                         |
+|                                  | family                                                                                  |                                                         |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| 4: traditional morphometric data | genus\                                                                                  | order\                                                  |
+|                                  | species\                                                                                | family\                                                 |
+|                                  | pygidium width (due to an error with the variable - missing data generation impossible) | country\                                                |
+|                                  |                                                                                         | geological Series\                                      |
+|                                  |                                                                                         | pygidium type\                                          |
+|                                  |                                                                                         | facial suture type\                                     |
+|                                  |                                                                                         | genal spine length\                                     |
+|                                  |                                                                                         | presence of axial spines, presence of pygidial species\ |
+|                                  |                                                                                         | eye type\                                               |
+|                                  |                                                                                         | thoracic segment count\                                 |
+|                                  |                                                                                         | thorax width\                                           |
+|                                  |                                                                                         | thorax length\                                          |
+|                                  |                                                                                         | anterior thorax width\                                  |
+|                                  |                                                                                         | pygidium length\                                        |
+|                                  |                                                                                         | cranidium width\                                        |
+|                                  |                                                                                         | cranidium length\                                       |
+|                                  |                                                                                         | total body length                                       |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
 
-: Variables in each dataset for which data was designated as missing (MCAR or MNAR). {#tbl-mdata}
-
-(Have emailed the mlim person to ask whether their algo is MCAR or MAR).
+: Variables in each dataset for which data was designated as missing (MAR or MNAR). {#tbl-mdata}
 
 ## Data imputation methods
 
-Numerous data imputation methods were tested using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. These are mice [@vanbuurenMiceMultivariateImputation2006], mlim [@e.f.haghishMlimSingleMultiple2022], missRanger [@mayerMissRangerFastImputation2017], kNN \[REF\], MIDAS \[REF\] (and missMDA?\*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (version REF) using Anaconda (REF). missForest \[REF\] was originally used in place of missRanger, however, the former cannot handle \>53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in @tbl-methods, with more detail available in the original cited literature.
+Numerous data imputation methods were tested using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. These are mice [@vanbuurenMiceMultivariateImputation2006], mlim [@e.f.haghishMlimSingleMultiple2022], missRanger [@mayerMissRangerFastImputation2017], kNN \[REF\], MIDAS \[REF\] (and missMDA?\*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (i.e., MIDASpy; python version REF) using Anaconda (REF). missForest \[REF\] was originally used in place of missRanger, however, the former cannot handle \>53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in @tbl-methods, with more detail available in the original cited literature.
 
 As an exercise designed to compare imputation methods for the 'average palaeontologist', all imputation analyses were carried out on a MacBook pro rather than a high-powered cluster.
 
-| Name       | Publication | Method |
-|------------|-------------|--------|
-| kNN        |             |        |
-| mice       |             |        |
-| mlim       |             |        |
-| missRanger |             |        |
-| MIDAS      |             |        |
-| missMDA    |             |        |
+| Name | Publication | Method | Variables able to impute |
+|:---|:---|:---|:---|
+| kNN |  |  |  |
+| mice | @vanbuurenMiceMultivariateImputation2006 |  |  |
+| mlim | @e.f.haghishMlimSingleMultiple2022 |  |  |
+| missRanger | @mayerMissRangerFastImputation2017 |  |  |
+| MIDASpy (also MIDAS R...) |  |  |  |
+| missMDA |  |  |  |
 
 : Comparison of data imputation methods used here. {#tbl-methods}
 
-\*More info about how imputation is done, the metrics used for each method, citation to all the code used...
+kNN imp_var...
+
+For mlim, both single and multiple (X\* imputes) imputation was attempted, with tuning times varying between 180 s to 600 s. I also attempted mlim imputation using a variety of the inbuilt algorithms, including ELNET (suggested as the most effective and fasted algorithm in most cases; @e.f.haghishMlimSingleMultiple2022), ..., and XGB (mac only??\*).
+
+For mice, both single and multiple (X\* imputes) imputation was attempted, with 10 maximum iterations using the pmm method.
+
+100 trees were used for imputation by missRanger, though with predictive mean matching turned off because this caused a failure to impute categorical variables.
+
+For MIDASpy
+
+All R and python code for missing data generation and all data imputation is available in Supplementary Data II (link\*).
 
 ## Evaluation criteria
 
-Post-imputation datasets were compared to the original datasets to evaluate the efficacy of the varied imputation methods. This evaluation took two forms:
+Post-imputation datasets were compared to the original datasets to evaluate the efficacy of the varied imputation methods. This evaluation took three forms:
 
-1.  Calculating values of Root Mean Square Error (RMSE) - this compares the post-imputation dataset to the original dataset, calculating a RMSE error that is closer to 0 the more similar the two datasets are.
-2.  Using the resulting imputed datasets for downstream palaeontological analyses, then comparing these results to the original results from the non-imputed datasets.
+1.  Comparison of the time taken for each data imputation test.
+2.  Calculating values of Root Mean Square Error (RMSE) - this compares the post-imputation dataset to the original dataset, calculating a RMSE error that is closer to 0 the more similar the two datasets are. The RMSE calculations were carried out using mlim [@e.f.haghishMlimSingleMultiple2022].
+3.  Using the resulting imputed datasets for downstream palaeontological analyses, then comparing these results to the original results from the non-imputed datasets.
 
-\*More info on how the second was done. Will need to write out exactly how I did the analyses, what packages used, e.g., momocs PCA analysis and add the code, etc...
+For the third evaluation criterion above, all downstream analyses were performed in R with visualisations using ggplot2 [@wickham2016]. Efficacy of imputation methods for dataset 1 were compared by plotting counts for various categorical variables, plotting diversity curves through time, and plotting biogeographical occurrences (the latter two using the palaeoverse R package; REF). For dataset 2, the semilandmark coordinates were arranged and Procrustes superimposition applied, then the cephalic outlines displayed for visual comparison to the original data (using R package momocs; @bonhomme2014). Dataset 3 comprises principal components 1 and 2 coordinates, and these were plotted on a morphospace using ggplot2. Counts of categorical and continuous variables were compared for dataset 4, also using ggplot2. R code for these evaluations is available in the same files as for data imputation, in Supplementary Data II.
 
 # Results {#sec-results}
 
 ## Occurrence data(set1)
 
-### MCAR data
+### MAR data
+
+### MNAR data
+
+## Semilandmark data(set2)
+
+### MAR data
+
+### MNAR data
+
+## Principal Component data(set3)
+
+### MAR data
+
+### MNAR data
+
+## Traditional morphometric data(set4)
+
+### MAR data
+
+### MNAR data
+
+## Phylogenetic data(set5)
+
+### MAR data
+
+### MNAR data
+
+### 
+
+# Discussion
 
 ```{r}
 
