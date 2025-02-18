@@ -1,5 +1,5 @@
 ---
-title: Palaeontological data imputation trade-offs
+title: Palaeontological data imputation performance using standard computing power
 author:
   - name: Harriet B. Drage
     orcid: 0000-0002-0759-5970
@@ -27,13 +27,24 @@ number-sections: true
 
 Data imputation is the process of using observed data that is incomplete to create a model for the data, then using that model to generate predictions for the missing data. The methods to create the models and generate data predictions can be simple or complex, up to more contemporary methods that use sophisticated automated machine learning processes (REFS). Simple data imputation is used frequently, such as taking averages for closely related data points, or in the Paleobiology Database (PBDB) where missing ecological modes for species are filled in from higher taxonomic level data. However, it is also/more\* common in palaeontological research, particularly in broad-scale studies, to remove incomplete data entries rather than impute data (REFS).
 
-Figure(The process in which we can use data imputation @fig-process.)
+Figure(The process in which we can use data imputation @fig-process.) \[\*\*\*input data\>train model\>impute missing data...\]
 
-Why would palaeontologists want to deal with missing data, rather than removing incomplete data entries from analyses? Missing data is a frequent concern in palaeontological analyses, given the incomplete nature of the fossil record. This is a result of many biases, such as variation in preservation potential (REF), unequal global outcrop exposure (REF), and unequal sampling effort (i.e., lower in the Global South; REF; see REFS for reviews on sampling). In some cases removing entries (e.g., specimen records) with missing data might be the only sensible option, such as in descriptive works where we only have incomplete specimens with which to erect a new taxon. However, in other cases we may prefer to impute our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries; this can help ensure the end-dataset and analyses are actually more representative of the real-world. \[any other reasons...\]
+Why would palaeontologists want to deal with missing data, rather than removing incomplete data entries from analyses? Missing data is a frequent concern in palaeontological analyses, given the incomplete nature of the fossil record. This is a result of many biases, such as variation in preservation potential (REF), unequal global outcrop exposure (REF), and unequal sampling effort (i.e., lower in the Global South; REF; see REFS for reviews on sampling). In some cases removing entries (e.g., specimen records) with missing data might be the only sensible option, such as in descriptive works where we only have incomplete specimens with which to erect a new taxon. However, in other cases we may prefer to impute our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries; this can help ensure the end-dataset and analyses are actually more representative of the real-world. Additionally, some analyses commonly used in palaeontological research, such as geometric morphometrics analyses like Principal Components Analysis, cannot handle incomplete data entries, and so these must be removed before analysis regardless of their incompleteness. \[any other reasons...\]
 
 Many appropriate palaeontological studies have used some form of data imputation. For example, X using this, X using that... (e.g., @bensonReconstructedEvolutionaryPatterns2022. However, it remains unclear the extent of palaeontological data to which imputation methods are applicable, the trade-offs inherent in the available imputation methods, and the best methods to choose for palaeontological data. \[more here\*\*\*\]
 
-In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random and not at random). I evaluate the data imputation methods for speed, computing power required, and 'success', with success being evaluated in terms of both error measures and impact on downstream analyses. This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
+What is single and multiple? \[have to compare the variance in error at the end really, as it generates multiple imputed datasets\] Introduce the trade offs...
+
+In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random and not at random). I evaluate the data imputation methods for speed, computing power required, and 'success', with success being evaluated in terms of both error measures and impact on downstream analyses. Specifically, I wanted to answer the following questions:
+
+1.  Do more complex data imputation methods (particularly using neural networks) perform better than simpler methods?
+2.  Do different imputation methods perform better for different types of palaeontological data?
+3.  At what point can we consider data imputation to be 'successful' for palaeontological data?
+4.  Are categorical and continuous variables imputed with equal success?
+5.  Can complex data types (e.g., shape coordinates) be imputed successfully?
+6.  How much missing data is too much for successful imputation?
+
+This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
 
 ```{=html}
 <!--
@@ -132,7 +143,7 @@ kNN imp_var...
 
 For mlim, both single and multiple (X\* imputes) imputation was attempted, with tuning times varying between 180 s to 600 s. I also attempted mlim imputation using a variety of the inbuilt algorithms, including ELNET (suggested as the most effective and fasted algorithm in most cases; @e.f.haghishMlimSingleMultiple2022), ..., and XGB (mac only??\*).
 
-For mice, both single and multiple (X\* imputes) imputation was attempted, with 10 maximum iterations using the pmm method.
+For mice, both single and multiple (X\* imputes) imputation was attempted, with 10 maximum iterations using the pmm method. Imputation was set to ignore collinear variables; variables in dataset 2 and 3 were clearly collinear, so this was required to be able to use this imputation method.
 
 100 trees were used for imputation by missRanger, though with predictive mean matching turned off because this caused a failure to impute categorical variables.
 
@@ -151,6 +162,17 @@ Post-imputation datasets were compared to the original datasets to evaluate the 
 For the third evaluation criterion above, all downstream analyses were performed in R with visualisations using ggplot2 [@wickham2016]. Efficacy of imputation methods for dataset 1 were compared by plotting counts for various categorical variables, plotting diversity curves through time, and plotting biogeographical occurrences (the latter two using the palaeoverse R package; REF). For dataset 2, the semilandmark coordinates were arranged and Procrustes superimposition applied, then the cephalic outlines displayed for visual comparison to the original data (using R package momocs; @bonhomme2014). Dataset 3 comprises principal components 1 and 2 coordinates, and these were plotted on a morphospace using ggplot2. Counts of categorical and continuous variables were compared for dataset 4, also using ggplot2. R code for these evaluations is available in the same files as for data imputation, in Supplementary Data II.
 
 # Results {#sec-results}
+
+## General ability of the imputation methods
+
+At the time of data analysis and writing, and as is relevant to running these imputation methods on a standard computer that any researcher might use, not all imputation methods were suitable for all dataset types. MIDAS is available for both python and R programming languages [@lallMIDASTouchAccurate2022; @lallEfficientMultipleImputation2023], however, the R version failed at the model training step every time it was attempted, resulting in the need to run this method in python (MIDASpy). It is unclear why this is the case, given the same datasets were imputed successfully using MIDASpy, and failure was manifested in RStudio crashing and restarting, rather than generation of an error message. However, MIDAS imputation was successful in python with all datasets, with no error messages generated and taking a reasonable amount of time. Multiple imputation using MIDASpy was unproblematic and not hindered by the available computing power, unlike for other multiple imputation methods.
+
+Imputation using mlim [@e.f.haghishMlimSingleMultiple2022] was also problematic. Even using the ELNET algorithm (which is suggested for low computing power... etc.\*)\
+\[mlim can I do multiple imputations successfully? try with a small dataset\*, explain the other algorithms used too\], frequent errors are generated, with the package often noting it has failed to successfully impute categorical variables. These errors are more common with the larger datasets, and so is presumably related to computing power. However, the single imputations using mlim, despite error messages, do produce a complete imputed dataset, so the method success can still be evaluated. Lastly, as discussed, not all R packages for random forest data imputation were equally able; missForest [@danielj.stekhovenMissForestNonparametricMissing2011], while frequently used for imputation, does not work for categorical variables with \>53 categories (an issue with the PBDB occurrence dataset). Thankfully, the package missRanger [@mayerMissRangerFastImputation2017] does not have this issue, and so was used instead.
+
+\[DID MICE WORK FOR DATASET 1 in the end???\]
+
+Multiple with mice or mlim didn't work for dataset 1.
 
 ## Occurrence data(set1)
 
@@ -185,6 +207,10 @@ For the third evaluation criterion above, all downstream analyses were performed
 ### 
 
 # Discussion
+
+I chose to run all analyses on a standard computer (here a MacBook Pro YEAR) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology... Further because we can include more incomplete data... (e.g., tropical/sub-tropical rock exposures that might have biased preservation...)... The results presented here make clear that computing power does not necessarily correlate with success of data imputation...
+
+Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.
 
 ```{r}
 
