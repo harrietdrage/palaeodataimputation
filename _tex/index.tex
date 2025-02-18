@@ -180,7 +180,8 @@
   pdftitle={Palaeontological data imputation trade-offs},
   pdfauthor={Harriet B. Drage},
   pdfkeywords={Data imputation, Missing
-data, Trilobites, Palaeontological data, Occurrence data},
+data, Trilobites, Palaeontological data, Occurrence data, Machine
+learning},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},
@@ -230,119 +231,266 @@ which data completeness is a constant concern.
 
 \section{Introduction}\label{introduction}
 
-\textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
-Notebook}}
+Data imputation is\ldots{} This can be simple or complex, to
+sophisticated automated machine learning processes.
 
-\phantomsection\label{cell-fig-timeline}
-\begin{figure}[H]
+Why do we want to deal with missing data? Missing data is a frequent
+concern in palaeontological analyses. We can choose to remove entries
+with missing data from our datasets, and in some cases this might be the
+only sensible option, such as in descriptive works where we have
+incomplete specimens with which to erect a new taxon. However, we may
+prefer to model, or impute, our missing data, particularly if we are
+working with large datasets and trying to reconstruct broad-scale
+evolutionary patterns. Imputing missing data means that we have more
+data available for broad-scale analyses, and are able to retain more
+data entries, given it is frequent with fossil data that we have some
+information for an entry (e.g., specimen, species, clade) but not all
+information; this can help ensure the end-dataset and analyses are
+actually more representative of the real-world. any other
+reasons\ldots{}
 
-\centering{
+Many studies have used some form of data imputation, such as Benson et
+al. (2022) (state which ones)
 
-\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-timeline-1.pdf}}
+A process in which we can use data imputation \textbf{?@fig-process}.
 
-}
+In this paper, I explore some of the most common methods for data
+imputation using R and Python. I test these different methods by
+application to imputation of artificially generated missing data across
+several types of palaeontological dataset. These datasets were chosen to
+represent some of the most common data palaeontologists work with, but
+that are likely to be impacted by the incompleteness of the fossil
+record or our imperfect sampling of it. I also test these methods for
+several types of missing data (at random, not at random, etc\ldots.). I
+evaluate the data imputation methods for speed, computing power
+required, and `success', with success being discussed in terms of both
+error measures and impact on downstream analyses. This paper thereby
+provides a comparison of imputation methods specifically for different
+types of palaeontological data, discusses their varying trade-offs, and
+gives suggestions for how palaeontological researchers might better
+integrate imputation in their data studies.
 
-\caption{\label{fig-timeline}Timeline of recent earthquakes on La Palma}
+Methods are discussed in Section~\ref{sec-data-methods}
 
-\end{figure}%
+\section{Data \& Methods}\label{sec-data-methods}
 
-\textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
-Notebook}}
+\subsection{Original data}\label{original-data}
 
-\textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
-Notebook}}
+Five datasets were used for imputation testing, chosen because they
+represent typical data formats and analytical objectives that
+palaeontologists frequently come across. All datasets comprised
+trilobite data, in keeping with the expertise of the author, enabling
+better evaluation of the post-imputation data quality. However, the
+study results and recommendations are equally applicable to other
+taxonomic groups and geological times. The datasets are:
 
-Based on data up to and including 1971, eruptions on La Palma happen
-every 79.8 years on average.
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Occurrence data} - a typical occurrence dataset that might be
+  used for analyses of palaeobiodiversity, biogeography, dispersal,
+  etc., downloaded from the Paleobiology Database (PBDB) on 6.11.24.
+  This contains all PBDB records of Ordovician trilobites, totalling
+  22572 occurrences. To reduce dataset size and focus only data columns
+  genus, species, early geological interval (appearance Stage), maximum
+  age in Ma, minimum age in Ma, order, family, country, latitude, and
+  longitude were retained, and any entries with missing data were
+  removed wholesale. Entries not assigned down to at least genus level
+  and uncertain taxonomic assignments (e.g., `aff.', genus `n.~sp.',
+  `cf', etc.) were also deleted. A file representing this dataset but
+  containing the PBDB occurrence numbers is included in Supplementary
+  Data I.
+\item
+  \textbf{Geometric morphometric landmark coordinates} -- the raw data
+  used for geometric morphometric analyses, obtained from dividing
+  curves into semilandmarks (256 total for each specimen) that represent
+  the cephalic outline of 597 trilobite specimens, originally published
+  by H. B. Drage \& Pates (2024). The dataset also contains columns for
+  geological Period, order, family, genus, and species assignment.
+\item
+  \textbf{Geometric morphometric principal component coordinates} - the
+  principal component coordinates (for principal components 1 and 2)
+  derived from each cephalic outline in dataset 2, following Procrustes
+  superimposition and principal components analysis, also originally
+  published by H. B. Drage \& Pates (2024). The dataset is otherwise the
+  same as for dataset 2, containing the same columns for 597 specimens.
+\item
+  \textbf{Traditional morphometric data} - data used for studies of
+  evolutionary patterns, recording categorical and traditional
+  morphometric (e.g., body size measurements) morphological data, along
+  with taxonomic, geographic and temporal data. Dataset modified from
+  that originally published by H. Drage (2019) and H. Drage (2024). Only
+  complete entries (i.e., with no missing data) were kept, leaving a
+  dataset of 225 specimens. The categorical variables recorded for each
+  specimen were: order, family, genus, species, country, geological
+  Series, pygidium type, facial suture type, genal spine length,
+  presence of axial spines, presence of pygidial species, and eye type.
+  The continuous variables recorded for each specimen were: thoracic
+  segment count, thorax width, thorax length, anterior thorax width,
+  pygidium width, pygidium length, cranidium width, cranidium length,
+  and total body length.
+\item
+  \textbf{Phylogenetic character matrix of morphological data} -
+  comprising 47 trilobite species described by 76 discrete morphological
+  characters, published by Beech \& Lamsdell (2021). This dataset was
+  not complete (XX proportion of NA character states), as is typical for
+  palaeontological phylogenetic datasets.
+\end{enumerate}
 
-Studies of the magma systems feeding the volcano, such as Marrero et al.
-(2019), have proposed that there are two main magma reservoirs feeding
-the Cumbre Vieja volcano; one in the mantle (30-40km depth) which
-charges and in turn feeds a shallower crustal reservoir (10-20km depth).
+Datasets 1--4 are 100\% complete, and will have their missing data
+artificially generated; this enables quantification of the success of
+the different data imputation methods. This was not the case for dataset
+5, therefore efficacy of imputation can only be tested by comparing the
+results to those using the original incomplete dataset. All
+pre-imputation datasets are available in Supplementary Data I.
 
-Eight eruptions have been recorded since the late 1400s
-(Figure~\ref{fig-timeline}).
+*I want to have a flow chart which goes through the entire methods
+process\ldots{}
 
-Data and methods are discussed in Section~\ref{sec-data-methods}.
+\subsection{Generation of missing
+data}\label{generation-of-missing-data}
 
-Let \(x\) denote the number of eruptions in a year. Then, \(x\) can be
-modeled by a Poisson distribution
+To test different imputation methods for palaeontological data of
+different types, we need some missing data to impute. The benefit of
+artificially generating missing data (i.e., masking observed data) in
+complete datasets is that we are able to compare the post-imputation
+datasets to the original complete datasets to evaluate efficacy of
+imputation. Missing data can be of three different types (see Van Buuren
+(2018)): Missing Completely at Random (MCAR), \ldots; Missing at Random
+(MAR), \ldots; and Missing not at Random (MNAR),\ldots{} . I tested
+datasets (1--4) made incomplete by both MC/AR** data and MNAR data;
+MCAR** data was generated by using the mlim R package (E. F. Haghish,
+2022), and MNAR using the missMethods package (Rockel, 2020).
 
-\begin{equation}\phantomsection\label{eq-poisson}{
-p(x) = \frac{e^{-\lambda} \lambda^{x}}{x !}
-}\end{equation}
+For each of datasets 1--4, missing data generation was multivariate,
+with the majority of dataset variables having missing data generated in
+line with those variables that might be incomplete for palaeontological
+data. The variables that contained artificial missing data are outlined
+in Table~\ref{tbl-mdata}. Different proportions of missing data were
+generated and tested for imputation methods; these included 0.05, 0.1,
+0.2, 0.3, 0.5, and 0.7 proportions of missingness.
 
-where \(\lambda\) is the rate of eruptions per year. Using
-Equation~\ref{eq-poisson}, the probability of an eruption in the next
-\(t\) years can be calculated.
-
-\begin{longtable}[]{@{}ll@{}}
-\caption{Recent historic eruptions on La
-Palma}\label{tbl-history}\tabularnewline
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1389}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2917}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3194}}@{}}
+\caption{Variables in each dataset for which data was designated as
+missing (MCAR or MNAR).}\label{tbl-mdata}\tabularnewline
 \toprule\noalign{}
-Name & Year \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Complete variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Incomplete variables
+\end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
-Name & Year \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Complete variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Incomplete variables
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Current & 2021 \\
-Teneguía & 1971 \\
-Nambroque & 1949 \\
-El Charco & 1712 \\
-Volcán San Antonio & 1677 \\
-Volcán San Martin & 1646 \\
-Tajuya near El Paso & 1585 \\
-Montaña Quemada & 1492 \\
+1 & \begin{minipage}[t]{\linewidth}\raggedright
+Genus\\
+Species\strut
+\end{minipage} & \\
+2 & & \\
+3 & & \\
+4 & & \\
+& & \\
 \end{longtable}
 
-Table~\ref{tbl-history} summarises the eruptions recorded since the
-colonization of the islands by Europeans in the late 1400s.
+(Have emailed the mlim person to ask whether their algo is MCAR or MAR).
 
-\begin{figure}
+\subsection{Data imputation methods}\label{data-imputation-methods}
 
-\centering{
+Numerous data imputation methods were tested using the above datasets,
+spanning several well-established methods in biological research to two
+newly published methods incorporating complex machine learning
+techniques. These are mice (Van Buuren \& Groothuis-Oudshoorn, 2006),
+mlim (E. F. Haghish, 2022), missRanger (Mayer, 2017), kNN {[}REF{]},
+MIDAS {[}REF{]} (and missMDA?*) (add REFS to all); imputation under all
+methods was carried out in R (version REF) using RStudio (version REF),
+except MIDAS, which was run in Python (version REF) using Anaconda
+(REF). missForest {[}REF{]} was originally used in place of missRanger,
+however, the former cannot handle \textgreater53 categories for a single
+variable. Unfortunately, this is common for palaeontological data (e.g.,
+imputing family assignments, or geographical locations), and so
+missRanger was used instead, which is able to handle a higher number of
+categories. These imputation methods vary widely in their underlying
+methodology, the data they can handle, the required computational power,
+and the benefits they provide; these are summarised in
+Table~\ref{tbl-methods}, with more detail available in the original
+cited literature.
 
-\pandocbounded{\includegraphics[keepaspectratio]{images/la-palma-map.png}}
+As an exercise designed to compare imputation methods for the `average
+palaeontologist', all imputation analyses were carried out on a MacBook
+pro rather than a high-powered cluster.
 
-}
+\begin{longtable}[]{@{}lll@{}}
+\caption{Comparison of data imputation methods used
+here.}\label{tbl-methods}\tabularnewline
+\toprule\noalign{}
+Name & Publication & Method \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Name & Publication & Method \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+kNN & & \\
+mice & & \\
+mlim & & \\
+missRanger & & \\
+MIDAS & & \\
+missMDA & & \\
+\end{longtable}
 
-\caption{\label{fig-map}Map of La Palma}
+*More info about how imputation is done, the metrics used for each
+method, citation to all the code used\ldots{}
 
-\end{figure}%
+\subsection{Evaluation criteria}\label{evaluation-criteria}
 
-La Palma is one of the west most islands in the Volcanic Archipelago of
-the Canary Islands (Figure~\ref{fig-map}).
+Post-imputation datasets were compared to the original datasets to
+evaluate the efficacy of the varied imputation methods. This evaluation
+took two forms:
 
-\begin{figure}[H]
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Calculating values of Root Mean Square Error (RMSE) - this compares
+  the post-imputation dataset to the original dataset, calculating a
+  RMSE error that is closer to 0 the more similar the two datasets are.
+\item
+  Using the resulting imputed datasets for downstream palaeontological
+  analyses, then comparing these results to the original results from
+  the non-imputed datasets.
+\end{enumerate}
 
-\centering{
-
-\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/notebooks-explore-earthquakes-fig-spatial-plot-output-1.png}}
-
-}
-
-\caption{\label{fig-spatial-plot}Locations of earthquakes on La Palma
-since 2017}
-
-\end{figure}%
-
-\textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/notebooks/explore-earthquakes-preview.html\#cell-fig-spatial-plot}{Explore
-Earthquakes}}
-
-Figure~\ref{fig-spatial-plot} shows the location of recent Earthquakes
-on La Palma.
-
-\section{Data \& Methods}\label{sec-data-methods}
+*More info on how the second was done. Will need to write out exactly
+how I did the analyses, what packages used, e.g., momocs PCA analysis
+and add the code, etc\ldots{}
 
 \section{Results}\label{sec-results}
+
+\subsection{Occurrence data(set1)}\label{occurrence-dataset1}
+
+\subsubsection{MCAR data}\label{mcar-data}
+
+\textsubscript{Source:
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
+Notebook}}
 
 \section{Conclusion}\label{conclusion}
 
@@ -353,12 +501,58 @@ on La Palma.
 \begin{CSLReferences}{1}{0}
 \vspace{1em}
 
-\bibitem[\citeproctext]{ref-marrero2019}
-Marrero, J., García, A., Berrocoso, M., Llinares, Á., Rodríguez-Losada,
-A., \& Ortiz, R. (2019). Strategies for the development of volcanic
-hazard maps in monogenetic volcanic fields: The example of {La} {Palma}
-({Canary} {Islands}). \emph{Journal of Applied Volcanology}, \emph{8}.
-\url{https://doi.org/10.1186/s13617-019-0085-5}
+\bibitem[\citeproctext]{ref-beech2021}
+Beech, J. D., \& Lamsdell, J. C. (2021). Phylogeny, disparity and mass
+extinction response in the trilobite order Harpetida. \emph{Papers in
+Palaeontology}, \emph{7}(4), 2205--2225.
+\url{https://doi.org/10.1002/spp2.1399}
+
+\bibitem[\citeproctext]{ref-bensonReconstructedEvolutionaryPatterns2022}
+Benson, R. B. J., Godoy, P., Bronzati, M., Butler, R. J., \& Gearty, W.
+(2022). Reconstructed evolutionary patterns for crocodile-line
+archosaurs demonstrate impact of failure to log-transform body size
+data. \emph{Communications Biology}, \emph{5}(1), 1--4.
+\url{https://doi.org/10.1038/s42003-022-03071-y}
+
+\bibitem[\citeproctext]{ref-drage2019}
+Drage, H. (2019). Quantifying intra- and interspecific variability in
+trilobite moulting behaviour across the palaeozoic. \emph{Palaeontologia
+Electronica}. \url{https://doi.org/10.26879/940}
+
+\bibitem[\citeproctext]{ref-drage2024a}
+Drage, H. (2024). Trilobite moulting behaviour variability had little
+association with body proportions. \emph{Palaeontologia Electronica}.
+\url{https://doi.org/10.26879/1265}
+
+\bibitem[\citeproctext]{ref-drage2024}
+Drage, H. B., \& Pates, S. (2024). Distinct causes underlie
+double-peaked trilobite morphological disparity in cephalic shape.
+\emph{Communications Biology}, \emph{7}(1), 1--18.
+\url{https://doi.org/10.1038/s42003-024-07221-2}
+
+\bibitem[\citeproctext]{ref-e.f.haghishMlimSingleMultiple2022}
+E. F. Haghish. (2022, August). Mlim: {Single} and {Multiple Imputation}
+with {Automated Machine Learning}. Comprehensive R Archive Network.
+\url{https://doi.org/10.32614/CRAN.package.mlim}
+
+\bibitem[\citeproctext]{ref-mayerMissRangerFastImputation2017}
+Mayer, M. (2017, August). {missRanger}: {Fast Imputation} of {Missing
+Values}. Comprehensive R Archive Network.
+\url{https://doi.org/10.32614/CRAN.package.missRanger}
+
+\bibitem[\citeproctext]{ref-rockelMissMethodsMethodsMissing2020}
+Rockel, T. (2020, April). {missMethods}: {Methods} for {Missing Data}.
+Comprehensive R Archive Network.
+\url{https://doi.org/10.32614/CRAN.package.missMethods}
+
+\bibitem[\citeproctext]{ref-vanbuuren2018}
+Van Buuren, S. (2018). \emph{Flexible imputation of missing data} (2nd
+ed.). Retrieved from \url{https://stefvanbuuren.name/fimd/}
+
+\bibitem[\citeproctext]{ref-vanbuurenMiceMultivariateImputation2006}
+Van Buuren, S., \& Groothuis-Oudshoorn, K. (2006, April). Mice:
+{Multivariate Imputation} by {Chained Equations}. Comprehensive R
+Archive Network. \url{https://doi.org/10.32614/CRAN.package.mice}
 
 \end{CSLReferences}
 
