@@ -172,13 +172,15 @@ Imputation using mlim [@e.f.haghishMlimSingleMultiple2022] was also problematic.
 
 \[Multiple with mice or mlim didn't work for dataset 1. - RETEST MULTIPLE IMPUTATION METHODS. Can also do with random forest so try this too\*\]
 
-The time taken for each data imputation method for each dataset is displayed in @fig-time.
+The time taken for each data imputation method for each dataset is displayed in @fig-time. There was a clear division between the different imputation methods and the computational time taken,
 
 ```{r}
 #| label: fig-time
-#| fig-cap: Time taken for each data imputation method.
+#| fig-cap: Time taken for each data imputation method, for each dataset, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset.
+#| fig-height: 10
 
 library(ggplot2)
+library(gridExtra)
 
 test <- c('kNN', 'missRanger', 'mice', 'mlim', 'MIDASpy')
 timePBDB <- c(4, 1, 700, 42, 7)
@@ -187,9 +189,23 @@ timePC <- c(0.1, 0.1, 80, 0.1, 0)
 timeMoult <- c(0.1, 0.1, 7, 7, 0.1)
 timedata <- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
-ggplot2::ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 15), axis.title = element_text(size = 15), legend.position = "none") + 
-  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = 1.5,  size = 9)) + xlab("Imputation method") + ylab("Time taken (min)")
+timePBDBplot <- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,730) + ggtitle("Dataset 1: occurrences")
+
+timeOutlineplot <- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,73) + ggtitle("Dataset 2: semilandmarks")
+
+timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,85) + ggtitle("Dataset 3: PC coordinates")
+
+timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,7.5) + ggtitle("Dataset 4: traditional morphometrics")
+
+grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)
 ```
 
 ## Occurrence data(set1)
@@ -412,6 +428,8 @@ The RMSE values for dataset 1 imputation are given in @tbl-ds4, along with the t
 # Discussion
 
 I chose to run all analyses on a standard computer (here a MacBook Pro YEAR) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology... Further because we can include more incomplete data... (e.g., tropical/sub-tropical rock exposures that might have biased preservation...)... The results presented here make clear that computing power does not necessarily correlate with success of data imputation...
+
+There are clear winners if computing time is an important consideration [@fig-time]...
 
 Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.
 
