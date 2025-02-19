@@ -27,7 +27,7 @@ number-sections: true
 
 Data imputation is the process of using observed data that is incomplete to create a model for the data, then using that model to generate predictions for the missing data. The methods to create the models and generate data predictions can be simple or complex, up to more contemporary methods that use sophisticated automated machine learning processes (REFS). Simple data imputation is used frequently, such as taking averages for closely related data points, or in the Paleobiology Database (PBDB) where missing ecological modes for species are filled in from higher taxonomic level data. However, it is also/more\* common in palaeontological research, particularly in broad-scale studies, to remove incomplete data entries rather than impute data (REFS).
 
-Figure(The process in which we can use data imputation @fig-process.) \[\*\*\*input data\>train model\>impute missing data...\]
+Figure(The process in which we can use data imputation fig-process.) \[\*\*\*input data\>train model\>impute missing data...\]
 
 Why would palaeontologists want to deal with missing data, rather than removing incomplete data entries from analyses? Missing data is a frequent concern in palaeontological analyses, given the incomplete nature of the fossil record. This is a result of many biases, such as variation in preservation potential (REF), unequal global outcrop exposure (REF), and unequal sampling effort (i.e., lower in the Global South; REF; see REFS for reviews on sampling). In some cases removing entries (e.g., specimen records) with missing data might be the only sensible option, such as in descriptive works where we only have incomplete specimens with which to erect a new taxon. However, in other cases we may prefer to impute our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries; this can help ensure the end-dataset and analyses are actually more representative of the real-world. Additionally, some analyses commonly used in palaeontological research, such as geometric morphometrics analyses like Principal Components Analysis, cannot handle incomplete data entries, and so these must be removed before analysis regardless of their incompleteness. \[any other reasons...\]
 
@@ -46,13 +46,7 @@ In this paper, I explore some of the most common methods for data imputation usi
 
 This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
 
-```{=html}
-<!--
-![Process](images/fig-imputationprocess.pdf){#fig-process}
--->
-```
-
-# Data & Methods {#sec-data-methods}
+# Data & Methods
 
 ## Original data
 
@@ -172,11 +166,11 @@ Imputation using mlim [@e.f.haghishMlimSingleMultiple2022] was also problematic.
 
 \[Multiple with mice or mlim didn't work for dataset 1. - RETEST MULTIPLE IMPUTATION METHODS. Can also do with random forest so try this too\*\]
 
-The time taken for each data imputation method for each dataset is displayed in @fig-time. There was a clear division between the different imputation methods and the computational time taken,
+The time taken for each data imputation method for each dataset at a missingness of p = 0.1 is displayed in @fig-time. There was a clear division between the different imputation methods and the computational time taken; mice single imputation took, by a large margin, the longest for all datasets to which it could be successfully applied. Mlim single imputation was also notably slow for all datasets except dataset 3, for which all methods were particularly fast except for mice. In comparison, kNN, missRanger and MIDASpy all took \<10 minutes to perform imputation, even for the large dataset 1 [@fig-time].
 
 ```{r}
 #| label: fig-time
-#| fig-cap: Time taken for each data imputation method, for each dataset, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset.
+#| fig-cap: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset.
 #| fig-height: 10
 
 library(ggplot2)
@@ -191,11 +185,11 @@ timedata <- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
 timePBDBplot <- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = "identity") +
   theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
-  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,730) + ggtitle("Dataset 1: occurrences")
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab("") + ylab("Time taken (min)") + ylim(0,730) + ggtitle("Dataset 1: occurrences")
 
 timeOutlineplot <- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = "identity") +
   theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
-  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,73) + ggtitle("Dataset 2: semilandmarks")
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("") + ylab("") + ylim(0,73) + ggtitle("Dataset 2: semilandmarks")
 
 timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = "identity") +
   theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
@@ -203,7 +197,7 @@ timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.
 
 timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") +
   theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
-  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,7.5) + ggtitle("Dataset 4: traditional morphometrics")
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("") + ylim(0,7.5) + ggtitle("Dataset 4: traditional morphometrics")
 
 grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)
 ```
@@ -429,7 +423,8 @@ The RMSE values for dataset 1 imputation are given in @tbl-ds4, along with the t
 
 I chose to run all analyses on a standard computer (here a MacBook Pro YEAR) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology... Further because we can include more incomplete data... (e.g., tropical/sub-tropical rock exposures that might have biased preservation...)... The results presented here make clear that computing power does not necessarily correlate with success of data imputation...
 
-There are clear winners if computing time is an important consideration [@fig-time]...
+There are clear winners if computing time is an important consideration [@fig-time]...\
+However, despite these relative differences in speed, the time taken for all imputation tests presented [@fig-time] seems reasonable across all methods for all datasets except dataset 1, which was by far the largest dataset. When imputing a dataset with thousands of rows, like dataset 1, with standard computing power, mice cannot be recommended and mlim may also be slower than acceptable. If multiple imputation is desired, then a better option for speed would be MIDAS (\*do others do multiple...?).
 
 Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.
 
