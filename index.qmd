@@ -1,5 +1,5 @@
 ---
-title: Palaeontological data imputation trade-offs
+title: Palaeontological data imputation performance using standard computing power
 author:
   - name: Harriet B. Drage
     orcid: 0000-0002-0759-5970
@@ -25,25 +25,28 @@ number-sections: true
 
 # Introduction
 
-Data imputation is... This can be simple or complex, to sophisticated automated machine learning processes.
+Data imputation is the process of using observed data that is incomplete to create a model for the data, then using that model to generate predictions for the missing data. The methods to create the models and generate data predictions can be simple or complex, up to more contemporary methods that use sophisticated automated machine learning processes (REFS). Simple data imputation is used frequently, such as taking averages for closely related data points, or in the Paleobiology Database (PBDB) where missing ecological modes for species are filled in from higher taxonomic level data. However, it is also/more\* common in palaeontological research, particularly in broad-scale studies, to remove incomplete data entries rather than impute data (REFS).
 
-Why do we want to deal with missing data? Missing data is a frequent concern in palaeontological analyses. We can choose to remove entries with missing data from our datasets, and in some cases this might be the only sensible option, such as in descriptive works where we have incomplete specimens with which to erect a new taxon. However, we may prefer to model, or impute, our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries, given it is frequent with fossil data that we have some information for an entry (e.g., specimen, species, clade) but not all information; this can help ensure the end-dataset and analyses are actually more representative of the real-world. any other reasons...
+Figure(The process in which we can use data imputation fig-process.) \[\*\*\*input data\>train model\>impute missing data...\]
 
-Many studies have used some form of data imputation, such as @bensonReconstructedEvolutionaryPatterns2022 (state which ones)
+Why would palaeontologists want to deal with missing data, rather than removing incomplete data entries from analyses? Missing data is a frequent concern in palaeontological analyses, given the incomplete nature of the fossil record. This is a result of many biases, such as variation in preservation potential (REF), unequal global outcrop exposure (REF), and unequal sampling effort (i.e., lower in the Global South; REF; see REFS for reviews on sampling). In some cases removing entries (e.g., specimen records) with missing data might be the only sensible option, such as in descriptive works where we only have incomplete specimens with which to erect a new taxon. However, in other cases we may prefer to impute our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries; this can help ensure the end-dataset and analyses are actually more representative of the real-world. Additionally, some analyses commonly used in palaeontological research, such as geometric morphometrics analyses like Principal Components Analysis, cannot handle incomplete data entries, and so these must be removed before analysis regardless of their incompleteness. \[any other reasons...\]
 
-A process in which we can use data imputation @fig-process.
+Many appropriate palaeontological studies have used some form of data imputation. For example, X using this, X using that... (e.g., @bensonReconstructedEvolutionaryPatterns2022. However, it remains unclear the extent of palaeontological data to which imputation methods are applicable, the trade-offs inherent in the available imputation methods, and the best methods to choose for palaeontological data. \[more here\*\*\*\]
 
-In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random, not at random, etc....). I evaluate the data imputation methods for speed, computing power required, and 'success', with success being discussed in terms of both error measures and impact on downstream analyses. This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
+What is single and multiple? \[have to compare the variance in error at the end really, as it generates multiple imputed datasets\] Introduce the trade offs...
 
-```{=html}
-<!--
-![Process](images/fig-imputationprocess.pdf){#fig-process}
--->
-```
+In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random and not at random). I evaluate the data imputation methods for speed, computing power required, and 'success', with success being evaluated in terms of both error measures and impact on downstream analyses. Specifically, I wanted to answer the following questions:
 
-Methods are discussed in @sec-data-methods {{< embed notebooks/explore-earthquakes.qmd#fig-spatial-plot >}}
+1.  Do more complex data imputation methods (particularly using neural networks) perform better than simpler methods?
+2.  Do different imputation methods perform better for different types of palaeontological data?
+3.  At what point can we consider data imputation to be 'successful' for palaeontological data?
+4.  Are categorical and continuous variables imputed with equal success?
+5.  Can complex data types (e.g., shape coordinates) be imputed successfully?
+6.  How much missing data is too much for successful imputation?
 
-# Data & Methods {#sec-data-methods}
+This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.
+
+# Data & Methods
 
 ## Original data
 
@@ -55,7 +58,7 @@ Five datasets were used for imputation testing, chosen because they represent ty
 
 3.  **Geometric morphometric principal component coordinates** - the principal component coordinates (for principal components 1 and 2) derived from each cephalic outline in dataset 2, following Procrustes superimposition and principal components analysis, also originally published by @drage2024. The dataset is otherwise the same as for dataset 2, containing the same columns for 597 specimens.
 
-4.  **Traditional morphometric data** - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by @drage2019 and @drage2024a. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium width, pygidium length, cranidium width, cranidium length, and total body length.
+4.  **Traditional morphometric data** - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by @drage2019 and @drage2024a. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium length, cranidium width, cranidium length, and total body length.
 
 5.  **Phylogenetic character matrix of morphological data** - comprising 47 trilobite species described by 76 discrete morphological characters, published by @beech2021. This dataset was not complete (XX proportion of NA character states), as is typical for palaeontological phylogenetic datasets.
 
@@ -65,66 +68,365 @@ Datasets 1--4 are 100% complete, and will have their missing data artificially g
 
 ## Generation of missing data
 
-To test different imputation methods for palaeontological data of different types, we need some missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original complete datasets to evaluate efficacy of imputation. Missing data can be of three different types (see @vanbuuren2018): Missing Completely at Random (MCAR), ...; Missing at Random (MAR), ...; and Missing not at Random (MNAR),... . I tested datasets (1--4) made incomplete by both MC/AR\*\* data and MNAR data; MCAR\*\* data was generated by using the mlim R package [@e.f.haghishMlimSingleMultiple2022], and MNAR using the missMethods package [@rockelMissMethodsMethodsMissing2020].
+To test different imputation methods for palaeontological data of different types, we need some missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original complete datasets to evaluate efficacy of imputation. Missing data can be of three different types (see @vanbuuren2018): Missing Completely at Random (MCAR), ...; Missing at Random (MAR), ...; and Missing not at Random (MNAR),... . I tested datasets (1--4) made incomplete by both MAR data and MNAR data; MAR data was generated by using the mlim R package [@e.f.haghishMlimSingleMultiple2022], and MNAR using the missMethods package [@rockelMissMethodsMethodsMissing2020].
 
-For each of datasets 1--4, missing data generation was multivariate, with the majority of dataset variables having missing data generated in line with those variables that might be incomplete for palaeontological data. The variables that contained artificial missing data are outlined in @tbl-mdata. Different proportions of missing data were generated and tested for imputation methods; these included 0.05, 0.1, 0.2, 0.3, 0.5, and 0.7 proportions of missingness.
+For each of datasets 1--4, missing data generation was multivariate, with the majority of dataset variables having missing data generated in line with those variables that might be incomplete for palaeontological data. The variables that contained artificial missing data are outlined in @tbl-mdata. Different proportions of missing data were generated and tested for imputation methods; these included 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, and 0.7 proportions of missingness.
 
-+---------+--------------------+----------------------+
-| Dataset | Complete variables | Incomplete variables |
-+=========+====================+======================+
-| 1       | Genus\             |                      |
-|         | Species            |                      |
-+---------+--------------------+----------------------+
-| 2       |                    |                      |
-+---------+--------------------+----------------------+
-| 3       |                    |                      |
-+---------+--------------------+----------------------+
-| 4       |                    |                      |
-+---------+--------------------+----------------------+
-|         |                    |                      |
-+---------+--------------------+----------------------+
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| Dataset                          | Complete variables                                                                      | Variables with artificially missing data                |
++:=================================+:========================================================================================+:========================================================+
+| 1: occurrence data               | genus\                                                                                  | order\                                                  |
+|                                  | species\                                                                                | family\                                                 |
+|                                  | appearance geological Stage                                                             | country\                                                |
+|                                  |                                                                                         | latitude\                                               |
+|                                  |                                                                                         | longitude\                                              |
+|                                  |                                                                                         | maximum Ma\                                             |
+|                                  |                                                                                         | minimum Ma                                              |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| 2: semilandmark outlines         | genus\                                                                                  | all 256 semilandmarks                                   |
+|                                  | species\                                                                                |                                                         |
+|                                  | geological Period\                                                                      |                                                         |
+|                                  | order\                                                                                  |                                                         |
+|                                  | family                                                                                  |                                                         |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| 3: PC coordinates                | genus\                                                                                  | PC1\                                                    |
+|                                  | species\                                                                                | PC2                                                     |
+|                                  | geological Period\                                                                      |                                                         |
+|                                  | order\                                                                                  |                                                         |
+|                                  | family                                                                                  |                                                         |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
+| 4: traditional morphometric data | genus\                                                                                  | order\                                                  |
+|                                  | species\                                                                                | family\                                                 |
+|                                  | pygidium width (due to an error with the variable - missing data generation impossible) | country\                                                |
+|                                  |                                                                                         | geological Series\                                      |
+|                                  |                                                                                         | pygidium type\                                          |
+|                                  |                                                                                         | facial suture type\                                     |
+|                                  |                                                                                         | genal spine length\                                     |
+|                                  |                                                                                         | presence of axial spines, presence of pygidial species\ |
+|                                  |                                                                                         | eye type\                                               |
+|                                  |                                                                                         | thoracic segment count\                                 |
+|                                  |                                                                                         | thorax width\                                           |
+|                                  |                                                                                         | thorax length\                                          |
+|                                  |                                                                                         | anterior thorax width\                                  |
+|                                  |                                                                                         | pygidium length\                                        |
+|                                  |                                                                                         | cranidium width\                                        |
+|                                  |                                                                                         | cranidium length\                                       |
+|                                  |                                                                                         | total body length                                       |
++----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
 
-: Variables in each dataset for which data was designated as missing (MCAR or MNAR). {#tbl-mdata}
-
-(Have emailed the mlim person to ask whether their algo is MCAR or MAR).
+: Variables in each dataset for which data was designated as missing (MAR or MNAR). {#tbl-mdata}
 
 ## Data imputation methods
 
-Numerous data imputation methods were tested using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. These are mice [@vanbuurenMiceMultivariateImputation2006], mlim [@e.f.haghishMlimSingleMultiple2022], missRanger [@mayerMissRangerFastImputation2017], kNN \[REF\], MIDAS \[REF\] (and missMDA?\*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (version REF) using Anaconda (REF). missForest \[REF\] was originally used in place of missRanger, however, the former cannot handle \>53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in @tbl-methods, with more detail available in the original cited literature.
+Numerous data imputation methods were tested using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. These are mice [@vanbuurenMiceMultivariateImputation2006], mlim [@e.f.haghishMlimSingleMultiple2022], missRanger [@mayerMissRangerFastImputation2017], kNN \[REF\], MIDAS \[REF\] (and missMDA?\*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (i.e., MIDASpy; python version REF) using Anaconda (REF). missForest \[REF\] was originally used in place of missRanger, however, the former cannot handle \>53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in @tbl-methods, with more detail available in the original cited literature.
 
 As an exercise designed to compare imputation methods for the 'average palaeontologist', all imputation analyses were carried out on a MacBook pro rather than a high-powered cluster.
 
-| Name       | Publication | Method |
-|------------|-------------|--------|
-| kNN        |             |        |
-| mice       |             |        |
-| mlim       |             |        |
-| missRanger |             |        |
-| MIDAS      |             |        |
-| missMDA    |             |        |
+| Name | Publication | Method | Variables able to impute |
+|:---|:---|:---|:---|
+| kNN |  |  |  |
+| mice | @vanbuurenMiceMultivariateImputation2006 |  |  |
+| mlim | @e.f.haghishMlimSingleMultiple2022 |  |  |
+| missRanger | @mayerMissRangerFastImputation2017 |  |  |
+| MIDASpy (also MIDAS R...) |  |  |  |
+| missMDA |  |  |  |
 
 : Comparison of data imputation methods used here. {#tbl-methods}
 
-\*More info about how imputation is done, the metrics used for each method, citation to all the code used...
+kNN imp_var...
+
+For mlim, both single and multiple (X\* imputes) imputation was attempted, with tuning times varying between 180 s to 600 s. I also attempted mlim imputation using a variety of the inbuilt algorithms, including ELNET (suggested as the most effective and fasted algorithm in most cases; @e.f.haghishMlimSingleMultiple2022), ..., and XGB (mac only??\*).
+
+For mice, both single and multiple (X\* imputes) imputation was attempted, with 10 maximum iterations using the pmm method. Imputation was set to ignore collinear variables; variables in dataset 2 and 3 were clearly collinear, so this was required to be able to use this imputation method.
+
+100 trees were used for imputation by missRanger, though with predictive mean matching turned off because this caused a failure to impute categorical variables.
+
+For MIDASpy
+
+All R and python code for missing data generation and all data imputation is available in Supplementary Data II (link\*).
 
 ## Evaluation criteria
 
-Post-imputation datasets were compared to the original datasets to evaluate the efficacy of the varied imputation methods. This evaluation took two forms:
+Post-imputation datasets were compared to the original datasets to evaluate the efficacy of the varied imputation methods. This evaluation took three forms:
 
-1.  Calculating values of Root Mean Square Error (RMSE) - this compares the post-imputation dataset to the original dataset, calculating a RMSE error that is closer to 0 the more similar the two datasets are.
-2.  Using the resulting imputed datasets for downstream palaeontological analyses, then comparing these results to the original results from the non-imputed datasets.
+1.  Comparison of the time taken for each data imputation test.
+2.  Calculating values of Root Mean Square Error (RMSE) - this compares the post-imputation dataset to the original dataset, calculating a RMSE error that is closer to 0 the more similar the two datasets are. The RMSE calculations were carried out using mlim [@e.f.haghishMlimSingleMultiple2022].
+3.  Using the resulting imputed datasets for downstream palaeontological analyses, then comparing these results to the original results from the non-imputed datasets. The imputed datasets at a missingness proportion of 0.2 were used for this evaluation criterion.
 
-\*More info on how the second was done. Will need to write out exactly how I did the analyses, what packages used, e.g., momocs PCA analysis and add the code, etc...
+We cannot rely solely on criterion 2 above for evaluating the success of data imputation - just because a method has a comparatively, or generally, low RMSE, it does not mean the imputed data is of the necessary quality for carrying into downstream analyses. Consequently, we must also explore the impact of data imputation on the results of downstream analyses (criterion 3). For criterion 3, all downstream analyses were performed in R with visualisations using ggplot2 [@wickham2016]. Efficacy of imputation methods for dataset 1 were compared by plotting counts for various categorical variables, plotting diversity curves through time, and plotting biogeographical occurrences (the latter two using the palaeoverse R package; REF). For dataset 2, the semilandmark coordinates were arranged and Procrustes superimposition applied, then the cephalic outlines displayed for visual comparison to the original data (using R package momocs; @bonhomme2014). Dataset 3 comprises principal components 1 and 2 coordinates, and these were plotted on a morphospace using ggplot2. Counts of categorical and continuous variables were compared for dataset 4, also using ggplot2. R code for these evaluations is available in the same files as for data imputation, in Supplementary Data II.
 
 # Results {#sec-results}
 
-## Occurrence data(set1)
+## General ability of the imputation methods
 
-### MCAR data
+At the time of data analysis and writing, and as is relevant to running these imputation methods on a standard computer that any researcher might use, not all imputation methods were suitable for all dataset types. MIDAS is available for both python and R programming languages [@lallMIDASTouchAccurate2022; @lallEfficientMultipleImputation2023], however, the R version failed at the model training step every time it was attempted, resulting in the need to run this method in python (MIDASpy). It is unclear why this is the case, given the same datasets were imputed successfully using MIDASpy, and failure was manifested in RStudio crashing and restarting, rather than generation of an error message. However, MIDAS imputation was successful in python with all datasets, with no error messages generated and taking a reasonable amount of time. Multiple imputation using MIDASpy was unproblematic and not hindered by the available computing power, unlike for other multiple imputation methods.
+
+Imputation using mlim [@e.f.haghishMlimSingleMultiple2022] was also problematic. Even using the ELNET algorithm (which is suggested for low computing power... etc.\*)\
+\[mlim can I do multiple imputations successfully? try with a small dataset\*, explain the other algorithms used too\], frequent errors are generated, with the package often noting it has failed to successfully impute categorical variables. These errors are more common with the larger datasets, and so is presumably related to computing power. However, the single imputations using mlim, despite error messages, do produce a complete imputed dataset, so the method success can still be evaluated. Lastly, as discussed, not all R packages for random forest data imputation were equally able; missForest [@danielj.stekhovenMissForestNonparametricMissing2011], while frequently used for imputation, does not work for categorical variables with \>53 categories (an issue with the PBDB occurrence dataset). Thankfully, the package missRanger [@mayerMissRangerFastImputation2017] does not have this issue, and so was used instead.
+
+\[Multiple with mice or mlim didn't work for dataset 1. - RETEST MULTIPLE IMPUTATION METHODS. Can also do with random forest so try this too\*\]
+
+The time taken for each data imputation method for each dataset at a missingness of p = 0.1 is displayed in @fig-time. There was a clear division between the different imputation methods and the computational time taken; mice single imputation took, by a large margin, the longest for all datasets to which it could be successfully applied. Mlim single imputation was also notably slow for all datasets except dataset 3, for which all methods were particularly fast except for mice. In comparison, kNN, missRanger and MIDASpy all took \<10 minutes to perform imputation, even for the large dataset 1 [@fig-time].
 
 ```{r}
+#| label: fig-time
+#| fig-cap: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset.
+#| fig-height: 10
 
+library(ggplot2)
+library(gridExtra)
+
+test <- c('kNN', 'missRanger', 'mice', 'mlim', 'MIDASpy')
+timePBDB <- c(4, 1, 700, 42, 7)
+timeOutline <- c(2, 1, 0, 70, 2)
+timePC <- c(0.1, 0.1, 80, 0.1, 0)
+timeMoult <- c(0.1, 0.1, 7, 7, 0.1)
+timedata <- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
+
+timePBDBplot <- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab("") + ylab("Time taken (min)") + ylim(0,730) + ggtitle("Dataset 1: occurrences")
+
+timeOutlineplot <- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("") + ylab("") + ylim(0,73) + ggtitle("Dataset 2: semilandmarks")
+
+timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,85) + ggtitle("Dataset 3: PC coordinates")
+
+timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") +
+  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("") + ylim(0,7.5) + ggtitle("Dataset 4: traditional morphometrics")
+
+grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)
 ```
+
+## Occurrence data(set1)
+
+### MAR data
+
+The RMSE values for dataset 1 imputation are given in @tbl-ds1.
+
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------+-----------------------------+
+| Imputation method | Proportion missing data | RMSE                                                                                                       | Time taken (min) at p = 0.1 |
++===================+=========================+============================================================================================================+=============================+
+| kNN               | 0.05\                   | 0.259\                                                                                                     | 4                           |
+|                   | 0.1\                    | 0.280\                                                                                                     |                             |
+|                   | **0.2**\                | **0.335**\                                                                                                 |                             |
+|                   | 0.3\                    | 0.397\                                                                                                     |                             |
+|                   | 0.4\                    | 0.444\                                                                                                     |                             |
+|                   | 0.5\                    | 0.482\                                                                                                     |                             |
+|                   | 0.7                     | 0.555                                                                                                      |                             |
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------+-----------------------------+
+| missRanger        | 0.05\                   | 0.0738\                                                                                                    | 1                           |
+|                   | 0.1\                    | 0.0864\                                                                                                    |                             |
+|                   | **0.2**\                | **0.111**\                                                                                                 |                             |
+|                   | 0.3\                    | 0.212\                                                                                                     |                             |
+|                   | 0.4\                    | 0.262\                                                                                                     |                             |
+|                   | 0.5\                    | 0.298\                                                                                                     |                             |
+|                   | 0.7                     | 0.405                                                                                                      |                             |
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------+-----------------------------+
+| mice single       | 0.05\                   | 2.01\                                                                                                      | \>700                       |
+|                   | 0.1\                    | 2.26\                                                                                                      |                             |
+|                   | **0.2**\                | **2.46**\                                                                                                  |                             |
+|                   | 0.3\                    | 2.08\                                                                                                      |                             |
+|                   | 0.4\                    | 2.22\                                                                                                      |                             |
+|                   | 0.5\                    | 2.32\                                                                                                      |                             |
+|                   | 0.7                     | 1.94                                                                                                       |                             |
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------+-----------------------------+
+| mlim single       | 0.05\                   | 0.481\                                                                                                     | 42                          |
+|                   | 0.1\                    | 0.494\                                                                                                     |                             |
+|                   | **0.2**\                | **0.483**\                                                                                                 |                             |
+|                   | 0.3\                    | 0.734\                                                                                                     |                             |
+|                   | 0.4\                    | \*\*\*Above using ELNET - the XGM errors were lower, but I would have to rerun as the datasets didn't save |                             |
+|                   | 0.5\                    |                                                                                                            |                             |
+|                   | 0.7                     |                                                                                                            |                             |
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------+-----------------------------+
+| MIDASpy single    | 0.05\                   | \*I need to check the error of all of these with mlim in R\                                                | 2 with 10 epochs\           |
+|                   | 0.1\                    |                                                                                                            | 28 with 100 epochs\         |
+|                   | **0.2**\                |                                                                                                            | 6 with 2 epochs\            |
+|                   | 0.3\                    |                                                                                                            | 7??                         |
+|                   | 0.4\                    |                                                                                                            |                             |
+|                   | 0.5\                    |                                                                                                            |                             |
+|                   | 0.7                     |                                                                                                            |                             |
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------+-----------------------------+
+
+: RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds1}
+
+### MNAR data
+
+## Semilandmark data(set2)
+
+### MAR data
+
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| Imputation method | Proportion missing data | RMSE                                                       | Time taken (min) at p = 0.1 |
++===================+=========================+============================================================+=============================+
+| kNN               | 0.05\                   | 0.113\                                                     | 2                           |
+|                   | 0.1\                    | 0.129\                                                     |                             |
+|                   | **0.2**\                | **0.152**\                                                 |                             |
+|                   | 0.3\                    | 0.178\                                                     |                             |
+|                   | 0.4\                    | 0.205\                                                     |                             |
+|                   | 0.5\                    | 0.276\                                                     |                             |
+|                   | 0.7                     | 1.19                                                       |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| missRanger        | 0.05\                   | 0.0323\                                                    | 1                           |
+|                   | 0.1\                    | 0.0345\                                                    |                             |
+|                   | **0.2**\                | **0.0384**\                                                |                             |
+|                   | 0.3\                    | 0.0424\                                                    |                             |
+|                   | 0.4\                    | 0.0495\                                                    |                             |
+|                   | 0.5\                    | 0.0582\                                                    |                             |
+|                   | 0.7                     | 0.0871                                                     |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| mice single       | 0.05\                   | \*CHECK but I think this doesn't work for this dataset     |                             |
+|                   | 0.1\                    |                                                            |                             |
+|                   | **0.2**\                |                                                            |                             |
+|                   | 0.3\                    |                                                            |                             |
+|                   | 0.5\                    |                                                            |                             |
+|                   | 0.7                     |                                                            |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| mlim single       | 0.05\                   | 0.167 \*RERUN\                                             | 70                          |
+|                   | 0.1\                    | 0.167\                                                     |                             |
+|                   | **0.2**\                | **0.173**\                                                 |                             |
+|                   | 0.3\                    | 0.175\                                                     |                             |
+|                   | 0.4\                    | RERUN                                                      |                             |
+|                   | 0.5\                    |                                                            |                             |
+|                   | 0.7                     |                                                            |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| MIDASpy single    | 0.05\                   | \*I need to check the error of all of these with mlim in R | 2 for 100 epochs            |
+|                   | 0.1\                    |                                                            |                             |
+|                   | **0.2**\                |                                                            |                             |
+|                   | 0.3\                    |                                                            |                             |
+|                   | 0.4\                    |                                                            |                             |
+|                   | 0.5\                    |                                                            |                             |
+|                   | 0.7                     |                                                            |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+
+: RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds2}
+
+### MNAR data
+
+## Principal Component data(set3)
+
+### MAR data
+
++-------------------+-------------------------+------------------------------------------------------------+---------------------------------+
+| Imputation method | Proportion missing data | RMSE                                                       | **Time taken (min) at p = 0.1** |
++===================+=========================+============================================================+=================================+
+| kNN               | 0.05\                   | 0.600\                                                     | \<1                             |
+|                   | 0.1\                    | 0.752 \*RERUN\                                             |                                 |
+|                   | **0.2**\                | **0.608**\                                                 |                                 |
+|                   | 0.3\                    | 0.756\                                                     |                                 |
+|                   | 0.4\                    | 0.738\                                                     |                                 |
+|                   | 0.5\                    | 0.752\                                                     |                                 |
+|                   | 0.7                     | 0.782                                                      |                                 |
++-------------------+-------------------------+------------------------------------------------------------+---------------------------------+
+| missRanger        | 0.05\                   | 0.657\                                                     | \<1                             |
+|                   | 0.1\                    | 0.684\                                                     |                                 |
+|                   | **0.2**\                | **0.649**\                                                 |                                 |
+|                   | 0.3\                    | 0.738\                                                     |                                 |
+|                   | 0.4\                    | 0.721\                                                     |                                 |
+|                   | 0.5\                    | 0.740\                                                     |                                 |
+|                   | 0.7                     | 0.821                                                      |                                 |
++-------------------+-------------------------+------------------------------------------------------------+---------------------------------+
+| mice single       | 0.05\                   | 3.01\                                                      | 80                              |
+|                   | 0.1\                    | 3.29\                                                      |                                 |
+|                   | **0.2**\                | **3.02**\                                                  |                                 |
+|                   | 0.3\                    | 3.22\                                                      |                                 |
+|                   | 0.4\                    | 2.95\                                                      |                                 |
+|                   | 0.5\                    | 2.98\                                                      |                                 |
+|                   | 0.7                     | \*RERUN                                                    |                                 |
++-------------------+-------------------------+------------------------------------------------------------+---------------------------------+
+| mlim single       | 0.05\                   | 0.665\                                                     | \<1                             |
+|                   | 0.1\                    | 0.696\                                                     |                                 |
+|                   | **0.2**\                | **0.684**\                                                 |                                 |
+|                   | 0.3\                    | 0.880\                                                     |                                 |
+|                   | 0.4\                    | \*RERUN                                                    |                                 |
+|                   | 0.5\                    |                                                            |                                 |
+|                   | 0.7                     |                                                            |                                 |
++-------------------+-------------------------+------------------------------------------------------------+---------------------------------+
+| MIDASpy single    | 0.05\                   | \*I need to check the error of all of these with mlim in R |                                 |
+|                   | 0.1\                    |                                                            |                                 |
+|                   | **0.2**\                |                                                            |                                 |
+|                   | 0.3\                    |                                                            |                                 |
+|                   | 0.4\                    |                                                            |                                 |
+|                   | 0.5\                    |                                                            |                                 |
+|                   | 0.7                     |                                                            |                                 |
++-------------------+-------------------------+------------------------------------------------------------+---------------------------------+
+
+: RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds3}
+
+### MNAR data
+
+## Traditional morphometric data(set4)
+
+### MAR data
+
+The RMSE values for dataset 1 imputation are given in @tbl-ds4, along with the time taken for imputation at p = 0.1.
+
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| Imputation method | Proportion missing data | RMSE                                                       | Time taken (min) at p = 0.1 |
++===================+=========================+============================================================+=============================+
+| kNN               | 0.05\                   | 0.425\                                                     | \<1                         |
+|                   | 0.1\                    | 0.485\                                                     |                             |
+|                   | **0.2**\                | **0.537**\                                                 |                             |
+|                   | 0.3\                    | 0.608\                                                     |                             |
+|                   | 0.4\                    | 0.700\                                                     |                             |
+|                   | 0.5\                    | 0.748\                                                     |                             |
+|                   | 0.7                     | 0.840                                                      |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| missRanger        | 0.05\                   | 0.238\                                                     | \<1                         |
+|                   | 0.1\                    | 0.276\                                                     |                             |
+|                   | **0.2**\                | **0.309**\                                                 |                             |
+|                   | 0.3\                    | 0.317\                                                     |                             |
+|                   | 0.4\                    | 0.330\                                                     |                             |
+|                   | 0.5\                    | 0.370\                                                     |                             |
+|                   | 0.7                     | 0.449                                                      |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| mice single       | 0.05\                   | 2.45\                                                      | 7                           |
+|                   | 0.1\                    | 2.67\                                                      |                             |
+|                   | **0.2**\                | **2.29**\                                                  |                             |
+|                   | 0.3\                    | 2.53\                                                      |                             |
+|                   | 0.4\                    | 2.27\                                                      |                             |
+|                   | 0.5\                    | 2.00\                                                      |                             |
+|                   | 0.7                     | 2.12                                                       |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| mlim single       | 0.05\                   | 0.206\                                                     | 7                           |
+|                   | 0.1\                    | 0.216\                                                     |                             |
+|                   | **0.2**\                | **0.230**\                                                 |                             |
+|                   | 0.3\                    | 0.296\                                                     |                             |
+|                   | 0.4\                    | 0.327\                                                     |                             |
+|                   | 0.5\                    | 0.352\                                                     |                             |
+|                   | 0.7                     | 0.471                                                      |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+| MIDASpy single    | 0.05\                   | \*I need to check the error of all of these with mlim in R | \<1                         |
+|                   | 0.1\                    |                                                            |                             |
+|                   | **0.2**\                |                                                            |                             |
+|                   | 0.3\                    |                                                            |                             |
+|                   | 0.4\                    |                                                            |                             |
+|                   | 0.5\                    |                                                            |                             |
+|                   | 0.7                     |                                                            |                             |
++-------------------+-------------------------+------------------------------------------------------------+-----------------------------+
+
+: RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds4}
+
+### MNAR data
+
+## Phylogenetic data(set5)
+
+### MAR data
+
+### MNAR data
+
+# Discussion
+
+I chose to run all analyses on a standard computer (here a MacBook Pro YEAR) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology... Further because we can include more incomplete data... (e.g., tropical/sub-tropical rock exposures that might have biased preservation...)... The results presented here make clear that computing power does not necessarily correlate with success of data imputation...
+
+There are clear winners if computing time is an important consideration [@fig-time]...\
+However, despite these relative differences in speed, the time taken for all imputation tests presented [@fig-time] seems reasonable across all methods for all datasets except dataset 1, which was by far the largest dataset. When imputing a dataset with thousands of rows, like dataset 1, with standard computing power, mice cannot be recommended and mlim may also be slower than acceptable. If multiple imputation is desired, then a better option for speed would be MIDAS (\*do others do multiple...?).
+
+Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.
 
 # Conclusion
 

@@ -177,7 +177,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same} % disable monospaced font for URLs
 \hypersetup{
-  pdftitle={Palaeontological data imputation trade-offs},
+  pdftitle={Palaeontological data imputation performance using standard computing power},
   pdfauthor={Harriet B. Drage},
   pdfkeywords={Data imputation, Missing
 data, Trilobites, Palaeontological data, Occurrence data, Machine
@@ -195,7 +195,8 @@ learning},
 \draftfalse
 
 \begin{document}
-\title{Palaeontological data imputation trade-offs}
+\title{Palaeontological data imputation performance using standard
+computing power}
 
 \authors{Harriet B. Drage\affil{1}}
 \affiliation{1}{Institute of Earth Sciences, University of Lausanne,
@@ -231,28 +232,53 @@ which data completeness is a constant concern.
 
 \section{Introduction}\label{introduction}
 
-Data imputation is\ldots{} This can be simple or complex, to
-sophisticated automated machine learning processes.
+Data imputation is the process of using observed data that is incomplete
+to create a model for the data, then using that model to generate
+predictions for the missing data. The methods to create the models and
+generate data predictions can be simple or complex, up to more
+contemporary methods that use sophisticated automated machine learning
+processes (REFS). Simple data imputation is used frequently, such as
+taking averages for closely related data points, or in the Paleobiology
+Database (PBDB) where missing ecological modes for species are filled in
+from higher taxonomic level data. However, it is also/more* common in
+palaeontological research, particularly in broad-scale studies, to
+remove incomplete data entries rather than impute data (REFS).
 
-Why do we want to deal with missing data? Missing data is a frequent
-concern in palaeontological analyses. We can choose to remove entries
-with missing data from our datasets, and in some cases this might be the
-only sensible option, such as in descriptive works where we have
-incomplete specimens with which to erect a new taxon. However, we may
-prefer to model, or impute, our missing data, particularly if we are
+Figure(The process in which we can use data imputation fig-process.)
+{[}***input data\textgreater train model\textgreater impute missing
+data\ldots{]}
+
+Why would palaeontologists want to deal with missing data, rather than
+removing incomplete data entries from analyses? Missing data is a
+frequent concern in palaeontological analyses, given the incomplete
+nature of the fossil record. This is a result of many biases, such as
+variation in preservation potential (REF), unequal global outcrop
+exposure (REF), and unequal sampling effort (i.e., lower in the Global
+South; REF; see REFS for reviews on sampling). In some cases removing
+entries (e.g., specimen records) with missing data might be the only
+sensible option, such as in descriptive works where we only have
+incomplete specimens with which to erect a new taxon. However, in other
+cases we may prefer to impute our missing data, particularly if we are
 working with large datasets and trying to reconstruct broad-scale
 evolutionary patterns. Imputing missing data means that we have more
 data available for broad-scale analyses, and are able to retain more
-data entries, given it is frequent with fossil data that we have some
-information for an entry (e.g., specimen, species, clade) but not all
-information; this can help ensure the end-dataset and analyses are
-actually more representative of the real-world. any other
-reasons\ldots{}
+data entries; this can help ensure the end-dataset and analyses are
+actually more representative of the real-world. Additionally, some
+analyses commonly used in palaeontological research, such as geometric
+morphometrics analyses like Principal Components Analysis, cannot handle
+incomplete data entries, and so these must be removed before analysis
+regardless of their incompleteness. {[}any other reasons\ldots{]}
 
-Many studies have used some form of data imputation, such as Benson et
-al. (2022) (state which ones)
+Many appropriate palaeontological studies have used some form of data
+imputation. For example, X using this, X using that\ldots{} (e.g.,
+Benson et al. (2022). However, it remains unclear the extent of
+palaeontological data to which imputation methods are applicable, the
+trade-offs inherent in the available imputation methods, and the best
+methods to choose for palaeontological data. {[}more here***{]}
 
-A process in which we can use data imputation \textbf{?@fig-process}.
+What is single and multiple? {[}have to compare the variance in error at
+the end really, as it generates multiple imputed datasets{]} Introduce
+the trade offs\ldots{}
 
 In this paper, I explore some of the most common methods for data
 imputation using R and Python. I test these different methods by
@@ -261,18 +287,39 @@ several types of palaeontological dataset. These datasets were chosen to
 represent some of the most common data palaeontologists work with, but
 that are likely to be impacted by the incompleteness of the fossil
 record or our imperfect sampling of it. I also test these methods for
-several types of missing data (at random, not at random, etc\ldots.). I
-evaluate the data imputation methods for speed, computing power
-required, and `success', with success being discussed in terms of both
-error measures and impact on downstream analyses. This paper thereby
-provides a comparison of imputation methods specifically for different
-types of palaeontological data, discusses their varying trade-offs, and
-gives suggestions for how palaeontological researchers might better
-integrate imputation in their data studies.
+several types of missing data (at random and not at random). I evaluate
+the data imputation methods for speed, computing power required, and
+`success', with success being evaluated in terms of both error measures
+and impact on downstream analyses. Specifically, I wanted to answer the
+following questions:
 
-Methods are discussed in Section~\ref{sec-data-methods}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Do more complex data imputation methods (particularly using neural
+  networks) perform better than simpler methods?
+\item
+  Do different imputation methods perform better for different types of
+  palaeontological data?
+\item
+  At what point can we consider data imputation to be `successful' for
+  palaeontological data?
+\item
+  Are categorical and continuous variables imputed with equal success?
+\item
+  Can complex data types (e.g., shape coordinates) be imputed
+  successfully?
+\item
+  How much missing data is too much for successful imputation?
+\end{enumerate}
 
-\section{Data \& Methods}\label{sec-data-methods}
+This paper thereby provides a comparison of imputation methods
+specifically for different types of palaeontological data, discusses
+their varying trade-offs, and gives suggestions for how palaeontological
+researchers might better integrate imputation in their data studies.
+
+\section{Data \& Methods}\label{data-methods}
 
 \subsection{Original data}\label{original-data}
 
@@ -327,8 +374,8 @@ taxonomic groups and geological times. The datasets are:
   presence of axial spines, presence of pygidial species, and eye type.
   The continuous variables recorded for each specimen were: thoracic
   segment count, thorax width, thorax length, anterior thorax width,
-  pygidium width, pygidium length, cranidium width, cranidium length,
-  and total body length.
+  pygidium length, cranidium width, cranidium length, and total body
+  length.
 \item
   \textbf{Phylogenetic character matrix of morphological data} -
   comprising 47 trilobite species described by 76 discrete morphological
@@ -358,9 +405,9 @@ datasets to the original complete datasets to evaluate efficacy of
 imputation. Missing data can be of three different types (see Van Buuren
 (2018)): Missing Completely at Random (MCAR), \ldots; Missing at Random
 (MAR), \ldots; and Missing not at Random (MNAR),\ldots{} . I tested
-datasets (1--4) made incomplete by both MC/AR** data and MNAR data;
-MCAR** data was generated by using the mlim R package (E. F. Haghish,
-2022), and MNAR using the missMethods package (Rockel, 2020).
+datasets (1--4) made incomplete by both MAR data and MNAR data; MAR data
+was generated by using the mlim R package (Haghish, E. F., 2022), and
+MNAR using the missMethods package (Rockel, 2020).
 
 For each of datasets 1--4, missing data generation was multivariate,
 with the majority of dataset variables having missing data generated in
@@ -368,21 +415,21 @@ line with those variables that might be incomplete for palaeontological
 data. The variables that contained artificial missing data are outlined
 in Table~\ref{tbl-mdata}. Different proportions of missing data were
 generated and tested for imputation methods; these included 0.05, 0.1,
-0.2, 0.3, 0.5, and 0.7 proportions of missingness.
+0.2, 0.3, 0.4, 0.5, and 0.7 proportions of missingness.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1389}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2917}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3194}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1902}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4891}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3152}}@{}}
 \caption{Variables in each dataset for which data was designated as
-missing (MCAR or MNAR).}\label{tbl-mdata}\tabularnewline
+missing (MAR or MNAR).}\label{tbl-mdata}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Dataset
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Complete variables
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Incomplete variables
+Variables with artificially missing data
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -392,23 +439,68 @@ Dataset
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Complete variables
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Incomplete variables
+Variables with artificially missing data
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-1 & \begin{minipage}[t]{\linewidth}\raggedright
-Genus\\
-Species\strut
-\end{minipage} & \\
-2 & & \\
-3 & & \\
-4 & & \\
-& & \\
+1: occurrence data & \begin{minipage}[t]{\linewidth}\raggedright
+genus\\
+species\\
+appearance geological Stage\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+order\\
+family\\
+country\\
+latitude\\
+longitude\\
+maximum Ma\\
+minimum Ma\strut
+\end{minipage} \\
+2: semilandmark outlines & \begin{minipage}[t]{\linewidth}\raggedright
+genus\\
+species\\
+geological Period\\
+order\\
+family\strut
+\end{minipage} & all 256 semilandmarks \\
+3: PC coordinates & \begin{minipage}[t]{\linewidth}\raggedright
+genus\\
+species\\
+geological Period\\
+order\\
+family\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+PC1\\
+PC2\strut
+\end{minipage} \\
+4: traditional morphometric data &
+\begin{minipage}[t]{\linewidth}\raggedright
+genus\\
+species\\
+pygidium width (due to an error with the variable - missing data
+generation impossible)\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+order\\
+family\\
+country\\
+geological Series\\
+pygidium type\\
+facial suture type\\
+genal spine length\\
+presence of axial spines, presence of pygidial species\\
+eye type\\
+thoracic segment count\\
+thorax width\\
+thorax length\\
+anterior thorax width\\
+pygidium length\\
+cranidium width\\
+cranidium length\\
+total body length\strut
+\end{minipage} \\
 \end{longtable}
-
-(Have emailed the mlim person to ask whether their algo is MCAR or MAR).
 
 \subsection{Data imputation methods}\label{data-imputation-methods}
 
@@ -416,81 +508,703 @@ Numerous data imputation methods were tested using the above datasets,
 spanning several well-established methods in biological research to two
 newly published methods incorporating complex machine learning
 techniques. These are mice (Van Buuren \& Groothuis-Oudshoorn, 2006),
-mlim (E. F. Haghish, 2022), missRanger (Mayer, 2017), kNN {[}REF{]},
+mlim (Haghish, E. F., 2022), missRanger (Mayer, 2017), kNN {[}REF{]},
 MIDAS {[}REF{]} (and missMDA?*) (add REFS to all); imputation under all
 methods was carried out in R (version REF) using RStudio (version REF),
-except MIDAS, which was run in Python (version REF) using Anaconda
-(REF). missForest {[}REF{]} was originally used in place of missRanger,
-however, the former cannot handle \textgreater53 categories for a single
-variable. Unfortunately, this is common for palaeontological data (e.g.,
-imputing family assignments, or geographical locations), and so
-missRanger was used instead, which is able to handle a higher number of
-categories. These imputation methods vary widely in their underlying
-methodology, the data they can handle, the required computational power,
-and the benefits they provide; these are summarised in
-Table~\ref{tbl-methods}, with more detail available in the original
-cited literature.
+except MIDAS, which was run in Python (i.e., MIDASpy; python version
+REF) using Anaconda (REF). missForest {[}REF{]} was originally used in
+place of missRanger, however, the former cannot handle \textgreater53
+categories for a single variable. Unfortunately, this is common for
+palaeontological data (e.g., imputing family assignments, or
+geographical locations), and so missRanger was used instead, which is
+able to handle a higher number of categories. These imputation methods
+vary widely in their underlying methodology, the data they can handle,
+the required computational power, and the benefits they provide; these
+are summarised in Table~\ref{tbl-methods}, with more detail available in
+the original cited literature.
 
 As an exercise designed to compare imputation methods for the `average
 palaeontologist', all imputation analyses were carried out on a MacBook
 pro rather than a high-powered cluster.
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}llll@{}}
 \caption{Comparison of data imputation methods used
 here.}\label{tbl-methods}\tabularnewline
 \toprule\noalign{}
-Name & Publication & Method \\
+Name & Publication & Method & Variables able to impute \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
-Name & Publication & Method \\
+Name & Publication & Method & Variables able to impute \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-kNN & & \\
-mice & & \\
-mlim & & \\
-missRanger & & \\
-MIDAS & & \\
-missMDA & & \\
+kNN & & & \\
+mice & Van Buuren \& Groothuis-Oudshoorn (2006) & & \\
+mlim & Haghish, E. F. (2022) & & \\
+missRanger & Mayer (2017) & & \\
+MIDASpy (also MIDAS R\ldots) & & & \\
+missMDA & & & \\
 \end{longtable}
 
-*More info about how imputation is done, the metrics used for each
-method, citation to all the code used\ldots{}
+kNN imp\_var\ldots{}
+
+For mlim, both single and multiple (X* imputes) imputation was
+attempted, with tuning times varying between 180 s to 600 s. I also
+attempted mlim imputation using a variety of the inbuilt algorithms,
+including ELNET (suggested as the most effective and fasted algorithm in
+most cases; Haghish, E. F. (2022)), \ldots, and XGB (mac only??*).
+
+For mice, both single and multiple (X* imputes) imputation was
+attempted, with 10 maximum iterations using the pmm method. Imputation
+was set to ignore collinear variables; variables in dataset 2 and 3 were
+clearly collinear, so this was required to be able to use this
+imputation method.
+
+100 trees were used for imputation by missRanger, though with predictive
+mean matching turned off because this caused a failure to impute
+categorical variables.
+
+For MIDASpy
+
+All R and python code for missing data generation and all data
+imputation is available in Supplementary Data II (link*).
 
 \subsection{Evaluation criteria}\label{evaluation-criteria}
 
 Post-imputation datasets were compared to the original datasets to
 evaluate the efficacy of the varied imputation methods. This evaluation
-took two forms:
+took three forms:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
+  Comparison of the time taken for each data imputation test.
+\item
   Calculating values of Root Mean Square Error (RMSE) - this compares
   the post-imputation dataset to the original dataset, calculating a
   RMSE error that is closer to 0 the more similar the two datasets are.
+  The RMSE calculations were carried out using mlim (Haghish, E. F.,
+  2022).
 \item
   Using the resulting imputed datasets for downstream palaeontological
   analyses, then comparing these results to the original results from
-  the non-imputed datasets.
+  the non-imputed datasets. The imputed datasets at a missingness
+  proportion of 0.2 were used for this evaluation criterion.
 \end{enumerate}
 
-*More info on how the second was done. Will need to write out exactly
-how I did the analyses, what packages used, e.g., momocs PCA analysis
-and add the code, etc\ldots{}
+We cannot rely solely on criterion 2 above for evaluating the success of
+data imputation - just because a method has a comparatively, or
+generally, low RMSE, it does not mean the imputed data is of the
+necessary quality for carrying into downstream analyses. Consequently,
+we must also explore the impact of data imputation on the results of
+downstream analyses (criterion 3). For criterion 3, all downstream
+analyses were performed in R with visualisations using ggplot2 (Wickham,
+2016). Efficacy of imputation methods for dataset 1 were compared by
+plotting counts for various categorical variables, plotting diversity
+curves through time, and plotting biogeographical occurrences (the
+latter two using the palaeoverse R package; REF). For dataset 2, the
+semilandmark coordinates were arranged and Procrustes superimposition
+applied, then the cephalic outlines displayed for visual comparison to
+the original data (using R package momocs; Bonhomme et al. (2014)).
+Dataset 3 comprises principal components 1 and 2 coordinates, and these
+were plotted on a morphospace using ggplot2. Counts of categorical and
+continuous variables were compared for dataset 4, also using ggplot2. R
+code for these evaluations is available in the same files as for data
+imputation, in Supplementary Data II.
 
 \section{Results}\label{sec-results}
 
-\subsection{Occurrence data(set1)}\label{occurrence-dataset1}
+\subsection{General ability of the imputation
+methods}\label{general-ability-of-the-imputation-methods}
 
-\subsubsection{MCAR data}\label{mcar-data}
+At the time of data analysis and writing, and as is relevant to running
+these imputation methods on a standard computer that any researcher
+might use, not all imputation methods were suitable for all dataset
+types. MIDAS is available for both python and R programming languages
+(Lall \& Robinson, 2022, 2023), however, the R version failed at the
+model training step every time it was attempted, resulting in the need
+to run this method in python (MIDASpy). It is unclear why this is the
+case, given the same datasets were imputed successfully using MIDASpy,
+and failure was manifested in RStudio crashing and restarting, rather
+than generation of an error message. However, MIDAS imputation was
+successful in python with all datasets, with no error messages generated
+and taking a reasonable amount of time. Multiple imputation using
+MIDASpy was unproblematic and not hindered by the available computing
+power, unlike for other multiple imputation methods.
+
+Imputation using mlim (Haghish, E. F., 2022) was also problematic. Even
+using the ELNET algorithm (which is suggested for low computing
+power\ldots{} etc.*)\\
+{[}mlim can I do multiple imputations successfully? try with a small
+dataset*, explain the other algorithms used too{]}, frequent errors are
+generated, with the package often noting it has failed to successfully
+impute categorical variables. These errors are more common with the
+larger datasets, and so is presumably related to computing power.
+However, the single imputations using mlim, despite error messages, do
+produce a complete imputed dataset, so the method success can still be
+evaluated. Lastly, as discussed, not all R packages for random forest
+data imputation were equally able; missForest (Daniel J. Stekhoven
+\textless stekhoven@stat.math.ethz.ch\textgreater, 2011), while
+frequently used for imputation, does not work for categorical variables
+with \textgreater53 categories (an issue with the PBDB occurrence
+dataset). Thankfully, the package missRanger (Mayer, 2017) does not have
+this issue, and so was used instead.
+
+{[}Multiple with mice or mlim didn't work for dataset 1. - RETEST
+MULTIPLE IMPUTATION METHODS. Can also do with random forest so try this
+too*{]}
+
+The time taken for each data imputation method for each dataset at a
+missingness of p = 0.1 is displayed in Figure~\ref{fig-time}. There was
+a clear division between the different imputation methods and the
+computational time taken; mice single imputation took, by a large
+margin, the longest for all datasets to which it could be successfully
+applied. Mlim single imputation was also notably slow for all datasets
+except dataset 3, for which all methods were particularly fast except
+for mice. In comparison, kNN, missRanger and MIDASpy all took
+\textless10 minutes to perform imputation, even for the large dataset 1
+Figure~\ref{fig-time}.
+
+\phantomsection\label{cell-fig-time}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-time-1.pdf}}
+
+}
+
+\caption{\label{fig-time}Time taken for each data imputation method, for
+each dataset with a missingness of 0.1, performed on a MacBook Pro XX.
+All analyses performed in R, except for MIDASpy in Python. Mice has a 0
+recorded for dataset 2 because the method did not run for that dataset.}
+
+\end{figure}%
 
 \textsubscript{Source:
 \href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
+
+\subsection{Occurrence data(set1)}\label{occurrence-dataset1}
+
+\subsubsection{MAR data}\label{mar-data}
+
+The RMSE values for dataset 1 imputation are given in
+Table~\ref{tbl-ds1}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1070}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1390}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5829}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1604}}@{}}
+\caption{RMSE values and time taken for each data imputation method for
+dataset 1.}\label{tbl-ds1}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time taken (min) at p = 0.1
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time taken (min) at p = 0.1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+kNN & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.259\\
+0.280\\
+\textbf{0.335}\\
+0.397\\
+0.444\\
+0.482\\
+0.555\strut
+\end{minipage} & 4 \\
+missRanger & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.0738\\
+0.0864\\
+\textbf{0.111}\\
+0.212\\
+0.262\\
+0.298\\
+0.405\strut
+\end{minipage} & 1 \\
+mice single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+2.01\\
+2.26\\
+\textbf{2.46}\\
+2.08\\
+2.22\\
+2.32\\
+1.94\strut
+\end{minipage} & \textgreater700 \\
+mlim single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.481\\
+0.494\\
+\textbf{0.483}\\
+0.734\\
+***Above using ELNET - the XGM errors were lower, but I would have to
+rerun as the datasets didn't save\strut
+\end{minipage} & 42 \\
+MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+*I need to check the error of all of these with mlim in R\\
+\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+2 with 10 epochs\\
+28 with 100 epochs\\
+6 with 2 epochs\\
+7??\strut
+\end{minipage} \\
+\end{longtable}
+
+\subsubsection{MNAR data}\label{mnar-data}
+
+\subsection{Semilandmark data(set2)}\label{semilandmark-dataset2}
+
+\subsubsection{MAR data}\label{mar-data-1}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1439}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1871}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4388}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2158}}@{}}
+\caption{RMSE values and time taken for each data imputation method for
+dataset 1.}\label{tbl-ds2}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time taken (min) at p = 0.1
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time taken (min) at p = 0.1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+kNN & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.113\\
+0.129\\
+\textbf{0.152}\\
+0.178\\
+0.205\\
+0.276\\
+1.19\strut
+\end{minipage} & 2 \\
+missRanger & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.0323\\
+0.0345\\
+\textbf{0.0384}\\
+0.0424\\
+0.0495\\
+0.0582\\
+0.0871\strut
+\end{minipage} & 1 \\
+mice single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.5\\
+0.7\strut
+\end{minipage} & *CHECK but I think this doesn't work for this dataset
+& \\
+mlim single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.167 *RERUN\\
+0.167\\
+\textbf{0.173}\\
+0.175\\
+RERUN\strut
+\end{minipage} & 70 \\
+MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & *I need to check the error of all of these with mlim in
+R & 2 for 100 epochs \\
+\end{longtable}
+
+\subsubsection{MNAR data}\label{mnar-data-1}
+
+\subsection{Principal Component
+data(set3)}\label{principal-component-dataset3}
+
+\subsubsection{MAR data}\label{mar-data-2}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1399}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4266}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2378}}@{}}
+\caption{RMSE values and time taken for each data imputation method for
+dataset 1.}\label{tbl-ds3}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Time taken (min) at p = 0.1}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Time taken (min) at p = 0.1}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+kNN & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.600\\
+0.752 *RERUN\\
+\textbf{0.608}\\
+0.756\\
+0.738\\
+0.752\\
+0.782\strut
+\end{minipage} & \textless1 \\
+missRanger & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.657\\
+0.684\\
+\textbf{0.649}\\
+0.738\\
+0.721\\
+0.740\\
+0.821\strut
+\end{minipage} & \textless1 \\
+mice single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+3.01\\
+3.29\\
+\textbf{3.02}\\
+3.22\\
+2.95\\
+2.98\\
+*RERUN\strut
+\end{minipage} & 80 \\
+mlim single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.665\\
+0.696\\
+\textbf{0.684}\\
+0.880\\
+*RERUN\strut
+\end{minipage} & \textless1 \\
+MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & *I need to check the error of all of these with mlim in
+R & \\
+\end{longtable}
+
+\subsubsection{MNAR data}\label{mnar-data-2}
+
+\subsection{Traditional morphometric
+data(set4)}\label{traditional-morphometric-dataset4}
+
+\subsubsection{MAR data}\label{mar-data-3}
+
+The RMSE values for dataset 1 imputation are given in
+Table~\ref{tbl-ds4}, along with the time taken for imputation at p =
+0.1.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1439}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1871}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4388}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2158}}@{}}
+\caption{RMSE values and time taken for each data imputation method for
+dataset 1.}\label{tbl-ds4}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time taken (min) at p = 0.1
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Imputation method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proportion missing data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Time taken (min) at p = 0.1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+kNN & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.425\\
+0.485\\
+\textbf{0.537}\\
+0.608\\
+0.700\\
+0.748\\
+0.840\strut
+\end{minipage} & \textless1 \\
+missRanger & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.238\\
+0.276\\
+\textbf{0.309}\\
+0.317\\
+0.330\\
+0.370\\
+0.449\strut
+\end{minipage} & \textless1 \\
+mice single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+2.45\\
+2.67\\
+\textbf{2.29}\\
+2.53\\
+2.27\\
+2.00\\
+2.12\strut
+\end{minipage} & 7 \\
+mlim single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.206\\
+0.216\\
+\textbf{0.230}\\
+0.296\\
+0.327\\
+0.352\\
+0.471\strut
+\end{minipage} & 7 \\
+MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
+0.05\\
+0.1\\
+\textbf{0.2}\\
+0.3\\
+0.4\\
+0.5\\
+0.7\strut
+\end{minipage} & *I need to check the error of all of these with mlim in
+R & \textless1 \\
+\end{longtable}
+
+\subsubsection{MNAR data}\label{mnar-data-3}
+
+\subsection{Phylogenetic data(set5)}\label{phylogenetic-dataset5}
+
+\subsubsection{MAR data}\label{mar-data-4}
+
+\subsubsection{MNAR data}\label{mnar-data-4}
+
+\section{Discussion}\label{discussion}
+
+I chose to run all analyses on a standard computer (here a MacBook Pro
+YEAR) because many researchers across the globe do not necessarily have
+access to higher computing power (e.g., a cluster). Data imputation
+methods should not be restricted to researchers (and, indeed,
+non-professional palaeontologists) that are based in financially
+well-off institutions or with extensive grants. The use of data
+imputation methods that do not require high computing power can support
+global data access equity in palaeontology\ldots{} Further because we
+can include more incomplete data\ldots{} (e.g., tropical/sub-tropical
+rock exposures that might have biased preservation\ldots)\ldots{} The
+results presented here make clear that computing power does not
+necessarily correlate with success of data imputation\ldots{}
+
+There are clear winners if computing time is an important consideration
+Figure~\ref{fig-time}\ldots{}\\
+However, despite these relative differences in speed, the time taken for
+all imputation tests presented Figure~\ref{fig-time} seems reasonable
+across all methods for all datasets except dataset 1, which was by far
+the largest dataset. When imputing a dataset with thousands of rows,
+like dataset 1, with standard computing power, mice cannot be
+recommended and mlim may also be slower than acceptable. If multiple
+imputation is desired, then a better option for speed would be MIDAS
+(*do others do multiple\ldots?).
+
+Discuss success levels in recommendations (error level, downstream
+output). Also that you should probably carry out at least the
+preliminary analyses (e.g., PCA) on the raw dataset without data
+imputation, then the imputed dataset, in case spurious conclusions can
+be made from the latter. Make sure you report all imputation steps in as
+much detail as possible.
 
 \section{Conclusion}\label{conclusion}
 
@@ -514,6 +1228,17 @@ archosaurs demonstrate impact of failure to log-transform body size
 data. \emph{Communications Biology}, \emph{5}(1), 1--4.
 \url{https://doi.org/10.1038/s42003-022-03071-y}
 
+\bibitem[\citeproctext]{ref-bonhomme2014}
+Bonhomme, V., Picq, S., Gaucherel, C., \& Claude, J. (2014). Momocs:
+Outline Analysis Using R. \emph{Journal of Statistical Software},
+\emph{56}, 1--24. \url{https://doi.org/10.18637/jss.v056.i13}
+
+\bibitem[\citeproctext]{ref-danielj.stekhovenMissForestNonparametricMissing2011}
+Daniel J. Stekhoven \textless stekhoven@stat.math.ethz.ch\textgreater.
+(2011, May). {missForest}: {Nonparametric Missing Value Imputation}
+using {Random Forest}. Comprehensive R Archive Network.
+\url{https://doi.org/10.32614/CRAN.package.missForest}
+
 \bibitem[\citeproctext]{ref-drage2019}
 Drage, H. (2019). Quantifying intra- and interspecific variability in
 trilobite moulting behaviour across the palaeozoic. \emph{Palaeontologia
@@ -531,9 +1256,21 @@ double-peaked trilobite morphological disparity in cephalic shape.
 \url{https://doi.org/10.1038/s42003-024-07221-2}
 
 \bibitem[\citeproctext]{ref-e.f.haghishMlimSingleMultiple2022}
-E. F. Haghish. (2022, August). Mlim: {Single} and {Multiple Imputation}
+Haghish, E. F. (2022, August). Mlim: {Single} and {Multiple Imputation}
 with {Automated Machine Learning}. Comprehensive R Archive Network.
 \url{https://doi.org/10.32614/CRAN.package.mlim}
+
+\bibitem[\citeproctext]{ref-lallMIDASTouchAccurate2022}
+Lall, R., \& Robinson, T. (2022). The {MIDAS Touch}: {Accurate} and
+{Scalable Missing-Data Imputation} with {Deep Learning}. \emph{Political
+Analysis}, \emph{30}(2), 179--196.
+\url{https://doi.org/10.1017/pan.2020.49}
+
+\bibitem[\citeproctext]{ref-lallEfficientMultipleImputation2023}
+Lall, R., \& Robinson, T. (2023). Efficient {Multiple Imputation} for
+{Diverse Data} in {\emph{Python}} and {\emph{R}} : {\textbf{MIDASpy}}
+and {\textbf{rMIDAS}}. \emph{Journal of Statistical Software},
+\emph{107}(9). \url{https://doi.org/10.18637/jss.v107.i09}
 
 \bibitem[\citeproctext]{ref-mayerMissRangerFastImputation2017}
 Mayer, M. (2017, August). {missRanger}: {Fast Imputation} of {Missing
@@ -553,6 +1290,11 @@ ed.). Retrieved from \url{https://stefvanbuuren.name/fimd/}
 Van Buuren, S., \& Groothuis-Oudshoorn, K. (2006, April). Mice:
 {Multivariate Imputation} by {Chained Equations}. Comprehensive R
 Archive Network. \url{https://doi.org/10.32614/CRAN.package.mice}
+
+\bibitem[\citeproctext]{ref-wickham2016}
+Wickham, H. (2016). \emph{ggplot2: Elegant Graphics for Data Analysis}.
+New York: Springer-Verlag. Retrieved from
+\url{https://ggplot2.tidyverse.org/}
 
 \end{CSLReferences}
 

@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
     <meta name="author" content="Harriet B. Drage">
-    <meta name="dcterms.date" content="2025-02-18">
+    <meta name="dcterms.date" content="2025-02-19">
     <meta name="keywords" content="Data imputation, Missing data, Trilobites, Palaeontological data, Occurrence data, Machine learning">
 
-    <title>Palaeontological data imputation trade-offs</title>
+    <title>Palaeontological data imputation performance using standard computing power</title>
     <style>
       code{white-space: pre-wrap;}
       span.smallcaps{font-variant: small-caps;}
@@ -21,6 +21,40 @@
         width: 0.8em;
         margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
         vertical-align: middle;
+      }
+      /* CSS for syntax highlighting */
+      pre > code.sourceCode { white-space: pre; position: relative; }
+      pre > code.sourceCode > span { line-height: 1.25; }
+      pre > code.sourceCode > span:empty { height: 1.2em; }
+      .sourceCode { overflow: visible; }
+      code.sourceCode > span { color: inherit; text-decoration: inherit; }
+      div.sourceCode { margin: 1em 0; }
+      pre.sourceCode { margin: 0; }
+      @media screen {
+      div.sourceCode { overflow: auto; }
+      }
+      @media print {
+      pre > code.sourceCode { white-space: pre-wrap; }
+      pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+      }
+      pre.numberSource code
+        { counter-reset: source-line 0; }
+      pre.numberSource code > span
+        { position: relative; left: -4em; counter-increment: source-line; }
+      pre.numberSource code > span > a:first-child::before
+        { content: counter(source-line);
+          position: relative; left: -1em; text-align: right; vertical-align: baseline;
+          border: none; display: inline-block;
+          -webkit-touch-callout: none; -webkit-user-select: none;
+          -khtml-user-select: none; -moz-user-select: none;
+          -ms-user-select: none; user-select: none;
+          padding: 0 4px; width: 4em;
+        }
+      pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+      div.sourceCode
+        {   }
+      @media screen {
+      pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
       }
       /* CSS for citations */
       div.csl-bib-body { }
@@ -146,21 +180,24 @@
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-2c88cddbe429b4d834f83549c26762d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
      <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
     document.body.classList.add('hypothesis-enabled');
   });
 </script>  
-      <meta name="citation_title" content="Palaeontological data imputation trade-offs">
+      <meta name="citation_title" content="Palaeontological data imputation performance using standard computing power">
 <meta name="citation_abstract" content="Missing data is a notorious problem when considering fossil data for big data analyses of, for example, diversity  trends or morphological evolution in deep time. Mathematical solutions for data imputation offer a solution to deleting samples with missing data, allowing analysis of larger and more diverse datasets. However, data imputation methods are very infrequently used for palaeontological data, and, due to their diverse methodologies, can greatly differ in performance. I compare several commonly used methods of data imputation, plus two recently published methods focusing on complex machine learning techniques. To do this, I used varied datasets of trilobite occurrence, phylogenetic and morphological data, artificially introducing missing data at different proportions and using different methods. I then imputed these missing data using the different methods, comparing the results against the original, complete datasets to estimate their performance under different metrics. X results... ... ... These results demonstrate that data imputation on palaeontological datasets is not only feasible, but can produce high quality results usable for downstream analyses, enabling retaining of larger datasets in a field in which data completeness is a constant concern.
 ">
 <meta name="citation_keywords" content="Data imputation,Missing data,Trilobites,Palaeontological data,Occurrence data,Machine learning">
 <meta name="citation_author" content="Harriet B. Drage">
-<meta name="citation_publication_date" content="2025-02-18">
-<meta name="citation_cover_date" content="2025-02-18">
+<meta name="citation_publication_date" content="2025-02-19">
+<meta name="citation_cover_date" content="2025-02-19">
 <meta name="citation_year" content="2025">
-<meta name="citation_online_date" content="2025-02-18">
+<meta name="citation_online_date" content="2025-02-19">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="BioRxiv">
 <meta name="citation_reference" content="citation_title=The coevolution of rostral keratin and tooth distribution in dinosaurs;,citation_abstract=Teeth evolved early in vertebrate evolution, and their morphology reflects important specializations in diet and ecology among species. The toothless jaws (edentulism) in extant birds likely coevolved with beak keratin, which functionally replaced teeth. However, extinct dinosaurs lost teeth multiple times independently and exhibited great variation in toothrow distribution and rhamphotheca-like keratin structures. Here, we use rostral jawbone surface texture as a proxy for rostral keratin covering and phylogenetic comparative models to test for the influence of rostral keratin on toothrow distribution in Mesozoic dinosaurs. We find that the evolution of rostral keratin covering explains partial toothrow reduction but not jaw toothlessness. Toothrow reduction preceded the evolution of rostral keratin cover in theropods. Non-theropod dinosaurs evolved continuous toothrows despite evolving rostral keratin covers (e.g. some ornithischians and sauropodomorphs). We also show that rostral keratin covers did not significantly increase the evolutionary rate of tooth loss, which further delineates the antagonistic relationship between these structures. Our results suggest that the evolution of rostral keratin had a limited effect on suppressing tooth development. Independent changes in jaw development may have facilitated further tooth loss. Furthermore, the evolution of strong chemical digestion, a gizzard, and a dietary shift to omnivory or herbivory likely alleviated selective pressures for tooth development.;,citation_author=Isaura Aguilar-Pedrayes;,citation_author=Jacob D. Gardner;,citation_author=Chris L. Organ;,citation_publication_date=2024-01;,citation_cover_date=2024-01;,citation_year=2024;,citation_issue=2015;,citation_doi=10.1098/rspb.2023.1713;,citation_volume=291;,citation_journal_title=Proceedings of the Royal Society B: Biological Sciences;,citation_publisher=Royal Society;">
@@ -174,7 +211,7 @@
 <meta name="citation_reference" content="citation_title=Climate, competition, and the rise of mosasauroid ecomorphological disparity;,citation_abstract=Mosasauroidea, prominent marine lizards (Squamata, Toxicofera) of the final 30 million years of the Cretaceous, have been extensively studied for their morphology, ecology and systematics in the past two centuries. However, the relative roles of biological and physical processes as drivers of their morphological diversification remain uncertain. Here we investigate the macroevolution of mosasauroid feeding and locomotory disparity using continuous characters measured from the mandible and forelimb as proxies. Patterns of morphospace occupation demonstrate important roles for innovation and niche partitioning in driving morphological disparity. The early evolution of Mosasauroidea is characterized by large shifts in morphology, especially elongation of the mandibular biting area and hydropedality. The later diversification of derived Mosasaurinae and Plioplatecarpinae is associated with a great expansion of morphospace, attributed to the acquisition of novel feeding and locomotory strategies. Temporally, disparity follows a top-heavy profile, possibly reflecting opportunism in the wake of the Cenomanian–Turonian anoxic event. The highest levels of disparity are found in the latest Cretaceous, associated with the radiation of derived mosasaurids alongside the persistence of more basal forms. Major morphological innovations are not associated with evolutionary rate shifts, which differentiates them from earlier marine reptiles, and may reflect constant and greater niche occupation in Late Cretaceous oceans. Linear modelling of potential physical drivers indicates a minor role for these processes, suggesting that biological drivers were the primary sculptors of mosasauroid morphological disparity.;,citation_author=Samuel R. R. Cross;,citation_author=Benjamin C. Moon;,citation_author=Thomas L. Stubbs;,citation_author=Emily J. Rayfield;,citation_author=Michael J. Benton;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_issue=2;,citation_doi=10.1111/pala.12590;,citation_issn=1475-4983;,citation_volume=65;,citation_language=en-US;,citation_journal_title=Palaeontology;">
 <meta name="citation_reference" content="citation_title=missForest: Nonparametric Missing Value Imputation using Random Forest;,citation_abstract=The function ’missForest’ in this package is used to impute missing values particularly in the case of mixed-type data. It uses a random forest trained on the observed values of a data matrix to predict the missing values. It can be used to impute continuous and/or categorical data including complex interactions and non-linear relations. It yields an out-of-bag (OOB) imputation error estimate without the need of a test set or elaborate cross-validation. It can be run in parallel to save computation time.;,citation_author=Daniel J. Stekhoven &amp;amp;amp;lt;stekhoven@stat.math.ethz.ch&amp;gt;;,citation_publication_date=2011-05;,citation_cover_date=2011-05;,citation_year=2011;,citation_doi=10.32614/CRAN.package.missForest;,citation_language=en-US;,citation_publisher=Comprehensive R Archive Network;">
 <meta name="citation_reference" content="citation_title=Toward Synthesizing Our Knowledge of Morphology: Using Ontologies and Machine Reasoning to Extract Presence/Absence Evolutionary Phenotypes across Studies;,citation_abstract=The reality of larger and larger molecular databases and the need to integrate data scalably have presented a major challenge for the use of phenotypic data. Morphology is currently primarily described in discrete publications, entrenched in noncomputer readable text, and requires enormous investments of time and resources to integrate across large numbers of taxa and studies. Here we present a new methodology, using ontology-based reasoning systems working with the Phenoscape Knowledgebase (KB; kb.phenoscape.org), to automatically integrate large amounts of evolutionary character state descriptions into a synthetic character matrix of neomorphic (presence/absence) data. Using the KB, which includes more than 55 studies of sarcopterygian taxa, we generated a synthetic supermatrix of 639 variable characters scored for 1051 taxa, resulting in over 145,000 populated cells. Of these characters, over 76% were made variable through the addition of inferred presence/absence states derived by machine reasoning over the formal semantics of the source ontologies. Inferred data reduced the missing data in the variable character-subset from 98.5% to 78.2%. Machine reasoning also enables the isolation of conflicts in the data, that is, cells where both presence and absence are indicated; reports regarding conflicting data provenance can be generated automatically. Further, reasoning enables quantification and new visualizations of the data, here for example, allowing identification of character space that has been undersampled across the fin-to-limb transition. The approach and methods demonstrated here to compute synthetic presence/absence supermatrices are applicable to any taxonomic and phenotypic slice across the tree of life, providing the data are semantically annotated. Because such data can also be linked to model organism genetics through computational scoring of phenotypic similarity, they open a rich set of future research questions into phenotype-to-genome relationships.;,citation_author=T. Alexander Dececchi;,citation_author=James P. Balhoff;,citation_author=Hilmar Lapp;,citation_author=Paula M. Mabee;,citation_publication_date=2015-11;,citation_cover_date=2015-11;,citation_year=2015;,citation_issue=6;,citation_doi=10.1093/sysbio/syv031;,citation_issn=1063-5157;,citation_volume=64;,citation_journal_title=Systematic Biology;">
-<meta name="citation_reference" content="citation_title=Mlim: Single and Multiple Imputation with Automated Machine Learning;,citation_abstract=Machine learning algorithms have been used for performing single missing data imputation and most recently, multiple imputations. However, this is the first attempt for using automated machine learning algorithms for performing both single and multiple imputation. Automated machine learning is a procedure for fine-tuning the model automatic, performing a random search for a model that results in less error, without overfitting the data. The main idea is to allow the model to set its own parameters for imputing each variable separately instead of setting fixed predefined parameters to impute all variables of the dataset. Using automated machine learning, the package fine-tunes an Elastic Net (default) or Gradient Boosting, Random Forest, Deep Learning, Extreme Gradient Boosting, or Stacked Ensemble machine learning model (from one or a combination of other supported algorithms) for imputing the missing observations. This procedure has been implemented for the first time by this package and is expected to outperform other packages for imputing missing data that do not fine-tune their models. The multiple imputation is implemented via bootstrapping without letting the duplicated observations to harm the cross-validation procedure, which is the way imputed variables are evaluated. Most notably, the package implements automated procedure for handling imputing imbalanced data (class rarity problem), which happens when a factor variable has a level that is far more prevalent than the other(s). This is known to result in biased predictions, hence, biased imputation of missing data. However, the autobalancing procedure ensures that instead of focusing on maximizing accuracy (classification error) in imputing factor variables, a fairer procedure and imputation method is practiced.;,citation_author=E. F. Haghish;,citation_publication_date=2022-08;,citation_cover_date=2022-08;,citation_year=2022;,citation_doi=10.32614/CRAN.package.mlim;,citation_language=en-US;,citation_publisher=Comprehensive R Archive Network;">
+<meta name="citation_reference" content="citation_title=Mlim: Single and Multiple Imputation with Automated Machine Learning;,citation_abstract=Machine learning algorithms have been used for performing single missing data imputation and most recently, multiple imputations. However, this is the first attempt for using automated machine learning algorithms for performing both single and multiple imputation. Automated machine learning is a procedure for fine-tuning the model automatic, performing a random search for a model that results in less error, without overfitting the data. The main idea is to allow the model to set its own parameters for imputing each variable separately instead of setting fixed predefined parameters to impute all variables of the dataset. Using automated machine learning, the package fine-tunes an Elastic Net (default) or Gradient Boosting, Random Forest, Deep Learning, Extreme Gradient Boosting, or Stacked Ensemble machine learning model (from one or a combination of other supported algorithms) for imputing the missing observations. This procedure has been implemented for the first time by this package and is expected to outperform other packages for imputing missing data that do not fine-tune their models. The multiple imputation is implemented via bootstrapping without letting the duplicated observations to harm the cross-validation procedure, which is the way imputed variables are evaluated. Most notably, the package implements automated procedure for handling imputing imbalanced data (class rarity problem), which happens when a factor variable has a level that is far more prevalent than the other(s). This is known to result in biased predictions, hence, biased imputation of missing data. However, the autobalancing procedure ensures that instead of focusing on maximizing accuracy (classification error) in imputing factor variables, a fairer procedure and imputation method is practiced.;,citation_author=Haghish, E. F.;,citation_publication_date=2022-08;,citation_cover_date=2022-08;,citation_year=2022;,citation_doi=10.32614/CRAN.package.mlim;,citation_language=en-US;,citation_publisher=Comprehensive R Archive Network;">
 <meta name="citation_reference" content="citation_title=Examples for the generation of missing values;,citation_abstract=To generate missing values in a dataset with missMethods you can use one of the delete_ functions. The names of these functions always starts with delete_ and the next part of the name shows the used missing data mechanism. There are three basic types of missing data mechanisms: missing completely at random (MCAR), missing at random (MAR) and missing not at random (MNAR). A list of all available functions for the different mechanisms is given below:;">
 <meta name="citation_reference" content="citation_title=Fossilbrush: An R package for automated detection and resolution of anomalies in palaeontological occurrence data;,citation_abstract=Fossil occurrence databases are indispensable resources to the palaeontological community, yet present unique data cleaning challenges. Many studies devote significant attention to cleaning fossil occurrence data prior to analysis, but such efforts are typically bespoke and difficult to reproduce. There are also no standardised methods to detect and resolve errors despite the development of an ecosystem of cleaning tools fuelled by the concurrent growth of neontological occurrence databases. As fossil occurrence databases continue to increase in size, the demand for standardised, automated and reproducible methods to improve data quality will only grow. Here, we present semi-automated cleaning solutions to address these issues with a new R package fossilbrush. We apply our cleaning protocols to the Paleobiology Database to assess the prevalence of anomalous entries and the efficacy and impact of our methods. We find that anomalies may be effectively resolved by comparison against a published compendium of stratigraphic ranges, improving the stratigraphic quality of the data, and through methods which detect outliers in taxon-wise occurrence stratigraphic distributions. Despite this, anomalous entries remain prevalent throughout major clades, with often more than 30% of genera in major fossil groups (e.g. bivalves, echinoderms) displaying stratigraphically suspect occurrence records. Our methods provide a way to flag and resolve anomalous taxonomic data before downstream palaeobiological analysis and may also aid in the automation and targeting of future cleaning efforts. We stress, however, that our methods are semi-automated and are primarily for the detection of potential anomalies for further scrutiny, as full automation should not be a substitute for expert vetting. We note that some of our methods do not rely on external databases for anomaly resolution and so are also applicable to occurrences in neontological databases, expanding the utility of the fossilbrush R package.;,citation_author=Joseph T. Flannery-Sutherland;,citation_author=Nussaïbah B. Raja;,citation_author=Ádám T. Kocsis;,citation_author=Wolfgang Kiessling;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_issue=11;,citation_doi=10.1111/2041-210X.13966;,citation_issn=2041-210X;,citation_volume=13;,citation_language=en-US;,citation_journal_title=Methods in Ecology and Evolution;">
 <meta name="citation_reference" content="citation_title=Benchmarking imputation methods for categorical biological data;,citation_abstract=Trait datasets are at the basis of a large share of ecology and evolutionary research, being used to infer ancestral morphologies, quantify species extinction risks, or evaluate the functional diversity of biological communities. These datasets, however, are often plagued by missing data, for instance, due to incomplete sampling, limited data and resource availability. Several imputation methods exist to predict missing values and recent studies have explored their performance for continuous traits in biological datasets. However, less is known about the accuracy of these methods for categorical traits. Here we explore the performance of different imputation methods on categorical biological traits combining phylogenetic comparative methods, machine learning and deep learning models. To this end, we develop an open-source R package, to impute trait data while integrating a simulation framework to evaluate their performance on synthetic datasets. We run a range of simulations under different missing rates, mechanisms, biases and evolutionary models. We propose an integration between phylogenetic comparative methods and machine learning imputation, and an ensemble approach, in which selected imputation methods are combined. Our simulations show that this approach provides the most robust and accurate predictions. We applied our imputation pipeline to an incomplete trait dataset of 1015 elasmobranch species (i.e. sharks, rays and skates) and found a high imputation accuracy of the predictions based on an expert-based assessment of the missing traits. Overall, our R package facilitates the comparison of multiple imputation methods and allows robust predictions of missing trait values. Our study highlights the benefits of coupling phylogenetic evolutionary models with machine learning inference to augment incomplete biological datasets.;,citation_author=Matthieu Gendre;,citation_author=Torsten Hauffe;,citation_author=Catalina Pimiento;,citation_author=Daniele Silvestro;,citation_publication_date=2024;,citation_cover_date=2024;,citation_year=2024;,citation_issue=9;,citation_doi=10.1111/2041-210X.14339;,citation_issn=2041-210X;,citation_volume=15;,citation_language=en-US;,citation_journal_title=Methods in Ecology and Evolution;">
@@ -211,6 +248,8 @@
 <meta name="citation_reference" content="citation_title=Phylogeny, disparity and mass extinction response in the trilobite order Harpetida;,citation_author=James D. Beech;,citation_author=James C. Lamsdell;,citation_publication_date=2021;,citation_cover_date=2021;,citation_year=2021;,citation_fulltext_html_url=https://onlinelibrary.wiley.com/doi/abs/10.1002/spp2.1399;,citation_issue=4;,citation_doi=10.1002/spp2.1399;,citation_volume=7;,citation_language=en;,citation_journal_title=Papers in Palaeontology;">
 <meta name="citation_reference" content="citation_title=missRanger r;,citation_fulltext_html_url=https://cran.r-project.org/web/packages/missRanger/vignettes/missRanger.html;">
 <meta name="citation_reference" content="citation_title=Flexible imputation of missing data;,citation_author=Stef Van Buuren;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=https://stefvanbuuren.name/fimd/;">
+<meta name="citation_reference" content="citation_title=ggplot2: Elegant Graphics for Data Analysis;,citation_author=Hadley Wickham;,citation_publication_date=2016;,citation_cover_date=2016;,citation_year=2016;,citation_fulltext_html_url=https://ggplot2.tidyverse.org/;,citation_language=en;">
+<meta name="citation_reference" content="citation_title=Momocs: Outline Analysis Using R;,citation_author=Vincent Bonhomme;,citation_author=Sandrine Picq;,citation_author=Cédric Gaucherel;,citation_author=Julien Claude;,citation_publication_date=2014-02-18;,citation_cover_date=2014-02-18;,citation_year=2014;,citation_fulltext_html_url=https://doi.org/10.18637/jss.v056.i13;,citation_doi=10.18637/jss.v056.i13;,citation_volume=56;,citation_language=en;,citation_journal_title=Journal of Statistical Software;">
 </head>
 
   <body class="quarto-notebook">
@@ -225,7 +264,7 @@
      <header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Palaeontological data imputation trade-offs</h1>
+      <h1 class="title">Palaeontological data imputation performance using standard computing power</h1>
           </div>
 
     
@@ -251,7 +290,7 @@
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">February 18, 2025</p>
+              <p class="date">February 19, 2025</p>
             </div>
           </div>
           
@@ -285,7 +324,7 @@
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
-  <li><a href="#sec-data-methods" id="toc-sec-data-methods" class="nav-link" data-scroll-target="#sec-data-methods"><span class="header-section-number">2</span> Data &amp; Methods</a>
+  <li><a href="#data-methods" id="toc-data-methods" class="nav-link" data-scroll-target="#data-methods"><span class="header-section-number">2</span> Data &amp; Methods</a>
   <ul class="collapse">
   <li><a href="#original-data" id="toc-original-data" class="nav-link" data-scroll-target="#original-data"><span class="header-section-number">2.1</span> Original data</a></li>
   <li><a href="#generation-of-missing-data" id="toc-generation-of-missing-data" class="nav-link" data-scroll-target="#generation-of-missing-data"><span class="header-section-number">2.2</span> Generation of missing data</a></li>
@@ -294,12 +333,35 @@
   </ul></li>
   <li><a href="#sec-results" id="toc-sec-results" class="nav-link" data-scroll-target="#sec-results"><span class="header-section-number">3</span> Results</a>
   <ul class="collapse">
-  <li><a href="#occurrence-dataset1" id="toc-occurrence-dataset1" class="nav-link" data-scroll-target="#occurrence-dataset1"><span class="header-section-number">3.1</span> Occurrence data(set1)</a>
+  <li><a href="#general-ability-of-the-imputation-methods" id="toc-general-ability-of-the-imputation-methods" class="nav-link" data-scroll-target="#general-ability-of-the-imputation-methods"><span class="header-section-number">3.1</span> General ability of the imputation methods</a></li>
+  <li><a href="#occurrence-dataset1" id="toc-occurrence-dataset1" class="nav-link" data-scroll-target="#occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</a>
   <ul class="collapse">
-  <li><a href="#mcar-data" id="toc-mcar-data" class="nav-link" data-scroll-target="#mcar-data"><span class="header-section-number">3.1.1</span> MCAR data</a></li>
+  <li><a href="#mar-data" id="toc-mar-data" class="nav-link" data-scroll-target="#mar-data"><span class="header-section-number">3.2.1</span> MAR data</a></li>
+  <li><a href="#mnar-data" id="toc-mnar-data" class="nav-link" data-scroll-target="#mnar-data"><span class="header-section-number">3.2.2</span> MNAR data</a></li>
+  </ul></li>
+  <li><a href="#semilandmark-dataset2" id="toc-semilandmark-dataset2" class="nav-link" data-scroll-target="#semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</a>
+  <ul class="collapse">
+  <li><a href="#mar-data-1" id="toc-mar-data-1" class="nav-link" data-scroll-target="#mar-data-1"><span class="header-section-number">3.3.1</span> MAR data</a></li>
+  <li><a href="#mnar-data-1" id="toc-mnar-data-1" class="nav-link" data-scroll-target="#mnar-data-1"><span class="header-section-number">3.3.2</span> MNAR data</a></li>
+  </ul></li>
+  <li><a href="#principal-component-dataset3" id="toc-principal-component-dataset3" class="nav-link" data-scroll-target="#principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</a>
+  <ul class="collapse">
+  <li><a href="#mar-data-2" id="toc-mar-data-2" class="nav-link" data-scroll-target="#mar-data-2"><span class="header-section-number">3.4.1</span> MAR data</a></li>
+  <li><a href="#mnar-data-2" id="toc-mnar-data-2" class="nav-link" data-scroll-target="#mnar-data-2"><span class="header-section-number">3.4.2</span> MNAR data</a></li>
+  </ul></li>
+  <li><a href="#traditional-morphometric-dataset4" id="toc-traditional-morphometric-dataset4" class="nav-link" data-scroll-target="#traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</a>
+  <ul class="collapse">
+  <li><a href="#mar-data-3" id="toc-mar-data-3" class="nav-link" data-scroll-target="#mar-data-3"><span class="header-section-number">3.5.1</span> MAR data</a></li>
+  <li><a href="#mnar-data-3" id="toc-mnar-data-3" class="nav-link" data-scroll-target="#mnar-data-3"><span class="header-section-number">3.5.2</span> MNAR data</a></li>
+  </ul></li>
+  <li><a href="#phylogenetic-dataset5" id="toc-phylogenetic-dataset5" class="nav-link" data-scroll-target="#phylogenetic-dataset5"><span class="header-section-number">3.6</span> Phylogenetic data(set5)</a>
+  <ul class="collapse">
+  <li><a href="#mar-data-4" id="toc-mar-data-4" class="nav-link" data-scroll-target="#mar-data-4"><span class="header-section-number">3.6.1</span> MAR data</a></li>
+  <li><a href="#mnar-data-4" id="toc-mnar-data-4" class="nav-link" data-scroll-target="#mnar-data-4"><span class="header-section-number">3.6.2</span> MNAR data</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">4</span> Conclusion</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">4</span> Discussion</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">5</span> Conclusion</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -310,17 +372,23 @@
 
        <section id="introduction" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
-<p>Data imputation is… This can be simple or complex, to sophisticated automated machine learning processes.</p>
-<p>Why do we want to deal with missing data? Missing data is a frequent concern in palaeontological analyses. We can choose to remove entries with missing data from our datasets, and in some cases this might be the only sensible option, such as in descriptive works where we have incomplete specimens with which to erect a new taxon. However, we may prefer to model, or impute, our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries, given it is frequent with fossil data that we have some information for an entry (e.g., specimen, species, clade) but not all information; this can help ensure the end-dataset and analyses are actually more representative of the real-world. any other reasons…</p>
-<p>Many studies have used some form of data imputation, such as <span class="citation" data-cites="bensonReconstructedEvolutionaryPatterns2022">Benson et al. (<a href="#ref-bensonReconstructedEvolutionaryPatterns2022" role="doc-biblioref">2022</a>)</span> (state which ones)</p>
-<p>A process in which we can use data imputation <strong>?@fig-process</strong>.</p>
-<p>In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random, not at random, etc….). I evaluate the data imputation methods for speed, computing power required, and ‘success’, with success being discussed in terms of both error measures and impact on downstream analyses. This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.</p>
-<!--
-![Process](images/fig-imputationprocess.pdf){#fig-process}
--->
-<p>Methods are discussed in <a href="#sec-data-methods" class="quarto-xref">Section&nbsp;2</a></p>
+<p>Data imputation is the process of using observed data that is incomplete to create a model for the data, then using that model to generate predictions for the missing data. The methods to create the models and generate data predictions can be simple or complex, up to more contemporary methods that use sophisticated automated machine learning processes (REFS). Simple data imputation is used frequently, such as taking averages for closely related data points, or in the Paleobiology Database (PBDB) where missing ecological modes for species are filled in from higher taxonomic level data. However, it is also/more* common in palaeontological research, particularly in broad-scale studies, to remove incomplete data entries rather than impute data (REFS).</p>
+<p>Figure(The process in which we can use data imputation fig-process.) [***input data&gt;train model&gt;impute missing data…]</p>
+<p>Why would palaeontologists want to deal with missing data, rather than removing incomplete data entries from analyses? Missing data is a frequent concern in palaeontological analyses, given the incomplete nature of the fossil record. This is a result of many biases, such as variation in preservation potential (REF), unequal global outcrop exposure (REF), and unequal sampling effort (i.e., lower in the Global South; REF; see REFS for reviews on sampling). In some cases removing entries (e.g., specimen records) with missing data might be the only sensible option, such as in descriptive works where we only have incomplete specimens with which to erect a new taxon. However, in other cases we may prefer to impute our missing data, particularly if we are working with large datasets and trying to reconstruct broad-scale evolutionary patterns. Imputing missing data means that we have more data available for broad-scale analyses, and are able to retain more data entries; this can help ensure the end-dataset and analyses are actually more representative of the real-world. Additionally, some analyses commonly used in palaeontological research, such as geometric morphometrics analyses like Principal Components Analysis, cannot handle incomplete data entries, and so these must be removed before analysis regardless of their incompleteness. [any other reasons…]</p>
+<p>Many appropriate palaeontological studies have used some form of data imputation. For example, X using this, X using that… (e.g., <span class="citation" data-cites="bensonReconstructedEvolutionaryPatterns2022">Benson et al. (<a href="#ref-bensonReconstructedEvolutionaryPatterns2022" role="doc-biblioref">2022</a>)</span>. However, it remains unclear the extent of palaeontological data to which imputation methods are applicable, the trade-offs inherent in the available imputation methods, and the best methods to choose for palaeontological data. [more here***]</p>
+<p>What is single and multiple? [have to compare the variance in error at the end really, as it generates multiple imputed datasets] Introduce the trade offs…</p>
+<p>In this paper, I explore some of the most common methods for data imputation using R and Python. I test these different methods by application to imputation of artificially generated missing data across several types of palaeontological dataset. These datasets were chosen to represent some of the most common data palaeontologists work with, but that are likely to be impacted by the incompleteness of the fossil record or our imperfect sampling of it. I also test these methods for several types of missing data (at random and not at random). I evaluate the data imputation methods for speed, computing power required, and ‘success’, with success being evaluated in terms of both error measures and impact on downstream analyses. Specifically, I wanted to answer the following questions:</p>
+<ol type="1">
+<li>Do more complex data imputation methods (particularly using neural networks) perform better than simpler methods?</li>
+<li>Do different imputation methods perform better for different types of palaeontological data?</li>
+<li>At what point can we consider data imputation to be ‘successful’ for palaeontological data?</li>
+<li>Are categorical and continuous variables imputed with equal success?</li>
+<li>Can complex data types (e.g., shape coordinates) be imputed successfully?</li>
+<li>How much missing data is too much for successful imputation?</li>
+</ol>
+<p>This paper thereby provides a comparison of imputation methods specifically for different types of palaeontological data, discusses their varying trade-offs, and gives suggestions for how palaeontological researchers might better integrate imputation in their data studies.</p>
 </section>
-<section id="sec-data-methods" class="level1" data-number="2">
+<section id="data-methods" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Data &amp; Methods</h1>
 <section id="original-data" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="original-data"><span class="header-section-number">2.1</span> Original data</h2>
@@ -329,7 +397,7 @@
 <li><p><strong>Occurrence data</strong> - a typical occurrence dataset that might be used for analyses of palaeobiodiversity, biogeography, dispersal, etc., downloaded from the Paleobiology Database (PBDB) on 6.11.24. This contains all PBDB records of Ordovician trilobites, totalling 22572 occurrences. To reduce dataset size and focus only data columns genus, species, early geological interval (appearance Stage), maximum age in Ma, minimum age in Ma, order, family, country, latitude, and longitude were retained, and any entries with missing data were removed wholesale. Entries not assigned down to at least genus level and uncertain taxonomic assignments (e.g., ‘aff.’, genus ‘n.&nbsp;sp.’, ‘cf’, etc.) were also deleted. A file representing this dataset but containing the PBDB occurrence numbers is included in Supplementary Data I.</p></li>
 <li><p><strong>Geometric morphometric landmark coordinates</strong> – the raw data used for geometric morphometric analyses, obtained from dividing curves into semilandmarks (256 total for each specimen) that represent the cephalic outline of 597 trilobite specimens, originally published by <span class="citation" data-cites="drage2024">H. B. Drage and Pates (<a href="#ref-drage2024" role="doc-biblioref">2024</a>)</span>. The dataset also contains columns for geological Period, order, family, genus, and species assignment.</p></li>
 <li><p><strong>Geometric morphometric principal component coordinates</strong> - the principal component coordinates (for principal components 1 and 2) derived from each cephalic outline in dataset 2, following Procrustes superimposition and principal components analysis, also originally published by <span class="citation" data-cites="drage2024">H. B. Drage and Pates (<a href="#ref-drage2024" role="doc-biblioref">2024</a>)</span>. The dataset is otherwise the same as for dataset 2, containing the same columns for 597 specimens.</p></li>
-<li><p><strong>Traditional morphometric data</strong> - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by <span class="citation" data-cites="drage2019">H. Drage (<a href="#ref-drage2019" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="drage2024a">H. Drage (<a href="#ref-drage2024a" role="doc-biblioref">2024</a>)</span>. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium width, pygidium length, cranidium width, cranidium length, and total body length.</p></li>
+<li><p><strong>Traditional morphometric data</strong> - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by <span class="citation" data-cites="drage2019">H. Drage (<a href="#ref-drage2019" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="drage2024a">H. Drage (<a href="#ref-drage2024a" role="doc-biblioref">2024</a>)</span>. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium length, cranidium width, cranidium length, and total body length.</p></li>
 <li><p><strong>Phylogenetic character matrix of morphological data</strong> - comprising 47 trilobite species described by 76 discrete morphological characters, published by <span class="citation" data-cites="beech2021">Beech and Lamsdell (<a href="#ref-beech2021" role="doc-biblioref">2021</a>)</span>. This dataset was not complete (XX proportion of NA character states), as is typical for palaeontological phylogenetic datasets.</p></li>
 </ol>
 <p>Datasets 1–4 are 100% complete, and will have their missing data artificially generated; this enables quantification of the success of the different data imputation methods. This was not the case for dataset 5, therefore efficacy of imputation can only be tested by comparing the results to those using the original incomplete dataset. All pre-imputation datasets are available in Supplementary Data I.</p>
@@ -337,64 +405,92 @@
 </section>
 <section id="generation-of-missing-data" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="generation-of-missing-data"><span class="header-section-number">2.2</span> Generation of missing data</h2>
-<p>To test different imputation methods for palaeontological data of different types, we need some missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original complete datasets to evaluate efficacy of imputation. Missing data can be of three different types (see <span class="citation" data-cites="vanbuuren2018">Van Buuren (<a href="#ref-vanbuuren2018" role="doc-biblioref">2018</a>)</span>): Missing Completely at Random (MCAR), …; Missing at Random (MAR), …; and Missing not at Random (MNAR),… . I tested datasets (1–4) made incomplete by both MC/AR** data and MNAR data; MCAR** data was generated by using the mlim R package <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">E. F. Haghish 2022</a>)</span>, and MNAR using the missMethods package <span class="citation" data-cites="rockelMissMethodsMethodsMissing2020">(<a href="#ref-rockelMissMethodsMethodsMissing2020" role="doc-biblioref">Rockel 2020</a>)</span>.</p>
-<p>For each of datasets 1–4, missing data generation was multivariate, with the majority of dataset variables having missing data generated in line with those variables that might be incomplete for palaeontological data. The variables that contained artificial missing data are outlined in <a href="#tbl-mdata" class="quarto-xref">Table&nbsp;1</a>. Different proportions of missing data were generated and tested for imputation methods; these included 0.05, 0.1, 0.2, 0.3, 0.5, and 0.7 proportions of missingness.</p>
+<p>To test different imputation methods for palaeontological data of different types, we need some missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original complete datasets to evaluate efficacy of imputation. Missing data can be of three different types (see <span class="citation" data-cites="vanbuuren2018">Van Buuren (<a href="#ref-vanbuuren2018" role="doc-biblioref">2018</a>)</span>): Missing Completely at Random (MCAR), …; Missing at Random (MAR), …; and Missing not at Random (MNAR),… . I tested datasets (1–4) made incomplete by both MAR data and MNAR data; MAR data was generated by using the mlim R package <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span>, and MNAR using the missMethods package <span class="citation" data-cites="rockelMissMethodsMethodsMissing2020">(<a href="#ref-rockelMissMethodsMethodsMissing2020" role="doc-biblioref">Rockel 2020</a>)</span>.</p>
+<p>For each of datasets 1–4, missing data generation was multivariate, with the majority of dataset variables having missing data generated in line with those variables that might be incomplete for palaeontological data. The variables that contained artificial missing data are outlined in <a href="#tbl-mdata" class="quarto-xref">Table&nbsp;1</a>. Different proportions of missing data were generated and tested for imputation methods; these included 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, and 0.7 proportions of missingness.</p>
 <div id="tbl-mdata" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Variables in each dataset for which data was designated as missing (MCAR or MNAR).
+Table&nbsp;1: Variables in each dataset for which data was designated as missing (MAR or MNAR).
 </figcaption>
 <div aria-describedby="tbl-mdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 13%">
-<col style="width: 29%">
+<col style="width: 19%">
+<col style="width: 48%">
 <col style="width: 31%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Dataset</th>
-<th>Complete variables</th>
-<th>Incomplete variables</th>
+<th style="text-align: left;">Dataset</th>
+<th style="text-align: left;">Complete variables</th>
+<th style="text-align: left;">Variables with artificially missing data</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1</td>
-<td>Genus<br>
-Species</td>
-<td></td>
+<td style="text-align: left;">1: occurrence data</td>
+<td style="text-align: left;">genus<br>
+species<br>
+appearance geological Stage</td>
+<td style="text-align: left;">order<br>
+family<br>
+country<br>
+latitude<br>
+longitude<br>
+maximum Ma<br>
+minimum Ma</td>
 </tr>
 <tr class="even">
-<td>2</td>
-<td></td>
-<td></td>
+<td style="text-align: left;">2: semilandmark outlines</td>
+<td style="text-align: left;">genus<br>
+species<br>
+geological Period<br>
+order<br>
+family</td>
+<td style="text-align: left;">all 256 semilandmarks</td>
 </tr>
 <tr class="odd">
-<td>3</td>
-<td></td>
-<td></td>
+<td style="text-align: left;">3: PC coordinates</td>
+<td style="text-align: left;">genus<br>
+species<br>
+geological Period<br>
+order<br>
+family</td>
+<td style="text-align: left;">PC1<br>
+PC2</td>
 </tr>
 <tr class="even">
-<td>4</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td></td>
-<td></td>
-<td></td>
+<td style="text-align: left;">4: traditional morphometric data</td>
+<td style="text-align: left;">genus<br>
+species<br>
+pygidium width (due to an error with the variable - missing data generation impossible)</td>
+<td style="text-align: left;">order<br>
+family<br>
+country<br>
+geological Series<br>
+pygidium type<br>
+facial suture type<br>
+genal spine length<br>
+presence of axial spines, presence of pygidial species<br>
+eye type<br>
+thoracic segment count<br>
+thorax width<br>
+thorax length<br>
+anterior thorax width<br>
+pygidium length<br>
+cranidium width<br>
+cranidium length<br>
+total body length</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>(Have emailed the mlim person to ask whether their algo is MCAR or MAR).</p>
 </section>
 <section id="data-imputation-methods" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="data-imputation-methods"><span class="header-section-number">2.3</span> Data imputation methods</h2>
-<p>Numerous data imputation methods were tested using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. These are mice <span class="citation" data-cites="vanbuurenMiceMultivariateImputation2006">(<a href="#ref-vanbuurenMiceMultivariateImputation2006" role="doc-biblioref">Van Buuren and Groothuis-Oudshoorn 2006</a>)</span>, mlim <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">E. F. Haghish 2022</a>)</span>, missRanger <span class="citation" data-cites="mayerMissRangerFastImputation2017">(<a href="#ref-mayerMissRangerFastImputation2017" role="doc-biblioref">Mayer 2017</a>)</span>, kNN [REF], MIDAS [REF] (and missMDA?*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (version REF) using Anaconda (REF). missForest [REF] was originally used in place of missRanger, however, the former cannot handle &gt;53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in <a href="#tbl-methods" class="quarto-xref">Table&nbsp;2</a>, with more detail available in the original cited literature.</p>
+<p>Numerous data imputation methods were tested using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. These are mice <span class="citation" data-cites="vanbuurenMiceMultivariateImputation2006">(<a href="#ref-vanbuurenMiceMultivariateImputation2006" role="doc-biblioref">Van Buuren and Groothuis-Oudshoorn 2006</a>)</span>, mlim <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span>, missRanger <span class="citation" data-cites="mayerMissRangerFastImputation2017">(<a href="#ref-mayerMissRangerFastImputation2017" role="doc-biblioref">Mayer 2017</a>)</span>, kNN [REF], MIDAS [REF] (and missMDA?*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (i.e., MIDASpy; python version REF) using Anaconda (REF). missForest [REF] was originally used in place of missRanger, however, the former cannot handle &gt;53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in <a href="#tbl-methods" class="quarto-xref">Table&nbsp;2</a>, with more detail available in the original cited literature.</p>
 <p>As an exercise designed to compare imputation methods for the ‘average palaeontologist’, all imputation analyses were carried out on a MacBook pro rather than a high-powered cluster.</p>
 <div id="tbl-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -405,40 +501,463 @@ Table&nbsp;2: Comparison of data imputation methods used here.
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Name</th>
-<th>Publication</th>
-<th>Method</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Publication</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Variables able to impute</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">kNN</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mice</td>
+<td style="text-align: left;"><span class="citation" data-cites="vanbuurenMiceMultivariateImputation2006">Van Buuren and Groothuis-Oudshoorn (<a href="#ref-vanbuurenMiceMultivariateImputation2006" role="doc-biblioref">2006</a>)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mlim</td>
+<td style="text-align: left;"><span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">Haghish, E. F. (<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">2022</a>)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">missRanger</td>
+<td style="text-align: left;"><span class="citation" data-cites="mayerMissRangerFastImputation2017">Mayer (<a href="#ref-mayerMissRangerFastImputation2017" role="doc-biblioref">2017</a>)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MIDASpy (also MIDAS R…)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">missMDA</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>kNN imp_var…</p>
+<p>For mlim, both single and multiple (X* imputes) imputation was attempted, with tuning times varying between 180 s to 600 s. I also attempted mlim imputation using a variety of the inbuilt algorithms, including ELNET (suggested as the most effective and fasted algorithm in most cases; <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">Haghish, E. F. (<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">2022</a>)</span>), …, and XGB (mac only??*).</p>
+<p>For mice, both single and multiple (X* imputes) imputation was attempted, with 10 maximum iterations using the pmm method. Imputation was set to ignore collinear variables; variables in dataset 2 and 3 were clearly collinear, so this was required to be able to use this imputation method.</p>
+<p>100 trees were used for imputation by missRanger, though with predictive mean matching turned off because this caused a failure to impute categorical variables.</p>
+<p>For MIDASpy</p>
+<p>All R and python code for missing data generation and all data imputation is available in Supplementary Data II (link*).</p>
+</section>
+<section id="evaluation-criteria" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="evaluation-criteria"><span class="header-section-number">2.4</span> Evaluation criteria</h2>
+<p>Post-imputation datasets were compared to the original datasets to evaluate the efficacy of the varied imputation methods. This evaluation took three forms:</p>
+<ol type="1">
+<li>Comparison of the time taken for each data imputation test.</li>
+<li>Calculating values of Root Mean Square Error (RMSE) - this compares the post-imputation dataset to the original dataset, calculating a RMSE error that is closer to 0 the more similar the two datasets are. The RMSE calculations were carried out using mlim <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span>.</li>
+<li>Using the resulting imputed datasets for downstream palaeontological analyses, then comparing these results to the original results from the non-imputed datasets. The imputed datasets at a missingness proportion of 0.2 were used for this evaluation criterion.</li>
+</ol>
+<p>We cannot rely solely on criterion 2 above for evaluating the success of data imputation - just because a method has a comparatively, or generally, low RMSE, it does not mean the imputed data is of the necessary quality for carrying into downstream analyses. Consequently, we must also explore the impact of data imputation on the results of downstream analyses (criterion 3). For criterion 3, all downstream analyses were performed in R with visualisations using ggplot2 <span class="citation" data-cites="wickham2016">(<a href="#ref-wickham2016" role="doc-biblioref">Wickham 2016</a>)</span>. Efficacy of imputation methods for dataset 1 were compared by plotting counts for various categorical variables, plotting diversity curves through time, and plotting biogeographical occurrences (the latter two using the palaeoverse R package; REF). For dataset 2, the semilandmark coordinates were arranged and Procrustes superimposition applied, then the cephalic outlines displayed for visual comparison to the original data (using R package momocs; <span class="citation" data-cites="bonhomme2014">Bonhomme et al. (<a href="#ref-bonhomme2014" role="doc-biblioref">2014</a>)</span>). Dataset 3 comprises principal components 1 and 2 coordinates, and these were plotted on a morphospace using ggplot2. Counts of categorical and continuous variables were compared for dataset 4, also using ggplot2. R code for these evaluations is available in the same files as for data imputation, in Supplementary Data II.</p>
+</section>
+</section>
+<section id="sec-results" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Results</h1>
+<section id="general-ability-of-the-imputation-methods" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="general-ability-of-the-imputation-methods"><span class="header-section-number">3.1</span> General ability of the imputation methods</h2>
+<p>At the time of data analysis and writing, and as is relevant to running these imputation methods on a standard computer that any researcher might use, not all imputation methods were suitable for all dataset types. MIDAS is available for both python and R programming languages <span class="citation" data-cites="lallMIDASTouchAccurate2022 lallEfficientMultipleImputation2023">(<a href="#ref-lallMIDASTouchAccurate2022" role="doc-biblioref">Lall and Robinson 2022</a>, <a href="#ref-lallEfficientMultipleImputation2023" role="doc-biblioref">2023</a>)</span>, however, the R version failed at the model training step every time it was attempted, resulting in the need to run this method in python (MIDASpy). It is unclear why this is the case, given the same datasets were imputed successfully using MIDASpy, and failure was manifested in RStudio crashing and restarting, rather than generation of an error message. However, MIDAS imputation was successful in python with all datasets, with no error messages generated and taking a reasonable amount of time. Multiple imputation using MIDASpy was unproblematic and not hindered by the available computing power, unlike for other multiple imputation methods.</p>
+<p>Imputation using mlim <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span> was also problematic. Even using the ELNET algorithm (which is suggested for low computing power… etc.*)<br>
+[mlim can I do multiple imputations successfully? try with a small dataset*, explain the other algorithms used too], frequent errors are generated, with the package often noting it has failed to successfully impute categorical variables. These errors are more common with the larger datasets, and so is presumably related to computing power. However, the single imputations using mlim, despite error messages, do produce a complete imputed dataset, so the method success can still be evaluated. Lastly, as discussed, not all R packages for random forest data imputation were equally able; missForest <span class="citation" data-cites="danielj.stekhovenMissForestNonparametricMissing2011">(<a href="#ref-danielj.stekhovenMissForestNonparametricMissing2011" role="doc-biblioref">Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011</a>)</span>, while frequently used for imputation, does not work for categorical variables with &gt;53 categories (an issue with the PBDB occurrence dataset). Thankfully, the package missRanger <span class="citation" data-cites="mayerMissRangerFastImputation2017">(<a href="#ref-mayerMissRangerFastImputation2017" role="doc-biblioref">Mayer 2017</a>)</span> does not have this issue, and so was used instead.</p>
+<p>[Multiple with mice or mlim didn’t work for dataset 1. - RETEST MULTIPLE IMPUTATION METHODS. Can also do with random forest so try this too*]</p>
+<p>The time taken for each data imputation method for each dataset at a missingness of p = 0.1 is displayed in <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>. There was a clear division between the different imputation methods and the computational time taken; mice single imputation took, by a large margin, the longest for all datasets to which it could be successfully applied. Mlim single imputation was also notably slow for all datasets except dataset 3, for which all methods were particularly fast except for mice. In comparison, kNN, missRanger and MIDASpy all took &lt;10 minutes to perform imputation, even for the large dataset 1 <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>.</p>
+<div class="cell-container"><div class="cell-decorator"><pre>In [1]:</pre></div><div id="cell-fig-time" class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gridExtra)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>test <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'kNN'</span>, <span class="st">'missRanger'</span>, <span class="st">'mice'</span>, <span class="st">'mlim'</span>, <span class="st">'MIDASpy'</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>timePBDB <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">700</span>, <span class="dv">42</span>, <span class="dv">7</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>timeOutline <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">70</span>, <span class="dv">2</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>timePC <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="dv">80</span>, <span class="fl">0.1</span>, <span class="dv">0</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>timeMoult <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="dv">7</span>, <span class="dv">7</span>, <span class="fl">0.1</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>timedata <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(test, timePBDB, timeOutline, timePC, timeMoult)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>timePBDBplot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(timedata, <span class="fu">aes</span>(<span class="at">x=</span><span class="fu">reorder</span>(test,<span class="sc">-</span>timePBDB), <span class="at">y=</span>timePBDB, <span class="at">fill =</span> <span class="fu">as.factor</span>(test))) <span class="sc">+</span> <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">legend.position =</span> <span class="st">"none"</span>, <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>), <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span> </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>) <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> timePBDB, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"Time taken (min)"</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>,<span class="dv">730</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Dataset 1: occurrences"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>timeOutlineplot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(timedata, <span class="fu">aes</span>(<span class="at">x=</span><span class="fu">reorder</span>(test,<span class="sc">-</span>timeOutline), <span class="at">y=</span>timeOutline, <span class="at">fill =</span> <span class="fu">as.factor</span>(test))) <span class="sc">+</span> <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">legend.position =</span> <span class="st">"none"</span>, <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>), <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span> </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>) <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> timeOutline, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>),  <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>,<span class="dv">73</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Dataset 2: semilandmarks"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>timePCplot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(timedata, <span class="fu">aes</span>(<span class="at">x=</span><span class="fu">reorder</span>(test,<span class="sc">-</span>timePC), <span class="at">y=</span>timePC, <span class="at">fill =</span> <span class="fu">as.factor</span>(test))) <span class="sc">+</span> <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">legend.position =</span> <span class="st">"none"</span>, <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>), <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span> </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>) <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> timePC, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>),  <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"Imputation method"</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"Time taken (min)"</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>,<span class="dv">85</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Dataset 3: PC coordinates"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>timeMoultplot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(timedata, <span class="fu">aes</span>(<span class="at">x=</span><span class="fu">reorder</span>(test,<span class="sc">-</span>timeMoult), <span class="at">y=</span>timeMoult, <span class="at">fill =</span> <span class="fu">as.factor</span>(test))) <span class="sc">+</span> <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>), <span class="at">legend.position =</span> <span class="st">"none"</span>, <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>), <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span> </span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>) <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> timeMoult, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">xlab</span>(<span class="st">"Imputation method"</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylim</span>(<span class="dv">0</span>,<span class="fl">7.5</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Dataset 4: traditional morphometrics"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">ncol =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div id="fig-time" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="">
+<a href="index_files/figure-html/fig-time-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset."><img src="index_files/figure-html/fig-time-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset.
+</figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="occurrence-dataset1" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</h2>
+<section id="mar-data" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="mar-data"><span class="header-section-number">3.2.1</span> MAR data</h3>
+<p>The RMSE values for dataset 1 imputation are given in <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>.</p>
+<div id="tbl-ds1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: RMSE values and time taken for each data imputation method for dataset 1.
+</figcaption>
+<div aria-describedby="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 13%">
+<col style="width: 58%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Imputation method</th>
+<th>Proportion missing data</th>
+<th>RMSE</th>
+<th>Time taken (min) at p = 0.1</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>kNN</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>mice</td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>mlim</td>
-<td></td>
-<td></td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.259<br>
+0.280<br>
+<strong>0.335</strong><br>
+0.397<br>
+0.444<br>
+0.482<br>
+0.555</td>
+<td>4</td>
 </tr>
 <tr class="even">
 <td>missRanger</td>
-<td></td>
-<td></td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.0738<br>
+0.0864<br>
+<strong>0.111</strong><br>
+0.212<br>
+0.262<br>
+0.298<br>
+0.405</td>
+<td>1</td>
 </tr>
 <tr class="odd">
-<td>MIDAS</td>
-<td></td>
+<td>mice single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>2.01<br>
+2.26<br>
+<strong>2.46</strong><br>
+2.08<br>
+2.22<br>
+2.32<br>
+1.94</td>
+<td>&gt;700</td>
+</tr>
+<tr class="even">
+<td>mlim single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.481<br>
+0.494<br>
+<strong>0.483</strong><br>
+0.734<br>
+***Above using ELNET - the XGM errors were lower, but I would have to rerun as the datasets didn’t save</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>MIDASpy single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>*I need to check the error of all of these with mlim in R<br>
+</td>
+<td>2 with 10 epochs<br>
+28 with 100 epochs<br>
+6 with 2 epochs<br>
+7??</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="mnar-data" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="mnar-data"><span class="header-section-number">3.2.2</span> MNAR data</h3>
+</section>
+</section>
+<section id="semilandmark-dataset2" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</h2>
+<section id="mar-data-1" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="mar-data-1"><span class="header-section-number">3.3.1</span> MAR data</h3>
+<div id="tbl-ds2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: RMSE values and time taken for each data imputation method for dataset 1.
+</figcaption>
+<div aria-describedby="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 43%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Imputation method</th>
+<th>Proportion missing data</th>
+<th>RMSE</th>
+<th>Time taken (min) at p = 0.1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kNN</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.113<br>
+0.129<br>
+<strong>0.152</strong><br>
+0.178<br>
+0.205<br>
+0.276<br>
+1.19</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>missRanger</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.0323<br>
+0.0345<br>
+<strong>0.0384</strong><br>
+0.0424<br>
+0.0495<br>
+0.0582<br>
+0.0871</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>mice single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.5<br>
+0.7</td>
+<td>*CHECK but I think this doesn’t work for this dataset</td>
 <td></td>
 </tr>
 <tr class="even">
-<td>missMDA</td>
-<td></td>
+<td>mlim single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.167 *RERUN<br>
+0.167<br>
+<strong>0.173</strong><br>
+0.175<br>
+RERUN</td>
+<td>70</td>
+</tr>
+<tr class="odd">
+<td>MIDASpy single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>*I need to check the error of all of these with mlim in R</td>
+<td>2 for 100 epochs</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="mnar-data-1" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="mnar-data-1"><span class="header-section-number">3.3.2</span> MNAR data</h3>
+</section>
+</section>
+<section id="principal-component-dataset3" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</h2>
+<section id="mar-data-2" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="mar-data-2"><span class="header-section-number">3.4.1</span> MAR data</h3>
+<div id="tbl-ds3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: RMSE values and time taken for each data imputation method for dataset 1.
+</figcaption>
+<div aria-describedby="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 42%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Imputation method</th>
+<th>Proportion missing data</th>
+<th>RMSE</th>
+<th><strong>Time taken (min) at p = 0.1</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kNN</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.600<br>
+0.752 *RERUN<br>
+<strong>0.608</strong><br>
+0.756<br>
+0.738<br>
+0.752<br>
+0.782</td>
+<td>&lt;1</td>
+</tr>
+<tr class="even">
+<td>missRanger</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.657<br>
+0.684<br>
+<strong>0.649</strong><br>
+0.738<br>
+0.721<br>
+0.740<br>
+0.821</td>
+<td>&lt;1</td>
+</tr>
+<tr class="odd">
+<td>mice single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>3.01<br>
+3.29<br>
+<strong>3.02</strong><br>
+3.22<br>
+2.95<br>
+2.98<br>
+*RERUN</td>
+<td>80</td>
+</tr>
+<tr class="even">
+<td>mlim single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.665<br>
+0.696<br>
+<strong>0.684</strong><br>
+0.880<br>
+*RERUN</td>
+<td>&lt;1</td>
+</tr>
+<tr class="odd">
+<td>MIDASpy single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>*I need to check the error of all of these with mlim in R</td>
 <td></td>
 </tr>
 </tbody>
@@ -446,29 +965,151 @@ Table&nbsp;2: Comparison of data imputation methods used here.
 </div>
 </figure>
 </div>
-<p>*More info about how imputation is done, the metrics used for each method, citation to all the code used…</p>
 </section>
-<section id="evaluation-criteria" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="evaluation-criteria"><span class="header-section-number">2.4</span> Evaluation criteria</h2>
-<p>Post-imputation datasets were compared to the original datasets to evaluate the efficacy of the varied imputation methods. This evaluation took two forms:</p>
-<ol type="1">
-<li>Calculating values of Root Mean Square Error (RMSE) - this compares the post-imputation dataset to the original dataset, calculating a RMSE error that is closer to 0 the more similar the two datasets are.</li>
-<li>Using the resulting imputed datasets for downstream palaeontological analyses, then comparing these results to the original results from the non-imputed datasets.</li>
-</ol>
-<p>*More info on how the second was done. Will need to write out exactly how I did the analyses, what packages used, e.g., momocs PCA analysis and add the code, etc…</p>
+<section id="mnar-data-2" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="mnar-data-2"><span class="header-section-number">3.4.2</span> MNAR data</h3>
 </section>
 </section>
-<section id="sec-results" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Results</h1>
-<section id="occurrence-dataset1" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="occurrence-dataset1"><span class="header-section-number">3.1</span> Occurrence data(set1)</h2>
-<section id="mcar-data" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="mcar-data"><span class="header-section-number">3.1.1</span> MCAR data</h3>
+<section id="traditional-morphometric-dataset4" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</h2>
+<section id="mar-data-3" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="mar-data-3"><span class="header-section-number">3.5.1</span> MAR data</h3>
+<p>The RMSE values for dataset 1 imputation are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, along with the time taken for imputation at p = 0.1.</p>
+<div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: RMSE values and time taken for each data imputation method for dataset 1.
+</figcaption>
+<div aria-describedby="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 43%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Imputation method</th>
+<th>Proportion missing data</th>
+<th>RMSE</th>
+<th>Time taken (min) at p = 0.1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kNN</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.425<br>
+0.485<br>
+<strong>0.537</strong><br>
+0.608<br>
+0.700<br>
+0.748<br>
+0.840</td>
+<td>&lt;1</td>
+</tr>
+<tr class="even">
+<td>missRanger</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.238<br>
+0.276<br>
+<strong>0.309</strong><br>
+0.317<br>
+0.330<br>
+0.370<br>
+0.449</td>
+<td>&lt;1</td>
+</tr>
+<tr class="odd">
+<td>mice single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>2.45<br>
+2.67<br>
+<strong>2.29</strong><br>
+2.53<br>
+2.27<br>
+2.00<br>
+2.12</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>mlim single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>0.206<br>
+0.216<br>
+<strong>0.230</strong><br>
+0.296<br>
+0.327<br>
+0.352<br>
+0.471</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>MIDASpy single</td>
+<td>0.05<br>
+0.1<br>
+<strong>0.2</strong><br>
+0.3<br>
+0.4<br>
+0.5<br>
+0.7</td>
+<td>*I need to check the error of all of these with mlim in R</td>
+<td>&lt;1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="mnar-data-3" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="mnar-data-3"><span class="header-section-number">3.5.2</span> MNAR data</h3>
+</section>
+</section>
+<section id="phylogenetic-dataset5" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="phylogenetic-dataset5"><span class="header-section-number">3.6</span> Phylogenetic data(set5)</h2>
+<section id="mar-data-4" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="mar-data-4"><span class="header-section-number">3.6.1</span> MAR data</h3>
+</section>
+<section id="mnar-data-4" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="mnar-data-4"><span class="header-section-number">3.6.2</span> MNAR data</h3>
 </section>
 </section>
 </section>
-<section id="conclusion" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Conclusion</h1>
+<section id="discussion" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Discussion</h1>
+<p>I chose to run all analyses on a standard computer (here a MacBook Pro YEAR) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology… Further because we can include more incomplete data… (e.g., tropical/sub-tropical rock exposures that might have biased preservation…)… The results presented here make clear that computing power does not necessarily correlate with success of data imputation…</p>
+<p>There are clear winners if computing time is an important consideration <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>…<br>
+However, despite these relative differences in speed, the time taken for all imputation tests presented <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a> seems reasonable across all methods for all datasets except dataset 1, which was by far the largest dataset. When imputing a dataset with thousands of rows, like dataset 1, with standard computing power, mice cannot be recommended and mlim may also be slower than acceptable. If multiple imputation is desired, then a better option for speed would be MIDAS (*do others do multiple…?).</p>
+<p>Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.</p>
+</section>
+<section id="conclusion" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Conclusion</h1>
 </section>
 <section id="references" class="level1 unnumbered">
 <h1 class="unnumbered">References</h1>
@@ -478,6 +1119,12 @@ Beech, James D., and James C. Lamsdell. 2021. <span>“Phylogeny, Disparity and 
 </div>
 <div id="ref-bensonReconstructedEvolutionaryPatterns2022" class="csl-entry" role="listitem">
 Benson, Roger B. J., Pedro Godoy, Mario Bronzati, Richard J. Butler, and William Gearty. 2022. <span>“Reconstructed Evolutionary Patterns for Crocodile-Line Archosaurs Demonstrate Impact of Failure to Log-Transform Body Size Data.”</span> <em>Communications Biology</em> 5 (1): 1–4. <a href="https://doi.org/10.1038/s42003-022-03071-y">https://doi.org/10.1038/s42003-022-03071-y</a>.
+</div>
+<div id="ref-bonhomme2014" class="csl-entry" role="listitem">
+Bonhomme, Vincent, Sandrine Picq, Cédric Gaucherel, and Julien Claude. 2014. <span>“Momocs: Outline Analysis Using R.”</span> <em>Journal of Statistical Software</em> 56 (February): 1–24. <a href="https://doi.org/10.18637/jss.v056.i13">https://doi.org/10.18637/jss.v056.i13</a>.
+</div>
+<div id="ref-danielj.stekhovenMissForestNonparametricMissing2011" class="csl-entry" role="listitem">
+Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;. 2011. <span>“<span class="nocase">missForest</span>: <span>Nonparametric Missing Value Imputation</span> Using <span>Random Forest</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missForest">https://doi.org/10.32614/CRAN.package.missForest</a>.
 </div>
 <div id="ref-drage2019" class="csl-entry" role="listitem">
 Drage, Harriet. 2019. <span>“Quantifying Intra- and Interspecific Variability in Trilobite Moulting Behaviour Across the Palaeozoic.”</span> <em>Palaeontologia Electronica</em>. <a href="https://doi.org/10.26879/940">https://doi.org/10.26879/940</a>.
@@ -489,7 +1136,13 @@ Drage, Harriet. 2019. <span>“Quantifying Intra- and Interspecific Variability 
 Drage, Harriet B., and Stephen Pates. 2024. <span>“Distinct Causes Underlie Double-Peaked Trilobite Morphological Disparity in Cephalic Shape.”</span> <em>Communications Biology</em> 7 (1): 1–18. <a href="https://doi.org/10.1038/s42003-024-07221-2">https://doi.org/10.1038/s42003-024-07221-2</a>.
 </div>
 <div id="ref-e.f.haghishMlimSingleMultiple2022" class="csl-entry" role="listitem">
-E. F. Haghish. 2022. <span>“Mlim: <span>Single</span> and <span>Multiple Imputation</span> with <span>Automated Machine Learning</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.mlim">https://doi.org/10.32614/CRAN.package.mlim</a>.
+Haghish, E. F. 2022. <span>“Mlim: <span>Single</span> and <span>Multiple Imputation</span> with <span>Automated Machine Learning</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.mlim">https://doi.org/10.32614/CRAN.package.mlim</a>.
+</div>
+<div id="ref-lallMIDASTouchAccurate2022" class="csl-entry" role="listitem">
+Lall, Ranjit, and Thomas Robinson. 2022. <span>“The <span>MIDAS Touch</span>: <span>Accurate</span> and <span>Scalable Missing-Data Imputation</span> with <span>Deep Learning</span>.”</span> <em>Political Analysis</em> 30 (2): 179–96. <a href="https://doi.org/10.1017/pan.2020.49">https://doi.org/10.1017/pan.2020.49</a>.
+</div>
+<div id="ref-lallEfficientMultipleImputation2023" class="csl-entry" role="listitem">
+———. 2023. <span>“Efficient <span>Multiple Imputation</span> for <span>Diverse Data</span> in <span><em>Python</em></span> and <span><em>R</em></span> : <span><strong>MIDASpy</strong></span> and <span><strong>rMIDAS</strong></span>.”</span> <em>Journal of Statistical Software</em> 107 (9). <a href="https://doi.org/10.18637/jss.v107.i09">https://doi.org/10.18637/jss.v107.i09</a>.
 </div>
 <div id="ref-mayerMissRangerFastImputation2017" class="csl-entry" role="listitem">
 Mayer, Michael. 2017. <span>“<span class="nocase">missRanger</span>: <span>Fast Imputation</span> of <span>Missing Values</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missRanger">https://doi.org/10.32614/CRAN.package.missRanger</a>.
@@ -502,6 +1155,9 @@ Van Buuren, Stef. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd ed. <a
 </div>
 <div id="ref-vanbuurenMiceMultivariateImputation2006" class="csl-entry" role="listitem">
 Van Buuren, Stef, and Karin Groothuis-Oudshoorn. 2006. <span>“Mice: <span>Multivariate Imputation</span> by <span>Chained Equations</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.mice">https://doi.org/10.32614/CRAN.package.mice</a>.
+</div>
+<div id="ref-wickham2016" class="csl-entry" role="listitem">
+Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New York: Springer-Verlag. <a href="https://ggplot2.tidyverse.org/">https://ggplot2.tidyverse.org/</a>.
 </div>
 </div>
 </section>
@@ -922,6 +1578,37 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
   }
 });
-</script>  </div> <!-- /content --> 
+</script>  </div> <!-- /content -->  <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script> 
   
 </body></html>
