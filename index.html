@@ -452,16 +452,16 @@ Table&nbsp;2: Comparison of data imputation methods used here.
 <p>Imputation using mlim <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span> was also problematic. Even using the ELNET algorithm (which is suggested for low computing power… etc.*)<br>
 [mlim can I do multiple imputations successfully? try with a small dataset*, explain the other algorithms used too], frequent errors are generated, with the package often noting it has failed to successfully impute categorical variables. These errors are more common with the larger datasets, and so is presumably related to computing power. However, the single imputations using mlim, despite error messages, do produce a complete imputed dataset, so the method success can still be evaluated. Lastly, as discussed, not all R packages for random forest data imputation were equally able; missForest <span class="citation" data-cites="danielj.stekhovenMissForestNonparametricMissing2011">(<a href="#ref-danielj.stekhovenMissForestNonparametricMissing2011" role="doc-biblioref">Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011</a>)</span>, while frequently used for imputation, does not work for categorical variables with &gt;53 categories (an issue with the PBDB occurrence dataset). Thankfully, the package missRanger <span class="citation" data-cites="mayerMissRangerFastImputation2017">(<a href="#ref-mayerMissRangerFastImputation2017" role="doc-biblioref">Mayer 2017</a>)</span> does not have this issue, and so was used instead.</p>
 <p>[Multiple with mice or mlim didn’t work for dataset 1. - RETEST MULTIPLE IMPUTATION METHODS. Can also do with random forest so try this too*]</p>
-<p>The time taken for each data imputation method for each dataset at a missingness of p = 0.1 is displayed in <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>. There was a clear division between the different imputation methods and the computational time taken; mice single imputation took, by a large margin, the longest for all datasets to which it could be successfully applied. Mlim single imputation was also notably slow for all datasets except dataset 3, for which all methods were particularly fast except for mice. In comparison, kNN, missRanger and MIDASpy all took &lt;10 minutes to perform imputation, even for the large dataset 1 <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>.</p>
+<p>The time taken for each data imputation method for each dataset at a missingness of p = 0.1 is displayed in <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>. There was a clear division between the different imputation methods and the computational time taken; mice single imputation took, by a large margin, the longest for all datasets to which it could be successfully applied. Mlim single imputation was also notably slow for all datasets except dataset 3, for which all methods were particularly fast except for mice. In comparison, kNN, missRanger and MIDASpy all took &lt;10 minutes to perform imputation, even for the large dataset 1 (<a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>).</p>
 <div id="cell-fig-time" class="cell">
 <div class="cell-output-display">
 <div id="fig-time" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-time-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset."><img src="index_files/figure-html/fig-time-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="index_files/figure-html/fig-time-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python."><img src="index_files/figure-html/fig-time-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-time-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Mice has a 0 recorded for dataset 2 because the method did not run for that dataset.
+Figure&nbsp;1: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
 </figcaption>
 </figure>
 </div>
@@ -472,7 +472,7 @@ Figure&nbsp;1: Time taken for each data imputation method, for each dataset with
 <h2 data-number="3.2" class="anchored" data-anchor-id="occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</h2>
 <section id="mar-data" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="mar-data"><span class="header-section-number">3.2.1</span> MAR data</h3>
-<p>The RMSE values for dataset 1 imputation are given in <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>.</p>
+<p>The RMSE values for dataset 1 imputation of MAR data are given in <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>, and displayed in <strong>?@fig-ds1error</strong>. MIDASpy and mice had much higher RMSE values across all missingness proportions, suggesting poorer performance as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN and mlim showed reasonably low RMSE, though missRanger performed the best based on the RMSE values (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>). In general, RMSE increases with the proportion of missing data, though this increase can be somewhat linear (kNN and missRanger) or there can be a more dramatic uptick (e.g., at p = 0.3 for mlim). Unusually, the mice RMSE values do not always increase with missingness, with the error at p = 0.2 being the highest, and showing a decrease in RMSE to an unreasonably high missingness proportion of 0.7 (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>).</p>
 <div id="tbl-ds1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -542,7 +542,7 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.7</td>
 <td>2.01<br>
 2.26<br>
-<strong>2.46</strong><br>
+<strong>2.46 *CHECK</strong><br>
 2.08<br>
 2.22<br>
 2.32<br>
@@ -574,7 +574,8 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td>*I need to check the error of all of these with mlim in R<br>
+<td>*I need to check<br>
+4.02<br>
 </td>
 <td>2 with 10 epochs<br>
 28 with 100 epochs<br>
@@ -661,8 +662,10 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 0.3<br>
 0.5<br>
 0.7</td>
-<td>*CHECK but I think this doesn’t work for this dataset</td>
-<td></td>
+<td>0.0494<br>
+0.0495<br>
+*RERUN these</td>
+<td>145</td>
 </tr>
 <tr class="even">
 <td>mlim single</td>
@@ -714,10 +717,10 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 <div aria-describedby="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 13%">
 <col style="width: 18%">
-<col style="width: 42%">
 <col style="width: 23%">
+<col style="width: 24%">
+<col style="width: 31%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -807,7 +810,8 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td>*I need to check the error of all of these with mlim in R</td>
+<td>*I need to check<br>
+1.16</td>
 <td></td>
 </tr>
 </tbody>
@@ -815,6 +819,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 </div>
 </figure>
 </div>
+<p>The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting on morphospaces, and comparing these morphospaces to those created using the original data.</p>
 </section>
 <section id="mnar-data-2" class="level3" data-number="3.4.2">
 <h3 data-number="3.4.2" class="anchored" data-anchor-id="mnar-data-2"><span class="header-section-number">3.4.2</span> MNAR data</h3>
@@ -824,7 +829,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 <h2 data-number="3.5" class="anchored" data-anchor-id="traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</h2>
 <section id="mar-data-3" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="mar-data-3"><span class="header-section-number">3.5.1</span> MAR data</h3>
-<p>The RMSE values for dataset 1 imputation are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, along with the time taken for imputation at p = 0.1.</p>
+<p>The RMSE values for dataset 1 imputation are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, along with the time taken for imputation at p = 0.1. The general RMSE patterns are the same as for the other datasets, with kNN, missRanger and mlim performing better (lower RMSE values) than mice and MIDASpy (with the latter still not having too high RMSE values). Interestingly, for dataset 4 mlim single imputation actually performed marginally better than missRanger, though the RMSE values were close.</p>
 <div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -833,10 +838,10 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 <div aria-describedby="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 14%">
-<col style="width: 18%">
-<col style="width: 43%">
-<col style="width: 21%">
+<col style="width: 19%">
+<col style="width: 24%">
+<col style="width: 25%">
+<col style="width: 28%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -928,7 +933,8 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td>*I need to check the error of all of these with mlim in R</td>
+<td>*I need to check<br>
+0.703</td>
 <td>&lt;1</td>
 </tr>
 </tbody>
@@ -936,6 +942,7 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 </div>
 </figure>
 </div>
+<p>Imputation performance of dataset 4 can also be evaluated based on the counts and distributions of the various categorical and continuous morphometric variables.</p>
 </section>
 <section id="mnar-data-3" class="level3" data-number="3.5.2">
 <h3 data-number="3.5.2" class="anchored" data-anchor-id="mnar-data-3"><span class="header-section-number">3.5.2</span> MNAR data</h3>

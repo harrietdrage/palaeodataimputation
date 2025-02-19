@@ -666,7 +666,7 @@ applied. Mlim single imputation was also notably slow for all datasets
 except dataset 3, for which all methods were particularly fast except
 for mice. In comparison, kNN, missRanger and MIDASpy all took
 \textless10 minutes to perform imputation, even for the large dataset 1
-Figure~\ref{fig-time}.
+(Figure~\ref{fig-time}).
 
 \phantomsection\label{cell-fig-time}
 \begin{figure}[H]
@@ -679,8 +679,7 @@ Figure~\ref{fig-time}.
 
 \caption{\label{fig-time}Time taken for each data imputation method, for
 each dataset with a missingness of 0.1, performed on a MacBook Pro XX.
-All analyses performed in R, except for MIDASpy in Python. Mice has a 0
-recorded for dataset 2 because the method did not run for that dataset.}
+All analyses performed in R, except for MIDASpy in Python.}
 
 \end{figure}%
 
@@ -692,8 +691,19 @@ Notebook}}
 
 \subsubsection{MAR data}\label{mar-data}
 
-The RMSE values for dataset 1 imputation are given in
-Table~\ref{tbl-ds1}.
+The RMSE values for dataset 1 imputation of MAR data are given in
+Table~\ref{tbl-ds1}, and displayed in \textbf{?@fig-ds1error}. MIDASpy
+and mice had much higher RMSE values across all missingness proportions,
+suggesting poorer performance as the post-imputation datasets were less
+similar to the complete datasets. In comparison, kNN and mlim showed
+reasonably low RMSE, though missRanger performed the best based on the
+RMSE values (Table~\ref{tbl-ds1}). In general, RMSE increases with the
+proportion of missing data, though this increase can be somewhat linear
+(kNN and missRanger) or there can be a more dramatic uptick (e.g., at p
+= 0.3 for mlim). Unusually, the mice RMSE values do not always increase
+with missingness, with the error at p = 0.2 being the highest, and
+showing a decrease in RMSE to an unreasonably high missingness
+proportion of 0.7 (Table~\ref{tbl-ds1}).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1070}}
@@ -773,7 +783,7 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 2.01\\
 2.26\\
-\textbf{2.46}\\
+\textbf{2.46 *CHECK}\\
 2.08\\
 2.22\\
 2.32\\
@@ -804,7 +814,8 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.5\\
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-*I need to check the error of all of these with mlim in R\\
+*I need to check\\
+4.02\\
 \strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 2 with 10 epochs\\
@@ -894,8 +905,11 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.3\\
 0.5\\
 0.7\strut
-\end{minipage} & *CHECK but I think this doesn't work for this dataset
-& \\
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+0.0494\\
+0.0495\\
+*RERUN these\strut
+\end{minipage} & 145 \\
 mlim single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 0.1\\
@@ -931,10 +945,10 @@ data(set3)}\label{principal-component-dataset3}
 \subsubsection{MAR data}\label{mar-data-2}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1399}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1818}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4266}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2378}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1835}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2385}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2477}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3119}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1.}\label{tbl-ds3}\tabularnewline
 \toprule\noalign{}
@@ -1037,9 +1051,15 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.4\\
 0.5\\
 0.7\strut
-\end{minipage} & *I need to check the error of all of these with mlim in
-R & \\
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+*I need to check\\
+1.16\strut
+\end{minipage} & \\
 \end{longtable}
+
+The efficacy of imputation of the dataset 3 PC coordinates can also be
+evaluated by plotting on morphospaces, and comparing these morphospaces
+to those created using the original data.
 
 \subsubsection{MNAR data}\label{mnar-data-2}
 
@@ -1050,13 +1070,18 @@ data(set4)}\label{traditional-morphometric-dataset4}
 
 The RMSE values for dataset 1 imputation are given in
 Table~\ref{tbl-ds4}, along with the time taken for imputation at p =
-0.1.
+0.1. The general RMSE patterns are the same as for the other datasets,
+with kNN, missRanger and mlim performing better (lower RMSE values) than
+mice and MIDASpy (with the latter still not having too high RMSE
+values). Interestingly, for dataset 4 mlim single imputation actually
+performed marginally better than missRanger, though the RMSE values were
+close.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1439}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1871}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4388}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2158}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1905}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2476}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2571}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1.}\label{tbl-ds4}\tabularnewline
 \toprule\noalign{}
@@ -1161,9 +1186,15 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.4\\
 0.5\\
 0.7\strut
-\end{minipage} & *I need to check the error of all of these with mlim in
-R & \textless1 \\
+\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
+*I need to check\\
+0.703\strut
+\end{minipage} & \textless1 \\
 \end{longtable}
+
+Imputation performance of dataset 4 can also be evaluated based on the
+counts and distributions of the various categorical and continuous
+morphometric variables.
 
 \subsubsection{MNAR data}\label{mnar-data-3}
 

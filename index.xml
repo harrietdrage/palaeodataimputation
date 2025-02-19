@@ -595,13 +595,12 @@ constant concern.</p>
     particularly fast except for mice. In comparison, kNN, missRanger
     and MIDASpy all took &lt;10 minutes to perform imputation, even for
     the large dataset 1
-    <xref alt="Figure 1" rid="fig-time">Figure 1</xref>.</p>
+    (<xref alt="Figure 1" rid="fig-time">Figure 1</xref>).</p>
     <fig id="fig-time">
       <caption><p>Figure 1: Time taken for each data imputation method,
       for each dataset with a missingness of 0.1, performed on a MacBook
-      Pro XX. All analyses performed in R, except for MIDASpy in Python.
-      Mice has a 0 recorded for dataset 2 because the method did not run
-      for that dataset.</p></caption>
+      Pro XX. All analyses performed in R, except for MIDASpy in
+      Python.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-time-1.png" />
     </fig>
   </sec>
@@ -609,8 +608,22 @@ constant concern.</p>
     <title>3.2 Occurrence data(set1)</title>
     <sec id="mar-data">
       <title>3.2.1 MAR data</title>
-      <p>The RMSE values for dataset 1 imputation are given in
-      <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>.</p>
+      <p>The RMSE values for dataset 1 imputation of MAR data are given
+      in <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>, and displayed
+      in <bold>?@fig-ds1error</bold>. MIDASpy and mice had much higher
+      RMSE values across all missingness proportions, suggesting poorer
+      performance as the post-imputation datasets were less similar to
+      the complete datasets. In comparison, kNN and mlim showed
+      reasonably low RMSE, though missRanger performed the best based on
+      the RMSE values
+      (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). In general,
+      RMSE increases with the proportion of missing data, though this
+      increase can be somewhat linear (kNN and missRanger) or there can
+      be a more dramatic uptick (e.g., at p = 0.3 for mlim). Unusually,
+      the mice RMSE values do not always increase with missingness, with
+      the error at p = 0.2 being the highest, and showing a decrease in
+      RMSE to an unreasonably high missingness proportion of 0.7
+      (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>).</p>
       <fig id="tbl-ds1">
         <caption><p>Table 3: RMSE values and time taken for each data
         imputation method for dataset 1.</p></caption>
@@ -646,7 +659,8 @@ constant concern.</p>
               <tr>
                 <td>mice single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>2.01<break/>2.26<break/><bold>2.46</bold><break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
+                <td>2.01<break/>2.26<break/><bold>2.46
+                *CHECK</bold><break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
                 <td>&gt;700</td>
               </tr>
               <tr>
@@ -660,8 +674,7 @@ constant concern.</p>
               <tr>
                 <td>MIDASpy single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R<break/></td>
+                <td>*I need to check<break/>4.02<break/></td>
                 <td>2 with 10 epochs<break/>28 with 100 epochs<break/>6
                 with 2 epochs<break/>7??</td>
               </tr>
@@ -713,9 +726,8 @@ constant concern.</p>
               <tr>
                 <td>mice single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.5<break/>0.7</td>
-                <td>*CHECK but I think this doesn’t work for this
-                dataset</td>
-                <td></td>
+                <td>0.0494<break/>0.0495<break/>*RERUN these</td>
+                <td>145</td>
               </tr>
               <tr>
                 <td>mlim single</td>
@@ -750,10 +762,10 @@ constant concern.</p>
         <table-wrap>
           <table>
             <colgroup>
-              <col width="14%" />
               <col width="18%" />
-              <col width="43%" />
               <col width="24%" />
+              <col width="25%" />
+              <col width="31%" />
             </colgroup>
             <thead>
               <tr>
@@ -792,14 +804,16 @@ constant concern.</p>
               <tr>
                 <td>MIDASpy single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R</td>
+                <td>*I need to check<break/>1.16</td>
                 <td></td>
               </tr>
             </tbody>
           </table>
         </table-wrap>
       </fig>
+      <p>The efficacy of imputation of the dataset 3 PC coordinates can
+      also be evaluated by plotting on morphospaces, and comparing these
+      morphospaces to those created using the original data.</p>
     </sec>
     <sec id="mnar-data-2">
       <title>3.4.2 MNAR data</title>
@@ -811,17 +825,23 @@ constant concern.</p>
       <title>3.5.1 MAR data</title>
       <p>The RMSE values for dataset 1 imputation are given in
       <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, along with the
-      time taken for imputation at p = 0.1.</p>
+      time taken for imputation at p = 0.1. The general RMSE patterns
+      are the same as for the other datasets, with kNN, missRanger and
+      mlim performing better (lower RMSE values) than mice and MIDASpy
+      (with the latter still not having too high RMSE values).
+      Interestingly, for dataset 4 mlim single imputation actually
+      performed marginally better than missRanger, though the RMSE
+      values were close.</p>
       <fig id="tbl-ds4">
         <caption><p>Table 6: RMSE values and time taken for each data
         imputation method for dataset 1.</p></caption>
         <table-wrap>
           <table>
             <colgroup>
-              <col width="14%" />
               <col width="19%" />
-              <col width="44%" />
-              <col width="22%" />
+              <col width="25%" />
+              <col width="26%" />
+              <col width="29%" />
             </colgroup>
             <thead>
               <tr>
@@ -859,14 +879,16 @@ constant concern.</p>
               <tr>
                 <td>MIDASpy single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R</td>
+                <td>*I need to check<break/>0.703</td>
                 <td>&lt;1</td>
               </tr>
             </tbody>
           </table>
         </table-wrap>
       </fig>
+      <p>Imputation performance of dataset 4 can also be evaluated based
+      on the counts and distributions of the various categorical and
+      continuous morphometric variables.</p>
     </sec>
     <sec id="mnar-data-3">
       <title>3.5.2 MNAR data</title>
@@ -1695,14 +1717,14 @@ constant concern.</p>
     particularly fast except for mice. In comparison, kNN, missRanger
     and MIDASpy all took &lt;10 minutes to perform imputation, even for
     the large dataset 1
-    <xref alt="Figure 1" rid="fig-time-nb-article">Figure 1</xref>.</p>
+    (<xref alt="Figure 1" rid="fig-time-nb-article">Figure 1</xref>).</p>
     <sec id="cell-fig-time-nb-article" specific-use="notebook-content">
     <code language="r script">library(ggplot2)
 library(gridExtra)
 
 test &lt;- c('kNN', 'missRanger', 'mice', 'mlim', 'MIDASpy')
 timePBDB &lt;- c(4, 1, 700, 42, 7)
-timeOutline &lt;- c(2, 1, 0, 70, 2)
+timeOutline &lt;- c(2, 1, 145, 70, 2)
 timePC &lt;- c(0.1, 0.1, 80, 0.1, 0)
 timeMoult &lt;- c(0.1, 0.1, 7, 7, 0.1)
 timedata &lt;- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
@@ -1724,12 +1746,19 @@ timeMoultplot &lt;- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab(&quot;Imputation method&quot;) + ylab(&quot;&quot;) + ylim(0,7.5) + ggtitle(&quot;Dataset 4: traditional morphometrics&quot;)
 
 grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)</code>
+    <boxed-text>
+      <preformat>Warning: Removed 1 row containing missing values or values outside the scale range
+(`geom_bar()`).</preformat>
+    </boxed-text>
+    <boxed-text>
+      <preformat>Warning: Removed 1 row containing missing values or values outside the scale range
+(`geom_text()`).</preformat>
+    </boxed-text>
     <fig id="fig-time-nb-article">
       <caption><p>Figure 1: Time taken for each data imputation method,
       for each dataset with a missingness of 0.1, performed on a MacBook
-      Pro XX. All analyses performed in R, except for MIDASpy in Python.
-      Mice has a 0 recorded for dataset 2 because the method did not run
-      for that dataset.</p></caption>
+      Pro XX. All analyses performed in R, except for MIDASpy in
+      Python.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-time-1.png" />
     </fig>
     </sec>
@@ -1738,8 +1767,22 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
     <title>3.2 Occurrence data(set1)</title>
     <sec id="mar-data-nb-article">
       <title>3.2.1 MAR data</title>
-      <p>The RMSE values for dataset 1 imputation are given in
-      <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>.</p>
+      <p>The RMSE values for dataset 1 imputation of MAR data are given
+      in <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>, and displayed
+      in <bold>?@fig-ds1error</bold>. MIDASpy and mice had much higher
+      RMSE values across all missingness proportions, suggesting poorer
+      performance as the post-imputation datasets were less similar to
+      the complete datasets. In comparison, kNN and mlim showed
+      reasonably low RMSE, though missRanger performed the best based on
+      the RMSE values
+      (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). In general,
+      RMSE increases with the proportion of missing data, though this
+      increase can be somewhat linear (kNN and missRanger) or there can
+      be a more dramatic uptick (e.g., at p = 0.3 for mlim). Unusually,
+      the mice RMSE values do not always increase with missingness, with
+      the error at p = 0.2 being the highest, and showing a decrease in
+      RMSE to an unreasonably high missingness proportion of 0.7
+      (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>).</p>
       <fig id="tbl-ds1-nb-article">
         <caption><p>Table 3: RMSE values and time taken for each data
         imputation method for dataset 1.</p></caption>
@@ -1775,7 +1818,8 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
               <tr>
                 <td>mice single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>2.01<break/>2.26<break/><bold>2.46</bold><break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
+                <td>2.01<break/>2.26<break/><bold>2.46
+                *CHECK</bold><break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
                 <td>&gt;700</td>
               </tr>
               <tr>
@@ -1789,8 +1833,7 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
               <tr>
                 <td>MIDASpy single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R<break/></td>
+                <td>*I need to check<break/>4.02<break/></td>
                 <td>2 with 10 epochs<break/>28 with 100 epochs<break/>6
                 with 2 epochs<break/>7??</td>
               </tr>
@@ -1842,9 +1885,8 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
               <tr>
                 <td>mice single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.5<break/>0.7</td>
-                <td>*CHECK but I think this doesn’t work for this
-                dataset</td>
-                <td></td>
+                <td>0.0494<break/>0.0495<break/>*RERUN these</td>
+                <td>145</td>
               </tr>
               <tr>
                 <td>mlim single</td>
@@ -1879,10 +1921,10 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
         <table-wrap>
           <table>
             <colgroup>
-              <col width="14%" />
               <col width="18%" />
-              <col width="43%" />
               <col width="24%" />
+              <col width="25%" />
+              <col width="31%" />
             </colgroup>
             <thead>
               <tr>
@@ -1921,14 +1963,16 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
               <tr>
                 <td>MIDASpy single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R</td>
+                <td>*I need to check<break/>1.16</td>
                 <td></td>
               </tr>
             </tbody>
           </table>
         </table-wrap>
       </fig>
+      <p>The efficacy of imputation of the dataset 3 PC coordinates can
+      also be evaluated by plotting on morphospaces, and comparing these
+      morphospaces to those created using the original data.</p>
     </sec>
     <sec id="mnar-data-2-nb-article">
       <title>3.4.2 MNAR data</title>
@@ -1940,17 +1984,23 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
       <title>3.5.1 MAR data</title>
       <p>The RMSE values for dataset 1 imputation are given in
       <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, along with the
-      time taken for imputation at p = 0.1.</p>
+      time taken for imputation at p = 0.1. The general RMSE patterns
+      are the same as for the other datasets, with kNN, missRanger and
+      mlim performing better (lower RMSE values) than mice and MIDASpy
+      (with the latter still not having too high RMSE values).
+      Interestingly, for dataset 4 mlim single imputation actually
+      performed marginally better than missRanger, though the RMSE
+      values were close.</p>
       <fig id="tbl-ds4-nb-article">
         <caption><p>Table 6: RMSE values and time taken for each data
         imputation method for dataset 1.</p></caption>
         <table-wrap>
           <table>
             <colgroup>
-              <col width="14%" />
               <col width="19%" />
-              <col width="44%" />
-              <col width="22%" />
+              <col width="25%" />
+              <col width="26%" />
+              <col width="29%" />
             </colgroup>
             <thead>
               <tr>
@@ -1988,14 +2038,16 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
               <tr>
                 <td>MIDASpy single</td>
                 <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R</td>
+                <td>*I need to check<break/>0.703</td>
                 <td>&lt;1</td>
               </tr>
             </tbody>
           </table>
         </table-wrap>
       </fig>
+      <p>Imputation performance of dataset 4 can also be evaluated based
+      on the counts and distributions of the various categorical and
+      continuous morphometric variables.</p>
     </sec>
     <sec id="mnar-data-3-nb-article">
       <title>3.5.2 MNAR data</title>
