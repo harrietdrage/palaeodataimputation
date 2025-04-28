@@ -393,7 +393,7 @@ library(ggrepel)
 errords2 <- read.csv("Errordataset2.csv")
 
 errorMAR2 <- ggplot(errords2, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
 
 errorMNAR2 <- ggplot(errords2, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
