@@ -1,0 +1,24 @@
+{
+  "notebooks/explore-earthquakes.qmd": {
+    "explore-earthquakes.embed.ipynb": "91f729f0",
+    "explore-earthquakes.out.ipynb": "13fcfe29",
+    "explore-earthquakes-preview.html": "92d6e5f8",
+    "explore-earthquakes.subarticle.xml": "7edeb1d0"
+  },
+  "index.qmd": {
+    "index.embed.ipynb": "d3112b98",
+    "index.out.ipynb": "8a5a97cd",
+    "index-preview.html": "e30493a0",
+    "index.html": "dcc0aed7",
+    "index.docx": "b69910e3",
+    "index.tex": "5ef1d39b",
+    "index.subarticle.xml": "98ee5688",
+    "index.xml": "f0872392"
+  },
+  "notebooks/explore-earthquakes.embed.ipynb": {
+    "explore-earthquakes.embed-preview.html": "b333157a"
+  },
+  ".quarto/embed/notebooks/explore-earthquakes.embed.ipynb": {
+    "explore-earthquakes.embed-preview.html": "625e06c3"
+  }
+}

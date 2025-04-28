@@ -1,0 +1,60 @@
+{
+    "entries": [
+        {
+            "file": "index.qmd",
+            "type": "fig",
+            "id": "time",
+            "suffix": "",
+            "title": "Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python."
+        },
+        {
+            "file": "index.qmd",
+            "type": "tbl",
+            "id": "ds1",
+            "suffix": "",
+            "title": "RMSE values and time taken for each data imputation method for dataset 1."
+        },
+        {
+            "file": "index.qmd",
+            "type": "tbl",
+            "id": "ds4",
+            "suffix": "",
+            "title": "RMSE values and time taken for each data imputation method for dataset 1."
+        },
+        {
+            "file": "index.qmd",
+            "type": "tbl",
+            "id": "mdata",
+            "suffix": "",
+            "title": "Variables in each dataset for which data was designated as missing (MAR or MNAR)."
+        },
+        {
+            "file": "index.qmd",
+            "type": "tbl",
+            "id": "methods",
+            "suffix": "",
+            "title": "A brief comparison of the data imputation methods used here; detailed information on the methods and their underlying algorithms can be found at the cited works."
+        },
+        {
+            "file": "index.qmd",
+            "type": "tbl",
+            "id": "ds3",
+            "suffix": "",
+            "title": "RMSE values and time taken for each data imputation method for dataset 1."
+        },
+        {
+            "file": "index.qmd",
+            "type": "sec",
+            "id": "results",
+            "suffix": "",
+            "title": "Results"
+        },
+        {
+            "file": "index.qmd",
+            "type": "tbl",
+            "id": "ds2",
+            "suffix": "",
+            "title": "RMSE values and time taken for each data imputation method for dataset 1."
+        }
+    ]
+}
