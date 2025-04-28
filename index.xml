@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-02-19">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-04-28">
 <year>2025</year>
-<month>2</month>
-<day>19</day>
+<month>4</month>
+<day>28</day>
 </pub-date>
 
 
@@ -148,7 +148,15 @@ constant concern.</p>
   research, such as geometric morphometrics analyses like Principal
   Components Analysis, cannot handle incomplete data entries, and so
   these must be removed before analysis regardless of their
-  incompleteness. [any other reasons…]</p>
+  incompleteness. [any other reasons…, enough data for statistical
+  power, can cause systematic biases not just biases at random, as can
+  removing incomplete data entries - removing missing values is often
+  called Complete Case Analysis (CCA)] [Replacing with the mean can be
+  problematic such as underestimating variance, adding biases; see van
+  Buuren book. Could also use prediction by regression, which can be
+  less biased but can artificially increase correlations and
+  overestimate p-values, so can be very harmful for statistical
+  analyses.]</p>
   <p>Many appropriate palaeontological studies have used some form of
   data imputation. For example, X using this, X using that… (e.g.,
   Benson et al.
@@ -312,7 +320,8 @@ constant concern.</p>
     (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">Haghish,
     E. F. 2022</xref>), and MNAR using the missMethods package
     (<xref alt="Rockel 2020" rid="ref-rockelMissMethodsMethodsMissing2020" ref-type="bibr">Rockel
-    2020</xref>).</p>
+    2020</xref>). MNAR data was generated with the following
+    settings…</p>
     <p>For each of datasets 1–4, missing data generation was
     multivariate, with the majority of dataset variables having missing
     data generated in line with those variables that might be incomplete
@@ -382,10 +391,14 @@ constant concern.</p>
   </sec>
   <sec id="data-imputation-methods">
     <title>2.3 Data imputation methods</title>
-    <p>Numerous data imputation methods were tested using the above
-    datasets, spanning several well-established methods in biological
-    research to two newly published methods incorporating complex
-    machine learning techniques. These are mice
+    <p>Numerous data imputation methods were tested, amongst the great
+    many that exist and are implementable in R or Python, using the
+    above datasets, spanning several well-established methods in
+    biological research to two newly published methods incorporating
+    complex machine learning techniques. Computational packages
+    typically also provide additional features, such as visualisation of
+    missing and imputed data to support dataset exploration, or
+    generation of articial missing data. The methods tested are mice
     (<xref alt="Van Buuren and Groothuis-Oudshoorn 2006" rid="ref-vanbuurenMiceMultivariateImputation2006" ref-type="bibr">Van
     Buuren and Groothuis-Oudshoorn 2006</xref>), mlim
     (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">Haghish,
@@ -404,15 +417,34 @@ constant concern.</p>
     underlying methodology, the data they can handle, the required
     computational power, and the benefits they provide; these are
     summarised in <xref alt="Table 2" rid="tbl-methods">Table 2</xref>,
-    with more detail available in the original cited literature.</p>
+    with more detail available in the original literature cited.</p>
     <p>As an exercise designed to compare imputation methods for the
     ‘average palaeontologist’, all imputation analyses were carried out
-    on a MacBook pro rather than a high-powered cluster.</p>
+    on a MacBook pro rather than a high-powered cluster. This often
+    rules out multiple imputation (though not always, this depends on
+    the imputation method), and can be difficult for some of the more
+    intensive methods, such as those using MCMC.
+    @<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link>
+    [other REFs} provide some useful discussions of the various
+    trade-offs of different imputation methods. When carrying out
+    multiple imputation, it is suggested to use the number of
+    imputations that equate to the proportion of missing data (e.g., 20
+    imputations for p = 0.2; van buuren book); this is computationally
+    unfeasible in the majority of cases without using a high-end
+    computer or computer cluster.</p>
     <fig id="tbl-methods">
-      <caption><p>Table 2: Comparison of data imputation methods used
-      here.</p></caption>
+      <caption><p>Table 2: A brief comparison of the data imputation
+      methods used here; detailed information on the methods and their
+      underlying algorithms can be found at the cited
+      works.</p></caption>
       <table-wrap>
         <table>
+          <colgroup>
+            <col width="31%" />
+            <col width="19%" />
+            <col width="32%" />
+            <col width="17%" />
+          </colgroup>
           <thead>
             <tr>
               <th align="left">Name</th>
@@ -423,37 +455,80 @@ constant concern.</p>
           </thead>
           <tbody>
             <tr>
-              <td align="left">kNN</td>
-              <td align="left"></td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left">kNN (<italic>k</italic> nearest
+              neighbour, using R package VIM)</td>
+              <td align="left"><p>Templ et al.
+              (<xref alt="2012" rid="ref-templVIMVisualizationImputation2012" ref-type="bibr">2012</xref>)</p>
+              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link></p></td>
+              <td align="left"><p>single imputation</p>
+              <p>nearest neighbour, using extension of Gower
+              distance</p>
+              <p>aggregation of <italic>k</italic> values using an
+              average (continuous) or most occurrences
+              (categorical)</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
-              <td align="left">mice</td>
+              <td align="left">mice (Multivariate Imputation by Chained
+              Equations, using R package mice)</td>
               <td align="left">Van Buuren and Groothuis-Oudshoorn
               (<xref alt="2006" rid="ref-vanbuurenMiceMultivariateImputation2006" ref-type="bibr">2006</xref>)</td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left"><p>multiple imputation</p>
+              <p>Fully Conditional Specification - each incomplete
+              variable is imputed by a separate model, uses MCMC</p>
+              <p>various univariate imputation methods possible</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
-              <td align="left">mlim</td>
+              <td align="left">mlim (Single and Multiple Imputation with
+              Automated Machine Learning, using R package mlim)</td>
               <td align="left">Haghish, E. F.
               (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">2022</xref>)</td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left"><p>multiple imputation</p>
+              <p>automated machine learning; model can set own
+              parameters for separately imputing variables</p>
+              <p>pre-imputation by different algorithms; post-imputation
+              possible</p>
+              <p>various machine learning models possible</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
               <td align="left">missRanger</td>
-              <td align="left">Mayer
-              (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017" ref-type="bibr">2017</xref>)</td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left"><p>Mayer
+              (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017" ref-type="bibr">2017</xref>)</p>
+              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.1093%2Fbioinformatics%2Fbtr597">https://doi.org/10.1093%2Fbioinformatics%2Fbtr597</ext-link></p></td>
+              <td align="left"><p>MissForest algorithm that chains
+              random forest iterations</p>
+              <p>optional predictive mean matching, allowing multiple
+              imputation</p>
+              <p>alternative to missForest
+              (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011" ref-type="bibr">Daniel
+              J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
+              2011</xref>), but can handle more categories</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
-              <td align="left">MIDASpy (also MIDAS R…)</td>
-              <td align="left"></td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left">MIDAS (Multiple Imputation with Denoising
+              Autoencoders, using Python package MIDASpy, also available
+              for R)</td>
+              <td align="left"><p>Lall and Robinson
+              (<xref alt="2022" rid="ref-lallMIDASTouchAccurate2022" ref-type="bibr">2022</xref>)</p>
+              <p>Lall and Robinson
+              (<xref alt="2023" rid="ref-lallEfficientMultipleImputation2023" ref-type="bibr">2023</xref>)</p></td>
+              <td align="left"><p>multiple imputation</p>
+              <p>unsupervised neural network (denoising autoencoder)</p>
+              <p>nonparametric model</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
               <td align="left">missMDA</td>
@@ -465,25 +540,47 @@ constant concern.</p>
         </table>
       </table-wrap>
     </fig>
-    <p>kNN imp_var…</p>
-    <p>For mlim, both single and multiple (X* imputes) imputation was
-    attempted, with tuning times varying between 180 s to 600 s. I also
-    attempted mlim imputation using a variety of the inbuilt algorithms,
-    including ELNET (suggested as the most effective and fasted
-    algorithm in most cases; Haghish, E. F.
+    <p>For kNN imputation all settings were left as the defaults,
+    including using the default of median for <italic>k</italic> values
+    aggregation of continuous variables. 100 trees were used for
+    imputation by missRanger, though with predictive mean matching
+    turned off because this caused a failure to impute categorical
+    variables. For mice 10 maximum iterations were performed, generally
+    using the ‘pmm’ (predictive mean matching) algorithm, though
+    changing to the ‘sample’ algorithm for MNAR datasets 1 and 4. This
+    algorithm change was made because the mice method was failing to
+    impute categorical variables in these instances. Imputation was set
+    to ignore collinear variables; variables in dataset 2 and 3 were
+    clearly collinear, so this was required to be able to use this
+    method to impute these data. Note that categorical variables must be
+    converted in R to factors prior to imputation by mice: running
+    imputation with categorical variables results in no error message,
+    but these variables are simply skipped during imputation. For mlim,
+    a variety of the inbuilt algorithms were tested with a tuning time
+    of 600 s, and with several algorithms in combination, including
+    ELNET (suggested as the most effective and fasted algorithm in most
+    cases; Haghish, E. F.
     (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">2022</xref>)),
-    …, and XGB (mac only??*).</p>
-    <p>For mice, both single and multiple (X* imputes) imputation was
-    attempted, with 10 maximum iterations using the pmm method.
-    Imputation was set to ignore collinear variables; variables in
-    dataset 2 and 3 were clearly collinear, so this was required to be
-    able to use this imputation method.</p>
-    <p>100 trees were used for imputation by missRanger, though with
-    predictive mean matching turned off because this caused a failure to
-    impute categorical variables.</p>
-    <p>For MIDASpy</p>
-    <p>All R and python code for missing data generation and all data
-    imputation is available in Supplementary Data II (link*).</p>
+    XGB (Mac and Linux only), RF, and ensemble, with XGB pursued as it
+    gave the fewest errors. These errors were due to a failure to create
+    an imputation model, and occurred frequently when carrying out mlim
+    analyses (most often with datasets 1 and 2), though generally did
+    not prevent the imputation process from completing.</p>
+    <p>MIDASpy was the only data imputation method run using Python.
+    MIDAS is also available for R (RMidas, see REF), however, the R
+    package requires running a virtual Python instance within the R
+    shell, which consistently failed at the model training stage on this
+    computer. It is unclear why this is the case, given the same
+    datasets were imputed successfully using MIDASpy, and failure was
+    manifested in RStudio crashing and restarting, rather than
+    generation of an error message. Settings used for MIDASpy were those
+    suggested in the accompanying vignettes XXX (REFS), with the method
+    under ongoing development by the original developer for refinement
+    of parameter choices. Note that MIDASpy treated data entries of
+    ‘None’ as ‘NA’, meaning they were subject to imputation erroneously:
+    these had to be converted to ‘N’ to prevent this. All R and python
+    code for missing data generation and all data imputation is
+    available in Supplementary Data II (link*).</p>
   </sec>
   <sec id="evaluation-criteria">
     <title>2.4 Evaluation criteria</title>
@@ -541,38 +638,32 @@ constant concern.</p>
   <title>3. Results</title>
   <sec id="general-ability-of-the-imputation-methods">
     <title>3.1 General ability of the imputation methods</title>
-    <p>At the time of data analysis and writing, and as is relevant to
-    running these imputation methods on a standard computer that any
-    researcher might use, not all imputation methods were suitable for
-    all dataset types. MIDAS is available for both python and R
-    programming languages
+    <p>All imputation methods tested could run with all data types
+    analysed here. MIDAS is available for both python and R programming
+    languages
     (<xref alt="Lall and Robinson 2022" rid="ref-lallMIDASTouchAccurate2022" ref-type="bibr">Lall
     and Robinson 2022</xref>,
     <xref alt="2023" rid="ref-lallEfficientMultipleImputation2023" ref-type="bibr">2023</xref>),
-    however, the R version failed at the model training step every time
-    it was attempted, resulting in the need to run this method in python
-    (MIDASpy). It is unclear why this is the case, given the same
-    datasets were imputed successfully using MIDASpy, and failure was
-    manifested in RStudio crashing and restarting, rather than
-    generation of an error message. However, MIDAS imputation was
-    successful in python with all datasets, with no error messages
-    generated and taking a reasonable amount of time. Multiple
-    imputation using MIDASpy was unproblematic and not hindered by the
-    available computing power, unlike for other multiple imputation
-    methods.</p>
+    however, as noted above the R version failed at the model training
+    step every time it was attempted, resulting in the need to run this
+    method in python (MIDASpy). However, MIDAS imputation was successful
+    in python with all datasets, with no error messages generated and
+    taking a relatively short amount of time. Testing of multiple
+    imputation using MIDASpy (not presented here) was also unproblematic
+    and not hindered by the available computing power, unlike for some
+    other multiple imputation methods.</p>
     <p>Imputation using mlim
     (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">Haghish,
-    E. F. 2022</xref>) was also problematic. Even using the ELNET
-    algorithm (which is suggested for low computing power… etc.*)
-    [mlim can I do multiple imputations successfully? try with a small
-    dataset*, explain the other algorithms used too], frequent errors
-    are generated, with the package often noting it has failed to
-    successfully impute categorical variables. These errors are more
-    common with the larger datasets, and so is presumably related to
-    computing power. However, the single imputations using mlim, despite
-    error messages, do produce a complete imputed dataset, so the method
-    success can still be evaluated. Lastly, as discussed, not all R
-    packages for random forest data imputation were equally able;
+    E. F. 2022</xref>) was particularly problematic amongst the methods
+    tested. Even using the ELNET algorithm (which is suggested to
+    perform best for low computing power) frequent errors are generated,
+    with the package often noting it has failed to successfully impute
+    categorical variables. These errors are more common with the larger
+    datasets, and so is presumably related to computing power. However,
+    despite error messages, these tests did mostly produce a complete
+    imputed dataset, though often after a long period of time, so the
+    method success can still be evaluated. Lastly, as discussed, not all
+    R packages for random forest data imputation were equally able;
     missForest
     (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011" ref-type="bibr">Daniel
     J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011</xref>), while
@@ -606,302 +697,340 @@ constant concern.</p>
   </sec>
   <sec id="occurrence-dataset1">
     <title>3.2 Occurrence data(set1)</title>
-    <sec id="mar-data">
-      <title>3.2.1 MAR data</title>
-      <p>The RMSE values for dataset 1 imputation of MAR data are given
-      in <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>, and displayed
-      in <bold>?@fig-ds1error</bold>. MIDASpy and mice had much higher
-      RMSE values across all missingness proportions, suggesting poorer
-      performance as the post-imputation datasets were less similar to
-      the complete datasets. In comparison, kNN and mlim showed
-      reasonably low RMSE, though missRanger performed the best based on
-      the RMSE values
-      (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). In general,
-      RMSE increases with the proportion of missing data, though this
-      increase can be somewhat linear (kNN and missRanger) or there can
-      be a more dramatic uptick (e.g., at p = 0.3 for mlim). Unusually,
-      the mice RMSE values do not always increase with missingness, with
-      the error at p = 0.2 being the highest, and showing a decrease in
-      RMSE to an unreasonably high missingness proportion of 0.7
-      (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>).</p>
-      <fig id="tbl-ds1">
-        <caption><p>Table 3: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="11%" />
-              <col width="14%" />
-              <col width="58%" />
-              <col width="16%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th>Time taken (min) at p = 0.1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.259<break/>0.280<break/><bold>0.335</bold><break/>0.397<break/>0.444<break/>0.482<break/>0.555</td>
-                <td>4</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.0738<break/>0.0864<break/><bold>0.111</bold><break/>0.212<break/>0.262<break/>0.298<break/>0.405</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>2.01<break/>2.26<break/><bold>2.46
-                *CHECK</bold><break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
-                <td>&gt;700</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.481<break/>0.494<break/><bold>0.483</bold><break/>0.734<break/>***Above
-                using ELNET - the XGM errors were lower, but I would
-                have to rerun as the datasets didn’t save</td>
-                <td>42</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check<break/>4.02<break/></td>
-                <td>2 with 10 epochs<break/>28 with 100 epochs<break/>6
-                with 2 epochs<break/>7??</td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-    </sec>
-    <sec id="mnar-data">
-      <title>3.2.2 MNAR data</title>
-    </sec>
+    <p>The RMSE values for dataset 1 imputation of MAR and MNAR data are
+    given in <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>, and
+    displayed in <bold>?@fig-ds1error</bold> and XXX. MIDASpy and mice
+    had much higher RMSE values across all missingness proportions,
+    suggesting poorer performance as the post-imputation datasets were
+    less similar to the complete datasets. In comparison, kNN and mlim
+    showed reasonably low RMSE, though missRanger performed the best
+    based on the RMSE values
+    (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). In general, RMSE
+    increases with the proportion of missing data, though this increase
+    can be somewhat linear (kNN and missRanger) or there can be a more
+    dramatic uptick (e.g., at p = 0.3 for mlim). Unusually, the mice
+    RMSE values do not always increase with missingness, with the error
+    at p = 0.2 being the highest, and showing a decrease in RMSE to an
+    unreasonably high missingness proportion of 0.7
+    (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>).</p>
+    <p>…[discuss MNAR results]…</p>
+    <fig id="tbl-ds1">
+      <caption><p>Table 3: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="10%" />
+            <col width="13%" />
+            <col width="31%" />
+            <col width="19%" />
+            <col width="6%" />
+            <col width="19%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>MNAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MNAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.259<break/><bold>0.280</bold><break/>0.335<break/>0.397<break/>0.444<break/>0.482<break/>0.555</td>
+              <td>4</td>
+              <td>1.07<break/><bold>1.00</bold><break/>1.01<break/>1.01<break/>1.11<break/>1.10<break/>1.59</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.0738<break/><bold>0.0864</bold><break/>0.111<break/>0.212<break/>0.262<break/>0.298<break/>0.405</td>
+              <td>1.5</td>
+              <td>0.118<break/><bold>0.151</bold><break/>0.210<break/>0.247<break/>0.311<break/>0.419<break/>1.50</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>2.01<break/><bold>2.26</bold><break/>2.30<break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
+              <td><p>&gt;700
+              (i.e., &gt;1 day)</p>
+              <p>pmm algo</p></td>
+              <td>1.59<break/><bold>1.59</bold><break/>1.62<break/>1.64<break/>1.66<break/>1.69<break/>1.72</td>
+              <td><p>488</p>
+              <p>Sample algo rather than pmm</p></td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td><p>0.0838
+              <bold>0.110</bold>
+              0.168
+              0.216
+              0.252
+              0.312
+              0.427</p>
+              <p>Using XGB lower errors than with ELNET for me but much
+              slower</p></td>
+              <td>511</td>
+              <td>0.111<break/><bold>0.140</bold><break/>0.195<break/>0.253<break/>0.348<break/>0.449<break/>1.53</td>
+              <td>365</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>2.52<break/><bold>2.54</bold><break/>2.55<break/>2.58<break/>2.65<break/>2.71<break/>2.99</td>
+              <td>31</td>
+              <td>4.72<break/><bold>4.61</bold><break/>5.10<break/>4.94<break/>5.23<break/>6.22<break/>27.9</td>
+              <td>33</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
   </sec>
   <sec id="semilandmark-dataset2">
     <title>3.3 Semilandmark data(set2)</title>
-    <sec id="mar-data-1">
-      <title>3.3.1 MAR data</title>
-      <fig id="tbl-ds2">
-        <caption><p>Table 4: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="14%" />
-              <col width="19%" />
-              <col width="44%" />
-              <col width="22%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th>Time taken (min) at p = 0.1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.113<break/>0.129<break/><bold>0.152</bold><break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.0323<break/>0.0345<break/><bold>0.0384</bold><break/>0.0424<break/>0.0495<break/>0.0582<break/>0.0871</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.5<break/>0.7</td>
-                <td>0.0494<break/>0.0495<break/>*RERUN these</td>
-                <td>145</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.167
-                *RERUN<break/>0.167<break/><bold>0.173</bold><break/>0.175<break/>RERUN</td>
-                <td>70</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R</td>
-                <td>2 for 100 epochs</td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-    </sec>
-    <sec id="mnar-data-1">
-      <title>3.3.2 MNAR data</title>
-    </sec>
+    <fig id="tbl-ds2">
+      <caption><p>Table 4: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="8%" />
+            <col width="10%" />
+            <col width="5%" />
+            <col width="15%" />
+            <col width="38%" />
+            <col width="23%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>MNAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MNAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
+              <td>2</td>
+              <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0582<break/>0.0871</td>
+              <td>1</td>
+              <td>0.0374<break/><bold>0.0412</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
+              <td>145</td>
+              <td><p>0.0607
+              <bold>0.0594</bold>
+              0.0671
+              0.0767
+              0.0989
+              0.208
+              1.54</p>
+              <p>pmm?</p></td>
+              <td>155</td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>Too many errors and time - can eventually get it to
+              run (can take &gt;day) but constant erroring</td>
+              <td>Tried with many different algos (ELNET, XGB, combo,
+              …)</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.314<break/><bold>0.307</bold><break/>0.316<break/>0.319<break/>0.325<break/>0.323<break/>0.328</td>
+              <td>2</td>
+              <td>0.362<break/><bold>0.361</bold><break/>0.365<break/>0.373<break/>0.396<break/>0.503<break/>0.577</td>
+              <td>2</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
   </sec>
   <sec id="principal-component-dataset3">
     <title>3.4 Principal Component data(set3)</title>
-    <sec id="mar-data-2">
-      <title>3.4.1 MAR data</title>
-      <fig id="tbl-ds3">
-        <caption><p>Table 5: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="18%" />
-              <col width="24%" />
-              <col width="25%" />
-              <col width="31%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th><bold>Time taken (min) at p = 0.1</bold></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.600<break/>0.752
-                *RERUN<break/><bold>0.608</bold><break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.657<break/>0.684<break/><bold>0.649</bold><break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>3.01<break/>3.29<break/><bold>3.02</bold><break/>3.22<break/>2.95<break/>2.98<break/>*RERUN</td>
-                <td>80</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.665<break/>0.696<break/><bold>0.684</bold><break/>0.880<break/>*RERUN</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check<break/>1.16</td>
-                <td></td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-      <p>The efficacy of imputation of the dataset 3 PC coordinates can
-      also be evaluated by plotting on morphospaces, and comparing these
-      morphospaces to those created using the original data.</p>
-    </sec>
-    <sec id="mnar-data-2">
-      <title>3.4.2 MNAR data</title>
-    </sec>
+    <fig id="tbl-ds3">
+      <caption><p>Table 5: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="12%" />
+            <col width="15%" />
+            <col width="12%" />
+            <col width="25%" />
+            <col width="8%" />
+            <col width="25%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th><bold>Time taken (min) at p = 0.1 for MAR</bold></th>
+              <th>MNAR RMSE</th>
+              <th><bold>Time taken (min) at p = 0.1 for MNAR</bold></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.600<break/><bold>0.752
+              *RERUN</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
+              <td>&lt;1</td>
+              <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
+              <td>&lt;1</td>
+              <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
+              <td>~30<break/>(very variable in tests across p)</td>
+              <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.665<break/><bold>0.696</bold><break/>0.645<break/>0.760<break/>0.765<break/>0.768<break/>0.819</td>
+              <td>46</td>
+              <td>0.558<break/><bold>0.726</bold><break/>0.745<break/>0.774<break/>0.904<break/>0.944<break/>1.37</td>
+              <td>37</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
+              <td>&lt;1</td>
+              <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
+              <td>&lt;1</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
+    <p>The efficacy of imputation of the dataset 3 PC coordinates can
+    also be evaluated by plotting on morphospaces, and comparing these
+    morphospaces to those created using the original data.</p>
   </sec>
   <sec id="traditional-morphometric-dataset4">
     <title>3.5 Traditional morphometric data(set4)</title>
-    <sec id="mar-data-3">
-      <title>3.5.1 MAR data</title>
-      <p>The RMSE values for dataset 1 imputation are given in
-      <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, along with the
-      time taken for imputation at p = 0.1. The general RMSE patterns
-      are the same as for the other datasets, with kNN, missRanger and
-      mlim performing better (lower RMSE values) than mice and MIDASpy
-      (with the latter still not having too high RMSE values).
-      Interestingly, for dataset 4 mlim single imputation actually
-      performed marginally better than missRanger, though the RMSE
-      values were close.</p>
-      <fig id="tbl-ds4">
-        <caption><p>Table 6: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="19%" />
-              <col width="25%" />
-              <col width="26%" />
-              <col width="29%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th>Time taken (min) at p = 0.1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.425<break/>0.485<break/><bold>0.537</bold><break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.238<break/>0.276<break/><bold>0.309</bold><break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>2.45<break/>2.67<break/><bold>2.29</bold><break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
-                <td>7</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.206<break/>0.216<break/><bold>0.230</bold><break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
-                <td>7</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check<break/>0.703</td>
-                <td>&lt;1</td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-      <p>Imputation performance of dataset 4 can also be evaluated based
-      on the counts and distributions of the various categorical and
-      continuous morphometric variables.</p>
-    </sec>
-    <sec id="mnar-data-3">
-      <title>3.5.2 MNAR data</title>
-    </sec>
-  </sec>
-  <sec id="phylogenetic-dataset5">
-    <title>3.6 Phylogenetic data(set5)</title>
-    <sec id="mar-data-4">
-      <title>3.6.1 MAR data</title>
-    </sec>
-    <sec id="mnar-data-4">
-      <title>3.6.2 MNAR data</title>
-    </sec>
+    <p>The RMSE values for dataset 1 imputation are given in
+    <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, along with the
+    time taken for imputation at p = 0.1. The general RMSE patterns are
+    the same as for the other datasets, with kNN, missRanger and mlim
+    performing better (lower RMSE values) than mice and MIDASpy (with
+    the latter still not having too high RMSE values). Interestingly,
+    for dataset 4 mlim single imputation actually performed marginally
+    better than missRanger, though the RMSE values were close.</p>
+    <fig id="tbl-ds4">
+      <caption><p>Table 6: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="12%" />
+            <col width="16%" />
+            <col width="8%" />
+            <col width="23%" />
+            <col width="8%" />
+            <col width="31%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>MNAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MNAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
+              <td>&lt;1</td>
+              <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
+              <td>&lt;1</td>
+              <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
+              <td>7</td>
+              <td>1.21<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+              <td>11</td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
+              <td>7</td>
+              <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
+              <td>&lt;1 day*<break/>having difficulty running MNAR
+              datasets with mlim</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
+              <td>&lt;1</td>
+              <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.20<break/>1.21<break/>1.30<break/>1.12</td>
+              <td>&lt;1</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
+    <p>Imputation performance of dataset 4 can also be evaluated based
+    on the counts and distributions of the various categorical and
+    continuous morphometric variables.</p>
   </sec>
 </sec>
 <sec id="discussion">
@@ -1053,6 +1182,24 @@ constant concern.</p>
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
       <pub-id pub-id-type="doi">10.32614/CRAN.package.missMethods</pub-id>
       <fpage>0.4.0</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-templVIMVisualizationImputation2012">
+    <element-citation>
+      <person-group person-group-type="author">
+        <name><surname>Templ</surname><given-names>Matthias</given-names></name>
+        <name><surname>Kowarik</surname><given-names>Alexander</given-names></name>
+        <name><surname>Alfons</surname><given-names>Andreas</given-names></name>
+        <name><surname>De Cillia</surname><given-names>Gregor</given-names></name>
+        <name><surname>Rannetbauer</surname><given-names>Wolfgang</given-names></name>
+      </person-group>
+      <article-title>VIM: Visualization and Imputation of Missing Values</article-title>
+      <publisher-name>Comprehensive R Archive Network</publisher-name>
+      <year iso-8601-date="2012-10">2012</year><month>10</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <pub-id pub-id-type="doi">10.32614/CRAN.package.VIM</pub-id>
+      <fpage>6.2.2</fpage>
       <lpage></lpage>
     </element-citation>
   </ref>
@@ -1270,7 +1417,15 @@ constant concern.</p>
   research, such as geometric morphometrics analyses like Principal
   Components Analysis, cannot handle incomplete data entries, and so
   these must be removed before analysis regardless of their
-  incompleteness. [any other reasons…]</p>
+  incompleteness. [any other reasons…, enough data for statistical
+  power, can cause systematic biases not just biases at random, as can
+  removing incomplete data entries - removing missing values is often
+  called Complete Case Analysis (CCA)] [Replacing with the mean can be
+  problematic such as underestimating variance, adding biases; see van
+  Buuren book. Could also use prediction by regression, which can be
+  less biased but can artificially increase correlations and
+  overestimate p-values, so can be very harmful for statistical
+  analyses.]</p>
   <p>Many appropriate palaeontological studies have used some form of
   data imputation. For example, X using this, X using that… (e.g.,
   Benson et al.
@@ -1434,7 +1589,8 @@ constant concern.</p>
     (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">Haghish,
     E. F. 2022</xref>), and MNAR using the missMethods package
     (<xref alt="Rockel 2020" rid="ref-rockelMissMethodsMethodsMissing2020-nb-article" ref-type="bibr">Rockel
-    2020</xref>).</p>
+    2020</xref>). MNAR data was generated with the following
+    settings…</p>
     <p>For each of datasets 1–4, missing data generation was
     multivariate, with the majority of dataset variables having missing
     data generated in line with those variables that might be incomplete
@@ -1504,10 +1660,14 @@ constant concern.</p>
   </sec>
   <sec id="data-imputation-methods-nb-article">
     <title>2.3 Data imputation methods</title>
-    <p>Numerous data imputation methods were tested using the above
-    datasets, spanning several well-established methods in biological
-    research to two newly published methods incorporating complex
-    machine learning techniques. These are mice
+    <p>Numerous data imputation methods were tested, amongst the great
+    many that exist and are implementable in R or Python, using the
+    above datasets, spanning several well-established methods in
+    biological research to two newly published methods incorporating
+    complex machine learning techniques. Computational packages
+    typically also provide additional features, such as visualisation of
+    missing and imputed data to support dataset exploration, or
+    generation of articial missing data. The methods tested are mice
     (<xref alt="Van Buuren and Groothuis-Oudshoorn 2006" rid="ref-vanbuurenMiceMultivariateImputation2006-nb-article" ref-type="bibr">Van
     Buuren and Groothuis-Oudshoorn 2006</xref>), mlim
     (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">Haghish,
@@ -1526,15 +1686,34 @@ constant concern.</p>
     underlying methodology, the data they can handle, the required
     computational power, and the benefits they provide; these are
     summarised in <xref alt="Table 2" rid="tbl-methods-nb-article">Table 2</xref>,
-    with more detail available in the original cited literature.</p>
+    with more detail available in the original literature cited.</p>
     <p>As an exercise designed to compare imputation methods for the
     ‘average palaeontologist’, all imputation analyses were carried out
-    on a MacBook pro rather than a high-powered cluster.</p>
+    on a MacBook pro rather than a high-powered cluster. This often
+    rules out multiple imputation (though not always, this depends on
+    the imputation method), and can be difficult for some of the more
+    intensive methods, such as those using MCMC.
+    @<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link>
+    [other REFs} provide some useful discussions of the various
+    trade-offs of different imputation methods. When carrying out
+    multiple imputation, it is suggested to use the number of
+    imputations that equate to the proportion of missing data (e.g., 20
+    imputations for p = 0.2; van buuren book); this is computationally
+    unfeasible in the majority of cases without using a high-end
+    computer or computer cluster.</p>
     <fig id="tbl-methods-nb-article">
-      <caption><p>Table 2: Comparison of data imputation methods used
-      here.</p></caption>
+      <caption><p>Table 2: A brief comparison of the data imputation
+      methods used here; detailed information on the methods and their
+      underlying algorithms can be found at the cited
+      works.</p></caption>
       <table-wrap>
         <table>
+          <colgroup>
+            <col width="31%" />
+            <col width="19%" />
+            <col width="32%" />
+            <col width="17%" />
+          </colgroup>
           <thead>
             <tr>
               <th align="left">Name</th>
@@ -1545,37 +1724,80 @@ constant concern.</p>
           </thead>
           <tbody>
             <tr>
-              <td align="left">kNN</td>
-              <td align="left"></td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left">kNN (<italic>k</italic> nearest
+              neighbour, using R package VIM)</td>
+              <td align="left"><p>Templ et al.
+              (<xref alt="2012" rid="ref-templVIMVisualizationImputation2012-nb-article" ref-type="bibr">2012</xref>)</p>
+              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link></p></td>
+              <td align="left"><p>single imputation</p>
+              <p>nearest neighbour, using extension of Gower
+              distance</p>
+              <p>aggregation of <italic>k</italic> values using an
+              average (continuous) or most occurrences
+              (categorical)</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
-              <td align="left">mice</td>
+              <td align="left">mice (Multivariate Imputation by Chained
+              Equations, using R package mice)</td>
               <td align="left">Van Buuren and Groothuis-Oudshoorn
               (<xref alt="2006" rid="ref-vanbuurenMiceMultivariateImputation2006-nb-article" ref-type="bibr">2006</xref>)</td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left"><p>multiple imputation</p>
+              <p>Fully Conditional Specification - each incomplete
+              variable is imputed by a separate model, uses MCMC</p>
+              <p>various univariate imputation methods possible</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
-              <td align="left">mlim</td>
+              <td align="left">mlim (Single and Multiple Imputation with
+              Automated Machine Learning, using R package mlim)</td>
               <td align="left">Haghish, E. F.
               (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">2022</xref>)</td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left"><p>multiple imputation</p>
+              <p>automated machine learning; model can set own
+              parameters for separately imputing variables</p>
+              <p>pre-imputation by different algorithms; post-imputation
+              possible</p>
+              <p>various machine learning models possible</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
               <td align="left">missRanger</td>
-              <td align="left">Mayer
-              (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017-nb-article" ref-type="bibr">2017</xref>)</td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left"><p>Mayer
+              (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017-nb-article" ref-type="bibr">2017</xref>)</p>
+              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.1093%2Fbioinformatics%2Fbtr597">https://doi.org/10.1093%2Fbioinformatics%2Fbtr597</ext-link></p></td>
+              <td align="left"><p>MissForest algorithm that chains
+              random forest iterations</p>
+              <p>optional predictive mean matching, allowing multiple
+              imputation</p>
+              <p>alternative to missForest
+              (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article" ref-type="bibr">Daniel
+              J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
+              2011</xref>), but can handle more categories</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
-              <td align="left">MIDASpy (also MIDAS R…)</td>
-              <td align="left"></td>
-              <td align="left"></td>
-              <td align="left"></td>
+              <td align="left">MIDAS (Multiple Imputation with Denoising
+              Autoencoders, using Python package MIDASpy, also available
+              for R)</td>
+              <td align="left"><p>Lall and Robinson
+              (<xref alt="2022" rid="ref-lallMIDASTouchAccurate2022-nb-article" ref-type="bibr">2022</xref>)</p>
+              <p>Lall and Robinson
+              (<xref alt="2023" rid="ref-lallEfficientMultipleImputation2023-nb-article" ref-type="bibr">2023</xref>)</p></td>
+              <td align="left"><p>multiple imputation</p>
+              <p>unsupervised neural network (denoising autoencoder)</p>
+              <p>nonparametric model</p></td>
+              <td align="left"><p>binary, categorical, ordered,
+              continuous, semi-continuous</p>
+              <p>multivariate mixed datasets</p></td>
             </tr>
             <tr>
               <td align="left">missMDA</td>
@@ -1587,25 +1809,47 @@ constant concern.</p>
         </table>
       </table-wrap>
     </fig>
-    <p>kNN imp_var…</p>
-    <p>For mlim, both single and multiple (X* imputes) imputation was
-    attempted, with tuning times varying between 180 s to 600 s. I also
-    attempted mlim imputation using a variety of the inbuilt algorithms,
-    including ELNET (suggested as the most effective and fasted
-    algorithm in most cases; Haghish, E. F.
+    <p>For kNN imputation all settings were left as the defaults,
+    including using the default of median for <italic>k</italic> values
+    aggregation of continuous variables. 100 trees were used for
+    imputation by missRanger, though with predictive mean matching
+    turned off because this caused a failure to impute categorical
+    variables. For mice 10 maximum iterations were performed, generally
+    using the ‘pmm’ (predictive mean matching) algorithm, though
+    changing to the ‘sample’ algorithm for MNAR datasets 1 and 4. This
+    algorithm change was made because the mice method was failing to
+    impute categorical variables in these instances. Imputation was set
+    to ignore collinear variables; variables in dataset 2 and 3 were
+    clearly collinear, so this was required to be able to use this
+    method to impute these data. Note that categorical variables must be
+    converted in R to factors prior to imputation by mice: running
+    imputation with categorical variables results in no error message,
+    but these variables are simply skipped during imputation. For mlim,
+    a variety of the inbuilt algorithms were tested with a tuning time
+    of 600 s, and with several algorithms in combination, including
+    ELNET (suggested as the most effective and fasted algorithm in most
+    cases; Haghish, E. F.
     (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">2022</xref>)),
-    …, and XGB (mac only??*).</p>
-    <p>For mice, both single and multiple (X* imputes) imputation was
-    attempted, with 10 maximum iterations using the pmm method.
-    Imputation was set to ignore collinear variables; variables in
-    dataset 2 and 3 were clearly collinear, so this was required to be
-    able to use this imputation method.</p>
-    <p>100 trees were used for imputation by missRanger, though with
-    predictive mean matching turned off because this caused a failure to
-    impute categorical variables.</p>
-    <p>For MIDASpy</p>
-    <p>All R and python code for missing data generation and all data
-    imputation is available in Supplementary Data II (link*).</p>
+    XGB (Mac and Linux only), RF, and ensemble, with XGB pursued as it
+    gave the fewest errors. These errors were due to a failure to create
+    an imputation model, and occurred frequently when carrying out mlim
+    analyses (most often with datasets 1 and 2), though generally did
+    not prevent the imputation process from completing.</p>
+    <p>MIDASpy was the only data imputation method run using Python.
+    MIDAS is also available for R (RMidas, see REF), however, the R
+    package requires running a virtual Python instance within the R
+    shell, which consistently failed at the model training stage on this
+    computer. It is unclear why this is the case, given the same
+    datasets were imputed successfully using MIDASpy, and failure was
+    manifested in RStudio crashing and restarting, rather than
+    generation of an error message. Settings used for MIDASpy were those
+    suggested in the accompanying vignettes XXX (REFS), with the method
+    under ongoing development by the original developer for refinement
+    of parameter choices. Note that MIDASpy treated data entries of
+    ‘None’ as ‘NA’, meaning they were subject to imputation erroneously:
+    these had to be converted to ‘N’ to prevent this. All R and python
+    code for missing data generation and all data imputation is
+    available in Supplementary Data II (link*).</p>
   </sec>
   <sec id="evaluation-criteria-nb-article">
     <title>2.4 Evaluation criteria</title>
@@ -1663,38 +1907,32 @@ constant concern.</p>
   <title>3. Results</title>
   <sec id="general-ability-of-the-imputation-methods-nb-article">
     <title>3.1 General ability of the imputation methods</title>
-    <p>At the time of data analysis and writing, and as is relevant to
-    running these imputation methods on a standard computer that any
-    researcher might use, not all imputation methods were suitable for
-    all dataset types. MIDAS is available for both python and R
-    programming languages
+    <p>All imputation methods tested could run with all data types
+    analysed here. MIDAS is available for both python and R programming
+    languages
     (<xref alt="Lall and Robinson 2022" rid="ref-lallMIDASTouchAccurate2022-nb-article" ref-type="bibr">Lall
     and Robinson 2022</xref>,
     <xref alt="2023" rid="ref-lallEfficientMultipleImputation2023-nb-article" ref-type="bibr">2023</xref>),
-    however, the R version failed at the model training step every time
-    it was attempted, resulting in the need to run this method in python
-    (MIDASpy). It is unclear why this is the case, given the same
-    datasets were imputed successfully using MIDASpy, and failure was
-    manifested in RStudio crashing and restarting, rather than
-    generation of an error message. However, MIDAS imputation was
-    successful in python with all datasets, with no error messages
-    generated and taking a reasonable amount of time. Multiple
-    imputation using MIDASpy was unproblematic and not hindered by the
-    available computing power, unlike for other multiple imputation
-    methods.</p>
+    however, as noted above the R version failed at the model training
+    step every time it was attempted, resulting in the need to run this
+    method in python (MIDASpy). However, MIDAS imputation was successful
+    in python with all datasets, with no error messages generated and
+    taking a relatively short amount of time. Testing of multiple
+    imputation using MIDASpy (not presented here) was also unproblematic
+    and not hindered by the available computing power, unlike for some
+    other multiple imputation methods.</p>
     <p>Imputation using mlim
     (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">Haghish,
-    E. F. 2022</xref>) was also problematic. Even using the ELNET
-    algorithm (which is suggested for low computing power… etc.*)
-    [mlim can I do multiple imputations successfully? try with a small
-    dataset*, explain the other algorithms used too], frequent errors
-    are generated, with the package often noting it has failed to
-    successfully impute categorical variables. These errors are more
-    common with the larger datasets, and so is presumably related to
-    computing power. However, the single imputations using mlim, despite
-    error messages, do produce a complete imputed dataset, so the method
-    success can still be evaluated. Lastly, as discussed, not all R
-    packages for random forest data imputation were equally able;
+    E. F. 2022</xref>) was particularly problematic amongst the methods
+    tested. Even using the ELNET algorithm (which is suggested to
+    perform best for low computing power) frequent errors are generated,
+    with the package often noting it has failed to successfully impute
+    categorical variables. These errors are more common with the larger
+    datasets, and so is presumably related to computing power. However,
+    despite error messages, these tests did mostly produce a complete
+    imputed dataset, though often after a long period of time, so the
+    method success can still be evaluated. Lastly, as discussed, not all
+    R packages for random forest data imputation were equally able;
     missForest
     (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article" ref-type="bibr">Daniel
     J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011</xref>), while
@@ -1725,7 +1963,7 @@ library(gridExtra)
 test &lt;- c('kNN', 'missRanger', 'mice', 'mlim', 'MIDASpy')
 timePBDB &lt;- c(4, 1, 700, 42, 7)
 timeOutline &lt;- c(2, 1, 145, 70, 2)
-timePC &lt;- c(0.1, 0.1, 80, 0.1, 0)
+timePC &lt;- c(0.1, 0.1, 80, 0.1, 0.1)
 timeMoult &lt;- c(0.1, 0.1, 7, 7, 0.1)
 timedata &lt;- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
@@ -1765,302 +2003,340 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
   </sec>
   <sec id="occurrence-dataset1-nb-article">
     <title>3.2 Occurrence data(set1)</title>
-    <sec id="mar-data-nb-article">
-      <title>3.2.1 MAR data</title>
-      <p>The RMSE values for dataset 1 imputation of MAR data are given
-      in <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>, and displayed
-      in <bold>?@fig-ds1error</bold>. MIDASpy and mice had much higher
-      RMSE values across all missingness proportions, suggesting poorer
-      performance as the post-imputation datasets were less similar to
-      the complete datasets. In comparison, kNN and mlim showed
-      reasonably low RMSE, though missRanger performed the best based on
-      the RMSE values
-      (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). In general,
-      RMSE increases with the proportion of missing data, though this
-      increase can be somewhat linear (kNN and missRanger) or there can
-      be a more dramatic uptick (e.g., at p = 0.3 for mlim). Unusually,
-      the mice RMSE values do not always increase with missingness, with
-      the error at p = 0.2 being the highest, and showing a decrease in
-      RMSE to an unreasonably high missingness proportion of 0.7
-      (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>).</p>
-      <fig id="tbl-ds1-nb-article">
-        <caption><p>Table 3: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="11%" />
-              <col width="14%" />
-              <col width="58%" />
-              <col width="16%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th>Time taken (min) at p = 0.1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.259<break/>0.280<break/><bold>0.335</bold><break/>0.397<break/>0.444<break/>0.482<break/>0.555</td>
-                <td>4</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.0738<break/>0.0864<break/><bold>0.111</bold><break/>0.212<break/>0.262<break/>0.298<break/>0.405</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>2.01<break/>2.26<break/><bold>2.46
-                *CHECK</bold><break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
-                <td>&gt;700</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.481<break/>0.494<break/><bold>0.483</bold><break/>0.734<break/>***Above
-                using ELNET - the XGM errors were lower, but I would
-                have to rerun as the datasets didn’t save</td>
-                <td>42</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check<break/>4.02<break/></td>
-                <td>2 with 10 epochs<break/>28 with 100 epochs<break/>6
-                with 2 epochs<break/>7??</td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-    </sec>
-    <sec id="mnar-data-nb-article">
-      <title>3.2.2 MNAR data</title>
-    </sec>
+    <p>The RMSE values for dataset 1 imputation of MAR and MNAR data are
+    given in <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>, and
+    displayed in <bold>?@fig-ds1error</bold> and XXX. MIDASpy and mice
+    had much higher RMSE values across all missingness proportions,
+    suggesting poorer performance as the post-imputation datasets were
+    less similar to the complete datasets. In comparison, kNN and mlim
+    showed reasonably low RMSE, though missRanger performed the best
+    based on the RMSE values
+    (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). In general, RMSE
+    increases with the proportion of missing data, though this increase
+    can be somewhat linear (kNN and missRanger) or there can be a more
+    dramatic uptick (e.g., at p = 0.3 for mlim). Unusually, the mice
+    RMSE values do not always increase with missingness, with the error
+    at p = 0.2 being the highest, and showing a decrease in RMSE to an
+    unreasonably high missingness proportion of 0.7
+    (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>).</p>
+    <p>…[discuss MNAR results]…</p>
+    <fig id="tbl-ds1-nb-article">
+      <caption><p>Table 3: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="10%" />
+            <col width="13%" />
+            <col width="31%" />
+            <col width="19%" />
+            <col width="6%" />
+            <col width="19%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>MNAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MNAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.259<break/><bold>0.280</bold><break/>0.335<break/>0.397<break/>0.444<break/>0.482<break/>0.555</td>
+              <td>4</td>
+              <td>1.07<break/><bold>1.00</bold><break/>1.01<break/>1.01<break/>1.11<break/>1.10<break/>1.59</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.0738<break/><bold>0.0864</bold><break/>0.111<break/>0.212<break/>0.262<break/>0.298<break/>0.405</td>
+              <td>1.5</td>
+              <td>0.118<break/><bold>0.151</bold><break/>0.210<break/>0.247<break/>0.311<break/>0.419<break/>1.50</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>2.01<break/><bold>2.26</bold><break/>2.30<break/>2.08<break/>2.22<break/>2.32<break/>1.94</td>
+              <td><p>&gt;700
+              (i.e., &gt;1 day)</p>
+              <p>pmm algo</p></td>
+              <td>1.59<break/><bold>1.59</bold><break/>1.62<break/>1.64<break/>1.66<break/>1.69<break/>1.72</td>
+              <td><p>488</p>
+              <p>Sample algo rather than pmm</p></td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td><p>0.0838
+              <bold>0.110</bold>
+              0.168
+              0.216
+              0.252
+              0.312
+              0.427</p>
+              <p>Using XGB lower errors than with ELNET for me but much
+              slower</p></td>
+              <td>511</td>
+              <td>0.111<break/><bold>0.140</bold><break/>0.195<break/>0.253<break/>0.348<break/>0.449<break/>1.53</td>
+              <td>365</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>2.52<break/><bold>2.54</bold><break/>2.55<break/>2.58<break/>2.65<break/>2.71<break/>2.99</td>
+              <td>31</td>
+              <td>4.72<break/><bold>4.61</bold><break/>5.10<break/>4.94<break/>5.23<break/>6.22<break/>27.9</td>
+              <td>33</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
   </sec>
   <sec id="semilandmark-dataset2-nb-article">
     <title>3.3 Semilandmark data(set2)</title>
-    <sec id="mar-data-1-nb-article">
-      <title>3.3.1 MAR data</title>
-      <fig id="tbl-ds2-nb-article">
-        <caption><p>Table 4: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="14%" />
-              <col width="19%" />
-              <col width="44%" />
-              <col width="22%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th>Time taken (min) at p = 0.1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.113<break/>0.129<break/><bold>0.152</bold><break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.0323<break/>0.0345<break/><bold>0.0384</bold><break/>0.0424<break/>0.0495<break/>0.0582<break/>0.0871</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.5<break/>0.7</td>
-                <td>0.0494<break/>0.0495<break/>*RERUN these</td>
-                <td>145</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.167
-                *RERUN<break/>0.167<break/><bold>0.173</bold><break/>0.175<break/>RERUN</td>
-                <td>70</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check the error of all of these with mlim
-                in R</td>
-                <td>2 for 100 epochs</td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-    </sec>
-    <sec id="mnar-data-1-nb-article">
-      <title>3.3.2 MNAR data</title>
-    </sec>
+    <fig id="tbl-ds2-nb-article">
+      <caption><p>Table 4: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="8%" />
+            <col width="10%" />
+            <col width="5%" />
+            <col width="15%" />
+            <col width="38%" />
+            <col width="23%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>MNAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MNAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
+              <td>2</td>
+              <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0582<break/>0.0871</td>
+              <td>1</td>
+              <td>0.0374<break/><bold>0.0412</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
+              <td>145</td>
+              <td><p>0.0607
+              <bold>0.0594</bold>
+              0.0671
+              0.0767
+              0.0989
+              0.208
+              1.54</p>
+              <p>pmm?</p></td>
+              <td>155</td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>Too many errors and time - can eventually get it to
+              run (can take &gt;day) but constant erroring</td>
+              <td>Tried with many different algos (ELNET, XGB, combo,
+              …)</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.314<break/><bold>0.307</bold><break/>0.316<break/>0.319<break/>0.325<break/>0.323<break/>0.328</td>
+              <td>2</td>
+              <td>0.362<break/><bold>0.361</bold><break/>0.365<break/>0.373<break/>0.396<break/>0.503<break/>0.577</td>
+              <td>2</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
   </sec>
   <sec id="principal-component-dataset3-nb-article">
     <title>3.4 Principal Component data(set3)</title>
-    <sec id="mar-data-2-nb-article">
-      <title>3.4.1 MAR data</title>
-      <fig id="tbl-ds3-nb-article">
-        <caption><p>Table 5: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="18%" />
-              <col width="24%" />
-              <col width="25%" />
-              <col width="31%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th><bold>Time taken (min) at p = 0.1</bold></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.600<break/>0.752
-                *RERUN<break/><bold>0.608</bold><break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.657<break/>0.684<break/><bold>0.649</bold><break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>3.01<break/>3.29<break/><bold>3.02</bold><break/>3.22<break/>2.95<break/>2.98<break/>*RERUN</td>
-                <td>80</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.665<break/>0.696<break/><bold>0.684</bold><break/>0.880<break/>*RERUN</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check<break/>1.16</td>
-                <td></td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-      <p>The efficacy of imputation of the dataset 3 PC coordinates can
-      also be evaluated by plotting on morphospaces, and comparing these
-      morphospaces to those created using the original data.</p>
-    </sec>
-    <sec id="mnar-data-2-nb-article">
-      <title>3.4.2 MNAR data</title>
-    </sec>
+    <fig id="tbl-ds3-nb-article">
+      <caption><p>Table 5: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="12%" />
+            <col width="15%" />
+            <col width="12%" />
+            <col width="25%" />
+            <col width="8%" />
+            <col width="25%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th><bold>Time taken (min) at p = 0.1 for MAR</bold></th>
+              <th>MNAR RMSE</th>
+              <th><bold>Time taken (min) at p = 0.1 for MNAR</bold></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.600<break/><bold>0.752
+              *RERUN</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
+              <td>&lt;1</td>
+              <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
+              <td>&lt;1</td>
+              <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
+              <td>~30<break/>(very variable in tests across p)</td>
+              <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.665<break/><bold>0.696</bold><break/>0.645<break/>0.760<break/>0.765<break/>0.768<break/>0.819</td>
+              <td>46</td>
+              <td>0.558<break/><bold>0.726</bold><break/>0.745<break/>0.774<break/>0.904<break/>0.944<break/>1.37</td>
+              <td>37</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
+              <td>&lt;1</td>
+              <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
+              <td>&lt;1</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
+    <p>The efficacy of imputation of the dataset 3 PC coordinates can
+    also be evaluated by plotting on morphospaces, and comparing these
+    morphospaces to those created using the original data.</p>
   </sec>
   <sec id="traditional-morphometric-dataset4-nb-article">
     <title>3.5 Traditional morphometric data(set4)</title>
-    <sec id="mar-data-3-nb-article">
-      <title>3.5.1 MAR data</title>
-      <p>The RMSE values for dataset 1 imputation are given in
-      <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, along with the
-      time taken for imputation at p = 0.1. The general RMSE patterns
-      are the same as for the other datasets, with kNN, missRanger and
-      mlim performing better (lower RMSE values) than mice and MIDASpy
-      (with the latter still not having too high RMSE values).
-      Interestingly, for dataset 4 mlim single imputation actually
-      performed marginally better than missRanger, though the RMSE
-      values were close.</p>
-      <fig id="tbl-ds4-nb-article">
-        <caption><p>Table 6: RMSE values and time taken for each data
-        imputation method for dataset 1.</p></caption>
-        <table-wrap>
-          <table>
-            <colgroup>
-              <col width="19%" />
-              <col width="25%" />
-              <col width="26%" />
-              <col width="29%" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Imputation method</th>
-                <th>Proportion missing data</th>
-                <th>RMSE</th>
-                <th>Time taken (min) at p = 0.1</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>kNN</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.425<break/>0.485<break/><bold>0.537</bold><break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>missRanger</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.238<break/>0.276<break/><bold>0.309</bold><break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
-                <td>&lt;1</td>
-              </tr>
-              <tr>
-                <td>mice single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>2.45<break/>2.67<break/><bold>2.29</bold><break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
-                <td>7</td>
-              </tr>
-              <tr>
-                <td>mlim single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>0.206<break/>0.216<break/><bold>0.230</bold><break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
-                <td>7</td>
-              </tr>
-              <tr>
-                <td>MIDASpy single</td>
-                <td>0.05<break/>0.1<break/><bold>0.2</bold><break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-                <td>*I need to check<break/>0.703</td>
-                <td>&lt;1</td>
-              </tr>
-            </tbody>
-          </table>
-        </table-wrap>
-      </fig>
-      <p>Imputation performance of dataset 4 can also be evaluated based
-      on the counts and distributions of the various categorical and
-      continuous morphometric variables.</p>
-    </sec>
-    <sec id="mnar-data-3-nb-article">
-      <title>3.5.2 MNAR data</title>
-    </sec>
-  </sec>
-  <sec id="phylogenetic-dataset5-nb-article">
-    <title>3.6 Phylogenetic data(set5)</title>
-    <sec id="mar-data-4-nb-article">
-      <title>3.6.1 MAR data</title>
-    </sec>
-    <sec id="mnar-data-4-nb-article">
-      <title>3.6.2 MNAR data</title>
-    </sec>
+    <p>The RMSE values for dataset 1 imputation are given in
+    <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, along with the
+    time taken for imputation at p = 0.1. The general RMSE patterns are
+    the same as for the other datasets, with kNN, missRanger and mlim
+    performing better (lower RMSE values) than mice and MIDASpy (with
+    the latter still not having too high RMSE values). Interestingly,
+    for dataset 4 mlim single imputation actually performed marginally
+    better than missRanger, though the RMSE values were close.</p>
+    <fig id="tbl-ds4-nb-article">
+      <caption><p>Table 6: RMSE values and time taken for each data
+      imputation method for dataset 1.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="12%" />
+            <col width="16%" />
+            <col width="8%" />
+            <col width="23%" />
+            <col width="8%" />
+            <col width="31%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Proportion missing data</th>
+              <th>MAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>MNAR RMSE</th>
+              <th>Time taken (min) at p = 0.1 for MNAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>kNN</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
+              <td>&lt;1</td>
+              <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>missRanger</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
+              <td>&lt;1</td>
+              <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
+              <td>&lt;1</td>
+            </tr>
+            <tr>
+              <td>mice single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
+              <td>7</td>
+              <td>1.21<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+              <td>11</td>
+            </tr>
+            <tr>
+              <td>mlim single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
+              <td>7</td>
+              <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
+              <td>&lt;1 day*<break/>having difficulty running MNAR
+              datasets with mlim</td>
+            </tr>
+            <tr>
+              <td>MIDASpy single</td>
+              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+              <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
+              <td>&lt;1</td>
+              <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.20<break/>1.21<break/>1.30<break/>1.12</td>
+              <td>&lt;1</td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
+    <p>Imputation performance of dataset 4 can also be evaluated based
+    on the counts and distributions of the various categorical and
+    continuous morphometric variables.</p>
   </sec>
 </sec>
 <sec id="discussion-nb-article">
@@ -2214,6 +2490,24 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
       <pub-id pub-id-type="doi">10.32614/CRAN.package.missMethods</pub-id>
       <fpage>0.4.0</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-templVIMVisualizationImputation2012-nb-article">
+    <element-citation>
+      <person-group person-group-type="author">
+        <name><surname>Templ</surname><given-names>Matthias</given-names></name>
+        <name><surname>Kowarik</surname><given-names>Alexander</given-names></name>
+        <name><surname>Alfons</surname><given-names>Andreas</given-names></name>
+        <name><surname>De Cillia</surname><given-names>Gregor</given-names></name>
+        <name><surname>Rannetbauer</surname><given-names>Wolfgang</given-names></name>
+      </person-group>
+      <article-title>VIM: Visualization and Imputation of Missing Values</article-title>
+      <publisher-name>Comprehensive R Archive Network</publisher-name>
+      <year iso-8601-date="2012-10">2012</year><month>10</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <pub-id pub-id-type="doi">10.32614/CRAN.package.VIM</pub-id>
+      <fpage>6.2.2</fpage>
       <lpage></lpage>
     </element-citation>
   </ref>
