@@ -383,7 +383,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 ```{r}
 #| label: fig-ds2error
 #| fig-cap: RMSE values for each data imputation method for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
-#| fig-height: 8
+#| fig-height: 16
 #| fig-width: 10
 
 library(ggplot2)
@@ -451,6 +451,29 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1)
 
 : RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds3}
 
+```{r}
+#| label: fig-ds3error
+#| fig-cap: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+#| fig-height: 16
+#| fig-width: 10
+
+library(ggplot2)
+library(geomtextpath)
+library(ggrepel)
+
+errords3 <- read.csv("Errordataset3.csv")
+
+errorMAR3 <- ggplot(errords3, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+
+errorMNAR3 <- ggplot(errords3, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+
+grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) 
+```
+
 The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting on morphospaces, and comparing these morphospaces to those created using the original data.
 
 ## Traditional morphometric data(set4)
@@ -502,6 +525,29 @@ The RMSE values for dataset 1 imputation are given in @tbl-ds4, along with the t
 +-------------------+-------------------------+------------+-------------------------------------+------------+---------------------------------------------------+
 
 : RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds4}
+
+```{r}
+#| label: fig-ds4error
+#| fig-cap: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+#| fig-height: 16
+#| fig-width: 10
+
+library(ggplot2)
+library(geomtextpath)
+library(ggrepel)
+
+errords4 <- read.csv("Errordataset4.csv")
+
+errorMAR4 <- ggplot(errords4, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+
+errorMNAR4 <- ggplot(errords4, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+
+grid.arrange(errorMAR4, errorMNAR4, nrow = 2, ncol = 1) 
+```
 
 Imputation performance of dataset 4 can also be evaluated based on the counts and distributions of the various categorical and continuous morphometric variables.
 
