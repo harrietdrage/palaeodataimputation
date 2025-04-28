@@ -182,24 +182,22 @@ We cannot rely solely on criterion 2 above for evaluating the success of data im
 
 All imputation methods tested could run with all data types analysed here. MIDAS is available for both python and R programming languages [@lallMIDASTouchAccurate2022; @lallEfficientMultipleImputation2023], however, as noted above the R version failed at the model training step every time it was attempted, resulting in the need to run this method in python (MIDASpy). However, MIDAS imputation was successful in python with all datasets, with no error messages generated and taking a relatively short amount of time. Testing of multiple imputation using MIDASpy (not presented here) was also unproblematic and not hindered by the available computing power, unlike for some other multiple imputation methods.
 
-Imputation using mlim [@e.f.haghishMlimSingleMultiple2022] was particularly problematic amongst the methods tested. Even using the ELNET algorithm (which is suggested to perform best for low computing power) frequent errors are generated, with the package often noting it has failed to successfully impute categorical variables. These errors are more common with the larger datasets, and so is presumably related to computing power. However, despite error messages, these tests did mostly produce a complete imputed dataset, though often after a long period of time, so the method success can still be evaluated. Lastly, as discussed, not all R packages for random forest data imputation were equally able; missForest [@danielj.stekhovenMissForestNonparametricMissing2011], while frequently used for imputation, does not work for categorical variables with \>53 categories (an issue with the PBDB occurrence dataset). Thankfully, the package missRanger [@mayerMissRangerFastImputation2017] does not have this issue, and so was used instead.
+Imputation using mlim [@e.f.haghishMlimSingleMultiple2022] was particularly problematic amongst the methods tested. Even using the ELNET algorithm (which is suggested to perform best for low computing power) frequent errors are generated, with the package often noting it has failed to successfully impute categorical variables. These errors are more common with the larger datasets, and so is presumably related to computing power. However, despite error messages, these tests did mostly produce a complete imputed dataset, though often after a long period of time, so the method success can still be evaluated. Lastly, as discussed, not all R packages for random forest data imputation were equally able; missForest [@danielj.stekhovenMissForestNonparametricMissing2011], while frequently used for imputation, does not work for categorical variables with \>53 categories (an issue with the occurrence dataset 1). Thankfully, the package missRanger [@mayerMissRangerFastImputation2017] does not have this issue, and so was used instead.
 
-\[Multiple with mice or mlim didn't work for dataset 1. - RETEST MULTIPLE IMPUTATION METHODS. Can also do with random forest so try this too\*\]
-
-The time taken for each data imputation method for each dataset at a missingness of p = 0.1 is displayed in @fig-time. There was a clear division between the different imputation methods and the computational time taken; mice single imputation took, by a large margin, the longest for all datasets to which it could be successfully applied. Mlim single imputation was also notably slow for all datasets except dataset 3, for which all methods were particularly fast except for mice. In comparison, kNN, missRanger and MIDASpy all took \<10 minutes to perform imputation, even for the large dataset 1 ([@fig-time]).
+The time taken for each data imputation method for each dataset for MAR data at a missingness of p = 0.1 is displayed in @fig-time, and for MNAR data at p = 0.1 in @fig-time2. There was a clear difference between the several of the imputation methods and the computational time taken; mice single imputation took, for most datasets and missing data types, the longest computational time. Despite this, mice imputation took an acceptable time for datasets 3 and 4 for both MAR and MNAR data, though based entirely on time was unsuitable for datasets 1 and 2. Mlim single imputation was also notably slow, except for dataset 2. In comparison, kNN, missRanger and MIDASpy all took \<10 minutes to perform imputation, even generally for the large dataset 1 (with MIDASpy taking a little longer but still much faster than mice and mlim) ([@fig-time]).
 
 ```{r}
 #| label: fig-time
-#| fig-cap: Time taken for each data imputation method, for each dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+#| fig-cap: Time taken for each data imputation method, for each MAR dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Note that a value for 0 min for the mlim method using dataset 2 indicates that the method failed for this test, and a value of 700 min indicates the method took >1 day to run.
 #| fig-height: 10
 
 library(ggplot2)
 library(gridExtra)
 
 test <- c('kNN', 'missRanger', 'mice', 'mlim', 'MIDASpy')
-timePBDB <- c(4, 1, 700, 42, 7)
-timeOutline <- c(2, 1, 145, 70, 2)
-timePC <- c(0.1, 0.1, 80, 0.1, 0.1)
+timePBDB <- c(4, 1.5, 700, 511, 31)
+timeOutline <- c(2, 1, 145, 0, 2)
+timePC <- c(0.1, 0.1, 30, 46, 0.1)
 timeMoult <- c(0.1, 0.1, 7, 7, 0.1)
 timedata <- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
@@ -209,11 +207,11 @@ timePBDBplot <- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill
 
 timeOutlineplot <- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = "identity") +
   theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
-  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("") + ylab("") + ylim(0,73) + ggtitle("Dataset 2: semilandmarks")
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("") + ylab("") + ylim(0,150) + ggtitle("Dataset 2: semilandmarks")
 
 timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = "identity") +
   theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
-  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,85) + ggtitle("Dataset 3: PC coordinates")
+  scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,50) + ggtitle("Dataset 3: PC coordinates")
 
 timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") +
   theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
@@ -222,11 +220,36 @@ timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, f
 grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)
 ```
 
+```{r}
+#| label: fig-time2 
+#| fig-cap: Time taken for each data imputation method, for each MNAR dataset with a missingness of 0.1, performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Note that a value for 0 min for the mlim method using dataset 2 indicates that the method failed for this test, and a value of 700 min indicates the method took >1 day to run.
+#| fig-height: 10
+
+library(ggplot2)
+library(gridExtra)
+
+test <- c('kNN', 'missRanger', 'mice', 'mlim', 'MIDASpy')
+timePBDB <- c(4, 1, 488, 365, 33) 
+timeOutline <- c(1, 1, 155, 0, 2) 
+timePC <- c(0.1, 0.1, 0.1, 37, 0.1) 
+timeMoult <- c(0.1, 0.1, 11, 700, 0.1) 
+timedata <- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
+
+timePBDBplot <- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = "identity") + theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab("") + ylab("Time taken (min)") + ylim(0,500) + ggtitle("Dataset 1: occurrences")
+
+timeOutlineplot <- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = "identity") + theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5), size = 3) + xlab("") + ylab("") + ylim(0,160) + ggtitle("Dataset 2: semilandmarks")
+
+timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = "identity") + theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePC, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,40) + ggtitle("Dataset 3: PC coordinates")
+
+timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") + theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("") + ylim(0,730) + ggtitle("Dataset 4: traditional morphometrics")
+
+grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2) 
+
+```
+
 ## Occurrence data(set1)
 
-The RMSE values for dataset 1 imputation of MAR and MNAR data are given in @tbl-ds1, and displayed in @fig-ds1error and XXX. MIDASpy and mice had much higher RMSE values across all missingness proportions, suggesting poorer performance as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN and mlim showed reasonably low RMSE, though missRanger performed the best based on the RMSE values (@tbl-ds1). In general, RMSE increases with the proportion of missing data, though this increase can be somewhat linear (kNN and missRanger) or there can be a more dramatic uptick (e.g., at p = 0.3 for mlim). Unusually, the mice RMSE values do not always increase with missingness, with the error at p = 0.2 being the highest, and showing a decrease in RMSE to an unreasonably high missingness proportion of 0.7 (@tbl-ds1).
-
-...\[discuss MNAR results\]...
+The RMSE values for dataset 1 imputation of MAR and MNAR data are given in @tbl-ds1, and displayed in @fig-ds1errorMAR and @fig-ds1errorMNAR. For the MAR data imputation, MIDASpy and mice had much higher RMSE values across all missingness proportions, suggesting poorer performance as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed reasonably low RMSEs, with missRanger performing best based on the RMSE values (@tbl-ds1). In general, RMSE increases with the proportion of missing data, though this increase is somewhat linear (kNN, missRanger, mlim), with few more dramatic upticks in error (e.g., at p = 0.7 for MIDASpy). Unusually, the mice RMSE values do not always increase with missingness, with the error at p = 0.2 and 0.5 being the highest, and showing a decrease in RMSE to p = 0.7 (@tbl-ds1).
 
 +-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
 | Imputation method | Proportion missing data | MAR RMSE                                                      | Time taken (min) at p = 0.1 for MAR | MNAR RMSE  | Time taken (min) at p = 0.1 for MNAR |
@@ -274,7 +297,44 @@ The RMSE values for dataset 1 imputation of MAR and MNAR data are given in @tbl-
 |                   | 0.7                     | 2.99                                                          |                                     | 27.9       |                                      |
 +-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
 
-: RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds1}
+: RMSE values and time taken for each data imputation method for dataset 1, for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. {#tbl-ds1}
+
+```{r}
+#| label: fig-ds1errorMAR
+#| fig-cap: RMSE values for each data imputation method for dataset 1 MAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+#| fig-height: 8
+#| fig-width: 10
+
+library(ggplot2)
+library(geomtextpath)
+library(ggrepel)
+
+errords1 <- read.csv("Errordataset1.csv")
+
+ggplot(errords1, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+
+```
+
+For the MNAR data imputation, mice and MIDASpy again had the worst performance in terms of RMSE (@fig-ds1errorMNAR), though with MIDASpy clearly performing worst. Like for the MAR data, there was a slight positive association between missingness proportion and error, though with slightly more extreme increases in RMSE seen at p = 0.7. Again, mlim and missRanger showed almost identically low error values, with the kNN errors higher for the MNAR data imputation than the MAR data. The absolute RMSE values were generally higher for imputing MNAR data than MAR data, with all methods except mice performing worse on MNAR data. \*\*\*COMBINE these two figures
+
+```{r}
+#| label: fig-ds1errorMNAR
+#| fig-cap: RMSE values for each data imputation method for dataset 1 MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+#| fig-height: 8
+#| fig-width: 10
+
+library(ggplot2)
+library(geomtextpath)
+library(ggrepel)
+
+errords1 <- read.csv("Errordataset1.csv")
+
+ggplot(errords1, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+```
 
 ## Semilandmark data(set2)
 
@@ -319,6 +379,29 @@ The RMSE values for dataset 1 imputation of MAR and MNAR data are given in @tbl-
 +-------------------+-------------------------+-------------+-------------------------------------+------------------------------------------------------------------------------------------------+----------------------------------------------------------+
 
 : RMSE values and time taken for each data imputation method for dataset 1. {#tbl-ds2}
+
+```{r}
+#| label: fig-ds2error
+#| fig-cap: RMSE values for each data imputation method for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+#| fig-height: 8
+#| fig-width: 10
+
+library(ggplot2)
+library(geomtextpath)
+library(ggrepel)
+
+errords2 <- read.csv("Errordataset2.csv")
+
+errorMAR2 <- ggplot(errords2, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+
+errorMNAR2 <- ggplot(errords2, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
+theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
+
+grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) 
+```
 
 ## Principal Component data(set3)
 
@@ -401,7 +484,7 @@ The RMSE values for dataset 1 imputation are given in @tbl-ds4, along with the t
 |                   | 0.5\                    | 2.00\      |                                     | 1.37\      |                                                   |
 |                   | 0.7                     | 2.12       |                                     | 1.39       |                                                   |
 +-------------------+-------------------------+------------+-------------------------------------+------------+---------------------------------------------------+
-| mlim single       | 0.05\                   | 0.206\     | 7                                   | 0.290\     | \<1 day\*\                                        |
+| mlim single       | 0.05\                   | 0.206\     | 7                                   | 0.290\     | \>1 day\*\                                        |
 |                   | **0.1**\                | **0.216**\ |                                     | **0.309**\ | having difficulty running MNAR datasets with mlim |
 |                   | 0.2\                    | 0.230\     |                                     | 0.332\     |                                                   |
 |                   | 0.3\                    | 0.296\     |                                     | 0.426\     |                                                   |
