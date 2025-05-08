@@ -840,6 +840,7 @@ constant concern.</p>
     comparison in FIGURE. However, the mice-imputed datasets are
     otherwise comparable in their downstream palaeolatitude and
     diversity results.</p>
+    <p>TEST</p>
   </sec>
   <sec id="semilandmark-dataset2">
     <title>3.3 Semilandmark data(set2)</title>
@@ -2292,6 +2293,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
     comparison in FIGURE. However, the mice-imputed datasets are
     otherwise comparable in their downstream palaeolatitude and
     diversity results.</p>
+    <p>TEST</p>
   </sec>
   <sec id="semilandmark-dataset2-nb-article">
     <title>3.3 Semilandmark data(set2)</title>
