@@ -49,6 +49,10 @@ jobs:
             any::knitr
             any::rmarkdown
             any::jsonlite
+            any::ggplot2
+            any::gridExtra
+            any::geomtextpath
+            any::ggrepel
 
       - name: Publish to GitHub Pages (and render) 
         uses: quarto-dev/quarto-actions/publish@v2
