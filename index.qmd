@@ -338,6 +338,8 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable failed to be imputed for either the MAR or MNAR data. This was the case using either the pmm or sample imputation methods, both of which are given as suitable for all data types in the package instructions. This means, for the p = 0.1 MAR dataset, 616 occurrences did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in FIGURE. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.
 
+TEST
+
 ## Semilandmark data(set2)
 
 The MAR and MNAR imputation RMSE and time results are given in @tbl-ds2, and the RMSE results displayed in @fig-ds2error. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer amount of computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results, with the MAR RMSE results being, in general, slightly lower across all tests. The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data (@fig-ds2error).
