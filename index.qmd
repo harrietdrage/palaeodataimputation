@@ -249,53 +249,53 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
 
 ## Occurrence data(set1)
 
-The RMSE values for dataset 1 imputation of MAR and MNAR data are given in @tbl-ds1, and displayed in @fig-ds1errorMAR and @fig-ds1errorMNAR. For the MAR data imputation, MIDASpy and mice had much higher RMSE values across all missingness proportions, suggesting poorer performance as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed reasonably low RMSEs, with missRanger performing best based on the RMSE values (@tbl-ds1). In general, RMSE increases with the proportion of missing data, though this increase is somewhat linear (kNN, missRanger, mlim), with few more dramatic upticks in error (e.g., at p = 0.7 for MIDASpy). Unusually, the mice RMSE values do not always increase with missingness, with the error at p = 0.2 and 0.5 being the highest, and showing a decrease in RMSE to p = 0.7 (@tbl-ds1).
+The RMSE values for dataset 1 imputation of MAR and MNAR data are given in @tbl-ds1, and displayed in @fig-ds1errorMAR and @fig-ds1errorMNAR. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower RMSEs, with missRanger performing best based on the RMSE values, closely followed by the other two methods (@tbl-ds1). Interestingly, RMSE did not increase with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than 0.05. The RMSE results were similar for MNAR data imputation, with all methods performing comparably well except for MIDASpy (@tbl-ds1), and with similar RMSE values to the best performing methods on MAR data. If anything, the RMSE values were generally slightly lower for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show a linear increase with missingness proportion, except for the worst-performing MIDASpy.
 
-+-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
-| Imputation method | Proportion missing data | MAR RMSE                                                      | Time taken (min) at p = 0.1 for MAR | MNAR RMSE  | Time taken (min) at p = 0.1 for MNAR |
-+===================+=========================+===============================================================+=====================================+============+======================================+
-| kNN               | 0.05\                   | 0.259\                                                        | 4                                   | 1.07\      | 4                                    |
-|                   | **0.1**\                | **0.280**\                                                    |                                     | **1.00**\  |                                      |
-|                   | 0.2\                    | 0.335\                                                        |                                     | 1.01\      |                                      |
-|                   | 0.3\                    | 0.397\                                                        |                                     | 1.01\      |                                      |
-|                   | 0.4\                    | 0.444\                                                        |                                     | 1.11\      |                                      |
-|                   | 0.5\                    | 0.482\                                                        |                                     | 1.10\      |                                      |
-|                   | 0.7                     | 0.555                                                         |                                     | 1.59       |                                      |
-+-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
-| missRanger        | 0.05\                   | 0.0738\                                                       | 1.5                                 | 0.118\     | 1                                    |
-|                   | **0.1**\                | **0.0864**\                                                   |                                     | **0.151**\ |                                      |
-|                   | 0.2\                    | 0.111\                                                        |                                     | 0.210\     |                                      |
-|                   | 0.3\                    | 0.212\                                                        |                                     | 0.247\     |                                      |
-|                   | 0.4\                    | 0.262\                                                        |                                     | 0.311\     |                                      |
-|                   | 0.5\                    | 0.298\                                                        |                                     | 0.419\     |                                      |
-|                   | 0.7                     | 0.405                                                         |                                     | 1.50       |                                      |
-+-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
-| mice single       | 0.05\                   | 2.01\                                                         | \>700\                              | 1.59\      | 488                                  |
-|                   | **0.1**\                | **2.26**\                                                     | (i.e., \>1 day)                     | **1.59**\  |                                      |
-|                   | 0.2\                    | 2.30\                                                         |                                     | 1.62\      | Sample algo rather than pmm          |
-|                   | 0.3\                    | 2.08\                                                         | pmm algo                            | 1.64\      |                                      |
-|                   | 0.4\                    | 2.22\                                                         |                                     | 1.66\      |                                      |
-|                   | 0.5\                    | 2.32\                                                         |                                     | 1.69\      |                                      |
-|                   | 0.7                     | 1.94                                                          |                                     | 1.72       |                                      |
-+-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
-| mlim single       | 0.05\                   | 0.0838\                                                       | 511                                 | 0.111\     | 365                                  |
-|                   | **0.1**\                | **0.110**\                                                    |                                     | **0.140**\ |                                      |
-|                   | 0.2\                    | 0.168\                                                        |                                     | 0.195\     |                                      |
-|                   | 0.3\                    | 0.216\                                                        |                                     | 0.253\     |                                      |
-|                   | 0.4\                    | 0.252\                                                        |                                     | 0.348\     |                                      |
-|                   | 0.5\                    | 0.312\                                                        |                                     | 0.449\     |                                      |
-|                   | 0.7                     | 0.427                                                         |                                     | 1.53       |                                      |
-|                   |                         |                                                               |                                     |            |                                      |
-|                   |                         | Using XGB lower errors than with ELNET for me but much slower |                                     |            |                                      |
-+-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
-| MIDASpy single    | 0.05\                   | 2.52\                                                         | 31                                  | 4.72\      | 33                                   |
-|                   | **0.1**\                | **2.54**\                                                     |                                     | **4.61**\  |                                      |
-|                   | 0.2\                    | 2.55\                                                         |                                     | 5.10\      |                                      |
-|                   | 0.3\                    | 2.58\                                                         |                                     | 4.94\      |                                      |
-|                   | 0.4\                    | 2.65\                                                         |                                     | 5.23\      |                                      |
-|                   | 0.5\                    | 2.71\                                                         |                                     | 6.22\      |                                      |
-|                   | 0.7                     | 2.99                                                          |                                     | 27.9       |                                      |
-+-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+------------+--------------------------------------+
++-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+-----------+--------------------------------------+
+| Imputation method | Proportion missing data | MAR RMSE                                                      | Time taken (min) at p = 0.1 for MAR | MNAR RMSE | Time taken (min) at p = 0.1 for MNAR |
++===================+=========================+===============================================================+=====================================+===========+======================================+
+| kNN               | 0.05\                   | 1.45\                                                         | 4                                   | 1.44\     | 4                                    |
+|                   | **0.1**\                | 1.42\                                                         |                                     | 1.42\     |                                      |
+|                   | 0.2\                    | 1.42\                                                         |                                     | 1.42\     |                                      |
+|                   | 0.3\                    | 1.43\                                                         |                                     | 1.42\     |                                      |
+|                   | 0.4\                    | 1.42\                                                         |                                     | 1.41\     |                                      |
+|                   | 0.5\                    | 1.41\                                                         |                                     | 1.41\     |                                      |
+|                   | 0.7                     | 1.40                                                          |                                     | 1.39      |                                      |
++-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+-----------+--------------------------------------+
+| missRanger        | 0.05\                   | 1.44\                                                         | 1.5                                 | 1.38\     | 1                                    |
+|                   | **0.1**\                | 1.42\                                                         |                                     | 1.38\     |                                      |
+|                   | 0.2\                    | 1.42\                                                         |                                     | 1.41\     |                                      |
+|                   | 0.3\                    | 1.42\                                                         |                                     | 1.44\     |                                      |
+|                   | 0.4\                    | 1.41\                                                         |                                     | 1.42\     |                                      |
+|                   | 0.5\                    | 1.41\                                                         |                                     | 1.43\     |                                      |
+|                   | 0.7                     | 1.39                                                          |                                     | 1.31      |                                      |
++-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+-----------+--------------------------------------+
+| mice single       | 0.05\                   | 1.48\                                                         | \>700\                              | 1.38\     | 488                                  |
+|                   | **0.1**\                | 1.52\                                                         | (i.e., \>1 day)                     | 1.38\     |                                      |
+|                   | 0.2\                    | 1.61\                                                         |                                     | 1.41\     | Sample algo rather than pmm          |
+|                   | 0.3\                    | 1.69\                                                         | pmm algo                            | 1.43\     |                                      |
+|                   | 0.4\                    | 1.79\                                                         |                                     | 1.42\     |                                      |
+|                   | 0.5\                    | 1.92\                                                         |                                     | 1.43\     |                                      |
+|                   | 0.7                     | 1.94                                                          |                                     | 1.41      |                                      |
++-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+-----------+--------------------------------------+
+| mlim single       | 0.05\                   | 1.44\                                                         | 511                                 | 1.38\     | 365                                  |
+|                   | **0.1**\                | 1.42\                                                         |                                     | 1.38\     |                                      |
+|                   | 0.2\                    | 1.42\                                                         |                                     | 1.41\     |                                      |
+|                   | 0.3\                    | 1.43\                                                         |                                     | 1.44\     |                                      |
+|                   | 0.4\                    | 1.42\                                                         |                                     | 1.42\     |                                      |
+|                   | 0.5\                    | 1.42\                                                         |                                     | 1.44\     |                                      |
+|                   | 0.7                     | 1.40                                                          |                                     | 1.34      |                                      |
+|                   |                         |                                                               |                                     |           |                                      |
+|                   |                         | Using XGB lower errors than with ELNET for me but much slower |                                     |           |                                      |
++-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+-----------+--------------------------------------+
+| MIDASpy single    | 0.05\                   | 1.60\                                                         | 31                                  | 1.74\     | 33                                   |
+|                   | **0.1**\                | 1.68\                                                         |                                     | 1.92\     |                                      |
+|                   | 0.2\                    | 1.87\                                                         |                                     | 2.65\     |                                      |
+|                   | 0.3\                    | 2.03\                                                         |                                     | 2.90\     |                                      |
+|                   | 0.4\                    | 2.17\                                                         |                                     | 3.42\     |                                      |
+|                   | 0.5\                    | 2.33\                                                         |                                     | 4.24\     |                                      |
+|                   | 0.7                     | 3.07                                                          |                                     | 8.71      |                                      |
++-------------------+-------------------------+---------------------------------------------------------------+-------------------------------------+-----------+--------------------------------------+
 
 : RMSE values and time taken for each data imputation method for dataset 1, for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. {#tbl-ds1}
 
@@ -317,7 +317,7 @@ geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, po
 
 ```
 
-For the MNAR data imputation, mice and MIDASpy again had the worst performance in terms of RMSE (@fig-ds1errorMNAR), though with MIDASpy clearly performing worst. Like for the MAR data, there was a slight positive association between missingness proportion and error, though with slightly more extreme increases in RMSE seen at p = 0.7. Again, mlim and missRanger showed almost identically low error values, with the kNN errors higher for the MNAR data imputation than the MAR data. The absolute RMSE values were generally higher for imputing MNAR data than MAR data, with all methods except mice performing worse on MNAR data. \*\*\*COMBINE these two figures
+\*\*\*COMBINE these two figures
 
 ```{r}
 #| label: fig-ds1errorMNAR
@@ -336,7 +336,11 @@ theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_tex
 geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
 ```
 
+Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable failed to be imputed for either the MAR or MNAR data. This was the case using either the pmm or sample imputation methods, both of which are given as suitable for all data types in the package instructions. This means, for the p = 0.1 MAR dataset, 616 occurrences did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in FIGURE. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.
+
 ## Semilandmark data(set2)
+
+The MAR and MNAR imputation RMSE and time results are given in @tbl-ds2, and the RMSE results displayed in @fig-ds2error. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer amount of computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results, with the MAR RMSE results being, in general, slightly lower across all tests. The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data (@fig-ds2error).
 
 +-------------------+-------------------------+-------------+-------------------------------------+------------------------------------------------------------------------------------------------+----------------------------------------------------------+
 | Imputation method | Proportion missing data | MAR RMSE    | Time taken (min) at p = 0.1 for MAR | MNAR RMSE                                                                                      | Time taken (min) at p = 0.1 for MNAR                     |
@@ -404,6 +408,8 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1)
 ```
 
 ## Principal Component data(set3)
+
+The MAR and MNAR imputation RMSE and time results are given in @tbl-ds3, and the RMSE results displayed in @fig-ds3error. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again took longer than the other methods. RMSE for mice imputation was far higher for both missing data types than for the other methods (though mice performed better at MNAR than MAR data), with MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than those for mice imputation). kNN was the best-performing method for MAR data, but performed quite poorly on MNAR data, with missRanger and mlim both having almost as low RMSE values for MAR data and performing better on MNAR data (@fig-ds3error).
 
 +-------------------+-------------------------+--------------------+-----------------------------------------+------------+------------------------------------------+
 | Imputation method | Proportion missing data | MAR RMSE           | **Time taken (min) at p = 0.1 for MAR** | MNAR RMSE  | **Time taken (min) at p = 0.1 for MNAR** |
@@ -478,7 +484,7 @@ The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated
 
 ## Traditional morphometric data(set4)
 
-The RMSE values for dataset 1 imputation are given in @tbl-ds4, along with the time taken for imputation at p = 0.1. The general RMSE patterns are the same as for the other datasets, with kNN, missRanger and mlim performing better (lower RMSE values) than mice and MIDASpy (with the latter still not having too high RMSE values). Interestingly, for dataset 4 mlim single imputation actually performed marginally better than missRanger, though the RMSE values were close.
+The MAR and MNAR imputation RMSE and time results are given in @tbl-ds4, and the RMSE results displayed in @fig-ds4error. Again, missRanger and kNN performed well, with low RMSE values (though higher for kNN on MNAR data), but mlim actually had the lowest RMSE values for the MAR data, and second-lowest for the MNAR data. MIDASpy imputation had higher RMSE values than these three methods, but with mice results performing least-well, though mice again performed better with MNAR than MAR data (@fig-ds4error).
 
 +-------------------+-------------------------+------------+-------------------------------------+------------+---------------------------------------------------+
 | Imputation method | Proportion missing data | MAR RMSE   | Time taken (min) at p = 0.1 for MAR | MNAR RMSE  | Time taken (min) at p = 0.1 for MNAR              |
@@ -551,6 +557,10 @@ grid.arrange(errorMAR4, errorMNAR4, nrow = 2, ncol = 1)
 
 Imputation performance of dataset 4 can also be evaluated based on the counts and distributions of the various categorical and continuous morphometric variables.
 
+## How much missing data is too much?
+
+Compare the end biological results at 0.7, or 0.5, in addition to the 0.1 results to see not whch is best but whether any imputation methods are worth using at 0.5+
+
 # Discussion
 
 I chose to run all analyses on a standard computer (here a MacBook Pro YEAR) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology... Further because we can include more incomplete data... (e.g., tropical/sub-tropical rock exposures that might have biased preservation...)... The results presented here make clear that computing power does not necessarily correlate with success of data imputation...
@@ -559,6 +569,8 @@ There are clear winners if computing time is an important consideration [@fig-ti
 However, despite these relative differences in speed, the time taken for all imputation tests presented [@fig-time] seems reasonable across all methods for all datasets except dataset 1, which was by far the largest dataset. When imputing a dataset with thousands of rows, like dataset 1, with standard computing power, mice cannot be recommended and mlim may also be slower than acceptable. If multiple imputation is desired, then a better option for speed would be MIDAS (\*do others do multiple...?).
 
 Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.
+
+\*\*ADD summary table with ticks for time winners, error winners, and biological result accuracy!
 
 # Conclusion
 
