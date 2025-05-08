@@ -1,25 +1,27 @@
 % Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
 %
 \documentclass[
 ]{agujournal2019}
-
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
-  \usepackage{unicode-math}
+  \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else  
-    % xetex/luatex font selection
+\ifPDFTeX\else
+  % xetex/luatex font selection
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -37,9 +39,6 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\setcounter{secnumdepth}{5}
 % Make \paragraph and \subparagraph free-standing
 \makeatletter
 \ifx\paragraph\undefined\else
@@ -65,8 +64,7 @@
 \makeatother
 
 
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{longtable,booktabs,array}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -78,17 +76,21 @@
 \makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
+
+
 % definitions for citeproc citations
 \NewDocumentCommand\citeproctext{}{}
 \NewDocumentCommand\citeproc{mm}{%
@@ -122,6 +124,18 @@
 \newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
 \newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
 \newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
 
 \usepackage{url} %this package should fix any errors with URLs in refs.
 \usepackage{lineno}
@@ -169,14 +183,9 @@
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
-
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
 \usepackage{bookmark}
-
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same} % disable monospaced font for URLs
+\urlstyle{same}
 \hypersetup{
   pdftitle={Palaeontological data imputation performance using standard computing power},
   pdfauthor={Harriet B. Drage},
@@ -428,9 +437,9 @@ generated and tested for imputation methods; these included 0.05, 0.1,
 0.2, 0.3, 0.4, 0.5, and 0.7 proportions of missingness.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1902}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4891}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3152}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1902}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4891}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3152}}@{}}
 \caption{Variables in each dataset for which data was designated as
 missing (MAR or MNAR).}\label{tbl-mdata}\tabularnewline
 \toprule\noalign{}
@@ -552,10 +561,10 @@ buuren book); this is computationally unfeasible in the majority of
 cases without using a high-end computer or computer cluster.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3107}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1893}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3249}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1695}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3107}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1893}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3249}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1695}}@{}}
 \caption{A brief comparison of the data imputation methods used here;
 detailed information on the methods and their underlying algorithms can
 be found at the cited works.}\label{tbl-methods}\tabularnewline
@@ -782,7 +791,7 @@ than mice and mlim) (Figure~\ref{fig-time}).
 
 \centering{
 
-\includegraphics{index_files/figure-pdf/fig-time-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-time-1.pdf}}
 
 }
 
@@ -796,7 +805,7 @@ took \textgreater1 day to run.}
 \end{figure}%
 
 \textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index-preview.html}{Article
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
 \phantomsection\label{cell-fig-time2}
@@ -804,7 +813,7 @@ Notebook}}
 
 \centering{
 
-\includegraphics{index_files/figure-pdf/fig-time2-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-time2-1.pdf}}
 
 }
 
@@ -818,7 +827,7 @@ the method took \textgreater1 day to run.}
 \end{figure}%
 
 \textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index-preview.html}{Article
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
 \subsection{Occurrence data(set1)}\label{occurrence-dataset1}
@@ -826,25 +835,29 @@ Notebook}}
 The RMSE values for dataset 1 imputation of MAR and MNAR data are given
 in Table~\ref{tbl-ds1}, and displayed in Figure~\ref{fig-ds1errorMAR}
 and Figure~\ref{fig-ds1errorMNAR}. For the MAR data imputation, MIDASpy
-and mice had much higher RMSE values across all missingness proportions,
-suggesting poorer performance as the post-imputation datasets were less
-similar to the complete datasets. In comparison, kNN, missRanger and
-mlim showed reasonably low RMSEs, with missRanger performing best based
-on the RMSE values (Table~\ref{tbl-ds1}). In general, RMSE increases
-with the proportion of missing data, though this increase is somewhat
-linear (kNN, missRanger, mlim), with few more dramatic upticks in error
-(e.g., at p = 0.7 for MIDASpy). Unusually, the mice RMSE values do not
-always increase with missingness, with the error at p = 0.2 and 0.5
-being the highest, and showing a decrease in RMSE to p = 0.7
-(Table~\ref{tbl-ds1}).
+and mice had higher RMSE values across all missingness proportions,
+suggesting poorer performance (particularly by MIDASpy) as the
+post-imputation datasets were less similar to the complete datasets. In
+comparison, kNN, missRanger and mlim showed lower RMSEs, with missRanger
+performing best based on the RMSE values, closely followed by the other
+two methods (Table~\ref{tbl-ds1}). Interestingly, RMSE did not increase
+with the proportion of missing data for the kNN, missRanger and mlim
+tests, with the RMSE consistently slightly lower at p = 0.7 than 0.05.
+The RMSE results were similar for MNAR data imputation, with all methods
+performing comparably well except for MIDASpy (Table~\ref{tbl-ds1}), and
+with similar RMSE values to the best performing methods on MAR data. If
+anything, the RMSE values were generally slightly lower for imputation
+of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show
+a linear increase with missingness proportion, except for the
+worst-performing MIDASpy.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0980}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1275}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3137}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1863}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0637}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1912}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0985}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1281}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3153}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1872}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0591}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1921}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1, for both Missing at Random (MAR) and Missing Not at Random
 (MNAR) data.}\label{tbl-ds1}\tabularnewline
@@ -891,21 +904,21 @@ kNN & \begin{minipage}[t]{\linewidth}\raggedright
 0.5\\
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-0.259\\
-\textbf{0.280}\\
-0.335\\
-0.397\\
-0.444\\
-0.482\\
-0.555\strut
+1.45\\
+1.42\\
+1.42\\
+1.43\\
+1.42\\
+1.41\\
+1.40\strut
 \end{minipage} & 4 & \begin{minipage}[t]{\linewidth}\raggedright
-1.07\\
-\textbf{1.00}\\
-1.01\\
-1.01\\
-1.11\\
-1.10\\
-1.59\strut
+1.44\\
+1.42\\
+1.42\\
+1.42\\
+1.41\\
+1.41\\
+1.39\strut
 \end{minipage} & 4 \\
 missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
@@ -916,21 +929,21 @@ missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.5\\
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-0.0738\\
-\textbf{0.0864}\\
-0.111\\
-0.212\\
-0.262\\
-0.298\\
-0.405\strut
+1.44\\
+1.42\\
+1.42\\
+1.42\\
+1.41\\
+1.41\\
+1.39\strut
 \end{minipage} & 1.5 & \begin{minipage}[t]{\linewidth}\raggedright
-0.118\\
-\textbf{0.151}\\
-0.210\\
-0.247\\
-0.311\\
-0.419\\
-1.50\strut
+1.38\\
+1.38\\
+1.41\\
+1.44\\
+1.42\\
+1.43\\
+1.31\strut
 \end{minipage} & 1 \\
 mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
@@ -941,12 +954,12 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.5\\
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-2.01\\
-\textbf{2.26}\\
-2.30\\
-2.08\\
-2.22\\
-2.32\\
+1.48\\
+1.52\\
+1.61\\
+1.69\\
+1.79\\
+1.92\\
 1.94\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 \textgreater700\\
@@ -954,13 +967,13 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 
 pmm algo\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-1.59\\
-\textbf{1.59}\\
-1.62\\
-1.64\\
-1.66\\
-1.69\\
-1.72\strut
+1.38\\
+1.38\\
+1.41\\
+1.43\\
+1.42\\
+1.43\\
+1.41\strut
 \end{minipage} & 488
 
 Sample algo rather than pmm \\
@@ -973,23 +986,23 @@ mlim single & \begin{minipage}[t]{\linewidth}\raggedright
 0.5\\
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-0.0838\\
-\textbf{0.110}\\
-0.168\\
-0.216\\
-0.252\\
-0.312\\
-0.427
+1.44\\
+1.42\\
+1.42\\
+1.43\\
+1.42\\
+1.42\\
+1.40
 
 Using XGB lower errors than with ELNET for me but much slower\strut
 \end{minipage} & 511 & \begin{minipage}[t]{\linewidth}\raggedright
-0.111\\
-\textbf{0.140}\\
-0.195\\
-0.253\\
-0.348\\
-0.449\\
-1.53\strut
+1.38\\
+1.38\\
+1.41\\
+1.44\\
+1.42\\
+1.44\\
+1.34\strut
 \end{minipage} & 365 \\
 MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
@@ -1000,21 +1013,21 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.5\\
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-2.52\\
-\textbf{2.54}\\
-2.55\\
-2.58\\
-2.65\\
-2.71\\
-2.99\strut
+1.60\\
+1.68\\
+1.87\\
+2.03\\
+2.17\\
+2.33\\
+3.07\strut
 \end{minipage} & 31 & \begin{minipage}[t]{\linewidth}\raggedright
-4.72\\
-\textbf{4.61}\\
-5.10\\
-4.94\\
-5.23\\
-6.22\\
-27.9\strut
+1.74\\
+1.92\\
+2.65\\
+2.90\\
+3.42\\
+4.24\\
+8.71\strut
 \end{minipage} & 33 \\
 \end{longtable}
 
@@ -1023,7 +1036,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 
 \centering{
 
-\includegraphics{index_files/figure-pdf/fig-ds1errorMAR-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds1errorMAR-1.pdf}}
 
 }
 
@@ -1034,26 +1047,17 @@ Pro XX. All analyses performed in R, except for MIDASpy in Python.}
 \end{figure}%
 
 \textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index-preview.html}{Article
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
-For the MNAR data imputation, mice and MIDASpy again had the worst
-performance in terms of RMSE (Figure~\ref{fig-ds1errorMNAR}), though
-with MIDASpy clearly performing worst. Like for the MAR data, there was
-a slight positive association between missingness proportion and error,
-though with slightly more extreme increases in RMSE seen at p = 0.7.
-Again, mlim and missRanger showed almost identically low error values,
-with the kNN errors higher for the MNAR data imputation than the MAR
-data. The absolute RMSE values were generally higher for imputing MNAR
-data than MAR data, with all methods except mice performing worse on
-MNAR data. ***COMBINE these two figures
+***COMBINE these two figures
 
 \phantomsection\label{cell-fig-ds1errorMNAR}
 \begin{figure}[H]
 
 \centering{
 
-\includegraphics{index_files/figure-pdf/fig-ds1errorMNAR-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds1errorMNAR-1.pdf}}
 
 }
 
@@ -1064,18 +1068,45 @@ Pro XX. All analyses performed in R, except for MIDASpy in Python.}
 \end{figure}%
 
 \textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index-preview.html}{Article
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
+
+Further investigation brought to light additional problems with the
+mice-imputed final datasets, above the long computational time; no error
+messages were generated, however, the order variable failed to be
+imputed for either the MAR or MNAR data. This was the case using either
+the pmm or sample imputation methods, both of which are given as
+suitable for all data types in the package instructions. This means, for
+the p = 0.1 MAR dataset, 616 occurrences did not have order assignments,
+and 10 occurrences did not for the MNAR dataset, and so the mice
+datasets are not included in this comparison in FIGURE. However, the
+mice-imputed datasets are otherwise comparable in their downstream
+palaeolatitude and diversity results.
 
 \subsection{Semilandmark data(set2)}\label{semilandmark-dataset2}
 
+The MAR and MNAR imputation RMSE and time results are given in
+Table~\ref{tbl-ds2}, and the RMSE results displayed in
+Figure~\ref{fig-ds2error}. As for dataset 1, the kNN, missRanger and
+MIDASpy methods were all fast, with mice taking a significantly longer
+amount of computational time. For dataset 2, mlim imputation was
+effectively impossible, with some tests completing successfully, but
+with most tests reporting numerous model-creation errors and taking well
+over 24 hours of run-time (regardless of algorithm tested); mlim results
+could therefore not be fairly evaluated. missRanger, followed by mice,
+performed best for both MAR and MNAR data based on the RMSE results,
+with the MAR RMSE results being, in general, slightly lower across all
+tests. The kNN RMSE results were also quite low, with MIDASpy performing
+worst when evaluating RMSE across both types of missing data
+(Figure~\ref{fig-ds2error}).
+
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0775}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1008}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0543}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1473}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3760}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2287}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0775}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1008}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0543}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1473}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3760}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2287}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1.}\label{tbl-ds2}\tabularnewline
 \toprule\noalign{}
@@ -1225,7 +1256,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 
 \centering{
 
-\includegraphics{index_files/figure-pdf/fig-ds2error-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds2error-1.pdf}}
 
 }
 
@@ -1236,19 +1267,32 @@ Pro XX. All analyses performed in R, except for MIDASpy in Python.}
 \end{figure}%
 
 \textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index-preview.html}{Article
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
 \subsection{Principal Component
 data(set3)}\label{principal-component-dataset3}
 
+The MAR and MNAR imputation RMSE and time results are given in
+Table~\ref{tbl-ds3}, and the RMSE results displayed in
+Figure~\ref{fig-ds3error}. All imputation tests took, what the author
+considers, a reasonable length of computational time for dataset 3,
+though mice and mlim again took longer than the other methods. RMSE for
+mice imputation was far higher for both missing data types than for the
+other methods (though mice performed better at MNAR than MAR data), with
+MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than
+those for mice imputation). kNN was the best-performing method for MAR
+data, but performed quite poorly on MNAR data, with missRanger and mlim
+both having almost as low RMSE values for MAR data and performing better
+on MNAR data (Figure~\ref{fig-ds3error}).
+
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1183}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1538}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1243}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2485}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0769}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2544}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1183}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1538}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1243}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2485}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2544}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1.}\label{tbl-ds3}\tabularnewline
 \toprule\noalign{}
@@ -1418,6 +1462,25 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 \end{minipage} & \textless1 \\
 \end{longtable}
 
+\phantomsection\label{cell-fig-ds3error}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds3error-1.pdf}}
+
+}
+
+\caption{\label{fig-ds3error}RMSE values for each data imputation method
+for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook
+Pro XX. All analyses performed in R, except for MIDASpy in Python.}
+
+\end{figure}%
+
+\textsubscript{Source:
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
+Notebook}}
+
 The efficacy of imputation of the dataset 3 PC coordinates can also be
 evaluated by plotting on morphospaces, and comparing these morphospaces
 to those created using the original data.
@@ -1425,22 +1488,23 @@ to those created using the original data.
 \subsection{Traditional morphometric
 data(set4)}\label{traditional-morphometric-dataset4}
 
-The RMSE values for dataset 1 imputation are given in
-Table~\ref{tbl-ds4}, along with the time taken for imputation at p =
-0.1. The general RMSE patterns are the same as for the other datasets,
-with kNN, missRanger and mlim performing better (lower RMSE values) than
-mice and MIDASpy (with the latter still not having too high RMSE
-values). Interestingly, for dataset 4 mlim single imputation actually
-performed marginally better than missRanger, though the RMSE values were
-close.
+The MAR and MNAR imputation RMSE and time results are given in
+Table~\ref{tbl-ds4}, and the RMSE results displayed in
+Figure~\ref{fig-ds4error}. Again, missRanger and kNN performed well,
+with low RMSE values (though higher for kNN on MNAR data), but mlim
+actually had the lowest RMSE values for the MAR data, and second-lowest
+for the MNAR data. MIDASpy imputation had higher RMSE values than these
+three methods, but with mice results performing least-well, though mice
+again performed better with MNAR than MAR data
+(Figure~\ref{fig-ds4error}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1205}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1566}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0783}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2289}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0783}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.3133}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1205}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1566}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0783}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2289}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0783}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3133}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1.}\label{tbl-ds4}\tabularnewline
 \toprule\noalign{}
@@ -1610,9 +1674,35 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 \end{minipage} & \textless1 \\
 \end{longtable}
 
+\phantomsection\label{cell-fig-ds4error}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds4error-1.pdf}}
+
+}
+
+\caption{\label{fig-ds4error}RMSE values for each data imputation method
+for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook
+Pro XX. All analyses performed in R, except for MIDASpy in Python.}
+
+\end{figure}%
+
+\textsubscript{Source:
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
+Notebook}}
+
 Imputation performance of dataset 4 can also be evaluated based on the
 counts and distributions of the various categorical and continuous
 morphometric variables.
+
+\subsection{How much missing data is too
+much?}\label{how-much-missing-data-is-too-much}
+
+Compare the end biological results at 0.7, or 0.5, in addition to the
+0.1 results to see not whch is best but whether any imputation methods
+are worth using at 0.5+
 
 \section{Discussion}\label{discussion}
 
@@ -1646,6 +1736,9 @@ preliminary analyses (e.g., PCA) on the raw dataset without data
 imputation, then the imputed dataset, in case spurious conclusions can
 be made from the latter. Make sure you report all imputation steps in as
 much detail as possible.
+
+**ADD summary table with ticks for time winners, error winners, and
+biological result accuracy!
 
 \section{Conclusion}\label{conclusion}
 

@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.7.30">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Harriet B. Drage">
-<meta name="dcterms.date" content="2025-04-28">
+<meta name="dcterms.date" content="2025-05-08">
 <meta name="keywords" content="Data imputation, Missing data, Trilobites, Palaeontological data, Occurrence data, Machine learning">
 
 <title>Palaeontological data imputation performance using standard computing power</title>
@@ -47,15 +47,16 @@ div.csl-indent {
 
 
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-de070a7b0ab54f8780927367ac907214.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bab7a5e8e29fc042e21e45e352b1fed7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -72,10 +73,10 @@ div.csl-indent {
 ">
 <meta name="citation_keywords" content="Data imputation,Missing data,Trilobites,Palaeontological data,Occurrence data,Machine learning">
 <meta name="citation_author" content="Harriet B. Drage">
-<meta name="citation_publication_date" content="2025-04-28">
-<meta name="citation_cover_date" content="2025-04-28">
+<meta name="citation_publication_date" content="2025-05-08">
+<meta name="citation_cover_date" content="2025-05-08">
 <meta name="citation_year" content="2025">
-<meta name="citation_online_date" content="2025-04-28">
+<meta name="citation_online_date" content="2025-05-08">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="BioRxiv">
 <meta name="citation_reference" content="citation_title=The coevolution of rostral keratin and tooth distribution in dinosaurs;,citation_abstract=Teeth evolved early in vertebrate evolution, and their morphology reflects important specializations in diet and ecology among species. The toothless jaws (edentulism) in extant birds likely coevolved with beak keratin, which functionally replaced teeth. However, extinct dinosaurs lost teeth multiple times independently and exhibited great variation in toothrow distribution and rhamphotheca-like keratin structures. Here, we use rostral jawbone surface texture as a proxy for rostral keratin covering and phylogenetic comparative models to test for the influence of rostral keratin on toothrow distribution in Mesozoic dinosaurs. We find that the evolution of rostral keratin covering explains partial toothrow reduction but not jaw toothlessness. Toothrow reduction preceded the evolution of rostral keratin cover in theropods. Non-theropod dinosaurs evolved continuous toothrows despite evolving rostral keratin covers (e.g. some ornithischians and sauropodomorphs). We also show that rostral keratin covers did not significantly increase the evolutionary rate of tooth loss, which further delineates the antagonistic relationship between these structures. Our results suggest that the evolution of rostral keratin had a limited effect on suppressing tooth development. Independent changes in jaw development may have facilitated further tooth loss. Furthermore, the evolution of strong chemical digestion, a gizzard, and a dietary shift to omnivory or herbivory likely alleviated selective pressures for tooth development.;,citation_author=Isaura Aguilar-Pedrayes;,citation_author=Jacob D. Gardner;,citation_author=Chris L. Organ;,citation_publication_date=2024-01;,citation_cover_date=2024-01;,citation_year=2024;,citation_issue=2015;,citation_doi=10.1098/rspb.2023.1713;,citation_volume=291;,citation_journal_title=Proceedings of the Royal Society B: Biological Sciences;,citation_publisher=Royal Society;">
@@ -130,7 +131,7 @@ div.csl-indent {
 <meta name="citation_reference" content="citation_title=Momocs: Outline Analysis Using R;,citation_author=Vincent Bonhomme;,citation_author=Sandrine Picq;,citation_author=Cédric Gaucherel;,citation_author=Julien Claude;,citation_publication_date=2014-02-18;,citation_cover_date=2014-02-18;,citation_year=2014;,citation_fulltext_html_url=https://doi.org/10.18637/jss.v056.i13;,citation_doi=10.18637/jss.v056.i13;,citation_volume=56;,citation_language=en;,citation_journal_title=Journal of Statistical Software;">
 </head>
 
-<body>
+<body class="quarto-light">
 
 <header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
@@ -161,7 +162,7 @@ div.csl-indent {
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">April 28, 2025</p>
+              <p class="date">May 8, 2025</p>
             </div>
           </div>
           
@@ -209,6 +210,7 @@ div.csl-indent {
   <li><a href="#semilandmark-dataset2" id="toc-semilandmark-dataset2" class="nav-link" data-scroll-target="#semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</a></li>
   <li><a href="#principal-component-dataset3" id="toc-principal-component-dataset3" class="nav-link" data-scroll-target="#principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</a></li>
   <li><a href="#traditional-morphometric-dataset4" id="toc-traditional-morphometric-dataset4" class="nav-link" data-scroll-target="#traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</a></li>
+  <li><a href="#how-much-missing-data-is-too-much" id="toc-how-much-missing-data-is-too-much" class="nav-link" data-scroll-target="#how-much-missing-data-is-too-much"><span class="header-section-number">3.6</span> How much missing data is too much?</a></li>
   </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">4</span> Discussion</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">5</span> Conclusion</a></li>
@@ -475,7 +477,7 @@ Figure&nbsp;2: Time taken for each data imputation method, for each MNAR dataset
 </section>
 <section id="occurrence-dataset1" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</h2>
-<p>The RMSE values for dataset 1 imputation of MAR and MNAR data are given in <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>, and displayed in <a href="#fig-ds1errorMAR" class="quarto-xref">Figure&nbsp;3</a> and <a href="#fig-ds1errorMNAR" class="quarto-xref">Figure&nbsp;4</a>. For the MAR data imputation, MIDASpy and mice had much higher RMSE values across all missingness proportions, suggesting poorer performance as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed reasonably low RMSEs, with missRanger performing best based on the RMSE values (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>). In general, RMSE increases with the proportion of missing data, though this increase is somewhat linear (kNN, missRanger, mlim), with few more dramatic upticks in error (e.g., at p = 0.7 for MIDASpy). Unusually, the mice RMSE values do not always increase with missingness, with the error at p = 0.2 and 0.5 being the highest, and showing a decrease in RMSE to p = 0.7 (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>).</p>
+<p>The RMSE values for dataset 1 imputation of MAR and MNAR data are given in <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>, and displayed in <a href="#fig-ds1errorMAR" class="quarto-xref">Figure&nbsp;3</a> and <a href="#fig-ds1errorMNAR" class="quarto-xref">Figure&nbsp;4</a>. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower RMSEs, with missRanger performing best based on the RMSE values, closely followed by the other two methods (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>). Interestingly, RMSE did not increase with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than 0.05. The RMSE results were similar for MNAR data imputation, with all methods performing comparably well except for MIDASpy (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>), and with similar RMSE values to the best performing methods on MAR data. If anything, the RMSE values were generally slightly lower for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show a linear increase with missingness proportion, except for the worst-performing MIDASpy.</p>
 <div id="tbl-ds1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -488,7 +490,7 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 <col style="width: 12%">
 <col style="width: 31%">
 <col style="width: 18%">
-<col style="width: 6%">
+<col style="width: 5%">
 <col style="width: 19%">
 </colgroup>
 <thead>
@@ -511,21 +513,21 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td>0.259<br>
-<strong>0.280</strong><br>
-0.335<br>
-0.397<br>
-0.444<br>
-0.482<br>
-0.555</td>
+<td>1.45<br>
+1.42<br>
+1.42<br>
+1.43<br>
+1.42<br>
+1.41<br>
+1.40</td>
 <td>4</td>
-<td>1.07<br>
-<strong>1.00</strong><br>
-1.01<br>
-1.01<br>
-1.11<br>
-1.10<br>
-1.59</td>
+<td>1.44<br>
+1.42<br>
+1.42<br>
+1.42<br>
+1.41<br>
+1.41<br>
+1.39</td>
 <td>4</td>
 </tr>
 <tr class="even">
@@ -537,21 +539,21 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td>0.0738<br>
-<strong>0.0864</strong><br>
-0.111<br>
-0.212<br>
-0.262<br>
-0.298<br>
-0.405</td>
+<td>1.44<br>
+1.42<br>
+1.42<br>
+1.42<br>
+1.41<br>
+1.41<br>
+1.39</td>
 <td>1.5</td>
-<td>0.118<br>
-<strong>0.151</strong><br>
-0.210<br>
-0.247<br>
-0.311<br>
-0.419<br>
-1.50</td>
+<td>1.38<br>
+1.38<br>
+1.41<br>
+1.44<br>
+1.42<br>
+1.43<br>
+1.31</td>
 <td>1</td>
 </tr>
 <tr class="odd">
@@ -563,23 +565,23 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td>2.01<br>
-<strong>2.26</strong><br>
-2.30<br>
-2.08<br>
-2.22<br>
-2.32<br>
+<td>1.48<br>
+1.52<br>
+1.61<br>
+1.69<br>
+1.79<br>
+1.92<br>
 1.94</td>
 <td><p>&gt;700<br>
 (i.e., &gt;1 day)</p>
 <p>pmm algo</p></td>
-<td>1.59<br>
-<strong>1.59</strong><br>
-1.62<br>
-1.64<br>
-1.66<br>
-1.69<br>
-1.72</td>
+<td>1.38<br>
+1.38<br>
+1.41<br>
+1.43<br>
+1.42<br>
+1.43<br>
+1.41</td>
 <td><p>488</p>
 <p>Sample algo rather than pmm</p></td>
 </tr>
@@ -592,22 +594,22 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td><p>0.0838<br>
-<strong>0.110</strong><br>
-0.168<br>
-0.216<br>
-0.252<br>
-0.312<br>
-0.427</p>
+<td><p>1.44<br>
+1.42<br>
+1.42<br>
+1.43<br>
+1.42<br>
+1.42<br>
+1.40</p>
 <p>Using XGB lower errors than with ELNET for me but much slower</p></td>
 <td>511</td>
-<td>0.111<br>
-<strong>0.140</strong><br>
-0.195<br>
-0.253<br>
-0.348<br>
-0.449<br>
-1.53</td>
+<td>1.38<br>
+1.38<br>
+1.41<br>
+1.44<br>
+1.42<br>
+1.44<br>
+1.34</td>
 <td>365</td>
 </tr>
 <tr class="odd">
@@ -619,21 +621,21 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td>2.52<br>
-<strong>2.54</strong><br>
-2.55<br>
-2.58<br>
-2.65<br>
-2.71<br>
-2.99</td>
+<td>1.60<br>
+1.68<br>
+1.87<br>
+2.03<br>
+2.17<br>
+2.33<br>
+3.07</td>
 <td>31</td>
-<td>4.72<br>
-<strong>4.61</strong><br>
-5.10<br>
-4.94<br>
-5.23<br>
-6.22<br>
-27.9</td>
+<td>1.74<br>
+1.92<br>
+2.65<br>
+2.90<br>
+3.42<br>
+4.24<br>
+8.71</td>
 <td>33</td>
 </tr>
 </tbody>
@@ -655,7 +657,7 @@ Figure&nbsp;3: RMSE values for each data imputation method for dataset 1 MAR (PB
 </div>
 </div>
 </div>
-<p>For the MNAR data imputation, mice and MIDASpy again had the worst performance in terms of RMSE (<a href="#fig-ds1errorMNAR" class="quarto-xref">Figure&nbsp;4</a>), though with MIDASpy clearly performing worst. Like for the MAR data, there was a slight positive association between missingness proportion and error, though with slightly more extreme increases in RMSE seen at p = 0.7. Again, mlim and missRanger showed almost identically low error values, with the kNN errors higher for the MNAR data imputation than the MAR data. The absolute RMSE values were generally higher for imputing MNAR data than MAR data, with all methods except mice performing worse on MNAR data. ***COMBINE these two figures</p>
+<p>***COMBINE these two figures</p>
 <div id="cell-fig-ds1errorMNAR" class="cell">
 <div class="cell-output-display">
 <div id="fig-ds1errorMNAR" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -670,9 +672,11 @@ Figure&nbsp;4: RMSE values for each data imputation method for dataset 1 MNAR (P
 </div>
 </div>
 </div>
+<p>Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable failed to be imputed for either the MAR or MNAR data. This was the case using either the pmm or sample imputation methods, both of which are given as suitable for all data types in the package instructions. This means, for the p = 0.1 MAR dataset, 616 occurrences did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in FIGURE. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.</p>
 </section>
 <section id="semilandmark-dataset2" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</h2>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds2" class="quarto-xref">Table&nbsp;4</a>, and the RMSE results displayed in <a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;5</a>. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer amount of computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results, with the MAR RMSE results being, in general, slightly lower across all tests. The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data (<a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;5</a>).</p>
 <div id="tbl-ds2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -834,6 +838,7 @@ Figure&nbsp;5: RMSE values for each data imputation method for dataset 2 MAR and
 </section>
 <section id="principal-component-dataset3" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</h2>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds3" class="quarto-xref">Table&nbsp;5</a>, and the RMSE results displayed in <a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;6</a>. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again took longer than the other methods. RMSE for mice imputation was far higher for both missing data types than for the other methods (though mice performed better at MNAR than MAR data), with MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than those for mice imputation). kNN was the best-performing method for MAR data, but performed quite poorly on MNAR data, with missRanger and mlim both having almost as low RMSE values for MAR data and performing better on MNAR data (<a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;6</a>).</p>
 <div id="tbl-ds3" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -996,11 +1001,25 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 </div>
 </figure>
 </div>
+<div id="cell-fig-ds3error" class="cell">
+<div class="cell-output-display">
+<div id="fig-ds3error" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ds3error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-ds3error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python."><img src="index_files/figure-html/fig-ds3error-1.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds3error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <p>The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting on morphospaces, and comparing these morphospaces to those created using the original data.</p>
 </section>
 <section id="traditional-morphometric-dataset4" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</h2>
-<p>The RMSE values for dataset 1 imputation are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, along with the time taken for imputation at p = 0.1. The general RMSE patterns are the same as for the other datasets, with kNN, missRanger and mlim performing better (lower RMSE values) than mice and MIDASpy (with the latter still not having too high RMSE values). Interestingly, for dataset 4 mlim single imputation actually performed marginally better than missRanger, though the RMSE values were close.</p>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, and the RMSE results displayed in <a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;7</a>. Again, missRanger and kNN performed well, with low RMSE values (though higher for kNN on MNAR data), but mlim actually had the lowest RMSE values for the MAR data, and second-lowest for the MNAR data. MIDASpy imputation had higher RMSE values than these three methods, but with mice results performing least-well, though mice again performed better with MNAR than MAR data (<a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;7</a>).</p>
 <div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1163,7 +1182,25 @@ having difficulty running MNAR datasets with mlim</td>
 </div>
 </figure>
 </div>
+<div id="cell-fig-ds4error" class="cell">
+<div class="cell-output-display">
+<div id="fig-ds4error" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ds4error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-ds4error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python."><img src="index_files/figure-html/fig-ds4error-1.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds4error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 <p>Imputation performance of dataset 4 can also be evaluated based on the counts and distributions of the various categorical and continuous morphometric variables.</p>
+</section>
+<section id="how-much-missing-data-is-too-much" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="how-much-missing-data-is-too-much"><span class="header-section-number">3.6</span> How much missing data is too much?</h2>
+<p>Compare the end biological results at 0.7, or 0.5, in addition to the 0.1 results to see not whch is best but whether any imputation methods are worth using at 0.5+</p>
 </section>
 </section>
 <section id="discussion" class="level1" data-number="4">
@@ -1172,6 +1209,7 @@ having difficulty running MNAR datasets with mlim</td>
 <p>There are clear winners if computing time is an important consideration <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a>…<br>
 However, despite these relative differences in speed, the time taken for all imputation tests presented <a href="#fig-time" class="quarto-xref">Figure&nbsp;1</a> seems reasonable across all methods for all datasets except dataset 1, which was by far the largest dataset. When imputing a dataset with thousands of rows, like dataset 1, with standard computing power, mice cannot be recommended and mlim may also be slower than acceptable. If multiple imputation is desired, then a better option for speed would be MIDAS (*do others do multiple…?).</p>
 <p>Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.</p>
+<p>**ADD summary table with ticks for time winners, error winners, and biological result accuracy!</p>
 </section>
 <section id="conclusion" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Conclusion</h1>
@@ -1234,7 +1272,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
   author = {B. Drage, Harriet},
   title = {Palaeontological Data Imputation Performance Using Standard
     Computing Power},
-  date = {2025-04-28},
+  date = {2025-05-08},
   langid = {en},
   abstract = {Missing data is a notorious problem when considering
     fossil data for big data analyses of, for example, diversity trends
@@ -1260,244 +1298,247 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-b._drage2025" class="csl-entry quarto-appendix-citeas" role="listitem">
 B. Drage, Harriet. 2025. <span>“Palaeontological Data Imputation
-Performance Using Standard Computing Power.”</span> BioRxiv. April 28,
+Performance Using Standard Computing Power.”</span> BioRxiv. May 8,
 2025.
 </div></div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
-      }
-    }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
-    });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-    }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
-      }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
     };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
         }
       }
+      return false;
     }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
         }
-        return container.innerHTML
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -1505,187 +1546,163 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","openEffect":"zoom","descPosition":"bottom","selector":".lightbox","loop":false});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
