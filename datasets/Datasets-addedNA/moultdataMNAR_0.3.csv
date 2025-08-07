@@ -1,0 +1,225 @@
+,Order,Family,Genus,Species,Segment,Country,Age,Pygidium,Suture,Genal_Spines,Axial_Spines,Pygidial_Spines,Eyes,Thorax_Width,Thorax_Length,Anterior_Thorax_Width,Pydigium_Width,Pygidium_Length,Cranidium_Width,Cranidium_Length,TBL
+1,NA,NA,Acadoparadoxides,sp.,NA,Sweden,Series 3,Micropygous,NA,NA,N,N,NA,15.2,16.5,NA,3.8,2.5,12.6,9.6,28.1
+2,Odontopleurida,NA,Acidaspis,brightii,10,NA,Wenlock,Subisopygous,NA,Medium,N,Y,NA,NA,9.4,12.7,8.9,2.6,2.1,6.2,17.2
+3,NA,Odontopleuridae,Acidaspis,dama,12,UK,Wenlock,Subisopygous,NA,Medium,N,NA,Holochroal,NA,14.5,13.6,10.8,3.2,7.8,NA,26.3
+4,NA,NA,Acidaspis,prevosti,9,Czechia,Ludlow,Subisopygous,NA,NA,N,Y,Holochroal,NA,5.1,8.4,5.2,1.4,3.9,3.3,9.9
+5,Odontopleurida,Odontopleuridae,Acidaspis,prevosti,9,Czechia,Ludlow,Subisopygous,Opisthoparian,Medium,N,NA,NA,9.4,5.4,8.5,6.7,1.9,NA,4,11.2
+6,NA,Zacanthoididae,Albertella,bosworthi,7,NA,Series 3,Subisopygous,NA,NA,N,NA,NA,15.4,NA,15.4,10.6,NA,8.5,12,40.2
+7,Corynexochida,NA,Albertella,nitida,7,NA,NA,NA,NA,NA,NA,NA,Crescentic,9.6,9,NA,6.7,NA,6.2,8.7,23.8
+8,Corynexochida,Zacanthoididae,Albertella,nitida,7,Canada,NA,Subisopygous,Opisthoparian,NA,NA,NA,NA,10.1,NA,NA,7,NA,NA,7.8,20.5
+9,NA,Raphiophoridae,Ampyx,linleyensis,NA,UK,NA,Subisopygous,Marginal,NA,N,N,Blind,12.6,5.6,11.9,9.2,4,3.8,6,15.3
+10,Asaphida,Raphiophoridae,Ampyx,linleyensis,6,UK,Middle Ordovician,Subisopygous,Marginal,Long,NA,NA,Blind,12.5,4.8,11.8,10.6,5.6,4.5,7.8,NA
+11,NA,Asaphidae,Asaphellus,homfrayi,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Medium,N,N,Holochroal,NA,7.8,25.4,28.2,7.9,12.7,NA,26.1
+12,Asaphida,Asaphidae,Asaphellus,homfrayi,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Medium,N,NA,Holochroal,NA,9.9,NA,22,11.4,8.6,12.7,34.2
+13,Asaphida,Asaphidae,Asaphellus,homfrayi,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Medium,NA,N,Holochroal,9.5,4.4,9,9.1,NA,4,NA,14.2
+14,Asaphida,Asaphidae,Asaphellus,homfrayi,8,UK,Lower Ordovician,Isopygous,NA,Medium,N,NA,Holochroal,11.2,6.5,11.2,10.9,5.9,6.2,NA,NA
+15,Asaphida,Asaphidae,Asaphellus,homfrayi,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Medium,N,N,Holochroal,13.2,NA,12.7,14.5,7,5.6,8.8,22.4
+16,NA,Asaphidae,Asaphus,expansus,8,NA,Middle Ordovician,Isopygous,Opisthoparian,N,NA,N,Holochroal,40.7,NA,NA,39.7,23.5,NA,NA,77.9
+17,Asaphida,Nileidae,Barrandia,homfrayi,NA,UK,Middle Ordovician,Subisopygous,Opisthoparian,Short,N,N,Holochroal,20.1,10.05,16.65,16.5,NA,NA,NA,NA
+18,Asaphida,NA,Barrandia,tasgarensis,8,UK,NA,NA,Opisthoparian,Short,N,N,Holochroal,13.33333333,8.755555556,NA,10.75555556,6.844444444,8.888888889,9.244444444,24.35555556
+19,Asaphida,Nileidae,Barrandia,tasgarensis,8,NA,Middle Ordovician,Subisopygous,NA,Short,NA,N,Holochroal,NA,NA,17.88571429,16.05714286,8.628571429,10,NA,29.94285714
+20,Corynexochida,NA,Bathyuriscus,fimbriatus,9,USA,Series 3,Subisopygous,Opisthoparian,Short-medium,N,N,NA,10.6,7.4,NA,9,5.5,2.6,NA,NA
+21,Corynexochida,Dolichometopidae,Bathyuriscus,howelli,9,Canada,Series 3,Subisopygous,NA,NA,N,N,NA,15.4,12.5,14,13.4,7.7,8.9,9.3,29.5
+22,Corynexochida,Dolichometopidae,Bathyuriscus,howelli,9,Canada,NA,Subisopygous,NA,NA,NA,N,Crescentic,NA,14,18.2,15.9,9,11.1,12,34.8
+23,Corynexochida,Dolichometopidae,Bathyuriscus,howelli,9,Canada,NA,Subisopygous,Opisthoparian,Short-medium,N,N,Crescentic,21.3,17.6,20.3,19.3,NA,8.8,14.2,43.2
+24,Corynexochida,Dolichometopidae,Bathyuriscus,rotundatus,9,NA,NA,Subisopygous,Opisthoparian,Short-medium,N,NA,NA,16,12.4,16,13.9,6.9,9.7,9.8,29.5
+25,NA,Dolichometopidae,Bathyuriscus,rotundatus,9,Canada,Series 3,Subisopygous,Opisthoparian,NA,NA,N,NA,14.4,10,14.4,12,NA,7.3,NA,25.6
+26,Corynexochida,Dolichometopidae,Bathyuriscus,wasatchensis,9,USA,Series 3,Subisopygous,Opisthoparian,NA,N,N,NA,16.14285714,12.14285714,NA,12.89285714,NA,9.428571429,10.42857143,29
+27,Phacopida,NA,Batocara,bowningensis,11,Australia,NA,Subisopygous,NA,N,N,N,Holochroal,11.3,9.7,10.7,7.9,NA,6.2,6.7,23.2
+28,Phacopida,Encrinuridae,Batocara,mitchelli,11,NA,NA,NA,Opisthoparian,N,NA,N,Holochroal,9,6.3,9,6.4,NA,3,NA,14.9
+29,NA,Encrinuridae,Batocara,mitchelli,11,NA,Upper Silurian,NA,Opisthoparian,NA,NA,N,Holochroal,NA,12.5,17.9,13.1,9.7,6.7,8.3,29
+30,Asaphida,Nileidae,Borthaspis,innotatus,8,UK,Lower Ordovician,NA,Opisthoparian,N,N,NA,NA,9.5,NA,9.5,9.4,5,7,NA,19.9
+31,Asaphida,Nileidae,Borthaspis,innotatus,8,UK,Lower Ordovician,Subisopygous,Opisthoparian,NA,NA,N,Holochroal,NA,4.5,9,8.1,3.6,6,5.2,13.7
+32,NA,Nileidae,Borthaspis,innotatus,8,UK,NA,Subisopygous,Opisthoparian,NA,NA,NA,Holochroal,17.8,8.2,17.1,15.6,8.6,6.9,9.2,26.4
+33,NA,Nileidae,Borthaspis,innotatus,NA,UK,Lower Ordovician,Subisopygous,NA,N,NA,NA,Holochroal,NA,7.9,17.6,17.8,NA,NA,NA,25.1
+34,Asaphida,Nileidae,Borthaspis,innotatus,8,UK,Lower Ordovician,Subisopygous,Opisthoparian,NA,N,N,Holochroal,NA,11.2,NA,17.1,10.1,10.7,NA,NA
+35,Asaphida,Nileidae,Borthaspis,innotatus,8,UK,Lower Ordovician,NA,Opisthoparian,N,N,N,Holochroal,14.3,8.3,12.4,11.9,NA,NA,NA,26.1
+36,Corynexochida,Styginidae,Bumastus,barriensis,10,UK,Wenlock,NA,Opisthoparian,NA,N,N,Holochroal,21.7,9.1,19.7,20.9,NA,NA,13.9,31.9
+37,NA,Calymenidae,Calymene,blumenbachii,13,UK,Wenlock,Subisopygous,NA,N,N,NA,Holochroal,NA,NA,43.3,26.1,NA,NA,NA,64.1
+38,NA,Calymenidae,Calymene,blumenbachii,13,UK,Wenlock,Subisopygous,NA,N,NA,N,Holochroal,27.4,24.5,NA,15.1,NA,9.5,12.2,NA
+39,Phacopida,Calymenidae,Calymene,blumenbachii,NA,NA,Wenlock,Subisopygous,NA,N,NA,N,NA,27.9,28.4,27.4,18.1,10.7,9.3,14.8,49.2
+40,Phacopida,Calymenidae,Calymene,blumenbachii,NA,UK,Wenlock,Subisopygous,Gonatoparian,NA,N,N,Holochroal,NA,29.5,NA,18.5,NA,14.8,15.4,49
+41,NA,Calymenidae,Calymene,celebra,13,USA,Upper Silurian,Subisopygous,NA,NA,N,NA,Holochroal,22,23.1,NA,11.8,6.7,NA,9,34.1
+42,Phacopida,Calymenidae,Calymene,niagarensis,NA,NA,Wenlock,Subisopygous,Gonatoparian,N,N,N,NA,21.1,NA,21.1,9,6.5,8,10,NA
+43,NA,NA,Calymene,senaria,13,USA,Lower Silurian,Subisopygous,NA,N,N,NA,Holochroal,23.6,25.6,NA,13.7,8.2,NA,NA,37.9
+44,NA,Calymenidae,Calymene,tuberculata,13,UK,Wenlock,NA,NA,N,NA,N,NA,35.3,31.8,35.3,23.5,NA,15,NA,49.5
+45,NA,Cheiruridae,Ceraurus,pleurexanthemus,11,USA,Middle Ordovician,NA,NA,Short-medium,N,Y,Holochroal,8,8.8,7.4,3,0.8,3.2,3.9,13.5
+46,NA,NA,Cheirurus,centralis,11,UK,Wenlock,NA,NA,NA,NA,NA,Holochroal,17.2,15.1,NA,11.7,NA,NA,10.2,27.7
+47,Asaphida,Raphiophoridae,Cnemidopyge,nuda,NA,UK,Middle Ordovician,Subisopygous,NA,Long,N,N,Blind,15.2,6.2,14.6,13.3,5.1,5.7,7.8,19.2
+48,Uncertain,Conokephalinidae,Conokephalina,emmrichi,NA,Czechia,NA,NA,Opisthoparian,Short-medium,N,NA,Crescentic,14.75,13.3,NA,7.75,2.35,6.9,6.3,21.9
+49,Aulacopleurida,NA,Cyphaspis,megalops,11,UK,NA,NA,Opisthoparian,Medium,NA,N,Holochroal,6.6,5.7,6.2,2.9,0.9,4.4,4.5,NA
+50,NA,NA,Dalmanitina,proaeva,11,Czechia,Upper Ordovician,Subisopygous,Proparian,Medium,NA,Y,NA,NA,21.6,NA,17.2,8.8,12.7,14.8,NA
+51,Lichida,Lichidae,Dicranopeltis,salteria,11,UK,Wenlock,Macropygous,Opisthoparian,Short,N,NA,Holochroal,NA,8.8,NA,13.8,8.8,5.4,10,NA
+52,NA,Paradoxididae,Eccaparadoxides,sp.,NA,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,NA,15.3,22.5,14.1,2.5,3.1,11.8,11.2,36.4
+53,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,NA,Series 3,NA,NA,NA,N,N,NA,15.1,NA,NA,3.5,1.9,12,NA,NA
+54,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,NA,Sweden,NA,NA,Opisthoparian,Medium,N,N,Crescentic,NA,21.4,NA,4.2,3.4,10.1,12.9,37.8
+55,NA,Paradoxididae,Eccaparadoxides,sp.,19,NA,Series 3,Micropygous,Opisthoparian,NA,N,N,Crescentic,15.6,21.1,15.6,4.6,2.6,12,12.2,NA
+56,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,NA,NA,Opisthoparian,Medium,N,N,NA,19.2,28,19,2.8,2.5,18.6,12.8,43
+57,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,NA,NA,NA,NA,Medium,N,NA,NA,15.5,19.9,15.3,3.9,2.9,13.1,11.2,NA
+58,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,NA,Sweden,NA,Micropygous,Opisthoparian,NA,N,N,NA,NA,NA,19,5.3,3.5,16.6,13,NA
+59,NA,Paradoxididae,Eccaparadoxides,sp.,NA,NA,NA,Micropygous,Opisthoparian,Medium,NA,NA,Crescentic,19.1,NA,NA,4.1,3.4,17.6,12.9,NA
+60,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,NA,Micropygous,Opisthoparian,Medium,N,N,Crescentic,14.4,18.2,13.7,2.8,2.5,NA,NA,NA
+61,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,NA,NA,NA,NA,Opisthoparian,Medium,N,N,Crescentic,14.6,18,14.1,3.3,2.5,NA,9.8,NA
+62,NA,Paradoxididae,Eccaparadoxides,sp.,19,NA,NA,NA,NA,NA,N,N,NA,13.9,NA,NA,3.1,2.8,NA,9.6,28.7
+63,NA,Paradoxididae,Eccaparadoxides,sp.,NA,Sweden,Series 3,Micropygous,Opisthoparian,NA,NA,N,NA,16.6,NA,16.1,3.4,3,13.8,11.5,NA
+64,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,NA,NA,Micropygous,Opisthoparian,Medium,N,N,NA,10.6,14.4,10.1,1.4,1.3,9.3,8.3,23.7
+65,Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,NA,Series 3,NA,Opisthoparian,Medium,N,N,NA,18.5,NA,18.2,5.1,3.9,NA,12.4,NA
+66,NA,NA,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,NA,18.3,22.9,16.5,5.2,3.5,14.3,NA,NA
+67,NA,NA,Eccoptochile,clavigera,12,NA,Middle Ordovician,Subisopygous,Opisthoparian,Short,NA,Y,Holochroal,NA,19.40647482,NA,16.16906475,4.748201439,NA,NA,NA
+68,Phacopida,NA,Eccoptochile,mariana,9,NA,Middle Ordovician,Subisopygous,NA,NA,N,Y,Holochroal,NA,25.8,31.4,29.9,8.9,NA,22.2,57
+69,Corynexochida,Illaenidae,Ectillaenus,bergaminus,NA,UK,Lower Ordovician,Isopygous,Opisthoparian,NA,N,NA,NA,27.8,12.53333333,26.53333333,24.53333333,NA,20.8,13.13333333,42.66666667
+70,NA,Illaenidae,Ectillaenus,giganteus,10,UK,Middle Ordovician,Isopygous,Opisthoparian,N,N,N,NA,NA,25.1,NA,79.5,26.6,53.8,NA,88.6
+71,Corynexochida,NA,Ectillaenus,hughesi,NA,UK,Middle Ordovician,Isopygous,Opisthoparian,N,NA,NA,Holochroal,30,NA,NA,26.9,NA,NA,16.6,50.1
+72,Corynexochida,Illaenidae,Ectillaenus,perovalis,10,UK,Middle Ordovician,Isopygous,Opisthoparian,NA,N,N,Holochroal,13.8,13.4,13.8,14,NA,7.9,9.4,NA
+73,Phacopida,NA,Eldredgeops,rana,11,NA,Middle Devonian,Subisopygous,NA,N,N,NA,Schizochroal,13.9,12.3,13.9,10.8,5.9,7.5,6.8,22.5
+74,NA,Ellipsocephalidae,Ellipsocephalus,hoffi,NA,NA,Series 3,Micropygous,Opisthoparian,N,NA,N,Blind,8.380952381,8.19047619,7.80952381,3.714285714,0.666666667,6.380952381,6,15.0952381
+75,NA,NA,Ellipsocephalus,hoffi,12,Czechia,NA,NA,Opisthoparian,NA,NA,N,Blind,14.25,21.5,13.8,8,3,15.55,12.9,37.05
+76,Aulacopleurida,NA,Elrathia,kingii,13,USA,Series 3,NA,Opisthoparian,Short,N,N,Holochroal,7.2,NA,6.2,4.5,NA,3.9,4,12.3
+77,Aulacopleurida,NA,Elrathia,kingii,13,NA,Series 3,Subisopygous,Opisthoparian,Short,NA,N,Holochroal,NA,NA,13.1,9.3,NA,5.6,NA,21.2
+78,Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,11.9,NA,11.5,7.8,3.4,NA,7.2,19.1
+79,Aulacopleurida,Alokistocaridae,Elrathia,kingii,NA,NA,NA,Subisopygous,Opisthoparian,Short,NA,N,Holochroal,7.7,4.8,7.4,4.3,1.4,3.8,4.3,10.8
+80,Aulacopleurida,NA,Elrathia,kingii,NA,USA,Series 3,Subisopygous,Opisthoparian,NA,N,N,NA,20,15.1,19.3,13.3,NA,9.7,10.9,31.7
+81,Aulacopleurida,Alokistocaridae,Elrathia,kingii,NA,USA,Series 3,Subisopygous,Opisthoparian,Short,N,NA,NA,10.8,8.2,NA,7.4,2.7,5.4,6.6,17.9
+82,Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,17.1,11.7,NA,12.3,NA,8.9,8.6,25.1
+83,Aulacopleurida,NA,Elrathia,kingii,13,USA,Series 3,Subisopygous,NA,Short,N,N,Holochroal,NA,4.6,7,3.1,1.4,3.7,4.1,10.4
+84,Aulacopleurida,NA,Elrathia,kingii,NA,USA,Series 3,NA,Opisthoparian,Short,N,N,Holochroal,20,14.5,19,12.8,4.7,9.3,10.3,29.6
+85,Aulacopleurida,NA,Elrathia,kingii,13,USA,NA,Subisopygous,NA,Short,NA,N,Holochroal,19.1,14.5,18.4,11.5,5.3,NA,NA,NA
+86,Aulacopleurida,NA,Elrathia,kingii,NA,NA,NA,Subisopygous,Opisthoparian,Short,N,N,Holochroal,23,NA,21.2,14,NA,NA,NA,34.4
+87,Aulacopleurida,NA,Elrathia,kingii,13,USA,NA,Subisopygous,Opisthoparian,Short,N,N,Holochroal,18.9,13.4,17,12.2,4.4,10.2,10.3,28.4
+88,NA,Alokistocaridae,Elrathia,kingii,NA,USA,Series 3,Subisopygous,NA,Short,N,N,Holochroal,9.4,NA,9.1,5,2.1,NA,4.4,NA
+89,Aulacopleurida,Alokistocaridae,Elrathia,kingii,NA,NA,Series 3,Subisopygous,Opisthoparian,Short,NA,NA,Holochroal,12.7,9.2,11.3,7.6,2.8,NA,6.7,NA
+90,Aulacopleurida,NA,Elrathia,kingii,NA,NA,Series 3,NA,Opisthoparian,Short,N,N,Holochroal,NA,7.6,11.1,5.6,NA,6.1,5.8,15.6
+91,Aulacopleurida,Alokistocaridae,Elrathia,kingii,NA,USA,NA,Subisopygous,NA,Short,N,NA,Holochroal,9.8,NA,9.5,5.5,NA,5.4,5.5,13.5
+92,NA,NA,Elrathia,kingii,13,USA,NA,Subisopygous,Opisthoparian,Short,N,N,Holochroal,8.4,6,8,4.4,1.8,4.6,5,11.6
+93,Aulacopleurida,NA,Elrathia,kingii,13,NA,Series 3,Subisopygous,Opisthoparian,Short,N,NA,Holochroal,10.2,7.4,9.8,6.1,NA,5.5,6.1,15.4
+94,Aulacopleurida,NA,Elrathia,kingii,NA,USA,Series 3,Subisopygous,NA,Short,NA,N,NA,NA,15.7,NA,13.1,NA,10,NA,NA
+95,Aulacopleurida,NA,Elrathia,kingii,13,NA,NA,Subisopygous,Opisthoparian,Short,N,N,Holochroal,NA,14.1,17.3,11.8,NA,NA,NA,NA
+96,Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,NA,NA,Subisopygous,Opisthoparian,Short,N,N,Holochroal,14.2,10.6,12.9,8.9,4.1,7.3,7.9,NA
+97,NA,Alokistocaridae,Elrathia,kingii,NA,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,NA,7.7,9.4,6,2.4,5.4,5.9,16
+98,NA,NA,Elrathina,brevifrons,NA,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,13.1,12.5,12.5,4.1,NA,7.1,7.4,21
+99,Uncertain,Ptychopariidae,Elrathina,cordillerae,18,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,10,10.9,9.9,3.4,1.3,6.7,6.3,18
+100,Uncertain,Ptychopariidae,Elrathina,cordillerae,18,Canada,NA,Micropygous,Opisthoparian,NA,NA,N,Holochroal,10.6,10.8,NA,2.9,1,5.5,5.3,17.5
+101,Uncertain,NA,Elrathina,cordillerae,NA,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,13.6,NA,12.9,4.2,1.4,9.7,NA,21
+102,NA,Ptychopariidae,Elrathina,cordillerae,18,Canada,NA,NA,Opisthoparian,N,N,N,Holochroal,11.3,12,10.6,4.1,1.4,NA,6.8,20.1
+103,NA,Estaingiidae,Estaingia,bilobata,13,Australia,Series 2,Micropygous,NA,Short,N,Y,Crescentic,12.6,12.7,11.9,5.9,NA,NA,10.2,24.2
+104,Redlichiida,Estaingiidae,Estaingia,bilobata,NA,NA,Series 2,NA,Opisthoparian,Short,NA,Y,NA,13.6,12.6,11.5,5.5,2,11.9,NA,25.1
+105,Odontopleurida,Odontopleuridae,Exallaspis,coronata,NA,UK,Wenlock,Micropygous,Opisthoparian,Short,N,Y,Holochroal,11.1,9.4,NA,7.2,NA,2.6,4.9,17
+106,Odontopleurida,NA,Exallaspis,coronata,10,UK,Wenlock,Micropygous,Opisthoparian,NA,N,NA,Holochroal,10.4,8.7,9.1,7,2.5,NA,NA,15.7
+107,NA,Odontopleuridae,Exallaspis,coronata,10,UK,NA,Micropygous,Opisthoparian,Short,NA,NA,Holochroal,12.5,NA,11.1,7.5,2.8,5.4,7.1,19.6
+108,NA,Odontopleuridae,Exallaspis,coronata,10,UK,Wenlock,NA,Opisthoparian,Short,N,NA,Holochroal,12.6,9.2,11.6,7,2.5,5.2,6.4,18
+109,NA,Odontopleuridae,Exallaspis,coronata,10,UK,Wenlock,Micropygous,Opisthoparian,Short,N,NA,Holochroal,NA,NA,17.3,11.7,4,9.4,9.6,30.1
+110,Odontopleurida,Odontopleuridae,Exallaspis,coronata,10,UK,Wenlock,Micropygous,Opisthoparian,Short,N,Y,NA,NA,NA,9.5,6.1,2.2,5.1,5.6,14.7
+111,Odontopleurida,Odontopleuridae,Exallaspis,deflexa,10,UK,Wenlock,Micropygous,Opisthoparian,Short,N,NA,NA,10.7,11.1,9.9,6.3,2.5,5,6.9,20.3
+112,Redlichiida,NA,Fallotaspis,typica,NA,NA,NA,Micropygous,NA,Medium-long,N,N,NA,15.1,16.1,13.7,3.1,1.6,15.6,NA,NA
+113,NA,NA,Fallotaspis,typica,NA,NA,Series 2,Micropygous,NA,Medium-long,NA,NA,Crescentic,14.3,NA,12.3,3,2.1,15.5,13.1,30.6
+114,Phacopida,NA,Flexicalymene,cambrensis,NA,UK,Middle Ordovician,Subisopygous,NA,N,N,N,Holochroal,18.3,NA,18.2,13,NA,NA,8.7,NA
+115,Phacopida,Calymenidae,Flexicalymene,declinata,NA,NA,Upper Ordovician,Subisopygous,NA,N,N,N,Holochroal,50,NA,50,25.8,NA,20.6,NA,NA
+116,Phacopida,Calymenidae,Flexicalymene,declinata,13,NA,Upper Ordovician,Subisopygous,NA,N,N,N,Holochroal,12.7,11.6,12.7,5.9,2.7,NA,7.2,NA
+117,NA,Calymenidae,Flexicalymene,ouzregui,13,Morocco,NA,Subisopygous,NA,N,N,N,Holochroal,33.6,39.3,33.6,18.4,NA,NA,18.7,52.4
+118,Phacopida,Calymenidae,Gravicalymene,jugifera,13,UK,NA,Subisopygous,Gonatoparian,N,NA,N,Holochroal,NA,NA,NA,13.7,NA,10,16.1,NA
+119,Lichida,Lichidae,Hemiarges,scutalis,10,UK,Wenlock,Isopygous,Opisthoparian,Short,N,NA,Holochroal,15.6,5.3,14.8,14.6,8.3,8.6,9.8,22.7
+120,Redlichiida,Paradoxididae,Hydrocephalus,lyelli,NA,Czechia,NA,Micropygous,Opisthoparian,Medium-long,N,NA,NA,37.6,NA,37.6,8,8.6,NA,NA,76.6
+121,Redlichiida,Paradoxididae,Hydrocephalus,minor,NA,Czechia,NA,NA,NA,NA,N,N,Crescentic,NA,NA,NA,13.66666667,NA,45.33333333,38.11111111,NA
+122,Redlichiida,Paradoxididae,Hydrocephalus,minor,18,Czechia,Series 3,Micropygous,Opisthoparian,NA,N,N,Crescentic,32,NA,NA,7.8,4.3,NA,NA,67.4
+123,Redlichiida,NA,Hydrocephalus,sp.,NA,Sweden,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,NA,21.5,NA,21.5,4.5,3.6,NA,12.1,38.8
+124,NA,Paradoxididae,Hydrocephalus,vikensis,17,Sweden,NA,Micropygous,Opisthoparian,Medium-long,N,NA,Crescentic,20,NA,19.7,4.6,4,20.3,NA,46.7
+125,NA,Paradoxididae,Hydrocephalus,vikensis,18,Sweden,Series 3,NA,Opisthoparian,Medium-long,NA,N,NA,17.4,NA,NA,3,2.2,NA,12.3,NA
+126,NA,Paradoxididae,Hydrocephalus,vikensis,17,Sweden,NA,NA,Opisthoparian,Medium-long,NA,N,NA,20.3,26.2,20.3,5.1,3.9,21.3,16.6,NA
+127,NA,NA,Hydrocephalus,vikensis,NA,NA,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,14.8,19.8,14.8,3.3,2.2,13.6,NA,32.6
+128,Redlichiida,Paradoxididae,Hydrocephalus,vikensis,NA,Sweden,NA,Micropygous,Opisthoparian,NA,N,NA,Crescentic,NA,23.5,NA,4.8,2.6,17.2,NA,NA
+129,Corynexochida,Illaenidae,Illaenus,crassicauda,10,NA,Middle Ordovician,Isopygous,NA,N,N,N,Holochroal,47.5,23.6,NA,39.1,27.1,32.8,30.9,67.7
+130,Corynexochida,Illaenidae,Illaenus,katzeri,10,NA,Lower Ordovician,Isopygous,NA,NA,N,N,Holochroal,NA,10.1,NA,25.6,NA,18.7,NA,NA
+131,Phacopida,Cheiruridae,Ktenoura,retrospinosa,11,UK,Wenlock,NA,NA,Short,N,NA,Holochroal,16.3,NA,15.6,9.4,3.2,11.5,10.6,30.4
+132,Olenida,Olenidae,Leptoplastides,depressa,NA,NA,Lower Ordovician,NA,Opisthoparian,Medium,NA,NA,Holochroal,NA,NA,23.9,12.4,5.4,17.3,NA,44.6
+133,Olenida,Olenidae,Leptoplastides,depressa,NA,Canada,Lower Ordovician,NA,Opisthoparian,Medium,NA,Y,NA,33.4,NA,31.2,16.5,NA,20.5,NA,NA
+134,Olenida,Olenidae,Leptoplastides,depressa,12,Canada,Lower Ordovician,Micropygous,Opisthoparian,Medium,NA,NA,Holochroal,NA,27.1,29.1,15.3,7.7,19.5,20.7,NA
+135,Olenida,Olenidae,Leptoplastides,salteri,12,UK,Lower Ordovician,NA,Opisthoparian,Medium,Y,Y,Holochroal,8.7,7.8,8.7,3,NA,4.4,5.2,14.5
+136,Phacopida,Calymenidae,Metacalymene,baylei,NA,Czechia,Ludlow,NA,NA,NA,N,NA,Holochroal,NA,NA,33.1,25.9,13,12.9,NA,NA
+137,Aulacopleurida,Marjumiidae,Modocia,laevinucha,13,USA,Series 3,NA,Opisthoparian,NA,N,N,Crescentic,16,NA,14.7037037,10.66666667,4.444444444,NA,10,30.33333333
+138,NA,NA,Modocia,laevinucha,13,NA,NA,NA,NA,Short,N,N,NA,22.5,NA,20.6,13.1,6,NA,12.4,NA
+139,Aulacopleurida,Marjumiidae,Modocia,laevinucha,NA,USA,Series 3,NA,Opisthoparian,Short,N,N,Crescentic,13.8,14.2,11.8,7.8,4.2,8.6,8.7,26.4
+140,NA,Marjumiidae,Modocia,laevinucha,NA,USA,NA,NA,Opisthoparian,Short,N,N,NA,12,NA,10.9,7.5,NA,7.4,NA,22.6
+141,NA,Calymenidae,Neseuretus,tristani,13,Portugal,Middle Ordovician,Subisopygous,Gonatoparian,NA,N,N,Holochroal,54.6,61.6,54.6,32.2,NA,18.1,NA,NA
+142,Asaphida,Asaphidae,Niobe,homfrayi,8,UK,Lower Ordovician,Isopygous,Opisthoparian,NA,N,N,NA,NA,28.5,NA,52.5,NA,29.4,NA,NA
+143,Asaphida,Asaphidae,Niobe,homfrayi,8,UK,Lower Ordovician,Isopygous,NA,Short,N,N,NA,NA,5,NA,10.8,NA,6.9,7.6,17.5
+144,Asaphida,Asaphidae,Ogyginus,corndensis,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,10,5,9.5,9.9,5.1,4.5,5.9,15.8
+145,Asaphida,Asaphidae,Ogyginus,corndensis,8,NA,Middle Ordovician,NA,Opisthoparian,Short,N,N,Holochroal,10.3,5.3,9.3,9.8,NA,4.1,NA,16.5
+146,Asaphida,Asaphidae,Ogyginus,corndensis,8,NA,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,9.7,NA,20.3,11.6,9.6,11.6,NA
+147,Asaphida,Asaphidae,Ogyginus,corndensis,NA,UK,Middle Ordovician,NA,Opisthoparian,Short,NA,N,NA,12.9,NA,11.7,12.9,6.1,4.6,5.8,18.6
+148,Asaphida,Asaphidae,Ogyginus,hybridus,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Short,N,NA,Holochroal,25.6,9.7,NA,26.6,11.4,12.2,11.3,NA
+149,Asaphida,NA,Ogyginus,porcatus,8,UK,Middle Ordovician,Isopygous,NA,NA,NA,N,Holochroal,NA,12.91428571,NA,23.71428571,13.71428571,NA,NA,40.05714286
+150,Asaphida,Asaphidae,Ogygiocarella,angustissima,NA,NA,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,10.8,17,20.2,11.8,9.6,12,34.4
+151,Asaphida,Asaphidae,Ogygiocarella,angustissima,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,15.6,32.3,33.8,NA,NA,16.6,53.1
+152,Asaphida,Asaphidae,Ogygiocarella,angustissima,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,NA,Holochroal,45,NA,44.7,44.8,25.3,NA,19.9,NA
+153,Asaphida,Asaphidae,Ogygiocarella,angustissima,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,NA,N,Holochroal,NA,9.8,NA,26.4,NA,11.3,10.8,32.4
+154,NA,Asaphidae,Ogygiocarella,debuchii,8,UK,NA,NA,Opisthoparian,Short,NA,NA,Holochroal,NA,13,26.7,28.2,16.6,11.6,13.1,NA
+155,Asaphida,Asaphidae,Ogygiocarella,debuchii,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,6.5,NA,15.2,7,NA,7.2,20.9
+156,Asaphida,Asaphidae,Ogygiocarella,debuchii,8,NA,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,NA,NA,43.7,25.1,NA,19.4,64.3
+157,Asaphida,NA,Ogygiocarella,debuchii,8,UK,Middle Ordovician,NA,Opisthoparian,Short,N,N,Holochroal,NA,9.9,NA,21.6,NA,9.4,10.4,NA
+158,Asaphida,Asaphidae,Ogygiocaris,seavilli,8,UK,Middle Ordovician,Isopygous,Opisthoparian,NA,N,N,Holochroal,NA,NA,38.4,41.8,23.3,21.7,20.1,58.7
+159,Corynexochida,Dorypygidae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,38.9,NA,NA,38.1,28,NA,25.6,79.5
+160,Corynexochida,Dorypygidae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,23.7,40.2,44.5,26.9,NA,22.8,72.8
+161,Corynexochida,NA,Ogygopsis,klotzi,NA,NA,Series 3,NA,Opisthoparian,Short,N,NA,Holochroal,46.1,27.7,43.8,48.5,34.4,27.8,27.6,90.8
+162,Corynexochida,NA,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,NA,N,N,Holochroal,NA,NA,44.4,45.2,30.3,30.3,NA,79.2
+163,Corynexochida,Dorypygidae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,NA,45.9,50.7,40.1,NA,32.9,NA
+164,Corynexochida,NA,Ogygopsis,klotzi,8,Canada,Series 3,NA,Opisthoparian,Short,N,N,Holochroal,46,NA,NA,47.4,NA,NA,28.7,94.2
+165,Corynexochida,NA,Ogygopsis,klotzi,NA,Canada,NA,Isopygous,Opisthoparian,Short,NA,N,NA,44.3,27.5,NA,46.5,32.2,30.1,NA,NA
+166,NA,NA,Ogygopsis,klotzi,NA,Canada,NA,Isopygous,Opisthoparian,Short,N,N,Holochroal,41.7,21.3,NA,43.6,NA,NA,21.8,NA
+167,Corynexochida,Dorypygidae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,NA,NA,NA,51.2,46.2,NA,NA,NA
+168,Corynexochida,Dorypygidae,Ogygopsis,klotzi,8,Canada,NA,Isopygous,Opisthoparian,NA,N,N,NA,NA,23.2,NA,50.6,NA,NA,22.5,71.7
+169,NA,Dorypygidae,Ogygopsis,sp.,8,Canada,NA,Isopygous,Opisthoparian,Short,N,N,Holochroal,36.4,25.5,NA,38.7,NA,24.1,24,78.8
+170,Corynexochida,Dorypygidae,Olenoides,serratus,7,Canada,Series 3,Isopygous,NA,Short,NA,NA,Holochroal,NA,NA,35.9,31.8,NA,NA,NA,NA
+171,Olenida,Olenidae,Olenus,gibbosus,14,UK,NA,NA,Opisthoparian,NA,N,NA,Holochroal,NA,16.2,17.3,9,3.8,7.3,8.4,28.5
+172,Phacopida,NA,Ormathops,llanvirnensis,11,UK,Middle Ordovician,Subisopygous,NA,NA,N,N,Schizochroal,12,8.3,11.3,9.3,4.1,5.1,7.1,NA
+173,Olenida,NA,Parabolinella,triarthra,20,UK,NA,NA,NA,Medium,N,N,Holochroal,16,16.8,16,3.6,1.1,5.8,7.6,25
+174,Redlichiida,NA,Paradoxides,bohemicus,NA,NA,Series 3,NA,Opisthoparian,Medium-long,N,NA,Crescentic,24.1,35.1,NA,4.7,NA,21.7,NA,59.3
+175,Redlichiida,NA,Paradoxides,bohemicus,20,Czechia,Series 3,Micropygous,Opisthoparian,Medium-long,N,NA,NA,NA,83.4,NA,13.1,NA,NA,NA,136.6
+176,NA,Paradoxididae,Paradoxides,bohemicus,20,Czechia,Series 3,Micropygous,Opisthoparian,Medium-long,N,NA,Crescentic,25.6,NA,25,5.5,NA,24.2,NA,59.4
+177,Redlichiida,Paradoxididae,Paradoxides,jemtlandicus,19,NA,Series 3,NA,NA,Medium-long,NA,N,Crescentic,NA,NA,NA,8.7,NA,30,NA,76.9
+178,Redlichiida,NA,Paradoxides,minor,NA,NA,NA,NA,NA,NA,NA,NA,Crescentic,23.2,NA,NA,4.4,3.8,NA,NA,45.7
+179,Redlichiida,Paradoxididae,Paradoxidid,sp.,19,NA,NA,Micropygous,NA,NA,N,NA,NA,NA,27.1,17.2,5.2,3.9,NA,NA,41.8
+180,Redlichiida,NA,Paradoxidid,sp.,NA,Sweden,Series 3,NA,Opisthoparian,NA,N,N,NA,11.9,16,11.9,2.8,2.5,11.5,9.3,27.8
+181,Redlichiida,Paradoxididae,Paradoxidid,sp.,18,NA,NA,NA,Opisthoparian,NA,N,N,NA,13,NA,12.3,2.4,2.2,NA,10.4,29.1
+182,Redlichiida,NA,Paradoxidid,sp.,NA,NA,Series 3,NA,Opisthoparian,Medium-long,N,N,NA,13.9,17.7,13.2,2.6,2.1,NA,NA,NA
+183,NA,Paradoxididae,Paradoxidid,sp.,18,NA,Series 3,Micropygous,Opisthoparian,NA,N,N,Crescentic,9,11.6,NA,1.1,1.1,8.7,7.4,NA
+184,NA,Paradoxididae,Paradoxidid,sp.,NA,NA,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,13.4,17.8,12.9,2.5,2,11.9,9.7,29.2
+185,Redlichiida,Paradoxididae,Paradoxidid,sp.,18,Sweden,Series 3,NA,Opisthoparian,Medium-long,N,N,NA,NA,16.8,13.9,2.4,2.3,NA,NA,29
+186,Redlichiida,Paradoxididae,Paradoxidid,sp.,18,Sweden,Series 3,NA,Opisthoparian,NA,N,N,NA,13.4,15.7,13.1,2.6,1.8,NA,8.9,26.5
+187,NA,Paradoxididae,Paradoxidid,sp.,NA,NA,NA,Micropygous,Opisthoparian,NA,NA,NA,NA,NA,14.3,12.2,2.5,2.1,9.8,NA,24.7
+188,NA,Paradoxididae,Paradoxidid,sp.,NA,Sweden,NA,Micropygous,NA,Medium-long,N,N,NA,19,NA,19,2.5,2.7,16.5,11.7,36.4
+189,Redlichiida,Paradoxididae,Paradoxidid,sp.,18,Sweden,NA,NA,Opisthoparian,Medium-long,N,N,Crescentic,9.2,10.5,NA,1.1,1.1,7.5,5.7,17.5
+190,NA,NA,Paradoxidid,sp.,18,NA,Series 3,Micropygous,Opisthoparian,NA,N,N,NA,17.6,20.2,NA,3.4,2.2,NA,10.3,NA
+191,Redlichiida,Paradoxididae,Paradoxidid,sp.,18,Sweden,Series 3,Micropygous,Opisthoparian,Medium-long,NA,N,Crescentic,12.8,13.4,11.4,1.9,2,8.6,8.5,23.5
+192,Phacopida,Phacopidae,Phacops,cryptophthalmus,NA,NA,NA,Subisopygous,Fused,NA,NA,NA,Schizochroal,NA,NA,NA,30,NA,16.8,16.1,NA
+193,NA,Phacopidae,Phacops,serratus,NA,Australia,NA,Subisopygous,Fused,N,N,N,Schizochroal,18.4,17.7,NA,14.1,6.9,NA,10.3,NA
+194,Phacopida,NA,Phacops,sternbergi,11,NA,Lower Devonian,Subisopygous,NA,NA,N,NA,Schizochroal,31.8,35.7,NA,27.8,16.7,NA,21.7,NA
+195,Phacopida,NA,Phacops,praecedens,11,Morocco,Middle Devonian,Subisopygous,NA,NA,NA,N,Schizochroal,20.4,NA,20.4,14.4,8.1,NA,NA,NA
+196,Proetida,NA,Phillipsia,sp.,9,UK,Mississippian,Isopygous,Opisthoparian,Short,N,N,Schizochroal,6.5,NA,5.2,6,NA,4.3,5.3,17
+197,Phacopida,Pliomeridae,Placoparia,cambriensis,12,UK,Middle Ordovician,Subisopygous,Fused,N,N,NA,NA,5.4,6.4,5,2.5,1.5,NA,3.2,11.5
+198,Phacopida,NA,Placoparia,zippei,NA,NA,Middle Ordovician,Subisopygous,Fused,NA,N,Y,NA,13.7,NA,13.4,6.4,2.3,6.6,5.1,23.2
+199,NA,Cheiruridae,Placoparina,sedgwicki,NA,UK,Middle Ordovician,Subisopygous,NA,N,NA,NA,Blind,13.65,15.6,13.1,7.8,3.65,8,9.3,29.1
+200,NA,Calymenidae,Platycalymene,duplicata,13,UK,Middle Ordovician,Subisopygous,NA,N,NA,N,Holochroal,37,NA,37,27,NA,12.4,NA,55.1
+201,NA,Calymenidae,Platycalymene,tasgarensis,NA,NA,Middle Ordovician,NA,Gonatoparian,N,N,N,NA,11.9,NA,11.9,7.1,NA,6.8,7.1,26.3
+202,Asaphida,Nileidae,Platypeltoides,croftii,8,NA,NA,Isopygous,Opisthoparian,Short,N,NA,Holochroal,NA,13.5,24.1,22.4,13,11.9,15.7,42.3
+203,Corynexochida,Dolichometopidae,Poliella,prima,8,Canada,NA,NA,Opisthoparian,NA,N,N,NA,NA,6.2,8.7,5.2,NA,5,6,15.7
+204,Asaphida,NA,Pricyclopyge,binodosa,6,NA,Middle Ordovician,NA,Opisthoparian,NA,N,N,NA,23.4,9.9,23.4,18.7,10.5,15.3,NA,35
+205,NA,Calymenidae,Prionocheilus,mendax,13,NA,Middle Ordovician,NA,NA,NA,N,N,Holochroal,NA,30.47858942,NA,21.18387909,10.78085642,20.25188917,17.48110831,59.24433249
+206,Phacopida,Calymenidae,Prionocheilus,pulchrum,NA,Czechia,Upper Ordovician,Subisopygous,NA,N,N,N,Holochroal,NA,26.4,NA,18.2,11.5,NA,14.9,NA
+207,Proetida,NA,Proetus,latifrons,10,UK,Wenlock,Subisopygous,NA,Short,N,N,NA,7.2,5.2,7.2,6,3.8,3.7,5,12.5
+208,Proetida,Proetidae,Proetus,latifrons,10,UK,NA,NA,Opisthoparian,Short,N,N,Holochroal,NA,4.4,6.1,5.1,3.2,3.4,4,NA
+209,NA,Proetidae,Proetus,latifrons,10,NA,NA,Subisopygous,NA,Short,NA,N,Holochroal,NA,4.6,6.1,5.3,2.8,3.7,5,NA
+210,Asaphida,Asaphidae,Promegalaspides,kinnekullensis,7,Sweden,NA,NA,NA,NA,N,N,Holochroal,24,16.9,21.7,24.9,16.1,NA,19.4,52.6
+211,Redlichiida,NA,Redlichia,idonea,15,NA,Series 2,Micropygous,Opisthoparian,NA,NA,N,Crescentic,9.5,12.3,9.5,2.2,1.1,6,6.6,20.1
+212,Redlichiida,NA,Redlichia,takooensis,15,Australia,Series 2,NA,Opisthoparian,NA,NA,N,Crescentic,27.6,NA,27.1,6.2,4.1,25,25.7,67.2
+213,Redlichiida,NA,Redlichia,takooensis,15,Australia,Series 2,Micropygous,NA,NA,NA,NA,Crescentic,20.2,NA,NA,5.1,3,NA,NA,NA
+214,Aulacopleurida,Solenopleuridae,Sao,hirsuta,17,NA,Series 3,NA,Opisthoparian,Short,NA,NA,Holochroal,10.28712871,15.23762376,9.940594059,3.663366337,1.891089109,5.396039604,6.504950495,23.63366337
+215,Phacopida,Cheiruridae,Sphaerexochus,mirus,NA,UK,Wenlock,Subisopygous,NA,NA,NA,NA,NA,10.5,15.6,10.2,7.9,4.6,8.2,NA,30.2
+216,NA,NA,Sphaerexochus,mirus,NA,UK,Wenlock,Subisopygous,Proparian,N,NA,NA,Holochroal,8.3,11.3,7.6,5.3,2.6,6.4,8.3,21.1
+217,NA,Encrinuridae,Staurocephalus,murchisoni,10,UK,Wenlock,NA,Proparian,Short,NA,NA,Holochroal,7.3,6.1,7.3,2.5,1.5,5,6.2,14.1
+218,Corynexochida,NA,Stephenaspis,sp.,9,NA,NA,Micropygous,Opisthoparian,Medium,NA,NA,NA,12.1,8.1,11.6,10.6,NA,5.3,7.5,21.2
+219,NA,NA,Trimerocephalus,mastophthalmus,11,UK,NA,Subisopygous,NA,NA,NA,N,NA,26.8,NA,25.8,18.7,6.7,15.5,NA,40
+220,NA,Xystriduridae,Xystridura,saintsmithi,13,Australia,NA,NA,Opisthoparian,Short,NA,Y,NA,22.1,17.6,20,15,NA,18.1,13.1,36.6
+221,NA,Xystriduridae,Xystridura,saintsmithi,13,NA,Series 3,Micropygous,Opisthoparian,Short,N,Y,NA,NA,14.9,NA,11.9,4.6,14.9,NA,30.5
+222,Corynexochida,NA,Zacanthoides,romingeri,9,Canada,Series 3,NA,NA,Short-medium,NA,NA,Crescentic,30.4,18.2,28.9,17.5,8.4,NA,13,NA
+223,Corynexochida,Zacanthoididae,Zacanthoides,romingeri,9,Canada,NA,NA,Opisthoparian,NA,Y,NA,Crescentic,27.3,NA,NA,15.3,8.4,NA,18,49
+224,Corynexochida,Zacanthoididae,Zacanthoides,typicalis,9,USA,Series 3,Micropygous,NA,NA,NA,NA,Crescentic,14.65,15.35,14.65,6.95,NA,NA,NA,32.9

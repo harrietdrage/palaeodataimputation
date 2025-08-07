@@ -1,0 +1,225 @@
+Order,Family,Genus,Species,Segment,Country,Age,Pygidium,Suture,Genal_Spines,Axial_Spines,Pygidial_Spines,Eyes,Thorax_Width,Thorax_Length,Anterior_Thorax_Width,Pydigium_Width,Pygidium_Length,Cranidium_Width,Cranidium_Length,TBL
+Redlichiida,Paradoxididae,Acadoparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,13.166637420654297,10.783818244934082,14.7,3.8,2.5,8.441349983215332,9.6,28.1
+Odontopleurida,Odontopleuridae,Acidaspis,brightii,5.208482265472412,UK,Wenlock,Subisopygous,Opisthoparian,Short,N,Y,Holochroal,13,9.4,12.7,8.9,3.3402175903320312,2.1,6.2,17.2
+Odontopleurida,Odontopleuridae,Acidaspis,dama,12,UK,Series 3,Subisopygous,Opisthoparian,Medium,N,Y,Holochroal,13.101569175720215,14.5,12.981437683105469,10.8,5.359266281,8.332213401794434,8.323223114013672,26.3
+Odontopleurida,Odontopleuridae,Acidaspis,prevosti,9,UK,Ludlow,Subisopygous,Opisthoparian,Short,N,Y,Holochroal,8.5,5.1,8.4,5.2,3.5226962566375732,3.9,5.707432746887207,9.9
+Odontopleurida,Odontopleuridae,Acidaspis,prevosti,3.774047374725342,Czechia,Series 3,Subisopygous,Opisthoparian,Short,N,Y,Holochroal,6.070612907409668,5.4,8.5,6.7,2.3936305046081543,4.6,4,11.2
+Corynexochida,Paradoxididae,Albertella,bosworthi,8.950779914855957,Canada,Series 3,Subisopygous,Opisthoparian,Medium-long,N,Y,Crescentic,15.4,17.2,15.4,10.6,11.3,8.5,12,40.2
+Redlichiida,Paradoxididae,Albertella,nitida,7,Canada,Series 3,Subisopygous,Opisthoparian,Medium-long,N,Y,Crescentic,9.6,9,9.6,6.7,6.780615807,6.2,8.7,23.8
+Corynexochida,Zacanthoididae,Albertella,nitida,7,Canada,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,9.696285247802734,8.5,10.1,7,3.9379522800445557,5.8,7.8,20.5
+Asaphida,Raphiophoridae,Ampyx,linleyensis,6,UK,Middle Ordovician,Micropygous,Marginal,Long,N,N,Blind,12.6,9.634987831115723,11.684128761291504,9.2,4.8798627853393555,7.503736972808838,6,15.3
+Asaphida,Raphiophoridae,Ampyx,linleyensis,6.221677780151367,UK,Middle Ordovician,Subisopygous,Opisthoparian,Long,N,N,Blind,12.5,4.8,10.315320014953613,10.6,5.6,4.5,7.8,18.4
+Redlichiida,Paradoxididae,Asaphellus,homfrayi,8,UK,Series 3,Micropygous,Opisthoparian,Medium,N,N,Holochroal,22.013988494873047,17.650842666625977,25.4,28.2,7.9,13.956087112426758,10.3,26.1
+Asaphida,Paradoxididae,Asaphellus,homfrayi,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Medium,N,N,Holochroal,21.4,9.9,18.8,22,5.795888900756836,9.230615615844727,12.7,34.2
+Redlichiida,Asaphidae,Asaphellus,homfrayi,4.219808101654053,UK,Lower Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,9.5,4.4,6.713100433349609,9.1,4.2,4.319010257720947,5.5,14.2
+Asaphida,Paradoxididae,Asaphellus,homfrayi,8.776536942,UK,Series 3,Isopygous,Opisthoparian,Medium,N,N,Holochroal,11.2,6.5,15.557626724243164,10.9,5.9,6.2,8.1,20.2
+Redlichiida,Asaphidae,Asaphellus,homfrayi,8,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,13.2,7,12.7,14.5,7,5.6,8.8,22.4
+Asaphida,Asaphidae,Asaphus,expansus,12.220895767211914,Sweden,Middle Ordovician,Isopygous,Opisthoparian,N,N,N,Holochroal,22.41155242919922,17.96560287475586,39,39.7,9.344173431396484,14.132842063903809,14.118751525878906,77.9
+Asaphida,Nileidae,Barrandia,homfrayi,8,UK,Middle Ordovician,Subisopygous,Opisthoparian,Short,N,N,Holochroal,20.1,10.05,16.65,16.5,7.9,10.435375213623047,10.401179313659668,30.15
+Asaphida,Nileidae,Barrandia,tasgarensis,8,UK,Middle Ordovician,Subisopygous,Opisthoparian,Short,N,N,Holochroal,13.33333333,8.755555556,12.57777778,10.75555556,9.218918800354004,8.888888889,9.244444444,24.35555556
+Asaphida,Nileidae,Barrandia,tasgarensis,8,UK,Middle Ordovician,Micropygous,Opisthoparian,Short,N,N,Holochroal,19.48571429,10.91428571,17.88571429,16.05714286,6.5104780197143555,10,10.045500755310059,23.11680793762207
+Corynexochida,Dolichometopidae,Bathyuriscus,fimbriatus,9,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Crescentic,11.632502555847168,9.484361649,10.3,9,5.5,7.473542213439941,5.5,18.5
+Corynexochida,Paradoxididae,Bathyuriscus,howelli,7.857401371002197,Canada,Series 3,Subisopygous,Opisthoparian,Short,N,N,Crescentic,13.654566764831543,11.075127601623535,14,13.4,7.7,8.9,9.3,19.901832580566406
+Corynexochida,Dolichometopidae,Bathyuriscus,howelli,9,Canada,Series 3,Micropygous,Opisthoparian,Short-medium,N,N,Crescentic,18.5,14,18.2,15.9,9,11.1,12,25.398345947265625
+Corynexochida,Dolichometopidae,Bathyuriscus,howelli,9,Canada,Series 3,Subisopygous,Opisthoparian,Short-medium,N,N,Crescentic,21.3,17.6,20.3,19.3,11.1,8.8,14.2,43.2
+Redlichiida,Dolichometopidae,Bathyuriscus,rotundatus,9,Canada,Series 3,Subisopygous,Opisthoparian,Short-medium,N,N,Crescentic,16,12.4,16,13.9,7.014453887939453,9.7,10.748067855834961,29.5
+Corynexochida,Dolichometopidae,Bathyuriscus,rotundatus,9,Canada,Series 3,Subisopygous,Opisthoparian,Short-medium,N,N,Crescentic,14.4,10,14.4,12,6.2,7.3,9.435918807983398,21.48280906677246
+Redlichiida,Dolichometopidae,Bathyuriscus,wasatchensis,9,USA,Series 3,Micropygous,Opisthoparian,Short-medium,N,N,Holochroal,16.14285714,12.14285714,15.85714286,12.89285714,7.991387367248535,9.428571429,10.42857143,29
+Phacopida,Encrinuridae,Batocara,bowningensis,11,UK,Upper Silurian,Subisopygous,Opisthoparian,N,N,N,Holochroal,11.3,9.7,10.7,7.9,6.7,6.2,6.7,29.21458625793457
+Phacopida,Paradoxididae,Batocara,mitchelli,11,UK,Upper Silurian,Micropygous,Opisthoparian,N,N,N,Holochroal,9,6.3,13.024504661560059,6.4,4.2,8.370762825012207,8.362202644348145,14.9
+Redlichiida,Encrinuridae,Batocara,mitchelli,10.198026657104492,Australia,Upper Silurian,Subisopygous,Opisthoparian,N,N,N,Holochroal,17.9,12.5,17.9,13.1,7.855549335479736,12.021980285644531,11.838981628417969,29
+Asaphida,Nileidae,Borthaspis,innotatus,8,UK,Lower Ordovician,Subisopygous,Opisthoparian,Short,N,N,Holochroal,9.5,6.1,9.5,9.4,5,7,9,20.07800293
+Asaphida,Nileidae,Borthaspis,innotatus,5.392940521240234,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,9.2,7.019038200378418,8.343321800231934,8.1,3.6,6,5.2,13.7
+Redlichiida,Nileidae,Borthaspis,innotatus,8,UK,Series 3,Subisopygous,Opisthoparian,N,N,N,Holochroal,17.8,15.484036445617676,17.1,15.6,8.6,6.9,9.2,27.925020217895508
+Redlichiida,Nileidae,Borthaspis,innotatus,8.974516868591309,UK,Lower Ordovician,Micropygous,Opisthoparian,N,N,N,Holochroal,16.367067337036133,13.164542198181152,17.6,17.8,7.6,10.9,10.38260555267334,25.1
+Asaphida,Paradoxididae,Borthaspis,innotatus,8,UK,Lower Ordovician,Subisopygous,Opisthoparian,N,N,N,Holochroal,18.1,12.498430252075195,15.23275375366211,17.1,10.1,10.7,14.4,35.4
+Asaphida,Nileidae,Borthaspis,innotatus,8,UK,Lower Ordovician,Subisopygous,Opisthoparian,N,N,N,Holochroal,14.3,8.3,14.40173053741455,11.9,5.4,7.4,12,26.1
+Corynexochida,Styginidae,Bumastus,barriensis,10,UK,Wenlock,Micropygous,Opisthoparian,N,N,N,Holochroal,21.7,9.1,14.379112243652344,20.9,13.3,9.216440200805664,13.9,31.9
+Phacopida,Paradoxididae,Calymene,blumenbachii,13,UK,Wenlock,Subisopygous,Opisthoparian,N,N,N,Holochroal,43.3,36.2,43.3,26.1,14.2,18.4,18.32479476928711,64.1
+Phacopida,Paradoxididae,Calymene,blumenbachii,14.384233474731445,UK,Wenlock,Subisopygous,Opisthoparian,N,N,N,Holochroal,27.4,21.49161720275879,26.208303451538086,15.1,8.5,9.5,12.2,39.7
+Phacopida,Paradoxididae,Calymene,blumenbachii,13.39802360534668,UK,Wenlock,Subisopygous,Opisthoparian,N,N,N,Holochroal,27.9,28.4,27.4,18.1,10.7,9.3,15.676889419555664,49.2
+Phacopida,Paradoxididae,Calymene,blumenbachii,13,UK,Wenlock,Subisopygous,Opisthoparian,Short,N,N,Holochroal,21.441591262817383,29.5,32.5,18.5,8.976526260375977,14.8,15.4,49
+Phacopida,Calymenidae,Calymene,celebra,11.456435203552246,USA,Upper Silurian,Subisopygous,Gonatoparian,Short,N,N,Holochroal,22,23.1,22,11.8,8.772599220275879,13.346070289611816,9,34.1
+Redlichiida,Calymenidae,Calymene,niagarensis,13,USA,Series 3,Subisopygous,Gonatoparian,N,N,N,Holochroal,21.1,13.807647705078125,16.812606811523438,9,6.5,8,10,32.4
+Phacopida,Calymenidae,Calymene,senaria,13,USA,Lower Silurian,Subisopygous,Gonatoparian,Short,N,N,Holochroal,23.6,25.6,23.6,13.7,8.2,11.2,15.879402160644531,37.9
+Phacopida,Calymenidae,Calymene,tuberculata,13,UK,Wenlock,Subisopygous,Opisthoparian,N,N,N,Holochroal,35.3,14.718277931213379,35.3,23.5,7.683503150939941,11.673859596252441,13.8,49.5
+Phacopida,Paradoxididae,Ceraurus,pleurexanthemus,4.172156810760498,USA,Middle Ordovician,Micropygous,Proparian,Short-medium,N,Y,Holochroal,6.3619818687438965,8.8,6.328577041625977,3,0.8,4.1064066886901855,3.9,9.312749862670898
+Phacopida,Cheiruridae,Cheirurus,centralis,11,UK,Wenlock,Micropygous,Proparian,Short,N,Y,Holochroal,17.2,15.1,16.75815773010254,11.7,7.053599834442139,10.842572212219238,10.796560287475586,27.7
+Asaphida,Paradoxididae,Cnemidopyge,nuda,7.354452610015869,UK,Series 3,Subisopygous,Marginal,Long,N,N,Blind,12.567049026489258,6.2,12.34505844116211,13.3,5.1,5.7,7.8,19.2
+Redlichiida,Paradoxididae,Conokephalina,emmrichi,14,UK,Series 3,Micropygous,Opisthoparian,Short-medium,N,Y,Crescentic,14.75,13.3,12.550531387329102,7.75,5.219071865081787,6.9,6.3,21.9
+Aulacopleurida,Aulacopleuridae,Cyphaspis,megalops,11,UK,Series 3,Micropygous,Opisthoparian,Medium,Y,N,Holochroal,9.295723915100098,7.602178573608398,6.2,2.9,3.7228758335113525,4.4,4.5,10.8
+Redlichiida,Paradoxididae,Dalmanitina,proaeva,9.455793380737305,Czechia,Upper Ordovician,Subisopygous,Proparian,Medium,N,N,Schizochroal,16.68844223022461,13.536632537841797,16.48931884765625,17.2,8.8,12.7,14.8,45.2
+Redlichiida,Lichidae,Dicranopeltis,salteria,11,UK,Series 3,Subisopygous,Opisthoparian,Short,N,Y,Holochroal,17.2,13.251825332641602,16.284250259399414,13.8,6.8910627365112305,10.37857723236084,10.428057670593262,27.6
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,12.126338958740234,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,15.3,17.904876708984375,14.1,2.5,3.1,14.23156452178955,11.2,36.4
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,15.1,16.406509399414062,14.6,3.5,1.9,12,11.5,34.9
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Holochroal,16.4,21.4,16.1,4.2,3.4,9.107043266296387,12.9,37.8
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,15.6,21.1,15.6,4.6,2.6,12,12.841655731201172,35.6
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,11.297194480895996,9.298119545,11.199994087219238,2.8,2.5,18.6,7.1829657554626465,16.49657440185547
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,10.752548217773438,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Crescentic,19.838220596313477,19.9,15.3,3.9,2.9,12.552812576293945,11.2,28.69873619
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,8.809006690979004,UK,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,19.7,12.576125144958496,19,5.3,3.5,16.6,13,22.364574432373047
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,19.1,15.237818717956543,18.562368392944336,4.1,7.949060440063477,12.147534370422363,12.9,41.1
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,14.4,18.2,14.239327430725098,2.8,6.076749324798584,9.192412376403809,10.3,30.6
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,7.340384006500244,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,14.6,18,14.1,3.3,2.5,11.6,9.8,30.5
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,15.616847038269043,12.686312675476074,13.6,3.1,6.437504768371582,10.2,9.6,28.7
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,22.415664672851562,19.7,16.1,3.4,9.423592567443848,14.17857837677002,11.5,34.1
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,5.443608283996582,Sweden,Series 3,Subisopygous,Opisthoparian,Short,N,N,Crescentic,10.6,14.4,10.1,1.4,1.3,5.525724411010742,8.3,12.759323120117188
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,5.43756628,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,8.940245628356934,7.349546432495117,18.2,5.1,3.9,5.738083362579346,12.4,12.992720603942871
+Redlichiida,Paradoxididae,Eccaparadoxides,sp.,19,Sweden,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,11.669777870178223,22.9,11.583646774291992,5.2,3.5,14.3,12,17.010000228881836
+Phacopida,Paradoxididae,Eccoptochile,clavigera,6.704831123352051,Czechia,Middle Ordovician,Subisopygous,Opisthoparian,Short,N,Y,Holochroal,11.504586219787598,9.383567810058594,23.84892086,16.16906475,4.748201439,12.3381295,13.20143885,16.75296974182129
+Phacopida,Cheiruridae,Eccoptochile,mariana,9,Portugal,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,37.8,25.8,31.4,29.9,8.9,30.8,23.42925262451172,57
+Corynexochida,Illaenidae,Ectillaenus,bergaminus,10,UK,Lower Ordovician,Subisopygous,Opisthoparian,Short,N,N,Holochroal,27.8,12.53333333,11.28769588470459,24.53333333,16.93333333,20.8,7.335230350494385,42.66666667
+Corynexochida,Illaenidae,Ectillaenus,giganteus,10,UK,Middle Ordovician,Isopygous,Opisthoparian,N,N,N,Holochroal,74,25.1,49.12474442,79.5,26.6,31.631410598754883,37,88.6
+Corynexochida,Paradoxididae,Ectillaenus,hughesi,10,UK,Middle Ordovician,Isopygous,Opisthoparian,N,N,N,Holochroal,28.614356994628906,14.6,29.1,26.9,18.8,18.269603729248047,16.6,50.1
+Redlichiida,Illaenidae,Ectillaenus,perovalis,10,UK,Middle Ordovician,Isopygous,Opisthoparian,N,N,N,Holochroal,14.836092948913574,13.4,13.8,14,6.161716461181641,7.9,9.4,21.738513946533203
+Phacopida,Paradoxididae,Eldredgeops,rana,11,USA,Middle Devonian,Micropygous,Fused,Short,N,N,Schizochroal,13.9,12.3,13.9,10.8,5.9,7.5,10.724830627441406,22.5
+Redlichiida,Ellipsocephalidae,Ellipsocephalus,hoffi,12,UK,Series 3,Subisopygous,Opisthoparian,N,N,N,Holochroal,5.714487552642822,4.730798721313477,7.80952381,3.714285714,0.666666667,3.641195774078369,6,8.371798515319824
+Uncertain,Paradoxididae,Ellipsocephalus,hoffi,12,Czechia,Series 3,Subisopygous,Opisthoparian,N,N,N,Holochroal,14.25,21.5,13.8,8,3,15.55,4.792519569396973,10.798004150390625
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,7.2,5.8,10.141777992248535,4.5,2.1,6.5727033615112305,4,12.3
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,8.495949745178223,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,14.1,11.2,14.992403030395508,9.3,3,5.6,7,21.2
+Redlichiida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,11.9,8.8,11.5,7.8,3.4,6.9,9.864402770996094,19.1
+Redlichiida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,7.7,4.8,7.4,4.3,1.4,3.8,4.3,10.8
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,UK,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,20,15.1,19.3,13.3,5.5,9.7,10.9,18.139198303222656
+Aulacopleurida,Paradoxididae,Elrathia,kingii,13,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,10.8,8.2,10.884008407592773,7.4,2.7,7.016794204711914,6.6,16.126239776611328
+Redlichiida,Alokistocaridae,Elrathia,kingii,13,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,17.1,11.7,16.8,12.3,4.5,8.9,15.067785263061523,34.75876998901367
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,4.780474662780762,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,7.2,6.507676601409912,7,3.1,1.4,4.999791622161865,5.063335896,10.4
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,20,11.897417068481445,14.552045822143555,12.8,4.7,9.459294319152832,10.3,29.6
+Aulacopleurida,Paradoxididae,Elrathia,kingii,13,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,19.1,14.219237327575684,18.4,11.5,5.3,9.2,10.5,30.1
+Redlichiida,Paradoxididae,Elrathia,kingii,9.170291900634766,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,16.388935089111328,16.9,16.249879837036133,14,5.4,10.392568588256836,11.8,34.4
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,18.9,13.4,17,12.2,4.4,10.2,10.3,28.4
+Redlichiida,Alokistocaridae,Elrathia,kingii,13,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,9.4,7.886796474456787,9.1,5,2.1,6.160002232,6.187498569488525,13.5
+Redlichiida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,12.7,9.2,9.176819801330566,7.6,2.8,7,5.970407009124756,19.3
+Aulacopleurida,Paradoxididae,Elrathia,kingii,7.613173961639404,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,11.7,7.6,11.1,5.6,2.2,6.1,8.490826606750488,19.417110443115234
+Redlichiida,Paradoxididae,Elrathia,kingii,13,UK,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,10.598956108093262,8.597554206848145,10.469993591308594,5.5,2.1,5.4,5.5,13.5
+Redlichiida,Paradoxididae,Elrathia,kingii,13,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,8.049492835998535,6,7.948800563812256,4.4,1.8,4.6,5.181894779205322,11.6
+Redlichiida,Paradoxididae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,10.2,10.425981521606445,9.8,6.1,2.8,8.074156761169434,8.204984664916992,18.567808151245117
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,10.831144332885742,15.7,19.1,13.1,4.344398498535156,10,11.1,15.804810523986816
+Redlichiida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,19.2,14.1,17.3,11.8,5.3,9.2,14.85063648223877,29.5
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,13,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,11.255878448486328,10.6,12.9,8.9,4.563244342803955,7.3,7.9,16.485658645629883
+Aulacopleurida,Alokistocaridae,Elrathia,kingii,6.6007866859436035,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,10,7.7,9.4,6,2.4,5.4,5.9,16.703048706054688
+Uncertain,Paradoxididae,Elrathina,brevifrons,7.786898612976074,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,13.68216609954834,12.5,13.508462905883789,4.1,1.5,8.696028709411621,7.4,21
+Uncertain,Ptychopariidae,Elrathina,cordillerae,18,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,10,10.9,10.832747459411621,3.4,1.3,7.0005974769592285,6.957014083862305,18
+Uncertain,Ptychopariidae,Elrathina,cordillerae,18,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,10.6,10.8,9.9,2.9,7.1168928146362305,5.5,5.3,17.5
+Redlichiida,Ptychopariidae,Elrathina,cordillerae,18,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,13.6,13.69975471496582,12.9,4.2,7.004467010498047,9.7,7,21
+Uncertain,Paradoxididae,Elrathina,cordillerae,18,Canada,Series 3,Micropygous,Opisthoparian,N,N,N,Holochroal,11.3,12,10.6,4.1,1.4,7.7,6.8,15.731912612915039
+Redlichiida,Estaingiidae,Estaingia,bilobata,13,UK,Series 2,Micropygous,Opisthoparian,Short,N,Y,Holochroal,12.6,12.7,11.300132751464844,5.9,1.4,12.4,10.2,16.71014404296875
+Redlichiida,Estaingiidae,Estaingia,bilobata,4.459778785705566,UK,Series 2,Micropygous,Opisthoparian,Short,N,Y,Holochroal,13.6,5.729511260986328,11.5,5.5,2,11.9,10.5,10.033679008483887
+Redlichiida,Odontopleuridae,Exallaspis,coronata,10,UK,Series 3,Micropygous,Opisthoparian,Short,N,Y,Holochroal,13.641378402709961,9.4,13.39387035369873,7.2,5.520475864,2.6,4.9,17
+Odontopleurida,Odontopleuridae,Exallaspis,coronata,10,UK,Series 3,Micropygous,Opisthoparian,Short,N,Y,Holochroal,9.736749649047852,7.994553089141846,9.1,7,2.5,3.2,4.9,15.7
+Odontopleurida,Paradoxididae,Exallaspis,coronata,6.771362781524658,UK,Wenlock,Micropygous,Opisthoparian,Short,N,Y,Holochroal,11.43338394165039,10,11.1,7.5,4.654325485229492,7.276207924,7.191649436950684,19.6
+Odontopleurida,Odontopleuridae,Exallaspis,coronata,10,UK,Wenlock,Micropygous,Opisthoparian,Short,N,Y,Holochroal,12.6,9.2,11.6,7,6.535827159881592,5.2,6.4,18
+Redlichiida,Odontopleuridae,Exallaspis,coronata,10,UK,Wenlock,Subisopygous,Opisthoparian,Short,N,Y,Holochroal,17.7,16.7,17.3,11.7,4,9.4,9.6,31.33814811706543
+Redlichiida,Odontopleuridae,Exallaspis,coronata,8.029374122619629,UK,Wenlock,Micropygous,Opisthoparian,Short,N,Y,Holochroal,9.8,11.670989990234375,9.5,6.1,2.2,5.1,5.6,14.7
+Odontopleurida,Odontopleuridae,Exallaspis,deflexa,10,UK,Wenlock,Micropygous,Opisthoparian,Short,N,Y,Holochroal,10.7,11.1,9.9,6.3,4.992913722991943,7.737699508666992,6.9,17.657209396362305
+Redlichiida,Paradoxididae,Fallotaspis,typica,14,UK,Series 2,Micropygous,Ventral,Short,N,N,Crescentic,16.584653854370117,13.442952156066895,13.7,3.1,6.916960716247559,15.6,12.6,30.1
+Redlichiida,Paradoxididae,Fallotaspis,typica,14,China,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,14.3,15.6,12.3,3,3.7109487056732178,5.9555206298828125,6.043642520904541,13.601481437683105
+Redlichiida,Calymenidae,Flexicalymene,cambrensis,13,UK,Middle Ordovician,Subisopygous,Gonatoparian,N,N,N,Holochroal,18.3,16.093236923217773,18.2,13,6.8,12.67969036102295,12.47968578338623,32.6
+Phacopida,Calymenidae,Flexicalymene,declinata,13,Czechia,Series 3,Subisopygous,Gonatoparian,Short,N,N,Holochroal,31.432695388793945,40.9,50,25.8,13.6,20.6,21.8,76.1
+Phacopida,Calymenidae,Flexicalymene,declinata,13,Czechia,Upper Ordovician,Micropygous,Opisthoparian,N,N,N,Holochroal,12.7,13.027515411376953,12.7,5.9,2.7,6,7.2,21.8
+Redlichiida,Calymenidae,Flexicalymene,ouzregui,13,Morocco,Series 3,Subisopygous,Gonatoparian,N,N,N,Holochroal,18.609901428222656,15.201905250549316,33.6,18.4,11,14.8,18.7,52.4
+Phacopida,Paradoxididae,Gravicalymene,jugifera,13,UK,Series 3,Micropygous,Gonatoparian,N,N,N,Holochroal,23.1,15.8,23.1,13.7,10,10,16.1,38.4
+Lichida,Lichidae,Hemiarges,scutalis,10,UK,Series 3,Isopygous,Opisthoparian,Short,N,Y,Holochroal,15.6,10.879902839660645,14.8,14.6,8.3,8.6,9.8,19.455127716064453
+Redlichiida,Paradoxididae,Hydrocephalus,lyelli,13.455100059509277,Czechia,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,37.6,44.4,37.6,8,8.6,16.052631378173828,23.9,76.6
+Redlichiida,Paradoxididae,Hydrocephalus,minor,9.326938629,UK,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,60.55555556,63.55555556,16.25378418,13.66666667,6.850905418395996,45.33333333,38.11111111,24.157808303833008
+Redlichiida,Paradoxididae,Hydrocephalus,minor,18,UK,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Holochroal,32,23.772621154785156,32,7.8,4.3,24.9,20.9,67.4
+Redlichiida,Paradoxididae,Hydrocephalus,sp.,17,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,20.667381286621094,23,21.5,4.5,3.6,16.3,12.1,38.8
+Redlichiida,Paradoxididae,Hydrocephalus,vikensis,17,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,19.436342239379883,15.582895278930664,19.7,4.6,4,20.3,16.3,46.7
+Redlichiida,Paradoxididae,Hydrocephalus,vikensis,18,UK,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,18.239299774169922,14.73573112487793,18.079193115234375,3,2.2,13.3,12.3,36.5
+Redlichiida,Paradoxididae,Hydrocephalus,vikensis,17,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,21.85923957824707,26.2,20.3,5.1,9.213292121887207,21.3,16.6,46.6
+Redlichiida,Paradoxididae,Hydrocephalus,vikensis,7.445536136627197,UK,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,14.8,19.8,14.8,3.3,2.2,13.6,8.267930030822754,18.983881
+Redlichiida,Paradoxididae,Hydrocephalus,vikensis,10.324173927307129,Sweden,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,19.6,15.216341972351074,18.779510498046875,4.8,2.6,17.2,14.1,40.6
+Corynexochida,Illaenidae,Illaenus,crassicauda,10,Czechia,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,47.5,23.6,47.5,39.1,27.1,32.8,26.14885711669922,60.470314025878906
+Corynexochida,Illaenidae,Illaenus,katzeri,11.529231071472168,Czechia,Lower Ordovician,Subisopygous,Opisthoparian,N,N,N,Holochroal,27.4,10.1,24.8,25.6,17.1,18.7,16.2,42.5
+Phacopida,Paradoxididae,Ktenoura,retrospinosa,11,UK,Series 3,Micropygous,Proparian,Short,N,Y,Holochroal,13.27344799041748,16.8,15.6,9.4,5.358124256134033,11.5,10.6,19.49631690979004
+Redlichiida,Olenidae,Leptoplastides,depressa,12,Canada,Series 3,Micropygous,Opisthoparian,Medium,Y,N,Holochroal,25.9,23.1,17.212446212768555,12.4,7.315916538238525,17.3,11.027532577514648,44.6
+Olenida,Paradoxididae,Leptoplastides,depressa,16.268951416015625,UK,Lower Ordovician,Micropygous,Opisthoparian,Medium,N,N,Holochroal,33.4,28.5,31.2,16.5,6.9,19.84905242919922,22.5,56.5
+Olenida,Olenidae,Leptoplastides,depressa,10.743242263793945,Canada,Lower Ordovician,Micropygous,Opisthoparian,Medium,Y,Y,Holochroal,19.13582420349121,27.1,29.1,15.3,7.7,19.5,12.121511459350586,53.8
+Redlichiida,Olenidae,Leptoplastides,salteri,12,UK,Lower Ordovician,Micropygous,Opisthoparian,Short,Y,Y,Holochroal,11.669957160949707,7.8,8.7,3,4.779222488,4.4,5.2,14.5
+Redlichiida,Paradoxididae,Metacalymene,baylei,13,UK,Ludlow,Subisopygous,Opisthoparian,N,N,N,Holochroal,34,26.3,33.1,25.9,13,17.40661049,14.9,39.80756759643555
+Redlichiida,Marjumiidae,Modocia,laevinucha,9.097613334655762,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,16.17949104309082,13.086498260498047,14.7037037,10.66666667,6.745932579040527,9.851851852,10.295817375183105,30.33333333
+Aulacopleurida,Paradoxididae,Modocia,laevinucha,10.657059669494629,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,19.754243850708008,16.7,20.6,13.1,6,10.9,12.4,28.74687957763672
+Aulacopleurida,Marjumiidae,Modocia,laevinucha,13,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,13.8,8.252350807189941,11.8,7.8,4.2,6.421905517578125,8.7,14.656639099121094
+Aulacopleurida,Paradoxididae,Modocia,laevinucha,13,USA,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,12,13.595592498779297,10.9,7.5,7.009602069854736,10.657665252685547,8.2,22.6
+Phacopida,Calymenidae,Neseuretus,tristani,13,UK,Middle Ordovician,Subisopygous,Opisthoparian,Short,N,N,Holochroal,54.6,28.01247215270996,54.6,32.2,18.4,18.1,30.7,110.4
+Asaphida,Asaphidae,Niobe,homfrayi,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,34.24990463256836,28.5,33.46502685546875,52.5,29.2,29.4,30.6,49.61808395385742
+Redlichiida,Asaphidae,Niobe,homfrayi,6.311044692993164,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,12.4,8.881210327148438,12.4,10.8,4.7,6.9,6.958701133728027,15.860576629638672
+Redlichiida,Paradoxididae,Ogyginus,corndensis,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,10,5,9.5,9.9,5.1,4.5,4.867099761962891,10.900528907775879
+Asaphida,Paradoxididae,Ogyginus,corndensis,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,10.3,5.3,16.731555938720703,9.8,5.3,4.1,5.8,16.5
+Asaphida,Asaphidae,Ogyginus,corndensis,8,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,19.5,9.7,18.457014083862305,20.3,11.6,9.6,11.6,33
+Asaphida,Asaphidae,Ogyginus,corndensis,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,12.9,6.4,12.59079647064209,12.9,6.1,8.108166694641113,5.8,18.6
+Asaphida,Asaphidae,Ogyginus,hybridus,8,UK,Lower Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,25.6,9.7,25.6,26.6,11.4,12.2,11.3,32.5
+Asaphida,Asaphidae,Ogyginus,porcatus,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,23.25714286,12.91428571,13.797791481018066,23.71428571,5.677131652832031,13.42857143,8.815245628356934,20.21377944946289
+Asaphida,Asaphidae,Ogygiocarella,angustissima,8,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,18.1,10.8,17,20.2,11.8,9.6,12,34.4
+Redlichiida,Asaphidae,Ogygiocarella,angustissima,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,34.03760528564453,27.16367530822754,32.3,33.8,21.1,21.63249969482422,16.6,53.1
+Asaphida,Asaphidae,Ogygiocarella,angustissima,8,UK,Middle Ordovician,Micropygous,Opisthoparian,Short,N,N,Holochroal,45,22.513084411621094,44.7,44.8,25.3,14,17.736616134643555,64.3
+Asaphida,Paradoxididae,Ogygiocarella,angustissima,11.764095306396484,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,28.8,17.87535858154297,25.4,26.4,9.725758553,11.3,10.8,32.4
+Redlichiida,Asaphidae,Ogygiocarella,debuchii,8,UK,Middle Ordovician,Micropygous,Opisthoparian,Short,N,N,Holochroal,28.5,13,26.7,28.2,16.6,11.987797737121582,13.1,42.7
+Redlichiida,Paradoxididae,Ogygiocarella,debuchii,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,16.9,6.5,15.3,15.2,7,7.4,6.635715484619141,20.9
+Asaphida,Paradoxididae,Ogygiocarella,debuchii,12.506465911865234,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,46.2,19.5,44.3,43.7,25.1,15.2,19.4,64.3
+Asaphida,Paradoxididae,Ogygiocarella,debuchii,4.403215408325195,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,7.030181884765625,5.793259143829346,6.925062656402588,21.6,2.816164970397949,9.4,10.4,10.27553653717041
+Redlichiida,Asaphidae,Ogygiocaris,seavilli,8,UK,Middle Ordovician,Isopygous,Opisthoparian,Short,N,N,Holochroal,43.3,16.4,38.4,41.8,11.801733016967773,21.7,20.1,58.7
+Corynexochida,Dorypygidae,Ogygopsis,klotzi,8,Canada,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,20.44443702697754,16.484670639038086,20.252548217773438,38.1,28,25.2,12.901371002197266,79.5
+Corynexochida,Dorypygidae,Ogygopsis,klotzi,8,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,44.2,23.7,40.2,44.5,26.9,27.8,22.8,34.63922882080078
+Redlichiida,Paradoxididae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,28.844785690307617,23.05263328552246,43.8,48.5,34.4,27.8,18.034547805786133,90.8
+Phacopida,Dorypygidae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,46.6,24.9,44.4,45.2,30.3,30.3,23.9,79.2
+Corynexochida,Paradoxididae,Ogygopsis,klotzi,15.69543743133545,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,49.6,32.4,45.9,50.7,40.1,36.2,32.9,104.4
+Corynexochida,Paradoxididae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,46,30.5,27.589916229248047,47.4,35.6,18.023775100708008,17.794357299804688,94.2
+Corynexochida,Paradoxididae,Ogygopsis,klotzi,15.562806129455566,UK,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,29.717283248901367,23.754261016845703,42.2,46.5,32.2,30.1,18.762147903442383,43.46955871582031
+Corynexochida,Paradoxididae,Ogygopsis,klotzi,18.042150497436523,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,34.54522705078125,21.3,40.4,43.6,14.650898933410645,27.1,21.8,68
+Redlichiida,Paradoxididae,Ogygopsis,klotzi,9.464497566223145,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,47.3,36,16.38820457458496,51.2,6.827217102050781,34.9,35,117.2
+Corynexochida,Paradoxididae,Ogygopsis,klotzi,8,Canada,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,23.95754051208496,23.2,23.681150436401367,50.6,26.7,35.5,15.121198654174805,34.86991500854492
+Corynexochida,Dorypygidae,Ogygopsis,sp.,8,Canada,Series 3,Subisopygous,Opisthoparian,Short,N,N,Holochroal,36.4,25.5,30.7,38.7,29.1,24.1,15.156548500061035,35.00809097290039
+Redlichiida,Dorypygidae,Olenoides,serratus,7,Canada,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,21.618711471557617,24,35.9,31.8,8.938899993896484,13.84054946899414,21.4,62.9
+Olenida,Olenidae,Olenus,gibbosus,14,UK,Furongian,Micropygous,Opisthoparian,Short,N,N,Holochroal,17.6,16.2,13.755062103271484,9,3.8,8.875897407531738,8.4,28.5
+Phacopida,Dalmanitidae,Ormathops,llanvirnensis,11,UK,Middle Ordovician,Subisopygous,Proparian,N,N,N,Schizochroal,11.388350486755371,8.3,11.3,9.3,4.1,5.1,7.272017478942871,16.523208618164062
+Olenida,Olenidae,Parabolinella,triarthra,20,UK,Lower Ordovician,Subisopygous,Opisthoparian,Medium,N,N,Holochroal,12.559854507446289,16.8,12.466913223266602,3.6,4.986396789550781,5.8,7.6,25
+Redlichiida,Paradoxididae,Paradoxides,bohemicus,20,UK,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,23.08356475830078,35.1,24.1,4.7,6.2,14.667228698730469,18.4,59.3
+Redlichiida,Paradoxididae,Paradoxides,bohemicus,23.060428619384766,Czechia,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,61.6,83.4,61.6,13.1,15.3,28.866554260253906,40.4,136.6
+Redlichiida,Paradoxididae,Paradoxides,bohemicus,20,UK,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Holochroal,25.6,13.755487442016602,16.70281982421875,5.5,6,24.2,18,59.4
+Redlichiida,Paradoxididae,Paradoxides,jemtlandicus,18.048322677612305,Czechia,Series 3,Micropygous,Opisthoparian,N,N,N,Crescentic,33,45.8,33,8.7,6.9,30,21.583200454711914,76.9
+Redlichiida,Paradoxididae,Paradoxides,minor,18,Czechia,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,23.2,28.4,16.81713295,4.4,3.8,10.78431510925293,14.6,24.756023406982422
+Redlichiida,Paradoxididae,Paradoxidid,sp.,9.953849792480469,Sweden,Series 3,Subisopygous,Opisthoparian,Medium-long,N,N,Holochroal,17.2,27.1,17.2,5.2,7.269207000732422,11.14106273651123,12.5,41.8
+Redlichiida,Paradoxididae,Paradoxidid,sp.,7.079663276672363,Sweden,Series 3,Subisopygous,Opisthoparian,Medium-long,N,N,Crescentic,11.9,16,12.291189193725586,2.8,5.161604404449463,7.9184722900390625,9.3,27.8
+Redlichiida,Paradoxididae,Paradoxidid,sp.,18,Sweden,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Holochroal,12.627660751342773,16.8,12.3,2.4,5.2577643394470215,11.6,7.9790215492248535,29.1
+Redlichiida,Paradoxididae,Paradoxidid,sp.,9.780877113342285,Sweden,Series 3,Subisopygous,Opisthoparian,Medium-long,N,N,Holochroal,13.9,17.7,13.2,2.6,7.317903995513916,13.5,11.066973686218262,31.1
+Redlichiida,Paradoxididae,Paradoxidid,sp.,18,Sweden,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,9,11.6,9,1.1,1.1,8.7,7.4,19.9
+Redlichiida,Paradoxididae,Paradoxidid,sp.,18,UK,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,13.4,17.8,12.9,2.5,5.818689823150635,11.9,9.7,20.90174102783203
+Redlichiida,Paradoxididae,Paradoxidid,sp.,10.531840324401855,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,13.9,16.8,13.9,2.4,2.3,13.9,11.973647117614746,29
+Redlichiida,Paradoxididae,Paradoxidid,sp.,18,Sweden,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,13.4,13.195603370666504,13.1,2.6,6.744990825653076,10.7,8.9,26.5
+Redlichiida,Paradoxididae,Paradoxidid,sp.,18,UK,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,12.6,14.3,12.2,2.5,2.1,9.263850212097168,8.5,24.7
+Redlichiida,Paradoxididae,Paradoxidid,sp.,11.305950164794922,Sweden,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Holochroal,19,21.8,19,2.5,8.896904945373535,16.5,11.7,36.4
+Redlichiida,Paradoxididae,Paradoxidid,sp.,7.598918914794922,Sweden,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,13.164509773254395,10.5,8.9,1.1,5.426000595092773,7.5,5.7,17.5
+Redlichiida,Paradoxididae,Paradoxidid,sp.,8.132916450500488,UK,Series 3,Micropygous,Opisthoparian,Medium-long,N,N,Holochroal,17.6,20.2,14.18563461303711,3.4,2.2,15.3,9.109978675842285,20.903886795043945
+Redlichiida,Paradoxididae,Paradoxidid,sp.,6.108441352844238,Sweden,Series 3,Subisopygous,Opisthoparian,Medium-long,N,N,Holochroal,10.100506782531738,13.4,11.4,1.9,2,6.481465816497803,6.503235340118408,23.5
+Phacopida,Phacopidae,Phacops,cryptophthalmus,11,Germany,Series 3,Subisopygous,Fused,Short,N,N,Schizochroal,30.6,26.2,29.2,30,15.7,16.8,16.1,31.473342895507812
+Redlichiida,Phacopidae,Phacops,serratus,11,Australia,Lower Devonian,Subisopygous,Opisthoparian,N,N,N,Schizochroal,10.897981643676758,17.7,18.4,14.1,4.400103569030762,11.6,10.3,15.865706443786621
+Phacopida,Phacopidae,Phacops,sternbergi,11,UK,Series 3,Micropygous,Opisthoparian,N,N,N,Schizochroal,23.226787567138672,35.7,31.8,27.8,16.7,20.7,14.759343147277832,33.87029266357422
+Phacopida,Phacopidae,Phacops,praecedens,11,Morocco,Middle Devonian,Subisopygous,Fused,N,N,N,Holochroal,20.4,14.561441421508789,17.77787208557129,14.4,7.502897739,11.464802742004395,13.1,42.3
+Redlichiida,Proetidae,Phillipsia,sp.,4.167044639587402,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,6.5,5.630274772644043,6.764307498931885,6,5.2,4.3,5.3,17
+Phacopida,Pliomeridae,Placoparia,cambriensis,12,UK,Series 3,Subisopygous,Fused,N,N,Y,Holochroal,5.4,4.588906764984131,5.416293621063232,2.5,1.5,3.2,3.5655605792999268,7.996441841125488
+Phacopida,Pliomeridae,Placoparia,zippei,2.150742292404175,Czechia,Middle Ordovician,Subisopygous,Opisthoparian,Short,N,Y,Blind,3.3675334453582764,2.8033454418182373,3.3525211811065674,6.4,1.3199777603149414,2.1482467651367188,5.1,4.941030025482178
+Redlichiida,Cheiruridae,Placoparina,sedgwicki,12,UK,Middle Ordovician,Subisopygous,Fused,Short,N,N,Holochroal,13.65,15.6,10.095074653625488,7.8,3.65,8,9.3,29.1
+Phacopida,Calymenidae,Platycalymene,duplicata,9.097753524780273,UK,Series 3,Subisopygous,Gonatoparian,Short,N,N,Holochroal,16.37079429626465,13.266246795654297,16.10387611,27,14.2,10.519360542297363,14,55.1
+Phacopida,Calymenidae,Platycalymene,tasgarensis,8.706235885620117,UK,Middle Ordovician,Subisopygous,Gonatoparian,N,N,N,Holochroal,15.271954536437988,14.2,11.9,7.1,5,6.8,7.1,26.3
+Asaphida,Paradoxididae,Platypeltoides,croftii,13.572534561157227,UK,Series 3,Isopygous,Opisthoparian,Short,N,N,Holochroal,24.9,13.5,24.1,22.4,13,11.9,15.7,42.3
+Corynexochida,Dolichometopidae,Poliella,prima,8,Canada,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,9.5,6.2,8.7,5.2,3.5,5,6,12.828283309936523
+Redlichiida,Cyclopygidae,Pricyclopyge,binodosa,6,UK,Middle Ordovician,Micropygous,Opisthoparian,N,N,N,Holochroal,12.633874893188477,10.182659149169922,23.4,18.7,10.5,15.3,8.062196731567383,18.31904411315918
+Phacopida,Calymenidae,Prionocheilus,mendax,13,UK,Series 3,Subisopygous,Gonatoparian,N,N,N,Holochroal,30.302267,30.47858942,29.08193588256836,21.18387909,10.78085642,20.25188917,17.48110831,59.24433249
+Phacopida,Calymenidae,Prionocheilus,pulchrum,13,UK,Upper Ordovician,Micropygous,Gonatoparian,N,N,N,Holochroal,27.3,26.4,27.3,18.2,7.612105369567871,16.1,11.495244979858398,26.34648323059082
+Redlichiida,Proetidae,Proetus,latifrons,10,UK,Wenlock,Subisopygous,Opisthoparian,Short,N,N,Holochroal,7.2,5.2,7.2,6,3.8,3.7,5,12.5
+Redlichiida,Proetidae,Proetus,latifrons,10,UK,Wenlock,Subisopygous,Opisthoparian,Short,N,N,Holochroal,6.4,4.4,6.1,5.1,3.2,3.4,4,14.237282752990723
+Proetida,Paradoxididae,Proetus,latifrons,6.197594643,UK,Wenlock,Subisopygous,Opisthoparian,Short,N,N,Holochroal,6.2,8.489810943603516,6.1,5.3,2.8,3.7,5,11.7
+Asaphida,Paradoxididae,Promegalaspides,kinnekullensis,7,UK,Furongian,Subisopygous,Opisthoparian,Short-medium,N,N,Holochroal,24,16.9,21.7,24.9,16.1,15,19.4,52.6
+Redlichiida,Redlichiidae,Redlichia,idonea,15,UK,Series 2,Micropygous,Opisthoparian,Medium-long,N,N,Crescentic,9.5,12.3,9.5,2.2,1.1,7.576514720916748,7.602737903594971,17.360065460205078
+Redlichiida,Redlichiidae,Redlichia,takooensis,15,Australia,Series 2,Subisopygous,Opisthoparian,Medium-long,Y,N,Crescentic,27.6,37,27.1,6.2,4.1,25,25.7,67.2
+Redlichiida,Paradoxididae,Redlichia,takooensis,15,Australia,Series 3,Micropygous,Opisthoparian,Medium-long,Y,N,Crescentic,20.2,29.3,20.2,5.1,3,27.5,14.9,29.663497924804688
+Redlichiida,Paradoxididae,Sao,hirsuta,17,Czechia,Series 3,Micropygous,Opisthoparian,Short,N,N,Holochroal,10.28712871,15.23762376,9.940594059,3.663366337,1.891089109,5.396039604,8.418056488,19.216506958007812
+Redlichiida,Paradoxididae,Sphaerexochus,mirus,11,UK,Wenlock,Subisopygous,Proparian,N,N,Y,Holochroal,10.5,11.403966903686523,13.880778312683105,7.9,4.6,8.960330963134766,12.4,30.2
+Redlichiida,Cheiruridae,Sphaerexochus,mirus,11,UK,Series 3,Micropygous,Opisthoparian,Short,N,Y,Holochroal,8.3,11.3,7.6,5.3,2.6,6.4,7.194957256317139,21.1
+Phacopida,Encrinuridae,Staurocephalus,murchisoni,10,UK,Wenlock,Micropygous,Opisthoparian,Short,N,N,Holochroal,7.3,6.1,7.3,2.5,4.1639299392700195,5,6.2,14.1
+Corynexochida,Paradoxididae,Stephenaspis,sp.,9,USA,Series 3,Micropygous,Opisthoparian,Medium,N,N,Crescentic,12.1,8.1,10.74948501586914,10.6,5.8,5.3,6.906723976135254,21.2
+Phacopida,Phacopidae,Trimerocephalus,mastophthalmus,11,UK,Series 3,Micropygous,Fused,N,N,N,Blind,26.8,21.3,25.8,18.7,6.7,15.5,12.2,26.091224670410156
+Redlichiida,Xystriduridae,Xystridura,saintsmithi,13,UK,Series 3,Micropygous,Opisthoparian,Short,N,N,Crescentic,15.197275161743164,17.6,20,15,6.315684795379639,9.706254005432129,9.553677558898926,36.6
+Redlichiida,Xystriduridae,Xystridura,saintsmithi,13,UK,Series 3,Subisopygous,Opisthoparian,Short,N,Y,Crescentic,19.2,14.9,19.399282455444336,11.9,8.118412017822266,12.450284957885742,12.557537078857422,30.5
+Corynexochida,Paradoxididae,Zacanthoides,romingeri,9,Canada,Series 3,Micropygous,Opisthoparian,Short-medium,N,Y,Crescentic,30.4,18.2,28.9,17.5,3.904863119125366,12.4,13,14.04771900177002
+Redlichiida,Zacanthoididae,Zacanthoides,romingeri,7.495184421539307,Canada,Series 3,Micropygous,Opisthoparian,Short-medium,Y,N,Crescentic,27.3,22.6,12.589754104614258,15.3,8.4,17.4,18,49
+Corynexochida,Paradoxididae,Zacanthoides,typicalis,9,UK,Series 3,Micropygous,Opisthoparian,Short,Y,Y,Crescentic,14.65,12.918634414672852,14.65,6.95,6.05,10.309403419494629,11.9,32.9

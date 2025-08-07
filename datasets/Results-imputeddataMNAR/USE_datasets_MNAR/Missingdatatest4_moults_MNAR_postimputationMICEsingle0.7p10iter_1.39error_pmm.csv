@@ -1,0 +1,225 @@
+"","Order","Family","Genus","Species","Segment","Country","Age","Pygidium","Suture","Genal_Spines","Axial_Spines","Pygidial_Spines","Eyes","Thorax_Width","Thorax_Length","Anterior_Thorax_Width","Pydigium_Width","Pygidium_Length","Cranidium_Width","Cranidium_Length","TBL"
+"1","Phacopida","Calymenidae","Acadoparadoxides","sp.",19,"UK","Series 3","Micropygous","Opisthoparian","Short-medium","N","N","Crescentic",6.4,16.5,7.80952381,3.8,1.8,17.2,10.2,64.1
+"2","Redlichiida","Calymenidae","Acidaspis","brightii",14,"UK","Wenlock","Micropygous","Opisthoparian","Medium","N","N","Crescentic",14.6,10.8,12.7,8.9,6,7,10.4,17
+"3","Corynexochida","Odontopleuridae","Acidaspis","dama",12,"UK","Series 3","Subisopygous","Opisthoparian","Short","N","N","Holochroal",13.4,14.5,7.4,10.8,2.8,9.3,22.2,34.8
+"4","Redlichiida","Ptychopariidae","Acidaspis","prevosti",9,"Sweden","Ludlow","Micropygous","Opisthoparian","None","N","N","Holochroal",14.4,24.5,8.4,5.2,5.3,9.6,3.3,22.7
+"5","Redlichiida","Asaphidae","Acidaspis","prevosti",8,"Sweden","Ludlow","Subisopygous","Opisthoparian","Short","N","Y","Holochroal",46.6,5.8,37.6,6.7,1.9,4.6,4,18.5
+"6","Phacopida","Dolichometopidae","Albertella","bosworthi",13,"Canada","Lower Ordovician","Micropygous","Opisthoparian","Medium-long","N","N","Holochroal",22.3,30.47858942,8.4,10.6,26.9,8.5,6.2,29.5
+"7","Odontopleurida","Zacanthoididae","Albertella","nitida",10,"Canada","Series 3","Micropygous","Opisthoparian","Short","N","N","Holochroal",6.6,10.8,18.1,6.7,5.9,24.1,9.4,23.8
+"8","Aulacopleurida","Calymenidae","Albertella","nitida",18,"Canada","Series 3","Micropygous","Opisthoparian","Short","N","Y","Holochroal",12,8.5,27.4,7,5.8,5.8,17.48110831,20.5
+"9","Asaphida","Odontopleuridae","Ampyx","linleyensis",6,"USA","Middle Ordovician","Subisopygous","Opisthoparian","None","N","N","Holochroal",20,19.9,11.9,9.2,16.6,5,14.9,30.33333333
+"10","Asaphida","Asaphidae","Ampyx","linleyensis",12,"UK","Lower Ordovician","Subisopygous","Opisthoparian","Medium","N","N","Crescentic",12,10.91428571,11.8,10.6,5.6,10.7,7.8,18.4
+"11","Aulacopleurida","Asaphidae","Asaphellus","homfrayi",13,"UK","Lower Ordovician","Micropygous","Opisthoparian","Short","N","N","Holochroal",13.4,12.6,7.6,28.2,1.4,12.7,10,22.4
+"12","Phacopida","Asaphidae","Asaphellus","homfrayi",13,"Sweden","Series 3","Micropygous","Opisthoparian","Medium","Y","Y","Holochroal",21.4,9.9,24.1,22,11.4,8.7,12.7,14.1
+"13","Aulacopleurida","Calymenidae","Asaphellus","homfrayi",10,"UK","Wenlock","Isopygous","Opisthoparian","Short-medium","N","N","Crescentic",30.302267,14.5,33.1,9.1,5.1,3,4.9,18.6
+"14","Corynexochida","Odontopleuridae","Asaphellus","homfrayi",10,"UK","Series 3","Micropygous","Opisthoparian","Medium","N","N","Holochroal",13.6,6.5,6.2,10.9,16.6,6.2,6.1,20.2
+"15","Asaphida","Calymenidae","Asaphellus","homfrayi",11,"USA","Series 3","Isopygous","Opisthoparian","Medium","N","Y","Crescentic",13.2,7,27.1,14.5,6.642857143,4.6,18.7,22.4
+"16","Redlichiida","Asaphidae","Asaphus","expansus",19,"Sweden","Upper Ordovician","Isopygous","Proparian","None","N","N","Holochroal",20,14.5,13.1,39.7,23.5,10,14.6,77.9
+"17","Asaphida","Nileidae","Barrandia","homfrayi",12,"UK","Series 3","Subisopygous","Proparian","Short","N","N","Holochroal",30.5,61.6,11.8,16.5,10.5,7.9,14.6,68
+"18","Asaphida","Calymenidae","Barrandia","tasgarensis",8,"UK","Middle Ordovician","Micropygous","Opisthoparian","Short","N","N","Holochroal",23.25714286,21.3,14.6,10.75555556,2.3,7,38.11111111,29.5
+"19","Redlichiida","Nileidae","Barrandia","tasgarensis",8,"USA","Series 3","Micropygous","Opisthoparian","Short","N","N","Blind",20,10.91428571,11.4,16.05714286,26.9,5.4,11.25714286,59.24433249
+"20","Redlichiida","Paradoxididae","Bathyuriscus","fimbriatus",19,"Czechia","Series 3","Subisopygous","Opisthoparian","None","N","Y","Crescentic",46.2,7.4,11.1,9,3.5,14.3,10.2,18.5
+"21","Phacopida","Dolichometopidae","Bathyuriscus","howelli",19,"USA","Series 3","Subisopygous","Opisthoparian","Short","N","N","Crescentic",15.4,18.2,14,13.4,1.4,8.9,5,29.5
+"22","Redlichiida","Zacanthoididae","Bathyuriscus","howelli",18,"Sweden","Series 3","Micropygous","Opisthoparian","Short","N","N","Crescentic",14.75,6.2,5,15.9,2.8,5.8,7.1,34.8
+"23","Phacopida","Asaphidae","Bathyuriscus","howelli",9,"Canada","Ludlow","Subisopygous","Opisthoparian","Medium-long","N","N","Crescentic",14.6,19.7,5.2,19.3,23.5,17.6,14.2,53.8
+"24","Corynexochida","Calymenidae","Bathyuriscus","rotundatus",12,"Canada","Series 3","Subisopygous","Opisthoparian","Short-medium","Y","N","Crescentic",9,19.7,14,13.9,2.2,8.7,9.8,18.4
+"25","Corynexochida","Asaphidae","Bathyuriscus","rotundatus",15,"Sweden","Series 3","Subisopygous","Opisthoparian","Short-medium","N","Y","Crescentic",14.4,26.3,11.3,12,6.2,9.3,9,19.1
+"26","Corynexochida","Dolichometopidae","Bathyuriscus","wasatchensis",13,"UK","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",37,12.14285714,16.1,12.89285714,6.642857143,9.428571429,10.42857143,29
+"27","Asaphida","Olenidae","Batocara","bowningensis",13,"Australia","Ludlow","Micropygous","Opisthoparian","Short","N","N","Holochroal",25.23381295,21.5,9.8,7.9,6.05,6.2,9.7,14.5
+"28","Asaphida","Asaphidae","Batocara","mitchelli",11,"Australia","Lower Ordovician","Micropygous","Opisthoparian","Short-medium","N","N","Crescentic",9,27.1,9,6.4,1.4,3,3.9,76.9
+"29","Asaphida","Odontopleuridae","Batocara","mitchelli",11,"Czechia","Upper Silurian","Subisopygous","Opisthoparian","None","N","N","Holochroal",17.9,21.5,14,13.1,16.6,6.7,27.5,29
+"30","Phacopida","Calymenidae","Borthaspis","innotatus",8,"Czechia","Series 3","Subisopygous","Opisthoparian","None","N","Y","Holochroal",9.5,6.1,9.5,9.4,6,7,9,34.8
+"31","Corynexochida","Asaphidae","Borthaspis","innotatus",8,"UK","Lower Ordovician","Isopygous","Opisthoparian","Short","N","N","Holochroal",12,10.1,19.3,8.1,3.6,7,7.1,44.6
+"32","Redlichiida","Paradoxididae","Borthaspis","innotatus",13,"Morocco","Lower Ordovician","Micropygous","Proparian","Short","N","Y","Holochroal",23.7,14.5,17.2,15.6,8.6,6.2,9.2,32.9
+"33","Aulacopleurida","Asaphidae","Borthaspis","innotatus",8,"USA","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",18.5,25.9,12.3,17.8,7.6,5.8,9.7,78.8
+"34","Corynexochida","Nileidae","Borthaspis","innotatus",9,"UK","Series 3","Micropygous","Opisthoparian","None","N","N","Crescentic",18.1,4.4,18.1,17.1,10.1,10.7,6.2,22.5
+"35","Asaphida","Nileidae","Borthaspis","innotatus",18,"Canada","Lower Ordovician","Micropygous","Opisthoparian","Short-medium","N","N","Schizochroal",13.9,6.1,19,11.9,5.4,8.7,12,34.8
+"36","Redlichiida","Asaphidae","Bumastus","barriensis",10,"USA","Series 3","Isopygous","Opisthoparian","None","N","N","Holochroal",13.8,9.1,5.2,20.9,2.8,18.4,13.9,32.4
+"37","Redlichiida","Dorypygidae","Calymene","blumenbachii",19,"UK","Series 3","Micropygous","Opisthoparian","Medium","N","Y","Crescentic",43.3,13,7.4,26.1,6.9,18.4,7.8,64.1
+"38","Aulacopleurida","Nileidae","Calymene","blumenbachii",8,"Czechia","Series 3","Micropygous","Gonatoparian","Short","N","N","Crescentic",27.4,24.5,26.8,15.1,5.1,9.5,12.2,29
+"39","Phacopida","Olenidae","Calymene","blumenbachii",19,"Australia","Wenlock","Subisopygous","Opisthoparian","None","Y","N","Holochroal",46.6,9.2,27.4,18.1,10,9.3,14.8,88.6
+"40","Phacopida","Calymenidae","Calymene","blumenbachii",13,"UK","Series 3","Subisopygous","Opisthoparian","None","N","N","Crescentic",32.5,9.2,12.3,18.5,8.6,14.8,5.8,34.9
+"41","Aulacopleurida","Calymenidae","Calymene","celebra",8,"USA","Upper Silurian","Micropygous","Opisthoparian","Short","N","N","Holochroal",22,5,22.3,11.8,5.8,8.9,5.3,58.7
+"42","Corynexochida","Paradoxididae","Calymene","niagarensis",19,"USA","Wenlock","Subisopygous","Gonatoparian","Short-medium","N","N","Crescentic",37,24.9,25.8,9,10.5,15.2,10,32.4
+"43","Phacopida","Calymenidae","Calymene","senaria",10,"UK","Series 3","Subisopygous","Gonatoparian","None","N","N","Holochroal",23.7,9.9,23.6,13.7,4.3,16.5,12.5,22.4
+"44","Aulacopleurida","Dorypygidae","Calymene","tuberculata",11,"Sweden","Lower Ordovician","Subisopygous","Opisthoparian","Short","N","Y","Holochroal",17.9,5,13.7,23.5,2.3,53.8,13.8,13.5
+"45","Aulacopleurida","Ptychopariidae","Ceraurus","pleurexanthemus",12,"USA","Series 2","Micropygous","Gonatoparian","Short","N","N","Holochroal",36.4,8.8,7.4,3,2.8,7.4,3.9,13.5
+"46","Asaphida","Dolichometopidae","Cheirurus","centralis",13,"Canada","Series 3","Subisopygous","Opisthoparian","Medium","N","Y","Holochroal",19.1,26.3,5,11.7,1.3,9.428571429,10.2,13.5
+"47","Asaphida","Asaphidae","Cnemidopyge","nuda",6,"UK","Middle Ordovician","Subisopygous","Opisthoparian","Short-medium","N","Y","Crescentic",14.3,27.1,35.9,13.3,5.1,5.5,10,13.5
+"48","Corynexochida","Nileidae","Conokephalina","emmrichi",6,"Czechia","Lower Ordovician","Micropygous","Opisthoparian","Short-medium","N","Y","Holochroal",14.75,13.3,14,7.75,2.7,6.9,7.2,64.1
+"49","Aulacopleurida","Dolichometopidae","Cyphaspis","megalops",18,"Sweden","Series 3","Micropygous","Opisthoparian","Medium","Y","N","Crescentic",6.6,18.2,6.2,2.9,2,4.4,4.5,53.8
+"50","Asaphida","Paradoxididae","Dalmanitina","proaeva",13,"UK","Middle Ordovician","Subisopygous","Proparian","Medium","N","Y","Holochroal",22.3,8.5,22.3,17.2,2.9,7.9,17.48110831,17.9
+"51","Asaphida","Illaenidae","Dicranopeltis","salteria",8,"UK","Series 3","Micropygous","Opisthoparian","Medium-long","N","Y","Holochroal",17.2,10.91428571,23.6,13.8,2.5,17.3,10,71.7
+"52","Phacopida","Asaphidae","Eccaparadoxides","sp.",19,"Sweden","Series 3","Micropygous","Opisthoparian","Short-medium","N","N","Crescentic",27.4,61.6,25.4,2.5,3.1,9.428571429,6.2,53.8
+"53","Redlichiida","Paradoxididae","Eccaparadoxides","sp.",19,"UK","Series 3","Isopygous","Opisthoparian","None","N","N","Holochroal",15.1,10.91428571,14.6,3.5,1.8,10.1,11.5,34.9
+"54","Corynexochida","Paradoxididae","Eccaparadoxides","sp.",8,"UK","Series 3","Micropygous","Opisthoparian","Short-medium","N","N","Crescentic",18.1,28,9.9,4.2,3.6,10.1,6.2,23.7
+"55","Redlichiida","Cheiruridae","Eccaparadoxides","sp.",18,"USA","Series 3","Subisopygous","Opisthoparian","Medium","N","N","Crescentic",47.5,13,13.7,4.6,11,12.7,6.2,31.6
+"56","Redlichiida","Alokistocaridae","Eccaparadoxides","sp.",19,"Sweden","Upper Ordovician","Isopygous","Opisthoparian","Medium","N","N","Crescentic",12.6,28,25.8,2.8,1.3,18.6,7.2,13.5
+"57","Redlichiida","Paradoxididae","Eccaparadoxides","sp.",19,"Sweden","Series 3","Micropygous","Opisthoparian","Medium-long","N","N","Holochroal",9,19.9,14.6,3.9,2.9,4.4,5.9,33.6
+"58","Corynexochida","Ellipsocephalidae","Eccaparadoxides","sp.",13,"USA","Lower Ordovician","Subisopygous","Opisthoparian","Medium","N","N","Holochroal",16.6,25.7,23.6,5.3,2.4,4.4,12,53.8
+"59","Lichida","Paradoxididae","Eccaparadoxides","sp.",19,"UK","Middle Ordovician","Micropygous","Opisthoparian","None","N","N","Crescentic",46.2,17.7,7.80952381,4.1,5.8,17.6,12.9,20.5
+"60","Odontopleurida","Paradoxididae","Eccaparadoxides","sp.",6,"Sweden","Upper Silurian","Subisopygous","Opisthoparian","Medium","N","N","Holochroal",18.1,7.4,13.7,2.8,2.5,6.2,13.9,33
+"61","Aulacopleurida","Asaphidae","Eccaparadoxides","sp.",19,"Sweden","Series 3","Micropygous","Proparian","Medium-long","N","N","Holochroal",14.6,21.5,23.2,3.3,3.6,11.6,4.5,78.8
+"62","Corynexochida","Paradoxididae","Eccaparadoxides","sp.",10,"Canada","Upper Silurian","Subisopygous","Opisthoparian","Medium","N","N","Holochroal",22,9.2,11.8,3.1,5.1,18.4,13.9,30.2
+"63","Redlichiida","Paradoxididae","Eccaparadoxides","sp.",12,"Sweden","Wenlock","Micropygous","Opisthoparian","None","N","N","Holochroal",16.6,19.7,16.1,3.4,2.7,7,12.7,52.4
+"64","Redlichiida","Alokistocaridae","Eccaparadoxides","sp.",18,"Sweden","Series 3","Micropygous","Opisthoparian","None","N","N","Crescentic",25.23381295,5.8,37.6,1.4,1.3,9.3,17.48110831,23.7
+"65","Redlichiida","Paradoxididae","Eccaparadoxides","sp.",13,"Canada","Series 3","Subisopygous","Opisthoparian","Medium","N","N","Crescentic",22.3,11.7,37.6,5.1,11.4,16.8,7.2,31.6
+"66","Phacopida","Olenidae","Eccaparadoxides","sp.",10,"Sweden","Series 3","Isopygous","Opisthoparian","None","Y","N","Crescentic",13.7,22.9,31.8,5.2,3.5,14.3,12.7,17.5
+"67","Odontopleurida","Cheiruridae","Eccoptochile","clavigera",18,"USA","Middle Ordovician","Subisopygous","Opisthoparian","Short","N","Y","Holochroal",25.23381295,5.3,9.9,16.16906475,2,16.5,3.9,17
+"68","Redlichiida","Cheiruridae","Eccoptochile","mariana",11,"Canada","Middle Ordovician","Subisopygous","Opisthoparian","None","N","N","Holochroal",13.65,32.4,31.4,29.9,2.4,30.8,22.2,14.1
+"69","Redlichiida","Illaenidae","Ectillaenus","bergaminus",9,"Sweden","Lower Ordovician","Isopygous","Opisthoparian","Short-medium","N","N","Crescentic",27.8,7.4,47.5,24.53333333,5.3,20.8,13.13333333,32.4
+"70","Corynexochida","Illaenidae","Ectillaenus","giganteus",8,"UK","Middle Ordovician","Micropygous","Opisthoparian","None","N","N","Crescentic",12.6,25.9,14.65,79.5,1.4,53.8,10.8,88.6
+"71","Corynexochida","Dolichometopidae","Ectillaenus","hughesi",18,"UK","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",30,15.7,9.9,26.9,1.8,17.3,8.5,50.1
+"72","Aulacopleurida","Illaenidae","Ectillaenus","perovalis",10,"UK","Middle Ordovician","Isopygous","Opisthoparian","None","N","N","Schizochroal",13.8,26.7,11.3,14,11,7.9,9.4,23.5
+"73","Phacopida","Illaenidae","Eldredgeops","rana",18,"USA","Series 3","Subisopygous","Opisthoparian","Medium-long","N","N","Schizochroal",50.3,14.5,14,10.8,25.1,15.5,17.48110831,22.5
+"74","Asaphida","Dolichometopidae","Ellipsocephalus","hoffi",12,"UK","Wenlock","Micropygous","Opisthoparian","Medium","N","N","Blind",13.2,14.5,7.80952381,3.714285714,1.9,7,6,33.6
+"75","Asaphida","Ellipsocephalidae","Ellipsocephalus","hoffi",12,"Sweden","Series 3","Micropygous","Opisthoparian","Short","N","N","Schizochroal",12.6,21.5,26.7,8,5.4,7,12.9,29.5
+"76","Aulacopleurida","Alokistocaridae","Elrathia","kingii",13,"USA","Series 3","Subisopygous","Opisthoparian","Short","N","Y","Holochroal",7.2,5.8,6.2,4.5,5.3,11.6,4,44.6
+"77","Corynexochida","Marjumiidae","Elrathia","kingii",14,"UK","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",17.2,11.2,13.1,9.3,3,17.6,4.1,78.8
+"78","Asaphida","Alokistocaridae","Elrathia","kingii",13,"Czechia","Series 3","Micropygous","Opisthoparian","Short","N","N","Holochroal",15.1,15.6,11.1,7.8,17.1,6.1,7.2,19.1
+"79","Asaphida","Alokistocaridae","Elrathia","kingii",13,"Czechia","Series 3","Subisopygous","Opisthoparian","Medium-long","N","N","Holochroal",7.7,27.1,7.4,4.3,11,7.4,13.1,10.8
+"80","Odontopleurida","Alokistocaridae","Elrathia","kingii",9,"UK","Series 3","Subisopygous","Opisthoparian","None","N","N","Holochroal",37,19.7,19.3,13.3,10.78085642,16.8,11.5,29.5
+"81","Aulacopleurida","Alokistocaridae","Elrathia","kingii",13,"UK","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",36.4,18.2,25.4,7.4,2.7,17.2,11.25714286,17.9
+"82","Phacopida","Asaphidae","Elrathia","kingii",12,"USA","Series 2","Subisopygous","Opisthoparian","Short","N","N","Crescentic",20,11.7,11.8,12.3,4.6,12.7,7.1,52.4
+"83","Aulacopleurida","Paradoxididae","Elrathia","kingii",8,"UK","Middle Ordovician","Subisopygous","Opisthoparian","Medium","N","N","Holochroal",32.5,16.8,6.2,3.1,2.3,7.4,4.1,78.8
+"84","Redlichiida","Calymenidae","Elrathia","kingii",9,"Australia","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",20,4.4,19,12.8,6.05,18.4,14.3,68
+"85","Phacopida","Dolichometopidae","Elrathia","kingii",13,"Sweden","Series 3","Isopygous","Opisthoparian","Short","N","N","Holochroal",19.1,14.5,18.4,11.5,5.3,30.8,10.4,30.1
+"86","Corynexochida","Paradoxididae","Elrathia","kingii",19,"Canada","Wenlock","Subisopygous","Opisthoparian","Short-medium","N","Y","Crescentic",30,7.4,13.7,14,2.8,9.428571429,7.1,29
+"87","Asaphida","Paradoxididae","Elrathia","kingii",18,"USA","Series 3","Subisopygous","Opisthoparian","Short","N","N","Holochroal",13.6,21.5,5,12.2,2.9,8.9,14.8,58.7
+"88","Phacopida","Alokistocaridae","Elrathia","kingii",13,"UK","Series 2","Subisopygous","Opisthoparian","Short","N","N","Holochroal",50.3,14.5,5.2,5,1.8,5.5,12.9,13.5
+"89","Aulacopleurida","Odontopleuridae","Elrathia","kingii",13,"UK","Series 3","Subisopygous","Opisthoparian","Short","N","N","Holochroal",47.5,9.2,11.3,7.6,2.8,7,7.1,51.5
+"90","Asaphida","Alokistocaridae","Elrathia","kingii",13,"Sweden","Wenlock","Micropygous","Opisthoparian","Short","N","N","Crescentic",9.2,18.2,11.1,5.6,10.5,6.1,5.8,104.4
+"91","Aulacopleurida","Cheiruridae","Elrathia","kingii",13,"UK","Series 3","Subisopygous","Opisthoparian","Short","N","N","Crescentic",13.9,14.5,29.2,5.5,2.1,15,3.3,17.9
+"92","Corynexochida","Alokistocaridae","Elrathia","kingii",13,"Australia","Wenlock","Subisopygous","Opisthoparian","Short","N","N","Holochroal",13.8,21.5,33.1,4.4,2.6,15.5,5,58.7
+"93","Asaphida","Calymenidae","Elrathia","kingii",13,"USA","Ludlow","Isopygous","Opisthoparian","Short","N","Y","Holochroal",13.8,13.3,9.8,6.1,2.8,5.5,6.1,58.7
+"94","Redlichiida","Alokistocaridae","Elrathia","kingii",13,"USA","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",9.2,15.7,6.2,13.1,5.4,14,6.1,58.7
+"95","Aulacopleurida","Alokistocaridae","Elrathia","kingii",18,"Sweden","Wenlock","Micropygous","Opisthoparian","Medium-long","N","N","Holochroal",19.2,8.8,18.4,11.8,5.3,9.2,21.8,29.5
+"96","Asaphida","Alokistocaridae","Elrathia","kingii",13,"USA","Series 3","Micropygous","Opisthoparian","None","N","Y","Holochroal",13.6,6.1,27.1,8.9,4.1,5,4.5,13.5
+"97","Phacopida","Nileidae","Elrathia","kingii",13,"USA","Series 3","Micropygous","Opisthoparian","Short","N","N","Holochroal",27.4,8.5,11.1,6,2.4,5.4,13.1,17
+"98","Corynexochida","Paradoxididae","Elrathina","brevifrons",14,"Czechia","Middle Ordovician","Subisopygous","Opisthoparian","Short-medium","N","N","Holochroal",22,12.5,25.8,4.1,11.5,7,27.5,19.3
+"99","Phacopida","Ptychopariidae","Elrathina","cordillerae",12,"Canada","Upper Ordovician","Micropygous","Opisthoparian","Short","N","Y","Holochroal",12,9.2,9.9,3.4,1.9,6.7,10.4,51.5
+"100","Asaphida","Ptychopariidae","Elrathina","cordillerae",18,"UK","Series 3","Subisopygous","Opisthoparian","Short","N","N","Holochroal",13.8,10.8,45.9,2.9,2,14,5.3,17
+"101","Asaphida","Dolichometopidae","Elrathina","cordillerae",18,"Canada","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",13.6,12.6,12.9,4.2,1.4,15.5,13.9,20.2
+"102","Redlichiida","Asaphidae","Elrathina","cordillerae",18,"Canada","Series 3","Subisopygous","Opisthoparian","None","N","N","Crescentic",14.4,16.5,8.4,4.1,1.4,5.8,20.1,30.1
+"103","Phacopida","Calymenidae","Estaingia","bilobata",19,"Czechia","Series 3","Micropygous","Opisthoparian","None","N","Y","Holochroal",12.6,17.6,22.3,5.9,1.4,7.9,7.2,88.6
+"104","Asaphida","Dorypygidae","Estaingia","bilobata",13,"Canada","Middle Ordovician","Subisopygous","Opisthoparian","Short-medium","N","N","Crescentic",13.6,28,24.1,5.5,5.3,6.7,4.5,71.7
+"105","Phacopida","Alokistocaridae","Exallaspis","coronata",19,"USA","Middle Ordovician","Micropygous","Opisthoparian","None","Y","Y","Holochroal",14.3,9.4,23.2,7.2,2.8,10,13.9,50.1
+"106","Odontopleurida","Odontopleuridae","Exallaspis","coronata",10,"UK","Lower Ordovician","Micropygous","Opisthoparian","Short","N","N","Holochroal",19.1,32.4,9.1,7,2.7,6.9,4.9,76.9
+"107","Odontopleurida","Asaphidae","Exallaspis","coronata",6,"UK","Series 2","Micropygous","Gonatoparian","None","N","Y","Crescentic",12.5,26.3,26.8,7.5,16.6,5.4,7.1,14.1
+"108","Redlichiida","Alokistocaridae","Exallaspis","coronata",10,"UK","Series 3","Micropygous","Opisthoparian","Short","N","Y","Crescentic",7.2,9.2,11.4,7,16.6,6.2,6.4,18
+"109","Asaphida","Xystriduridae","Exallaspis","coronata",10,"UK","Wenlock","Micropygous","Opisthoparian","None","N","Y","Holochroal",22.3,8.5,19.7,11.7,10.5,19.5,14.1,59.24433249
+"110","Asaphida","Odontopleuridae","Exallaspis","coronata",13,"USA","Wenlock","Micropygous","Gonatoparian","Medium","N","Y","Holochroal",15.1,12.6,14,6.1,2.2,5.1,11.5,59.3
+"111","Odontopleurida","Odontopleuridae","Exallaspis","deflexa",12,"UK","Wenlock","Isopygous","Opisthoparian","None","N","N","Holochroal",32.5,14.5,9.9,6.3,11,7,10.4,20.3
+"112","Redlichiida","Paradoxididae","Fallotaspis","typica",13,"UK","Series 2","Micropygous","Opisthoparian","Medium","N","N","Crescentic",15.1,21.5,13.7,3.1,1.6,5.1,6.1,29.5
+"113","Aulacopleurida","Asaphidae","Fallotaspis","typica",14,"Sweden","Series 3","Subisopygous","Ventral","Short","N","N","Crescentic",14.3,15.6,12.3,3,2.1,15.5,13.1,29
+"114","Phacopida","Illaenidae","Flexicalymene","cambrensis",13,"UK","Series 3","Subisopygous","Opisthoparian","None","N","N","Holochroal",27.8,10.1,13.7,13,6.8,7,21.4,52.6
+"115","Phacopida","Calymenidae","Flexicalymene","declinata",13,"Czechia","Series 3","Subisopygous","Gonatoparian","None","N","Y","Holochroal",17.2,4.4,25,25.8,3.5,8.6,21.8,29.1
+"116","Phacopida","Illaenidae","Flexicalymene","declinata",13,"Czechia","Upper Ordovician","Micropygous","Opisthoparian","Medium-long","N","N","Holochroal",12.7,21.5,6.1,5.9,2.6,6.2,7.2,32.4
+"117","Redlichiida","Calymenidae","Flexicalymene","ouzregui",8,"Morocco","Upper Ordovician","Micropygous","Gonatoparian","Short","N","N","Holochroal",47.5,14.5,11.8,18.4,11,14.8,18.7,52.4
+"118","Phacopida","Ellipsocephalidae","Gravicalymene","jugifera",13,"UK","Series 3","Subisopygous","Opisthoparian","Medium-long","N","N","Crescentic",5.4,24.5,14.6,13.7,10,10,17.48110831,38.4
+"119","Lichida","Lichidae","Hemiarges","scutalis",13,"Sweden","Wenlock","Isopygous","Opisthoparian","Short","N","N","Holochroal",27.4,5.3,31.4,14.6,14.2,9.3,7.2,22.7
+"120","Phacopida","Calymenidae","Hydrocephalus","lyelli",8,"Canada","Series 3","Micropygous","Opisthoparian","Short","N","N","Crescentic",6.2,6.5,37.6,8,6.8,6.1,6.1,29.5
+"121","Redlichiida","Paradoxididae","Hydrocephalus","minor",6,"Czechia","Series 3","Subisopygous","Opisthoparian","Medium","N","N","Holochroal",60.55555556,8.8,12.3,13.66666667,1.8,45.33333333,38.11111111,77.9
+"122","Corynexochida","Cheiruridae","Hydrocephalus","minor",18,"UK","Series 3","Subisopygous","Opisthoparian","None","N","N","Crescentic",13.7,15.7,35.9,7.8,4.3,12.7,20.9,67.4
+"123","Phacopida","Asaphidae","Hydrocephalus","sp.",14,"Sweden","Series 3","Subisopygous","Opisthoparian","Short","N","N","Crescentic",21.5,6.1,14,4.5,3.6,15.2,3.9,78.8
+"124","Redlichiida","Paradoxididae","Hydrocephalus","vikensis",17,"UK","Series 3","Subisopygous","Opisthoparian","Medium-long","N","N","Holochroal",49.6,13,19.7,4.6,5.1,6.9,23.9,46.7
+"125","Redlichiida","Paradoxididae","Hydrocephalus","vikensis",13,"Canada","Series 3","Isopygous","Opisthoparian","Medium-long","N","N","Holochroal",32.5,23.8,18.1,3,15.7,6.9,5.1,77.9
+"126","Redlichiida","Zacanthoididae","Hydrocephalus","vikensis",12,"Canada","Series 3","Subisopygous","Opisthoparian","Short","N","N","Holochroal",25.9,7,6.2,5.1,4.6,14.3,12.5,34.8
+"127","Redlichiida","Asaphidae","Hydrocephalus","vikensis",19,"Australia","Series 3","Micropygous","Opisthoparian","Medium-long","N","N","Holochroal",19.2,61.6,13.7,3.3,1.891089109,5.5,10.8,32.6
+"128","Asaphida","Lichidae","Hydrocephalus","vikensis",10,"UK","Series 3","Micropygous","Opisthoparian","Short","N","N","Schizochroal",23.25714286,11.7,26.7,4.8,2.6,17.2,14.1,59.3
+"129","Phacopida","Illaenidae","Illaenus","crassicauda",19,"UK","Middle Ordovician","Micropygous","Opisthoparian","None","N","Y","Holochroal",47.5,12.6,47.5,39.1,1.4,17.3,10.2,77.9
+"130","Redlichiida","Zacanthoididae","Illaenus","katzeri",11,"Czechia","Series 3","Subisopygous","Proparian","None","N","N","Crescentic",27.4,10.1,11.8,25.6,17.1,10.1,38.11111111,51.5
+"131","Phacopida","Cheiruridae","Ktenoura","retrospinosa",11,"UK","Series 3","Isopygous","Proparian","None","N","N","Holochroal",22,5.3,11.4,9.4,14.2,6.2,18,20.2
+"132","Phacopida","Olenidae","Leptoplastides","depressa",13,"Czechia","Lower Ordovician","Isopygous","Opisthoparian","Medium-long","N","N","Crescentic",25.9,23.1,23.9,12.4,2.3,17.3,9.7,44.6
+"133","Redlichiida","Dorypygidae","Leptoplastides","depressa",10,"USA","Lower Ordovician","Micropygous","Opisthoparian","Short","N","N","Schizochroal",25.23381295,21.8,18.1,16.5,6.9,10,7.1,51.5
+"134","Asaphida","Nileidae","Leptoplastides","depressa",15,"UK","Lower Ordovician","Micropygous","Opisthoparian","Medium","N","Y","Holochroal",30.5,27.1,13.7,15.3,5.3,19.5,14.3,53.8
+"135","Asaphida","Olenidae","Leptoplastides","salteri",13,"UK","Lower Ordovician","Micropygous","Fused","Medium","N","N","Holochroal",20,13.3,14.6,3,1.891089109,4.6,5,14.5
+"136","Phacopida","Dorypygidae","Metacalymene","baylei",8,"Sweden","Ludlow","Subisopygous","Opisthoparian","Short","N","N","Holochroal",7.7,26.3,33.1,25.9,5.4,6.7,9.7,20.3
+"137","Aulacopleurida","Illaenidae","Modocia","laevinucha",13,"Canada","Series 3","Subisopygous","Opisthoparian","Medium-long","N","N","Holochroal",6.2,5.8,24.1,10.66666667,1.4,14.8,12.5,30.33333333
+"138","Aulacopleurida","Paradoxididae","Modocia","laevinucha",12,"USA","Series 3","Micropygous","Opisthoparian","Short","N","N","Holochroal",12.7,16.5,17.2,13.1,3.1,9.5,10.42857143,18.4
+"139","Redlichiida","Asaphidae","Modocia","laevinucha",9,"Czechia","Wenlock","Micropygous","Opisthoparian","Short","N","N","Holochroal",6.4,21.5,11.8,7.8,10.5,5.8,12,13.5
+"140","Aulacopleurida","Marjumiidae","Modocia","laevinucha",13,"USA","Ludlow","Micropygous","Opisthoparian","None","N","N","Crescentic",36.4,22.9,8.4,7.5,3.4,7.4,12.9,68
+"141","Asaphida","Calymenidae","Neseuretus","tristani",13,"Sweden","Series 3","Micropygous","Gonatoparian","Short","N","N","Holochroal",14.75,61.6,35.9,32.2,6.8,10.7,14.9,77.9
+"142","Asaphida","Nileidae","Niobe","homfrayi",8,"UK","Lower Ordovician","Isopygous","Gonatoparian","Short","N","N","Crescentic",50.3,7,47.5,52.5,3.1,8.6,20.1,18.5
+"143","Corynexochida","Asaphidae","Niobe","homfrayi",18,"USA","Lower Ordovician","Subisopygous","Opisthoparian","Short","N","N","Holochroal",30.302267,5,12.4,10.8,5.3,6.9,12,77.9
+"144","Corynexochida","Ptychopariidae","Ogyginus","corndensis",13,"Czechia","Middle Ordovician","Isopygous","Opisthoparian","Short","N","N","Holochroal",14.3,21.8,16.1,9.9,5.1,20.8,5.9,18
+"145","Odontopleurida","Illaenidae","Ogyginus","corndensis",8,"UK","Ludlow","Micropygous","Opisthoparian","Short","N","N","Crescentic",13.2,24.5,25.4,9.8,5.3,8.6,21.8,20.2
+"146","Asaphida","Asaphidae","Ogyginus","corndensis",18,"UK","Series 2","Micropygous","Opisthoparian","Medium","N","N","Holochroal",6.2,4.4,18.4,20.3,16.6,6.2,14,33
+"147","Phacopida","Olenidae","Ogyginus","corndensis",8,"UK","Series 3","Micropygous","Opisthoparian","Short","N","N","Holochroal",13.4,10.5,14.6,12.9,4.1,8.7,5.8,18.6
+"148","Asaphida","Paradoxididae","Ogyginus","hybridus",8,"UK","Lower Ordovician","Micropygous","Opisthoparian","Short-medium","N","N","Crescentic",12,12.5,25.6,26.6,26.9,14.8,10.42857143,34.9
+"149","Aulacopleurida","Asaphidae","Ogyginus","porcatus",8,"UK","Series 3","Micropygous","Opisthoparian","Medium","N","N","Crescentic",23.25714286,32.4,33.1,23.71428571,10,8.5,10,22.4
+"150","Asaphida","Asaphidae","Ogygiocarella","angustissima",13,"USA","Series 3","Isopygous","Opisthoparian","Short","N","N","Crescentic",18.1,10.8,31.4,20.2,11,9.6,4,45.7
+"151","Asaphida","Asaphidae","Ogygiocarella","angustissima",13,"Canada","Lower Ordovician","Isopygous","Opisthoparian","Short","N","N","Holochroal",15.1,16.5,19.7,33.8,11,3,35,19.3
+"152","Redlichiida","Asaphidae","Ogygiocarella","angustissima",8,"UK","Series 3","Subisopygous","Opisthoparian","Short","N","N","Holochroal",32.5,9.9,9.9,44.8,4.3,14,12,29
+"153","Asaphida","Asaphidae","Ogygiocarella","angustissima",8,"UK","Middle Ordovician","Isopygous","Opisthoparian","Short","N","N","Crescentic",30,18.2,25.4,26.4,3.4,8.9,3.3,32.4
+"154","Odontopleurida","Asaphidae","Ogygiocarella","debuchii",10,"UK","Middle Ordovician","Subisopygous","Opisthoparian","Short","N","N","Crescentic",18.1,13,26.7,28.2,16.6,15.5,12.5,30.33333333
+"155","Asaphida","Asaphidae","Ogygiocarella","debuchii",13,"USA","Series 3","Subisopygous","Opisthoparian","Medium-long","N","N","Holochroal",19.1,12.6,12.7,15.2,1.4,4.6,14.3,14.1
+"156","Asaphida","Dorypygidae","Ogygiocarella","debuchii",12,"Canada","Wenlock","Subisopygous","Opisthoparian","Short","N","N","Holochroal",46.2,14.5,12.3,43.7,25.1,15.2,12.9,71.7
+"157","Phacopida","Asaphidae","Ogygiocarella","debuchii",8,"UK","Series 3","Subisopygous","Gonatoparian","Short-medium","N","Y","Holochroal",23.7,9.9,7.4,21.6,4.1,17.6,10.4,31.6
+"158","Asaphida","Paradoxididae","Ogygiocaris","seavilli",8,"Australia","Series 3","Micropygous","Gonatoparian","Short","N","N","Holochroal",9.5,15.7,17.2,41.8,3.6,21.7,20.1,58.7
+"159","Corynexochida","Dorypygidae","Ogygopsis","klotzi",11,"Czechia","Middle Ordovician","Subisopygous","Opisthoparian","Medium","N","N","Holochroal",6.2,25.9,12.7,38.1,2.2,19.5,14.8,52.6
+"160","Aulacopleurida","Dolichometopidae","Ogygopsis","klotzi",11,"UK","Series 3","Isopygous","Opisthoparian","None","N","N","Holochroal",13.4,16.5,11.8,44.5,26.9,9.5,14.6,136.6
+"161","Corynexochida","Alokistocaridae","Ogygopsis","klotzi",8,"Sweden","Wenlock","Subisopygous","Opisthoparian","None","N","N","Crescentic",12.6,22.9,9,48.5,5.6,18.6,12.2,18.5
+"162","Aulacopleurida","Asaphidae","Ogygopsis","klotzi",18,"Canada","Series 3","Micropygous","Opisthoparian","None","Y","N","Holochroal",46.6,24.9,44.4,45.2,8.6,45.33333333,23.9,33
+"163","Corynexochida","Dorypygidae","Ogygopsis","klotzi",18,"Sweden","Series 3","Micropygous","Opisthoparian","None","N","N","Crescentic",49.6,32.4,45.9,50.7,14.2,14.8,17.48110831,104.4
+"164","Asaphida","Dorypygidae","Ogygopsis","klotzi",8,"Sweden","Series 3","Subisopygous","Opisthoparian","None","N","N","Holochroal",9,30.5,24.1,47.4,2.1,9.2,6,136.6
+"165","Odontopleurida","Alokistocaridae","Ogygopsis","klotzi",8,"UK","Series 2","Subisopygous","Opisthoparian","Short","N","N","Crescentic",18.5,27.5,31.8,46.5,5.3,4.4,27.5,14.1
+"166","Redlichiida","Nileidae","Ogygopsis","klotzi",10,"Canada","Series 3","Isopygous","Opisthoparian","Short","N","N","Crescentic",41.7,15.7,35.9,43.6,11,14.9,14.8,68
+"167","Phacopida","Asaphidae","Ogygopsis","klotzi",10,"Canada","Wenlock","Micropygous","Opisthoparian","Short","N","N","Crescentic",21.4,11.7,44.4,51.2,5.1,4.4,35,117.2
+"168","Redlichiida","Paradoxididae","Ogygopsis","klotzi",8,"Australia","Upper Ordovician","Micropygous","Opisthoparian","Short","N","N","Holochroal",15.1,30.47858942,47.5,50.6,10.1,7.4,14.6,71.7
+"169","Phacopida","Paradoxididae","Ogygopsis","sp.",13,"Canada","Series 3","Micropygous","Opisthoparian","Short-medium","N","N","Crescentic",36.4,5,18.4,38.7,1.4,24.1,10.2,78.8
+"170","Phacopida","Dorypygidae","Olenoides","serratus",12,"Canada","Wenlock","Micropygous","Fused","None","N","Y","Crescentic",27.4,10.1,35.9,31.8,5.1,14.8,21.4,30.33333333
+"171","Corynexochida","Olenidae","Olenus","gibbosus",8,"UK","Series 3","Micropygous","Opisthoparian","Short","N","Y","Holochroal",49.6,15.6,17.3,9,3.6,15.5,13.1,33
+"172","Phacopida","Asaphidae","Ormathops","llanvirnensis",12,"Canada","Middle Ordovician","Subisopygous","Opisthoparian","Medium-long","N","N","Holochroal",12,9.9,29.2,9.3,4.1,17.6,3.9,19.3
+"173","Redlichiida","Calymenidae","Parabolinella","triarthra",18,"UK","Series 3","Micropygous","Opisthoparian","Medium","N","N","Holochroal",14.6,16.8,33.1,3.6,2.9,17.2,9,78.8
+"174","Aulacopleurida","Nileidae","Paradoxides","bohemicus",19,"UK","Upper Ordovician","Micropygous","Opisthoparian","None","N","N","Crescentic",13.6,13.3,12.9,4.7,2.4,3.2,7.1,59.3
+"175","Asaphida","Cheiruridae","Paradoxides","bohemicus",8,"Czechia","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",43.3,14.5,17.3,13.1,10.1,6.1,8.5,136.6
+"176","Aulacopleurida","Asaphidae","Paradoxides","bohemicus",15,"Canada","Series 3","Micropygous","Opisthoparian","Short","N","N","Crescentic",46.6,22.9,25,5.5,6,17.3,12,29.5
+"177","Redlichiida","Paradoxididae","Paradoxides","jemtlandicus",19,"Australia","Series 3","Isopygous","Opisthoparian","Short","N","N","Holochroal",30,17.8,25.6,8.7,6.9,30,7.8,76.9
+"178","Redlichiida","Paradoxididae","Paradoxides","minor",18,"Australia","Series 3","Subisopygous","Opisthoparian","None","N","N","Holochroal",12.6,30.47858942,23.2,4.4,2.2,17.3,14.6,45.7
+"179","Redlichiida","Ptychopariidae","Paradoxidid","sp.",8,"Sweden","Lower Ordovician","Subisopygous","Opisthoparian","Medium","N","N","Crescentic",27.8,9.2,17.2,5.2,17.1,17.2,7.1,31.1
+"180","Redlichiida","Paradoxididae","Paradoxidid","sp.",18,"USA","Series 2","Micropygous","Opisthoparian","Short","N","N","Holochroal",6.5,16.5,18.4,2.8,2.5,30,20.1,44.6
+"181","Redlichiida","Asaphidae","Paradoxidid","sp.",6,"UK","Series 3","Subisopygous","Gonatoparian","Short","N","N","Crescentic",9,16.8,45.9,2.4,5.8,53.8,10.4,29.1
+"182","Phacopida","Cheiruridae","Paradoxidid","sp.",8,"Canada","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",13.9,17.7,14.65,2.6,3,10.1,3.3,31.1
+"183","Redlichiida","Zacanthoididae","Paradoxidid","sp.",8,"USA","Series 3","Isopygous","Opisthoparian","None","N","N","Crescentic",9,6.2,14.6,1.1,16.6,8.7,20.1,23.7
+"184","Asaphida","Paradoxididae","Paradoxidid","sp.",8,"USA","Lower Ordovician","Micropygous","Opisthoparian","Medium-long","N","Y","Crescentic",13.4,17.8,11.1,2.5,2,7,9.7,17
+"185","Corynexochida","Illaenidae","Paradoxidid","sp.",9,"Czechia","Series 3","Subisopygous","Opisthoparian","Short","N","N","Crescentic",16.6,5.8,6.1,2.4,2.3,6.2,5,29
+"186","Redlichiida","Paradoxididae","Paradoxidid","sp.",13,"USA","Series 3","Isopygous","Opisthoparian","None","N","Y","Crescentic",13.4,15.7,25.6,2.6,1.8,10.7,5,88.6
+"187","Asaphida","Illaenidae","Paradoxidid","sp.",19,"Sweden","Middle Ordovician","Micropygous","Opisthoparian","Medium-long","N","Y","Holochroal",13.7,24.9,19,2.5,26.9,15.5,10.8,14.1
+"188","Redlichiida","Paradoxididae","Paradoxidid","sp.",8,"USA","Wenlock","Subisopygous","Opisthoparian","Short","Y","N","Crescentic",6.6,21.8,19,2.5,2.7,16.5,5.9,18
+"189","Redlichiida","Paradoxididae","Paradoxidid","sp.",18,"Canada","Series 3","Isopygous","Opisthoparian","Medium-long","N","N","Holochroal",9.2,10.5,9.9,1.1,11.5,20.8,9,17.5
+"190","Odontopleurida","Illaenidae","Paradoxidid","sp.",6,"Australia","Wenlock","Micropygous","Opisthoparian","Short","N","Y","Holochroal",41.7,5.1,9.8,3.4,2.2,14.8,12.7,30.1
+"191","Asaphida","Zacanthoididae","Paradoxidid","sp.",8,"Sweden","Series 3","Micropygous","Proparian","Short","N","N","Crescentic",12,14.5,11.4,1.9,5.3,8.6,8.5,23.5
+"192","Odontopleurida","Ptychopariidae","Phacops","cryptophthalmus",11,"USA","Series 3","Subisopygous","Fused","Medium-long","N","Y","Holochroal",13.65,10.91428571,29.2,30,15.7,16.8,12,31.6
+"193","Aulacopleurida","Illaenidae","Phacops","serratus",8,"USA","Middle Ordovician","Subisopygous","Opisthoparian","Short","N","N","Schizochroal",12.7,12.3,31.4,14.1,3.6,5,10.3,23.5
+"194","Odontopleurida","Odontopleuridae","Phacops","sternbergi",11,"Czechia","Series 3","Subisopygous","Opisthoparian","None","N","N","Crescentic",9.2,4.4,31.8,27.8,5.4,15.2,10.2,78.8
+"195","Aulacopleurida","Paradoxididae","Phacops","praecedens",13,"Canada","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",19.2,23.8,23.9,14.4,3.6,21.7,13.1,19.3
+"196","Asaphida","Alokistocaridae","Phillipsia","sp.",9,"Canada","Series 3","Micropygous","Opisthoparian","None","N","N","Holochroal",6.5,5.1,5.2,6,5.6,5.1,5.1,17
+"197","Phacopida","Odontopleuridae","Placoparia","cambriensis",8,"USA","Middle Ordovician","Subisopygous","Opisthoparian","None","N","Y","Holochroal",5.4,4.4,5,2.5,26.9,3.2,5.1,34.9
+"198","Asaphida","Xystriduridae","Placoparia","zippei",9,"UK","Series 3","Subisopygous","Fused","Short","N","N","Crescentic",13.7,27.5,31.4,6.4,6.05,4.6,5.1,30.33333333
+"199","Phacopida","Zacanthoididae","Placoparina","sedgwicki",12,"Canada","Middle Ordovician","Subisopygous","Opisthoparian","None","N","N","Blind",13.65,15.6,9.5,7.8,3.5,3,5,77.9
+"200","Phacopida","Calymenidae","Platycalymene","duplicata",8,"USA","Ludlow","Micropygous","Opisthoparian","None","N","N","Crescentic",37,26.7,17.3,27,14.2,12.4,14,32.6
+"201","Redlichiida","Alokistocaridae","Platycalymene","tasgarensis",12,"Sweden","Series 3","Micropygous","Opisthoparian","Short","N","N","Holochroal",12.7,17.7,11.4,7.1,5.4,4.6,4.5,31.1
+"202","Asaphida","Marjumiidae","Platypeltoides","croftii",8,"UK","Lower Ordovician","Isopygous","Opisthoparian","Medium","N","Y","Crescentic",22,26.3,24.1,22.4,11,9.428571429,7.8,88.6
+"203","Redlichiida","Dolichometopidae","Poliella","prima",8,"UK","Middle Ordovician","Subisopygous","Opisthoparian","Medium","N","N","Crescentic",9.5,6.2,25.4,5.2,2.1,6.7,18,20.2
+"204","Asaphida","Paradoxididae","Pricyclopyge","binodosa",8,"Sweden","Series 3","Subisopygous","Opisthoparian","Medium","N","N","Holochroal",30,9.9,44.4,18.7,10.5,10,14.3,45.7
+"205","Redlichiida","Cheiruridae","Prionocheilus","mendax",13,"USA","Series 3","Micropygous","Ventral","Short","N","N","Holochroal",30.302267,30.47858942,47.5,21.18387909,10.78085642,6.1,17.48110831,59.24433249
+"206","Redlichiida","Calymenidae","Prionocheilus","pulchrum",10,"Czechia","Series 2","Subisopygous","Opisthoparian","None","N","N","Holochroal",18.1,26.4,9.5,18.2,11.5,14.9,14.9,51.5
+"207","Asaphida","Olenidae","Proetus","latifrons",10,"UK","Wenlock","Micropygous","Gonatoparian","Short","N","N","Holochroal",7.2,18.2,27.4,6,5.4,9.3,7.2,18.4
+"208","Phacopida","Alokistocaridae","Proetus","latifrons",8,"UK","Series 3","Micropygous","Opisthoparian","Short","N","N","Holochroal",6.4,4.4,6.1,5.1,3.6,9.5,9.7,10.9
+"209","Corynexochida","Xystriduridae","Proetus","latifrons",19,"Sweden","Series 3","Isopygous","Opisthoparian","Short","N","N","Crescentic",6.2,27.5,7.4,5.3,3,3.7,14.8,17.5
+"210","Asaphida","Ptychopariidae","Promegalaspides","kinnekullensis",13,"Canada","Middle Ordovician","Subisopygous","Opisthoparian","Medium","N","N","Crescentic",22,24.9,25.6,24.9,26.9,15,17.48110831,52.6
+"211","Aulacopleurida","Odontopleuridae","Redlichia","idonea",6,"UK","Series 2","Subisopygous","Gonatoparian","Short-medium","Y","N","Crescentic",19.2,12.3,12.9,2.2,2.2,45.33333333,35,10.9
+"212","Asaphida","Calymenidae","Redlichia","takooensis",15,"Australia","Series 3","Isopygous","Gonatoparian","Medium-long","N","N","Holochroal",13.6,7.4,27.1,6.2,4.1,8.7,4.5,17.9
+"213","Redlichiida","Paradoxididae","Redlichia","takooensis",15,"UK","Series 2","Micropygous","Opisthoparian","Short","N","N","Crescentic",14.4,4.4,47.5,5.1,11,17.4,14,20.2
+"214","Aulacopleurida","Paradoxididae","Sao","hirsuta",12,"Czechia","Upper Silurian","Micropygous","Opisthoparian","None","N","N","Holochroal",30,25.7,12.3,3.663366337,1.891089109,14.8,13.9,46.7
+"215","Asaphida","Alokistocaridae","Sphaerexochus","mirus",15,"UK","Series 3","Subisopygous","Proparian","None","N","N","Blind",15.4,15.6,11.9,7.9,4.6,6.1,3.3,30.2
+"216","Aulacopleurida","Paradoxididae","Sphaerexochus","mirus",19,"Canada","Wenlock","Subisopygous","Opisthoparian","Short","N","N","Holochroal",12.6,10.1,7.6,5.3,7.6,4.6,5.9,52.4
+"217","Phacopida","Calymenidae","Staurocephalus","murchisoni",17,"USA","Wenlock","Subisopygous","Opisthoparian","Short","N","N","Crescentic",13.7,10.8,12.7,2.5,2.8,5,6.2,14.1
+"218","Aulacopleurida","Zacanthoididae","Stephenaspis","sp.",9,"Canada","Series 3","Subisopygous","Opisthoparian","Medium","N","N","Crescentic",27.4,12.3,17.2,10.6,5.8,4.6,11.25714286,21.2
+"219","Redlichiida","Nileidae","Trimerocephalus","mastophthalmus",9,"USA","Wenlock","Isopygous","Opisthoparian","None","N","N","Holochroal",50.3,21.3,25.8,18.7,5.1,15.5,10.42857143,23.5
+"220","Aulacopleurida","Asaphidae","Xystridura","saintsmithi",18,"Australia","Series 3","Subisopygous","Opisthoparian","Medium","N","Y","Holochroal",15.1,17.6,18.1,15,3,8.5,9,136.6
+"221","Redlichiida","Xystriduridae","Xystridura","saintsmithi",8,"UK","Lower Ordovician","Micropygous","Opisthoparian","Short","N","N","Schizochroal",30.5,10.5,31.8,11.9,16.6,14.9,14,13.5
+"222","Corynexochida","Zacanthoididae","Zacanthoides","romingeri",9,"Canada","Wenlock","Micropygous","Opisthoparian","Short-medium","N","Y","Crescentic",20,18.2,45.9,17.5,4.6,15,9.7,18
+"223","Corynexochida","Asaphidae","Zacanthoides","romingeri",15,"Canada","Series 3","Subisopygous","Opisthoparian","Short-medium","Y","N","Crescentic",12.5,61.6,12.3,15.3,23.5,17.4,18,18
+"224","Corynexochida","Asaphidae","Zacanthoides","typicalis",10,"USA","Series 3","Micropygous","Opisthoparian","Short-medium","Y","N","Crescentic",13.7,18.2,14.65,6.95,6.05,7.4,5.3,32.9
