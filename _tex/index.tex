@@ -1285,16 +1285,16 @@ both having almost as low RMSE values for MAR data and performing better
 on MNAR data (Figure~\ref{fig-ds3error}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1183}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1538}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1243}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2485}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0769}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2544}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1124}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1461}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0787}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2809}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0730}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2865}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
-dataset 1. The mice tests used the pmm algorithm. All tests reported as
-taking 1 minute for this dataset actually took less than
-this.}\label{tbl-ds3}\tabularnewline
+dataset 1. The mice tests used the pmm algorithm. *This result comes
+from rerunning the dataset at a later date; it is unclear why this error
+value is anomalous.}\label{tbl-ds3}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1303,11 +1303,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Time taken (min) at p = 0.1 for MAR}
+\textbf{Approx. time taken (min) at p = 0.1 for MAR}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Time taken (min) at p = 0.1 for MNAR}
+\textbf{Approx. time taken (min) at p = 0.1 for MNAR}
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -1319,11 +1319,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Time taken (min) at p = 0.1 for MAR}
+\textbf{Approx. time taken (min) at p = 0.1 for MAR}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Time taken (min) at p = 0.1 for MNAR}
+\textbf{Approx. time taken (min) at p = 0.1 for MNAR}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1339,14 +1339,13 @@ kNN & \begin{minipage}[t]{\linewidth}\raggedright
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 0.600\\
-\textbf{0.752 *RERUN}\\
+\textbf{1.03*}\\
 0.608\\
 0.756\\
 0.738\\
 0.752\\
 0.782\strut
-\end{minipage} & \textless1 &
-\begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
 1.21\\
 \textbf{0.963}\\
 0.877\\
@@ -1371,8 +1370,7 @@ missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.721\\
 0.740\\
 0.821\strut
-\end{minipage} & \textless1 &
-\begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
 0.693\\
 \textbf{0.694}\\
 0.719\\
@@ -1398,8 +1396,8 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 2.98\\
 2.45\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-\textasciitilde30\\
-(very variable in tests across p)\strut
+30\\
+(but very variable in tests across p)\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 1.39\\
 \textbf{1.32}\\
@@ -1408,7 +1406,7 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 1.71\\
 1.26\\
 1.45\strut
-\end{minipage} & \textless1 \\
+\end{minipage} & 1 \\
 mlim single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -1450,8 +1448,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.975\\
 0.974\\
 0.973\strut
-\end{minipage} & \textless1 &
-\begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
 1.76\\
 \textbf{1.32}\\
 1.78\\
@@ -1459,7 +1456,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 1.68\\
 1.74\\
 1.89\strut
-\end{minipage} & \textless1 \\
+\end{minipage} & 1 \\
 \end{longtable}
 
 \phantomsection\label{cell-fig-ds3error}
@@ -1499,15 +1496,16 @@ again performed better with MNAR than MAR data
 (Figure~\ref{fig-ds4error}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1205}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1566}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0783}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2289}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0783}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3133}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1183}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1538}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2722}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0769}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2781}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1. The mice tests used the pmm algorithm for the MAR data and
-the sample algorithm for the MNAR data.}\label{tbl-ds4}\tabularnewline
+the sample algorithm for the MNAR data. The mlim MNAR tests encountered
+multiple computational errors from p=0.4}\label{tbl-ds4}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1516,11 +1514,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MAR
+Approx. time taken (min) at p = 0.1 for MAR
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MNAR
+Approx. time taken (min) at p = 0.1 for MNAR
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -1532,11 +1530,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MAR
+Approx. time taken (min) at p = 0.1 for MAR
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MNAR
+Approx. time taken (min) at p = 0.1 for MNAR
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1558,8 +1556,7 @@ kNN & \begin{minipage}[t]{\linewidth}\raggedright
 0.700\\
 0.748\\
 0.840\strut
-\end{minipage} & \textless1 &
-\begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
 0.794\\
 \textbf{0.839}\\
 0.739\\
@@ -1567,7 +1564,7 @@ kNN & \begin{minipage}[t]{\linewidth}\raggedright
 0.850\\
 0.920\\
 0.976\strut
-\end{minipage} & \textless1 \\
+\end{minipage} & 1 \\
 missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -1584,8 +1581,7 @@ missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.330\\
 0.370\\
 0.449\strut
-\end{minipage} & \textless1 &
-\begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
 0.214\\
 \textbf{0.297}\\
 0.346\\
@@ -1593,7 +1589,7 @@ missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.403\\
 0.494\\
 0.452\strut
-\end{minipage} & \textless1 \\
+\end{minipage} & 1 \\
 mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -1611,7 +1607,7 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 2.00\\
 2.12\strut
 \end{minipage} & 7 & \begin{minipage}[t]{\linewidth}\raggedright
-1.21\\
+1.31\\
 \textbf{1.43}\\
 1.48\\
 1.40\\
@@ -1644,8 +1640,10 @@ mlim single & \begin{minipage}[t]{\linewidth}\raggedright
 0.603\\
 0.474\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-\textgreater1 day*\\
-having difficulty running MNAR datasets with mlim\strut
+\textgreater700
+
+(i.e., \textgreater1 day)\\
+\strut
 \end{minipage} \\
 MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
@@ -1663,16 +1661,15 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.934\\
 1.04\\
 1.12\strut
-\end{minipage} & \textless1 &
-\begin{minipage}[t]{\linewidth}\raggedright
-0.885\\
-\textbf{1.00}\\
-1.11\\
-1.20\\
-1.21\\
-1.30\\
-1.12\strut
-\end{minipage} & \textless1 \\
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
+1.31\\
+\textbf{1.43}\\
+1.48\\
+1.40\\
+1.39\\
+1.37\\
+1.39\strut
+\end{minipage} & 1 \\
 \end{longtable}
 
 \phantomsection\label{cell-fig-ds4error}

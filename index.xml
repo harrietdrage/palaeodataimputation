@@ -954,35 +954,37 @@ constant concern.</p>
     <fig id="tbl-ds3">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
-      algorithm. All tests reported as taking 1 minute for this dataset
-      actually took less than this.</p></caption>
+      algorithm. *This result comes from rerunning the dataset at a
+      later date; it is unclear why this error value is
+      anomalous.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="12%" />
+            <col width="11%" />
             <col width="15%" />
-            <col width="12%" />
-            <col width="25%" />
             <col width="8%" />
-            <col width="25%" />
+            <col width="28%" />
+            <col width="7%" />
+            <col width="29%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th><bold>Time taken (min) at p = 0.1 for MAR</bold></th>
+              <th><bold>Approx. time taken (min) at p = 0.1 for
+              MAR</bold></th>
               <th>MNAR RMSE</th>
-              <th><bold>Time taken (min) at p = 0.1 for MNAR</bold></th>
+              <th><bold>Approx. time taken (min) at p = 0.1 for
+              MNAR</bold></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.600<break/><bold>0.752
-              *RERUN</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
-              <td>&lt;1</td>
+              <td>0.600<break/><bold>1.03*</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
+              <td>1</td>
               <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
               <td>1</td>
             </tr>
@@ -990,7 +992,7 @@ constant concern.</p>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
               <td>1</td>
             </tr>
@@ -998,9 +1000,9 @@ constant concern.</p>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
-              <td>~30<break/>(very variable in tests across p)</td>
+              <td>30<break/>(but very variable in tests across p)</td>
               <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>mlim single</td>
@@ -1014,9 +1016,9 @@ constant concern.</p>
               <td>MIDASpy single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
           </tbody>
         </table>
@@ -1050,25 +1052,26 @@ constant concern.</p>
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
       algorithm for the MAR data and the sample algorithm for the MNAR
-      data.</p></caption>
+      data. The mlim MNAR tests encountered multiple computational
+      errors from p=0.4</p></caption>
       <table-wrap>
         <table>
           <colgroup>
             <col width="12%" />
-            <col width="16%" />
+            <col width="15%" />
             <col width="8%" />
-            <col width="23%" />
+            <col width="27%" />
             <col width="8%" />
-            <col width="31%" />
+            <col width="28%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
               <th>MNAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MNAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
             </tr>
           </thead>
           <tbody>
@@ -1076,24 +1079,24 @@ constant concern.</p>
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
               <td>7</td>
-              <td>1.21<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+              <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
               <td>11</td>
             </tr>
             <tr>
@@ -1102,16 +1105,17 @@ constant concern.</p>
               <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
               <td>7</td>
               <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
-              <td>&gt;1 day*<break/>having difficulty running MNAR
-              datasets with mlim</td>
+              <td><p>&gt;700</p>
+              <p>(i.e., &gt;1 day)
+              </p></td>
             </tr>
             <tr>
               <td>MIDASpy single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
-              <td>&lt;1</td>
-              <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.20<break/>1.21<break/>1.30<break/>1.12</td>
-              <td>&lt;1</td>
+              <td>1</td>
+              <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+              <td>1</td>
             </tr>
           </tbody>
         </table>
@@ -2416,35 +2420,37 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     <fig id="tbl-ds3-nb-article">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
-      algorithm. All tests reported as taking 1 minute for this dataset
-      actually took less than this.</p></caption>
+      algorithm. *This result comes from rerunning the dataset at a
+      later date; it is unclear why this error value is
+      anomalous.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="12%" />
+            <col width="11%" />
             <col width="15%" />
-            <col width="12%" />
-            <col width="25%" />
             <col width="8%" />
-            <col width="25%" />
+            <col width="28%" />
+            <col width="7%" />
+            <col width="29%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th><bold>Time taken (min) at p = 0.1 for MAR</bold></th>
+              <th><bold>Approx. time taken (min) at p = 0.1 for
+              MAR</bold></th>
               <th>MNAR RMSE</th>
-              <th><bold>Time taken (min) at p = 0.1 for MNAR</bold></th>
+              <th><bold>Approx. time taken (min) at p = 0.1 for
+              MNAR</bold></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.600<break/><bold>0.752
-              *RERUN</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
-              <td>&lt;1</td>
+              <td>0.600<break/><bold>1.03*</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
+              <td>1</td>
               <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
               <td>1</td>
             </tr>
@@ -2452,7 +2458,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
               <td>1</td>
             </tr>
@@ -2460,9 +2466,9 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
-              <td>~30<break/>(very variable in tests across p)</td>
+              <td>30<break/>(but very variable in tests across p)</td>
               <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>mlim single</td>
@@ -2476,9 +2482,9 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
               <td>MIDASpy single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
           </tbody>
         </table>
@@ -2529,25 +2535,26 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
       algorithm for the MAR data and the sample algorithm for the MNAR
-      data.</p></caption>
+      data. The mlim MNAR tests encountered multiple computational
+      errors from p=0.4</p></caption>
       <table-wrap>
         <table>
           <colgroup>
             <col width="12%" />
-            <col width="16%" />
+            <col width="15%" />
             <col width="8%" />
-            <col width="23%" />
+            <col width="27%" />
             <col width="8%" />
-            <col width="31%" />
+            <col width="28%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
               <th>MNAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MNAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
             </tr>
           </thead>
           <tbody>
@@ -2555,24 +2562,24 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
-              <td>&lt;1</td>
+              <td>1</td>
               <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
               <td>7</td>
-              <td>1.21<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+              <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
               <td>11</td>
             </tr>
             <tr>
@@ -2581,16 +2588,17 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
               <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
               <td>7</td>
               <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
-              <td>&gt;1 day*<break/>having difficulty running MNAR
-              datasets with mlim</td>
+              <td><p>&gt;700</p>
+              <p>(i.e., &gt;1 day)
+              </p></td>
             </tr>
             <tr>
               <td>MIDASpy single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
-              <td>&lt;1</td>
-              <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.20<break/>1.21<break/>1.30<break/>1.12</td>
-              <td>&lt;1</td>
+              <td>1</td>
+              <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+              <td>1</td>
             </tr>
           </tbody>
         </table>

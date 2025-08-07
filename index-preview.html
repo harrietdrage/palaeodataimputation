@@ -1042,26 +1042,26 @@ Figure&nbsp;5: RMSE values for each data imputation method for dataset 2 MAR and
 <div id="tbl-ds3" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. All tests reported as taking 1 minute for this dataset actually took less than this.
+Table&nbsp;5: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. *This result comes from rerunning the dataset at a later date; it is unclear why this error value is anomalous.
 </figcaption>
 <div aria-describedby="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 24%">
+<col style="width: 14%">
 <col style="width: 7%">
-<col style="width: 25%">
+<col style="width: 28%">
+<col style="width: 7%">
+<col style="width: 28%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Imputation method</th>
 <th>Proportion missing data</th>
 <th>MAR RMSE</th>
-<th><strong>Time taken (min) at p = 0.1 for MAR</strong></th>
+<th><strong>Approx. time taken (min) at p = 0.1 for MAR</strong></th>
 <th>MNAR RMSE</th>
-<th><strong>Time taken (min) at p = 0.1 for MNAR</strong></th>
+<th><strong>Approx. time taken (min) at p = 0.1 for MNAR</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -1075,13 +1075,13 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 0.5<br>
 0.7</td>
 <td>0.600<br>
-<strong>0.752 *RERUN</strong><br>
+<strong>1.03*</strong><br>
 0.608<br>
 0.756<br>
 0.738<br>
 0.752<br>
 0.782</td>
-<td>&lt;1</td>
+<td>1</td>
 <td>1.21<br>
 <strong>0.963</strong><br>
 0.877<br>
@@ -1107,7 +1107,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 0.721<br>
 0.740<br>
 0.821</td>
-<td>&lt;1</td>
+<td>1</td>
 <td>0.693<br>
 <strong>0.694</strong><br>
 0.719<br>
@@ -1133,8 +1133,8 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 2.95<br>
 2.98<br>
 2.45</td>
-<td>~30<br>
-(very variable in tests across p)</td>
+<td>30<br>
+(but very variable in tests across p)</td>
 <td>1.39<br>
 <strong>1.32</strong><br>
 1.87<br>
@@ -1142,7 +1142,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 1.71<br>
 1.26<br>
 1.45</td>
-<td>&lt;1</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <td>mlim single</td>
@@ -1186,7 +1186,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 0.975<br>
 0.974<br>
 0.973</td>
-<td>&lt;1</td>
+<td>1</td>
 <td>1.76<br>
 <strong>1.32</strong><br>
 1.78<br>
@@ -1194,7 +1194,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 1.68<br>
 1.74<br>
 1.89</td>
-<td>&lt;1</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -1238,26 +1238,26 @@ Figure&nbsp;6: RMSE values for each data imputation method for dataset 3 MAR and
 <div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm for the MAR data and the sample algorithm for the MNAR data.
+Table&nbsp;6: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm for the MAR data and the sample algorithm for the MNAR data. The mlim MNAR tests encountered multiple computational errors from p=0.4
 </figcaption>
 <div aria-describedby="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 12%">
+<col style="width: 11%">
 <col style="width: 15%">
 <col style="width: 7%">
-<col style="width: 22%">
+<col style="width: 27%">
 <col style="width: 7%">
-<col style="width: 31%">
+<col style="width: 27%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Imputation method</th>
 <th>Proportion missing data</th>
 <th>MAR RMSE</th>
-<th>Time taken (min) at p = 0.1 for MAR</th>
+<th>Approx. time taken (min) at p = 0.1 for MAR</th>
 <th>MNAR RMSE</th>
-<th>Time taken (min) at p = 0.1 for MNAR</th>
+<th>Approx. time taken (min) at p = 0.1 for MNAR</th>
 </tr>
 </thead>
 <tbody>
@@ -1277,7 +1277,7 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 0.700<br>
 0.748<br>
 0.840</td>
-<td>&lt;1</td>
+<td>1</td>
 <td>0.794<br>
 <strong>0.839</strong><br>
 0.739<br>
@@ -1285,7 +1285,7 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 0.850<br>
 0.920<br>
 0.976</td>
-<td>&lt;1</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <td>missRanger</td>
@@ -1303,7 +1303,7 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 0.330<br>
 0.370<br>
 0.449</td>
-<td>&lt;1</td>
+<td>1</td>
 <td>0.214<br>
 <strong>0.297</strong><br>
 0.346<br>
@@ -1311,7 +1311,7 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 0.403<br>
 0.494<br>
 0.452</td>
-<td>&lt;1</td>
+<td>1</td>
 </tr>
 <tr class="odd">
 <td>mice single</td>
@@ -1330,7 +1330,7 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 2.00<br>
 2.12</td>
 <td>7</td>
-<td>1.21<br>
+<td>1.31<br>
 <strong>1.43</strong><br>
 1.48<br>
 1.40<br>
@@ -1363,8 +1363,9 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 0.421<br>
 0.603<br>
 0.474</td>
-<td>&gt;1 day*<br>
-having difficulty running MNAR datasets with mlim</td>
+<td><p>&gt;700</p>
+<p>(i.e., &gt;1 day)<br>
+</p></td>
 </tr>
 <tr class="odd">
 <td>MIDASpy single</td>
@@ -1382,15 +1383,15 @@ having difficulty running MNAR datasets with mlim</td>
 0.934<br>
 1.04<br>
 1.12</td>
-<td>&lt;1</td>
-<td>0.885<br>
-<strong>1.00</strong><br>
-1.11<br>
-1.20<br>
-1.21<br>
-1.30<br>
-1.12</td>
-<td>&lt;1</td>
+<td>1</td>
+<td>1.31<br>
+<strong>1.43</strong><br>
+1.48<br>
+1.40<br>
+1.39<br>
+1.37<br>
+1.39</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
