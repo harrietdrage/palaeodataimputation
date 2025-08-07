@@ -31,7 +31,6 @@ localH2O = h2o.init(ip = "localhost",
 
 # Add artificial missing data - random added missing data (certain variables excl.)
 # ===============================================================================
-setwd("/Users/hdrage/Documents/Projects/Missing data")
 
 ######MISSING DATA TEST 1 - PBDB OCCURRENCE DATA
 occurrencedata <- read.csv("Missingdatatest1_PBDB_USE.csv")
@@ -70,7 +69,7 @@ outlinedataMNAR$Family <- as.factor(outlinedataMNAR$Family)
 
 
 ######MISSING DATA TEST 3 - PRINCIPLE COMPONENTS
-PCdata <- read.csv("Missingdatatest3_PCs.csv")
+PCdata <- read.csv("./datasets/Missingdatatest3_PCs.csv")
 PCdataNA <- PCdata
 
 #convert proportion of data to NAs, where p is the proportion - added NAs only to numeric variables
@@ -137,8 +136,7 @@ write.csv(occurrencedataNA, "PBDBdataNA_0.05p.csv")
 #later load the same datasets with introduced NAs from the above process, ensuring same datasets are used throughout
 occurrencedataMNAR <- read.csv("Missingdatatest1_PBDB_MNAR_postimputationMIDASpy_0.1p100epoch_errorXXX.csv")
 
-setwd("/Users/hdrage/Documents/Projects/Missing data/Datasets-addedNA")
-occurrencedataMAR <- read.csv("PBDBdataMAR_0.05p.csv")
+PCdataMAR <- read.csv("./datasets/Datasets-addedNA/PCdataMAR_0.1p.csv")
 
 PCdataMNAR <- subset(PCdataMNAR, select = -c(X))
 
@@ -185,8 +183,8 @@ write.csv(MLIM, "Missingdatatest4_moults_MNAR_postimputationMLIMsingle0.05p_0.55
 
 
 # kNN Imputation with VIM
-kNN <- kNN(PCdataMNAR, imp_var=FALSE)
-print(kNNerror <- mlim.error(kNN, PCdataMNAR, PCdata))
+kNN <- kNN(PCdataMAR, imp_var=FALSE)
+print(kNNerror <- mlim.error(kNN, PCdataMAR, PCdata))
 write.csv(kNN, "Missingdatatest3_PCs_postimputationkNNsingle0.1p_1.03error.csv")
 
 
