@@ -852,15 +852,19 @@ a linear increase with missingness proportion, except for the
 worst-performing MIDASpy.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0985}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1281}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3153}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1872}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0591}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1921}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1176}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1529}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0882}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2706}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0706}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2765}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1, for both Missing at Random (MAR) and Missing Not at Random
-(MNAR) data.}\label{tbl-ds1}\tabularnewline
+(MNAR) data. The mlim tests used the XGB algorithm rather than the
+standard ELNET algorithm because it resulted in fewer errors, though
+took a longer time to complete. The MNAR mice tests used the sample
+algorithm rather than pmm (used for the MAR tests) for the same
+reason.}\label{tbl-ds1}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -869,11 +873,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MAR
+Approx. time taken (min) at p = 0.1 for MAR
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MNAR
+Approx. time taken (min) at p = 0.1 for MNAR
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -885,11 +889,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MAR
+Approx. time taken (min) at p = 0.1 for MAR
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MNAR
+Approx. time taken (min) at p = 0.1 for MNAR
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -905,20 +909,20 @@ kNN & \begin{minipage}[t]{\linewidth}\raggedright
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 1.45\\
-1.42\\
+\textbf{1.42}\\
 1.42\\
 1.43\\
 1.42\\
 1.41\\
 1.40\strut
 \end{minipage} & 4 & \begin{minipage}[t]{\linewidth}\raggedright
-1.44\\
+1.38\\
+\textbf{1.38}\\
+1.40\\
 1.42\\
+1.40\\
 1.42\\
-1.42\\
-1.41\\
-1.41\\
-1.39\strut
+1.35\strut
 \end{minipage} & 4 \\
 missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
@@ -930,15 +934,15 @@ missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 1.44\\
+\textbf{1.42}\\
 1.42\\
-1.42\\
-1.42\\
+1.43\\
 1.41\\
 1.41\\
 1.39\strut
-\end{minipage} & 1.5 & \begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
 1.38\\
-1.38\\
+\textbf{1.38}\\
 1.41\\
 1.44\\
 1.42\\
@@ -955,7 +959,7 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 1.48\\
-1.52\\
+\textbf{1.52}\\
 1.61\\
 1.69\\
 1.79\\
@@ -963,20 +967,16 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 1.94\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 \textgreater700\\
-(i.e., \textgreater1 day)
-
-pmm algo\strut
+(i.e., \textgreater1 day)\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 1.38\\
-1.38\\
+\textbf{1.38}\\
 1.41\\
 1.43\\
 1.42\\
 1.43\\
 1.41\strut
-\end{minipage} & 488
-
-Sample algo rather than pmm \\
+\end{minipage} & 488 \\
 mlim single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -987,23 +987,21 @@ mlim single & \begin{minipage}[t]{\linewidth}\raggedright
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 1.44\\
-1.42\\
-1.42\\
+\textbf{1.42}\\
+1.43\\
 1.43\\
 1.42\\
 1.42\\
-1.40
-
-Using XGB lower errors than with ELNET for me but much slower\strut
-\end{minipage} & 511 & \begin{minipage}[t]{\linewidth}\raggedright
+1.40\strut
+\end{minipage} & 42 & \begin{minipage}[t]{\linewidth}\raggedright
 1.38\\
-1.38\\
+\textbf{1.38}\\
 1.41\\
 1.44\\
 1.42\\
 1.44\\
 1.34\strut
-\end{minipage} & 365 \\
+\end{minipage} & 355 \\
 MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -1014,15 +1012,15 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.7\strut
 \end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
 1.60\\
-1.68\\
+\textbf{1.68}\\
 1.87\\
 2.03\\
 2.17\\
 2.33\\
 3.07\strut
-\end{minipage} & 31 & \begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 27 & \begin{minipage}[t]{\linewidth}\raggedright
 1.74\\
-1.92\\
+\textbf{1.92}\\
 2.65\\
 2.90\\
 3.42\\
@@ -1103,14 +1101,17 @@ worst when evaluating RMSE across both types of missing data
 (Figure~\ref{fig-ds2error}).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0775}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1008}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0543}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1473}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3760}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2287}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1136}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1477}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0795}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2614}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1080}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2670}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
-dataset 1.}\label{tbl-ds2}\tabularnewline
+dataset 1. The mice tests used the pmm algorithm. Mlim did not
+successfully impute this dataset; many errors were generated during
+computation, regardless of which algorithm was used (ELNET, XGB, a
+combination, etc.).}\label{tbl-ds2}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1119,11 +1120,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MAR
+Approx. time taken (min) at p = 0.1 for MAR
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MNAR
+Approx. time taken (min) at p = 0.1 for MNAR
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -1135,11 +1136,11 @@ Proportion missing data
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MAR
+Approx. time taken (min) at p = 0.1 for MAR
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 MNAR RMSE
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Time taken (min) at p = 0.1 for MNAR
+Approx. time taken (min) at p = 0.1 for MNAR
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1161,7 +1162,7 @@ kNN & \begin{minipage}[t]{\linewidth}\raggedright
 0.205\\
 0.276\\
 1.19\strut
-\end{minipage} & 2 & \begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
 0.150\\
 \textbf{0.173}\\
 0.219\\
@@ -1184,11 +1185,11 @@ missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.0384\\
 0.0424\\
 0.0495\\
-0.0582\\
+0.0583\\
 0.0871\strut
-\end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
+\end{minipage} & 2 & \begin{minipage}[t]{\linewidth}\raggedright
 0.0374\\
-\textbf{0.0412}\\
+\textbf{0.0410}\\
 0.0499\\
 0.0625\\
 0.0807\\
@@ -1210,7 +1211,7 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.0543\\
 0.0595\\
 0.0673\\
-1.69\strut
+1.67\strut
 \end{minipage} & 145 & \begin{minipage}[t]{\linewidth}\raggedright
 0.0607\\
 \textbf{0.0594}\\
@@ -1218,14 +1219,9 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.0767\\
 0.0989\\
 0.208\\
-1.54
-
-pmm?\strut
+1.54\strut
 \end{minipage} & 155 \\
-mlim single & N/A & N/A & N/A & Too many errors and time - can
-eventually get it to run (can take \textgreater day) but constant
-erroring & Tried with many different algos (ELNET, XGB, combo,
-\ldots) \\
+mlim single & N/A & N/A & N/A & N/A & N/A \\
 MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -1296,7 +1292,9 @@ on MNAR data (Figure~\ref{fig-ds3error}).
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0769}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2544}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
-dataset 1.}\label{tbl-ds3}\tabularnewline
+dataset 1. The mice tests used the pmm algorithm. All tests reported as
+taking 1 minute for this dataset actually took less than
+this.}\label{tbl-ds3}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1356,7 +1354,7 @@ kNN & \begin{minipage}[t]{\linewidth}\raggedright
 1.04\\
 1.16\\
 1.24\strut
-\end{minipage} & \textless1 \\
+\end{minipage} & 1 \\
 missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -1382,7 +1380,7 @@ missRanger & \begin{minipage}[t]{\linewidth}\raggedright
 0.912\\
 0.909\\
 0.950\strut
-\end{minipage} & \textless1 \\
+\end{minipage} & 1 \\
 mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.05\\
 \textbf{0.1}\\
@@ -1508,7 +1506,8 @@ again performed better with MNAR than MAR data
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0783}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3133}}@{}}
 \caption{RMSE values and time taken for each data imputation method for
-dataset 1.}\label{tbl-ds4}\tabularnewline
+dataset 1. The mice tests used the pmm algorithm for the MAR data and
+the sample algorithm for the MNAR data.}\label{tbl-ds4}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method

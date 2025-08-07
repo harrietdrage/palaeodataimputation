@@ -736,77 +736,70 @@ constant concern.</p>
     <fig id="tbl-ds1">
       <caption><p>Table 3: RMSE values and time taken for each data
       imputation method for dataset 1, for both Missing at Random (MAR)
-      and Missing Not at Random (MNAR) data.</p></caption>
+      and Missing Not at Random (MNAR) data. The mlim tests used the XGB
+      algorithm rather than the standard ELNET algorithm because it
+      resulted in fewer errors, though took a longer time to complete.
+      The MNAR mice tests used the sample algorithm rather than pmm
+      (used for the MAR tests) for the same reason.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="10%" />
-            <col width="13%" />
-            <col width="32%" />
-            <col width="19%" />
-            <col width="6%" />
-            <col width="19%" />
+            <col width="12%" />
+            <col width="15%" />
+            <col width="9%" />
+            <col width="27%" />
+            <col width="7%" />
+            <col width="28%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
               <th>MNAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MNAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.45<break/>1.42<break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
+              <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
               <td>4</td>
-              <td>1.44<break/>1.42<break/>1.42<break/>1.42<break/>1.41<break/>1.41<break/>1.39</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
               <td>4</td>
             </tr>
             <tr>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/>1.42<break/>1.42<break/>1.42<break/>1.41<break/>1.41<break/>1.39</td>
-              <td>1.5</td>
-              <td>1.38<break/>1.38<break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
+              <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
+              <td>1</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
               <td>1</td>
             </tr>
             <tr>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.48<break/>1.52<break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
-              <td><p>&gt;700
-              (i.e., &gt;1 day)</p>
-              <p>pmm algo</p></td>
-              <td>1.38<break/>1.38<break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
-              <td><p>488</p>
-              <p>Sample algo rather than pmm</p></td>
+              <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
+              <td>&gt;700<break/>(i.e., &gt;1 day)</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
+              <td>488</td>
             </tr>
             <tr>
               <td>mlim single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td><p>1.44
-              1.42
-              1.42
-              1.43
-              1.42
-              1.42
-              1.40</p>
-              <p>Using XGB lower errors than with ELNET for me but much
-              slower</p></td>
-              <td>511</td>
-              <td>1.38<break/>1.38<break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
-              <td>365</td>
+              <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
+              <td>42</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
+              <td>355</td>
             </tr>
             <tr>
               <td>MIDASpy single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.60<break/>1.68<break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
-              <td>31</td>
-              <td>1.74<break/>1.92<break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
+              <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
+              <td>27</td>
+              <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
               <td>33</td>
             </tr>
           </tbody>
@@ -863,25 +856,29 @@ constant concern.</p>
     (<xref alt="Figure 5" rid="fig-ds2error">Figure 5</xref>).</p>
     <fig id="tbl-ds2">
       <caption><p>Table 4: RMSE values and time taken for each data
-      imputation method for dataset 1.</p></caption>
+      imputation method for dataset 1. The mice tests used the pmm
+      algorithm. Mlim did not successfully impute this dataset; many
+      errors were generated during computation, regardless of which
+      algorithm was used (ELNET, XGB, a combination,
+      etc.).</p></caption>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="8%" />
-            <col width="10%" />
-            <col width="5%" />
+            <col width="11%" />
             <col width="15%" />
-            <col width="38%" />
-            <col width="23%" />
+            <col width="8%" />
+            <col width="26%" />
+            <col width="11%" />
+            <col width="27%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
               <th>MNAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MNAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
             </tr>
           </thead>
           <tbody>
@@ -889,31 +886,24 @@ constant concern.</p>
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
-              <td>2</td>
+              <td>1</td>
               <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
               <td>1</td>
             </tr>
             <tr>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0582<break/>0.0871</td>
-              <td>1</td>
-              <td>0.0374<break/><bold>0.0412</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
+              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0583<break/>0.0871</td>
+              <td>2</td>
+              <td>0.0374<break/><bold>0.0410</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
               <td>2</td>
             </tr>
             <tr>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
+              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.67</td>
               <td>145</td>
-              <td><p>0.0607
-              <bold>0.0594</bold>
-              0.0671
-              0.0767
-              0.0989
-              0.208
-              1.54</p>
-              <p>pmm?</p></td>
+              <td>0.0607<break/><bold>0.0594</bold><break/>0.0671<break/>0.0767<break/>0.0989<break/>0.208<break/>1.54</td>
               <td>155</td>
             </tr>
             <tr>
@@ -921,10 +911,8 @@ constant concern.</p>
               <td>N/A</td>
               <td>N/A</td>
               <td>N/A</td>
-              <td>Too many errors and time - can eventually get it to
-              run (can take &gt;day) but constant erroring</td>
-              <td>Tried with many different algos (ELNET, XGB, combo,
-              …)</td>
+              <td>N/A</td>
+              <td>N/A</td>
             </tr>
             <tr>
               <td>MIDASpy single</td>
@@ -965,7 +953,9 @@ constant concern.</p>
     (<xref alt="Figure 6" rid="fig-ds3error">Figure 6</xref>).</p>
     <fig id="tbl-ds3">
       <caption><p>Table 5: RMSE values and time taken for each data
-      imputation method for dataset 1.</p></caption>
+      imputation method for dataset 1. The mice tests used the pmm
+      algorithm. All tests reported as taking 1 minute for this dataset
+      actually took less than this.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
@@ -994,7 +984,7 @@ constant concern.</p>
               *RERUN</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
               <td>&lt;1</td>
               <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>missRanger</td>
@@ -1002,7 +992,7 @@ constant concern.</p>
               <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
               <td>&lt;1</td>
               <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>mice single</td>
@@ -1058,7 +1048,9 @@ constant concern.</p>
     (<xref alt="Figure 7" rid="fig-ds4error">Figure 7</xref>).</p>
     <fig id="tbl-ds4">
       <caption><p>Table 6: RMSE values and time taken for each data
-      imputation method for dataset 1.</p></caption>
+      imputation method for dataset 1. The mice tests used the pmm
+      algorithm for the MAR data and the sample algorithm for the MNAR
+      data.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
@@ -2167,77 +2159,70 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
     <fig id="tbl-ds1-nb-article">
       <caption><p>Table 3: RMSE values and time taken for each data
       imputation method for dataset 1, for both Missing at Random (MAR)
-      and Missing Not at Random (MNAR) data.</p></caption>
+      and Missing Not at Random (MNAR) data. The mlim tests used the XGB
+      algorithm rather than the standard ELNET algorithm because it
+      resulted in fewer errors, though took a longer time to complete.
+      The MNAR mice tests used the sample algorithm rather than pmm
+      (used for the MAR tests) for the same reason.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="10%" />
-            <col width="13%" />
-            <col width="32%" />
-            <col width="19%" />
-            <col width="6%" />
-            <col width="19%" />
+            <col width="12%" />
+            <col width="15%" />
+            <col width="9%" />
+            <col width="27%" />
+            <col width="7%" />
+            <col width="28%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
               <th>MNAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MNAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.45<break/>1.42<break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
+              <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
               <td>4</td>
-              <td>1.44<break/>1.42<break/>1.42<break/>1.42<break/>1.41<break/>1.41<break/>1.39</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
               <td>4</td>
             </tr>
             <tr>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/>1.42<break/>1.42<break/>1.42<break/>1.41<break/>1.41<break/>1.39</td>
-              <td>1.5</td>
-              <td>1.38<break/>1.38<break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
+              <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
+              <td>1</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
               <td>1</td>
             </tr>
             <tr>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.48<break/>1.52<break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
-              <td><p>&gt;700
-              (i.e., &gt;1 day)</p>
-              <p>pmm algo</p></td>
-              <td>1.38<break/>1.38<break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
-              <td><p>488</p>
-              <p>Sample algo rather than pmm</p></td>
+              <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
+              <td>&gt;700<break/>(i.e., &gt;1 day)</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
+              <td>488</td>
             </tr>
             <tr>
               <td>mlim single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td><p>1.44
-              1.42
-              1.42
-              1.43
-              1.42
-              1.42
-              1.40</p>
-              <p>Using XGB lower errors than with ELNET for me but much
-              slower</p></td>
-              <td>511</td>
-              <td>1.38<break/>1.38<break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
-              <td>365</td>
+              <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
+              <td>42</td>
+              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
+              <td>355</td>
             </tr>
             <tr>
               <td>MIDASpy single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.60<break/>1.68<break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
-              <td>31</td>
-              <td>1.74<break/>1.92<break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
+              <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
+              <td>27</td>
+              <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
               <td>33</td>
             </tr>
           </tbody>
@@ -2316,25 +2301,29 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
     (<xref alt="Figure 5" rid="fig-ds2error-nb-article">Figure 5</xref>).</p>
     <fig id="tbl-ds2-nb-article">
       <caption><p>Table 4: RMSE values and time taken for each data
-      imputation method for dataset 1.</p></caption>
+      imputation method for dataset 1. The mice tests used the pmm
+      algorithm. Mlim did not successfully impute this dataset; many
+      errors were generated during computation, regardless of which
+      algorithm was used (ELNET, XGB, a combination,
+      etc.).</p></caption>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="8%" />
-            <col width="10%" />
-            <col width="5%" />
+            <col width="11%" />
             <col width="15%" />
-            <col width="38%" />
-            <col width="23%" />
+            <col width="8%" />
+            <col width="26%" />
+            <col width="11%" />
+            <col width="27%" />
           </colgroup>
           <thead>
             <tr>
               <th>Imputation method</th>
               <th>Proportion missing data</th>
               <th>MAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
               <th>MNAR RMSE</th>
-              <th>Time taken (min) at p = 0.1 for MNAR</th>
+              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
             </tr>
           </thead>
           <tbody>
@@ -2342,31 +2331,24 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
               <td>kNN</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
               <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
-              <td>2</td>
+              <td>1</td>
               <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
               <td>1</td>
             </tr>
             <tr>
               <td>missRanger</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0582<break/>0.0871</td>
-              <td>1</td>
-              <td>0.0374<break/><bold>0.0412</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
+              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0583<break/>0.0871</td>
+              <td>2</td>
+              <td>0.0374<break/><bold>0.0410</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
               <td>2</td>
             </tr>
             <tr>
               <td>mice single</td>
               <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
+              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.67</td>
               <td>145</td>
-              <td><p>0.0607
-              <bold>0.0594</bold>
-              0.0671
-              0.0767
-              0.0989
-              0.208
-              1.54</p>
-              <p>pmm?</p></td>
+              <td>0.0607<break/><bold>0.0594</bold><break/>0.0671<break/>0.0767<break/>0.0989<break/>0.208<break/>1.54</td>
               <td>155</td>
             </tr>
             <tr>
@@ -2374,10 +2356,8 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
               <td>N/A</td>
               <td>N/A</td>
               <td>N/A</td>
-              <td>Too many errors and time - can eventually get it to
-              run (can take &gt;day) but constant erroring</td>
-              <td>Tried with many different algos (ELNET, XGB, combo,
-              …)</td>
+              <td>N/A</td>
+              <td>N/A</td>
             </tr>
             <tr>
               <td>MIDASpy single</td>
@@ -2435,7 +2415,9 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     (<xref alt="Figure 6" rid="fig-ds3error-nb-article">Figure 6</xref>).</p>
     <fig id="tbl-ds3-nb-article">
       <caption><p>Table 5: RMSE values and time taken for each data
-      imputation method for dataset 1.</p></caption>
+      imputation method for dataset 1. The mice tests used the pmm
+      algorithm. All tests reported as taking 1 minute for this dataset
+      actually took less than this.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
@@ -2464,7 +2446,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
               *RERUN</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
               <td>&lt;1</td>
               <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>missRanger</td>
@@ -2472,7 +2454,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
               <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
               <td>&lt;1</td>
               <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
-              <td>&lt;1</td>
+              <td>1</td>
             </tr>
             <tr>
               <td>mice single</td>
@@ -2545,7 +2527,9 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     (<xref alt="Figure 7" rid="fig-ds4error-nb-article">Figure 7</xref>).</p>
     <fig id="tbl-ds4-nb-article">
       <caption><p>Table 6: RMSE values and time taken for each data
-      imputation method for dataset 1.</p></caption>
+      imputation method for dataset 1. The mice tests used the pmm
+      algorithm for the MAR data and the sample algorithm for the MNAR
+      data.</p></caption>
       <table-wrap>
         <table>
           <colgroup>

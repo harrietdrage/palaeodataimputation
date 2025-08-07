@@ -651,26 +651,26 @@ Figure&nbsp;2: Time taken for each data imputation method, for each MNAR dataset
 <div id="tbl-ds1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: RMSE values and time taken for each data imputation method for dataset 1, for both Missing at Random (MAR) and Missing Not at Random (MNAR) data.
+Table&nbsp;3: RMSE values and time taken for each data imputation method for dataset 1, for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. The mlim tests used the XGB algorithm rather than the standard ELNET algorithm because it resulted in fewer errors, though took a longer time to complete. The MNAR mice tests used the sample algorithm rather than pmm (used for the MAR tests) for the same reason.
 </figcaption>
 <div aria-describedby="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 9%">
-<col style="width: 12%">
-<col style="width: 31%">
-<col style="width: 18%">
-<col style="width: 5%">
-<col style="width: 19%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 8%">
+<col style="width: 27%">
+<col style="width: 7%">
+<col style="width: 27%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Imputation method</th>
 <th>Proportion missing data</th>
 <th>MAR RMSE</th>
-<th>Time taken (min) at p = 0.1 for MAR</th>
+<th>Approx. time taken (min) at p = 0.1 for MAR</th>
 <th>MNAR RMSE</th>
-<th>Time taken (min) at p = 0.1 for MNAR</th>
+<th>Approx. time taken (min) at p = 0.1 for MNAR</th>
 </tr>
 </thead>
 <tbody>
@@ -684,20 +684,20 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.5<br>
 0.7</td>
 <td>1.45<br>
-1.42<br>
+<strong>1.42</strong><br>
 1.42<br>
 1.43<br>
 1.42<br>
 1.41<br>
 1.40</td>
 <td>4</td>
-<td>1.44<br>
+<td>1.38<br>
+<strong>1.38</strong><br>
+1.40<br>
 1.42<br>
+1.40<br>
 1.42<br>
-1.42<br>
-1.41<br>
-1.41<br>
-1.39</td>
+1.35</td>
 <td>4</td>
 </tr>
 <tr class="even">
@@ -710,15 +710,15 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.5<br>
 0.7</td>
 <td>1.44<br>
+<strong>1.42</strong><br>
 1.42<br>
-1.42<br>
-1.42<br>
+1.43<br>
 1.41<br>
 1.41<br>
 1.39</td>
-<td>1.5</td>
+<td>1</td>
 <td>1.38<br>
-1.38<br>
+<strong>1.38</strong><br>
 1.41<br>
 1.44<br>
 1.42<br>
@@ -736,24 +736,22 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.5<br>
 0.7</td>
 <td>1.48<br>
-1.52<br>
+<strong>1.52</strong><br>
 1.61<br>
 1.69<br>
 1.79<br>
 1.92<br>
 1.94</td>
-<td><p>&gt;700<br>
-(i.e., &gt;1 day)</p>
-<p>pmm algo</p></td>
+<td>&gt;700<br>
+(i.e., &gt;1 day)</td>
 <td>1.38<br>
-1.38<br>
+<strong>1.38</strong><br>
 1.41<br>
 1.43<br>
 1.42<br>
 1.43<br>
 1.41</td>
-<td><p>488</p>
-<p>Sample algo rather than pmm</p></td>
+<td>488</td>
 </tr>
 <tr class="even">
 <td>mlim single</td>
@@ -764,23 +762,22 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.4<br>
 0.5<br>
 0.7</td>
-<td><p>1.44<br>
-1.42<br>
-1.42<br>
+<td>1.44<br>
+<strong>1.42</strong><br>
+1.43<br>
 1.43<br>
 1.42<br>
 1.42<br>
-1.40</p>
-<p>Using XGB lower errors than with ELNET for me but much slower</p></td>
-<td>511</td>
+1.40</td>
+<td>42</td>
 <td>1.38<br>
-1.38<br>
+<strong>1.38</strong><br>
 1.41<br>
 1.44<br>
 1.42<br>
 1.44<br>
 1.34</td>
-<td>365</td>
+<td>355</td>
 </tr>
 <tr class="odd">
 <td>MIDASpy single</td>
@@ -792,15 +789,15 @@ Table&nbsp;3: RMSE values and time taken for each data imputation method for dat
 0.5<br>
 0.7</td>
 <td>1.60<br>
-1.68<br>
+<strong>1.68</strong><br>
 1.87<br>
 2.03<br>
 2.17<br>
 2.33<br>
 3.07</td>
-<td>31</td>
+<td>27</td>
 <td>1.74<br>
-1.92<br>
+<strong>1.92</strong><br>
 2.65<br>
 2.90<br>
 3.42<br>
@@ -869,26 +866,26 @@ Figure&nbsp;4: RMSE values for each data imputation method for dataset 1 MNAR (P
 <div id="tbl-ds2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: RMSE values and time taken for each data imputation method for dataset 1.
+Table&nbsp;4: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. Mlim did not successfully impute this dataset; many errors were generated during computation, regardless of which algorithm was used (ELNET, XGB, a combination, etc.).
 </figcaption>
 <div aria-describedby="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 7%">
-<col style="width: 10%">
-<col style="width: 5%">
+<col style="width: 11%">
 <col style="width: 14%">
-<col style="width: 37%">
-<col style="width: 22%">
+<col style="width: 7%">
+<col style="width: 26%">
+<col style="width: 10%">
+<col style="width: 26%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Imputation method</th>
 <th>Proportion missing data</th>
 <th>MAR RMSE</th>
-<th>Time taken (min) at p = 0.1 for MAR</th>
+<th>Approx. time taken (min) at p = 0.1 for MAR</th>
 <th>MNAR RMSE</th>
-<th>Time taken (min) at p = 0.1 for MNAR</th>
+<th>Approx. time taken (min) at p = 0.1 for MNAR</th>
 </tr>
 </thead>
 <tbody>
@@ -908,7 +905,7 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 0.205<br>
 0.276<br>
 1.19</td>
-<td>2</td>
+<td>1</td>
 <td>0.150<br>
 <strong>0.173</strong><br>
 0.219<br>
@@ -932,11 +929,11 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 0.0384<br>
 0.0424<br>
 0.0495<br>
-0.0582<br>
+0.0583<br>
 0.0871</td>
-<td>1</td>
+<td>2</td>
 <td>0.0374<br>
-<strong>0.0412</strong><br>
+<strong>0.0410</strong><br>
 0.0499<br>
 0.0625<br>
 0.0807<br>
@@ -959,16 +956,15 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 0.0543<br>
 0.0595<br>
 0.0673<br>
-1.69</td>
+1.67</td>
 <td>145</td>
-<td><p>0.0607<br>
+<td>0.0607<br>
 <strong>0.0594</strong><br>
 0.0671<br>
 0.0767<br>
 0.0989<br>
 0.208<br>
-1.54</p>
-<p>pmm?</p></td>
+1.54</td>
 <td>155</td>
 </tr>
 <tr class="even">
@@ -976,8 +972,8 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 <td>N/A</td>
 <td>N/A</td>
 <td>N/A</td>
-<td>Too many errors and time - can eventually get it to run (can take &gt;day) but constant erroring</td>
-<td>Tried with many different algos (ELNET, XGB, combo, …)</td>
+<td>N/A</td>
+<td>N/A</td>
 </tr>
 <tr class="odd">
 <td>MIDASpy single</td>
@@ -1046,7 +1042,7 @@ Figure&nbsp;5: RMSE values for each data imputation method for dataset 2 MAR and
 <div id="tbl-ds3" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: RMSE values and time taken for each data imputation method for dataset 1.
+Table&nbsp;5: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. All tests reported as taking 1 minute for this dataset actually took less than this.
 </figcaption>
 <div aria-describedby="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1093,7 +1089,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 1.04<br>
 1.16<br>
 1.24</td>
-<td>&lt;1</td>
+<td>1</td>
 </tr>
 <tr class="even">
 <td>missRanger</td>
@@ -1119,7 +1115,7 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 0.912<br>
 0.909<br>
 0.950</td>
-<td>&lt;1</td>
+<td>1</td>
 </tr>
 <tr class="odd">
 <td>mice single</td>
@@ -1242,7 +1238,7 @@ Figure&nbsp;6: RMSE values for each data imputation method for dataset 3 MAR and
 <div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: RMSE values and time taken for each data imputation method for dataset 1.
+Table&nbsp;6: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm for the MAR data and the sample algorithm for the MNAR data.
 </figcaption>
 <div aria-describedby="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
