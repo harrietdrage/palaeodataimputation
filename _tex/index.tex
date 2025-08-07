@@ -548,10 +548,10 @@ the original literature cited.
 
 As an exercise designed to compare imputation methods for the `average
 palaeontologist', all imputation analyses were carried out on a MacBook
-pro rather than a high-powered cluster. This often rules out multiple
-imputation (though not always, this depends on the imputation method),
-and can be difficult for some of the more intensive methods, such as
-those using MCMC.
+Pro (2020, 2.3 GHz quad-core i7, 16 GB RAM) rather than a high-powered
+cluster. This often rules out multiple imputation (though not always,
+this depends on the imputation method), and can be difficult for some of
+the more intensive methods, such as those using MCMC.
 @\href{https://doi.org/10.18637/jss.v074.i07}{10.18637/jss.v074.i07}
 {[}other REFs\} provide some useful discussions of the various
 trade-offs of different imputation methods. When carrying out multiple
@@ -773,34 +773,35 @@ Thankfully, the package missRanger (Mayer, 2017) does not have this
 issue, and so was used instead.
 
 The time taken for each data imputation method for each dataset for MAR
-data at a missingness of p = 0.1 is displayed in Figure~\ref{fig-time},
-and for MNAR data at p = 0.1 in Figure~\ref{fig-time2}. There was a
-clear difference between the several of the imputation methods and the
-computational time taken; mice single imputation took, for most datasets
-and missing data types, the longest computational time. Despite this,
-mice imputation took an acceptable time for datasets 3 and 4 for both
-MAR and MNAR data, though based entirely on time was unsuitable for
-datasets 1 and 2. Mlim single imputation was also notably slow, except
-for dataset 2. In comparison, kNN, missRanger and MIDASpy all took
-\textless10 minutes to perform imputation, even generally for the large
-dataset 1 (with MIDASpy taking a little longer but still much faster
-than mice and mlim) (Figure~\ref{fig-time}).
+data at a missingness of p = 0.1 is displayed in
+Figure~\ref{fig-timeMAR}, and for MNAR data at p = 0.1 in
+Figure~\ref{fig-timeMNAR}. There was a clear difference between the
+several of the imputation methods and the computational time taken; mice
+single imputation took, for most datasets and missing data types, the
+longest computational time. Despite this, mice imputation took an
+acceptable time for datasets 3 and 4 for both MAR and MNAR data, though
+based entirely on time was unsuitable for datasets 1 and 2. Mlim single
+imputation was also notably slow, except for dataset 2. In comparison,
+kNN, missRanger and MIDASpy all took \textless10 minutes to perform
+imputation, even generally for the large dataset 1 (with MIDASpy taking
+a little longer but still much faster than mice and mlim)
+(Figure~\ref{fig-timeMAR}).
 
-\phantomsection\label{cell-fig-time}
+\phantomsection\label{cell-fig-timeMAR}
 \begin{figure}[H]
 
 \centering{
 
-\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-time-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-timeMAR-1.pdf}}
 
 }
 
-\caption{\label{fig-time}Time taken for each data imputation method, for
-each MAR dataset with a missingness of 0.1, performed on a MacBook Pro
-XX. All analyses performed in R, except for MIDASpy in Python. Note that
-a value for 0 min for the mlim method using dataset 2 indicates that the
-method failed for this test, and a value of 700 min indicates the method
-took \textgreater1 day to run.}
+\caption{\label{fig-timeMAR}Time taken for each data imputation method,
+for each MAR dataset with a missingness of 0.1, performed on a MacBook
+Pro 2020. All analyses performed in R, except for MIDASpy in Python.
+Note that a value for 0 min for the mlim method using dataset 2
+indicates that the method failed for this test, and a value of 700 min
+indicates the method took \textgreater1 day to run.}
 
 \end{figure}%
 
@@ -808,21 +809,21 @@ took \textgreater1 day to run.}
 \href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
-\phantomsection\label{cell-fig-time2}
+\phantomsection\label{cell-fig-timeMNAR}
 \begin{figure}[H]
 
 \centering{
 
-\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-time2-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-timeMNAR-1.pdf}}
 
 }
 
-\caption{\label{fig-time2}Time taken for each data imputation method,
+\caption{\label{fig-timeMNAR}Time taken for each data imputation method,
 for each MNAR dataset with a missingness of 0.1, performed on a MacBook
-Pro XX. All analyses performed in R, except for MIDASpy in Python. Note
-that a value for 0 min for the mlim method using dataset 2 indicates
-that the method failed for this test, and a value of 700 min indicates
-the method took \textgreater1 day to run.}
+Pro 2020. All analyses performed in R, except for MIDASpy in Python.
+Note that a value for 0 min for the mlim method using dataset 2
+indicates that the method failed for this test, and a value of 700 min
+indicates the method took \textgreater1 day to run.}
 
 \end{figure}%
 
@@ -834,7 +835,7 @@ Notebook}}
 
 The RMSE values for dataset 1 imputation of MAR and MNAR data are given
 in Table~\ref{tbl-ds1}, and displayed in Figure~\ref{fig-ds1errorMAR}
-and Figure~\ref{fig-ds1errorMNAR}. For the MAR data imputation, MIDASpy
+and \textbf{?@fig-ds1errorMNAR}. For the MAR data imputation, MIDASpy
 and mice had higher RMSE values across all missingness proportions,
 suggesting poorer performance (particularly by MIDASpy) as the
 post-imputation datasets were less similar to the complete datasets. In
@@ -1040,28 +1041,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 
 \caption{\label{fig-ds1errorMAR}RMSE values for each data imputation
 method for dataset 1 MAR (PBDB occurrence data) performed on a MacBook
-Pro XX. All analyses performed in R, except for MIDASpy in Python.}
-
-\end{figure}%
-
-\textsubscript{Source:
-\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
-Notebook}}
-
-***COMBINE these two figures
-
-\phantomsection\label{cell-fig-ds1errorMNAR}
-\begin{figure}[H]
-
-\centering{
-
-\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds1errorMNAR-1.pdf}}
-
-}
-
-\caption{\label{fig-ds1errorMNAR}RMSE values for each data imputation
-method for dataset 1 MNAR (PBDB occurrence data) performed on a MacBook
-Pro XX. All analyses performed in R, except for MIDASpy in Python.}
+Pro 2020. All analyses performed in R, except for MIDASpy in Python.}
 
 \end{figure}%
 
@@ -1211,7 +1191,7 @@ mice single & \begin{minipage}[t]{\linewidth}\raggedright
 0.0543\\
 0.0595\\
 0.0673\\
-1.67\strut
+1.69\strut
 \end{minipage} & 145 & \begin{minipage}[t]{\linewidth}\raggedright
 0.0607\\
 \textbf{0.0594}\\
@@ -1662,13 +1642,13 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 1.04\\
 1.12\strut
 \end{minipage} & 1 & \begin{minipage}[t]{\linewidth}\raggedright
-1.31\\
-\textbf{1.43}\\
-1.48\\
-1.40\\
-1.39\\
-1.37\\
-1.39\strut
+0.885\\
+\textbf{1.00}\\
+1.11\\
+1.64\\
+1.68\\
+1.74\\
+1.89\strut
 \end{minipage} & 1 \\
 \end{longtable}
 
@@ -1718,9 +1698,9 @@ results presented here make clear that computing power does not
 necessarily correlate with success of data imputation\ldots{}
 
 There are clear winners if computing time is an important consideration
-Figure~\ref{fig-time}\ldots{}\\
+\textbf{?@fig-time}\ldots{}\\
 However, despite these relative differences in speed, the time taken for
-all imputation tests presented Figure~\ref{fig-time} seems reasonable
+all imputation tests presented \textbf{?@fig-time} seems reasonable
 across all methods for all datasets except dataset 1, which was by far
 the largest dataset. When imputing a dataset with thousands of rows,
 like dataset 1, with standard computing power, mice cannot be
