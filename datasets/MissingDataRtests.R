@@ -346,7 +346,7 @@ ggplot(timedata, aes(x=reorder(test,-errorMoult), y=errorMoult, fill = as.factor
 # Tests of efficacy by plotting imputed datasets and comparing against real datasets
 # ===============================================================================
 setwd("/Users/hdrage/Documents/Projects/Missing data")
-data1original <- read.csv("Missingdatatest1_PBDB_USE.csv")
+
 data2original <- read.csv("Missingdatatest2_outlines.csv")
 data3original <- read.csv("Missingdatatest3_PCs.csv")
 data4original <- read.csv("Missingdatatest4_Moults.csv")
@@ -354,17 +354,6 @@ data4original <- read.csv("Missingdatatest4_Moults.csv")
 
 setwd("/Users/hdrage/Documents/Projects/Missing data/Results-imputeddataMAR/USE_datasets_MAR")
 
-data1midas <- read.csv("Missingdatatest1_PBDB_postimputationMIDASpy_0.1p100epoch_error1.68.csv")
-data1mlim <- read.csv("Missingdatatest1_PBDB_postimputationMLIMsingle0.1p_1.42error.csv")
-data1knn <- read.csv("Missingdatatest1_PBDB_postimputationkNNsingle0.1p_1.42error_v2.csv")
-data1mice <- read.csv("Missingdatatest1_PBDB_postimputationMICEsingle0.1p10iter_1.52error_pmm_v2.csv")
-data1mranger <- read.csv("Missingdatatest1_PBDB_postimputationmissranger0.1p_1.42error.csv")
-
-data1midasMNAR <- read.csv("Missingdatatest1_PBDB_MNAR_postimputationMIDASpy_0.1p100epoch_error1.92.csv")
-data1mlimMNAR <- read.csv("Missingdatatest1_PBDB_MNAR_postimputationMLIMsingle0.1p_1.38error.csv")
-data1knnMNAR <- read.csv("Missingdatatest1_PBDB_MNAR_postimputationkNNsingle0.1p_1.38error.csv")
-data1miceMNAR <- read.csv("Missingdatatest1_PBDB_MNAR_postimputationMICEsingle0.1p10iter_1.38error_pmm.csv")
-data1mrangerMNAR <- read.csv("Missingdatatest1_PBDB_MNAR_postimputationmissranger0.1p_1.38error.csv")
 
 data2midas <- read.csv("Missingdatatest2_Outlines_postimputationMIDASpy_0.1p100epoch_error0.307.csv")
 data2knn <- read.csv("Missingdatatest2_outlines_postimputationkNNsingle0.1p_0.129error.csv")
@@ -408,7 +397,7 @@ mranger <- mranger[ !(mranger$X %in% c(54,997,1549,1670,1684,1764,1881,2776,2887
                                                 20965,20970,21039,21093,21097,21105,21106,21988,21989,22003,22004,22018,22019,22030,22037,
                                                 22309,22310,22327)), ]
 write.csv(mranger, "Missingdatatest1_PBDB_MNAR_postimputationmissranger0.7p_1.50error.csv")
-#need to repeat the above for ALL imputed PBDB datasets, rerun all RMSE error calculations, and delete the rows from the original dataset when finished - DONE, IGNORE CODE FROM NOW ONE
+#need to repeat the above for ALL imputed PBDB datasets, rerun all RMSE error calculations, and delete the rows from the original dataset when finished - DONE, IGNORE CODE FROM NOW ON
 ###
 
 
@@ -422,20 +411,44 @@ library(dplyr)
 library(ggplot2)
 #density plots and dwplots for the different numerical variables?
 
-a1 <- data1original %>% count(order)
-a2 <- data1midasMNAR %>% count(order)
-a3 <- data1mlimMNAR %>% count(order)
-a4 <- data1knnMNAR %>% count(order)
-a5 <- data1miceMNAR %>% count(order)
-a6 <- data1mrangerMNAR %>% count(order)
-a3 <- a3[-c(12),]
-a4 <- a4[-c(1),]
-a6 <- a6[-c(1),]
+data1original <- read.csv("./datasets/Missingdatatest1_PBDB_USE.csv")
 
-data1orders <- data.frame(a1, a2, a3, a4, a6) #mice not included because it failed to impute order
-data1orders <- rename(data1orders, original = order, MIDASpy = order.1, mlim = order.2, kNN = order.3, missRanger = order.4)
-write.csv(data1orders, "Dataset1_PBDB_ordercounts_MNAR.csv")
-data1ordersplotting <- read.csv("Dataset1_PBDB_ordercounts_MNAR_USE.csv")
+data1midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMIDASpy_0.1p100epoch_error1.68.csv")
+data1mlimMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMLIMsingle0.1p_1.42error.csv")
+data1knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationkNNsingle0.1p_1.42error_v2.csv")
+data1miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMICEsingle0.1p10iter_1.52error_pmm_v2.csv")
+data1mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationmissranger0.1p_1.42error.csv")
+
+data1midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMIDASpy_0.1p100epoch_error1.92.csv")
+data1mlimMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMLIMsingle0.1p_1.38error.csv")
+data1knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationkNNsingle0.1p_1.38error.csv")
+data1miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMICEsingle0.1p10iter_1.38error_pmm.csv")
+data1mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationmissranger0.1p_1.38error.csv")
+
+a1 <- data1original %>% count(order)
+a2 <- data1midasMAR %>% count(order)
+a3 <- data1mlimMAR %>% count(order)
+a4 <- data1knnMAR %>% count(order)
+a5 <- data1mrangerMAR %>% count(order)
+a3 <- a3[-c(12),]
+a5 <- a5[-c(1),]
+
+b2 <- data1midasMNAR %>% count(order)
+b3 <- data1mlimMNAR %>% count(order)
+b4 <- data1knnMNAR %>% count(order)
+b5 <- data1mrangerMNAR %>% count(order)
+b4 <- b4[-c(1),]
+
+data1ordersMAR <- data.frame(a1, a2, a3, a4, a5) #mice not included because it failed to impute order
+data1ordersMNAR <- data.frame(a1, b2, b3, b4, b5) #mice not included because it failed to impute order
+data1ordersMAR <- rename(data1ordersMAR, original = order, MIDASpy = order.1, mlim = order.2, kNN = order.3, missRanger = order.4)
+data1ordersMNAR <- rename(data1ordersMNAR, original = order, MIDASpy = order.1, mlim = order.2, kNN = order.3, missRanger = order.4)
+
+write.csv(data1ordersMAR, "./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MAR.csv")
+write.csv(data1ordersMNAR, "./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MNAR.csv")
+data1ordersplottingMAR <- read.csv("./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MAR.csv")
+data1ordersplottingMNAR <- read.csv("./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MNAR.csv")
+
 ggplot(data1ordersplotting, aes(x = order, y = freq, colour = test, shape = test)) + geom_jitter(aes(size = 1, width = 0.25)) +
   theme_bw() + theme(axis.text = element_text(size = 15), axis.title = element_text(size = 15), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + 
   scale_fill_brewer(palette = "Set2") + xlab("Order") + ylab("Occurrence count")

@@ -52,7 +52,7 @@ This paper thereby provides a comparison of imputation methods specifically for 
 
 Five datasets were used for imputation testing, chosen because they represent typical data formats and analytical objectives that palaeontologists frequently come across. All datasets comprised trilobite data, in keeping with the expertise of the author, enabling better evaluation of the post-imputation data quality. However, the study results and recommendations are equally applicable to other taxonomic groups and geological times. The datasets are:
 
-1.  **Occurrence data** - a typical occurrence dataset that might be used for analyses of palaeobiodiversity, biogeography, dispersal, etc., downloaded from the Paleobiology Database (PBDB) on 6.11.24. This contains all PBDB records of Ordovician trilobites, totalling 22572 occurrences. To reduce dataset size and focus only data columns genus, species, early geological interval (appearance Stage), maximum age in Ma, minimum age in Ma, order, family, country, latitude, and longitude were retained, and any entries with missing data were removed wholesale. Entries not assigned down to at least genus level and uncertain taxonomic assignments (e.g., 'aff.', genus 'n. sp.', 'cf', etc.) were also deleted. A file representing this dataset but containing the PBDB occurrence numbers is included in Supplementary Data I.
+1.  **Occurrence data** - a typical occurrence dataset that might be used for analyses of palaeobiodiversity, biogeography, dispersal, etc., downloaded from the Paleobiology Database (PBDB) on 6.11.24. This contains all PBDB records of Ordovician trilobites, totalling 22572/22480???\*\*\* occurrences. To reduce dataset size and focus only data columns genus, species, early geological interval (appearance Stage), maximum age in Ma, minimum age in Ma, order, family, country, latitude, and longitude were retained, and any entries with missing data were removed wholesale. Entries not assigned down to at least genus level and uncertain taxonomic assignments (e.g., 'aff.', genus 'n. sp.', 'cf', etc.) were also deleted. A file representing this dataset but containing the PBDB occurrence numbers is included in Supplementary Data I.
 
 2.  **Geometric morphometric landmark coordinates** – the raw data used for geometric morphometric analyses, obtained from dividing curves into semilandmarks (256 total for each specimen) that represent the cephalic outline of 597 trilobite specimens, originally published by @drage2024. The dataset also contains columns for geological Period, order, family, genus, and species assignment.
 
@@ -256,6 +256,8 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
 
 ## Occurrence data(set1)
 
+### Error
+
 The root mean square error (RMSE) values for dataset 1 imputation of MAR and MNAR data are given in @tbl-ds1, and displayed in @fig-ds1error. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower, and very comparable, RMSEs, with missRanger performing very slightly better based on the RMSE values (@tbl-ds1). Interestingly, RMSE did not increase in line with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE results were similar for MNAR data imputation, with all methods (including mice) performing comparably well except for MIDASpy (@tbl-ds1; @fig-ds1error), and with similar RMSE values to the best-performing methods imputing MAR data. If anything, the RMSE values were slightly lower in general for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show an increasing trend with missingness proportion, except for the worst-performing method MIDASpy (@fig-ds1error).
 
 +-------------------+-------------------------+--------------+---------------------------------------------+-----------+----------------------------------------------+
@@ -327,7 +329,47 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 grid.arrange(errorMAR1, errorMNAR1, nrow = 2, ncol = 1) 
 ```
 
-Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable often failed to be imputed for either the MAR or MNAR data, though all other categorical variables were successfully imputed. This was the case using either the pmm or sample imputation methods, both of which are noted as suitable for all data types in the package instructions, presumably explaining their higher RMSE values (particularly for the MAR data, for which there were more non-imputed values; @tbl-ds1). This means, for the p = 0.1 MAR dataset, 616 occurrences did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in FIGURE. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.
+### Downstream analyses
+
+Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable often failed to be imputed for either the MAR or MNAR data, though all other categorical variables were successfully imputed. This was the case using either the pmm or sample imputation methods (and having re-run these imputation tests), both of which are noted as suitable for all data types in the package instructions, presumably explaining their higher RMSE values (particularly for the MAR data, for which there were more non-imputed values; @tbl-ds1). This means, for the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in @fig-ds1orders. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.
+
+@fig-ds1orders displays the differences in occurrence frequency for each trilobite order, for the original data and all imputed datasets (except that use mice, see above). Downstream analyses such as these demonstrate the comparable impact that the different imputation methods might have on the results of palaeontological analyses, rather than relying solely on the difficult-to-rationalise RMSE values. For example, for the MAR data most orders have comparable counts to that of the original dataset except for MIDASpy imputed data, which has overestimated the number of Asaphida and consequently underestimated the prevalence of all other orders (@fig-ds1orders). For the MNAR data, despite its low RMSE value (\@tbl-ds1), kNN, as well as MIDASpy, is doing a comparably poor job of imputing the order variable, underestimating counts of Asaphida and notably overestimating Phacopida.
+
+```{r}
+#| label: fig-ds1orders
+#| fig-cap: Occurrence frequency for all represented trilobite orders in the PBDB occurrence dataset. Frequency counts are presented for the original complete dataset against datasets imputed by each of the methods (except mice); see legend for imputation method.
+#| fig-height: 16
+#| fig-width: 10
+
+library(plyr)
+library(dplyr)
+library(ggplot2)
+library(viridis)
+
+data1ordersplottingMAR <- read.csv("./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MAR.csv")
+data1ordersplottingMNAR <- read.csv("./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MNAR.csv")
+
+orderMARplot <- ggplot(data1ordersplottingMAR, aes(x=order, y=freq, colour = test)) +
+  geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
+  geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
+  theme_bw() + theme(axis.text = element_text(size = 15), axis.title = element_text(size = 15), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MAR data")
+
+orderMNARplot <- ggplot(data1ordersplottingMNAR, aes(x=order, y=freq, colour = test)) +
+  geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
+  geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
+  theme_bw() + theme(axis.text = element_text(size = 15), axis.title = element_text(size = 15), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MNAR data")
+  
+grid.arrange(orderMARplot, orderMNARplot, nrow = 2, ncol = 1) 
+```
+
+Looking at different variables in downstream analyses can reveal additional nuances to the successes of the different imputation methods, helping to better inform choice of imputation method. For example, occurrence datasets such as this are used not just for summary statistics as above, but frequently for broad-scale palaeodiversity and biogeography analyses. On plotting palaeodiversity through time (\@fig-ds1diversity), we can see that ...
+
+```{r}
+#| label: fig-ds1diversity
+#| fig-cap: 
+#| fig-height: 16
+#| fig-width: 10
+```
 
 ## Semilandmark data(set2)
 
