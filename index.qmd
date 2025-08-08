@@ -366,7 +366,6 @@ Looking at different variables in downstream analyses can reveal additional nuan
 
 ```{r}
 #| label: fig-ds1diversity
-#| fig-cap: 
 #| fig-height: 16
 #| fig-width: 10
 ```
