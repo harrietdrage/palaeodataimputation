@@ -54,6 +54,12 @@ jobs:
             any::geomtextpath
             any::ggrepel
             any::plyr
+            any:dplyr
+            any:viridis
+            any:palaeovers
+            any:reshape2
+            any:deeptime
+
 
       - name: Publish to GitHub Pages (and render) 
         uses: quarto-dev/quarto-actions/publish@v2
