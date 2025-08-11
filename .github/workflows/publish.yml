@@ -56,7 +56,7 @@ jobs:
             any::plyr
             any::dplyr
             any::viridis
-            any::palaeovers
+            any::palaeoverse
             any::reshape2
             any::deeptime
 
