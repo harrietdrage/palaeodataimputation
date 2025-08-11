@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-07">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-11">
 <year>2025</year>
 <month>8</month>
-<day>7</day>
+<day>11</day>
 </pub-date>
 
 
@@ -230,16 +230,16 @@ constant concern.</p>
         that might be used for analyses of palaeobiodiversity,
         biogeography, dispersal, etc., downloaded from the Paleobiology
         Database (PBDB) on 6.11.24. This contains all PBDB records of
-        Ordovician trilobites, totalling 22572 occurrences. To reduce
-        dataset size and focus only data columns genus, species, early
-        geological interval (appearance Stage), maximum age in Ma,
-        minimum age in Ma, order, family, country, latitude, and
-        longitude were retained, and any entries with missing data were
-        removed wholesale. Entries not assigned down to at least genus
-        level and uncertain taxonomic assignments (e.g., ‘aff.’, genus
-        ‘n. sp.’, ‘cf’, etc.) were also deleted. A file representing
-        this dataset but containing the PBDB occurrence numbers is
-        included in Supplementary Data I.</p>
+        Ordovician trilobites, totalling 22572/22480???*** occurrences.
+        To reduce dataset size and focus only data columns genus,
+        species, early geological interval (appearance Stage), maximum
+        age in Ma, minimum age in Ma, order, family, country, latitude,
+        and longitude were retained, and any entries with missing data
+        were removed wholesale. Entries not assigned down to at least
+        genus level and uncertain taxonomic assignments (e.g., ‘aff.’,
+        genus ‘n. sp.’, ‘cf’, etc.) were also deleted. A file
+        representing this dataset but containing the PBDB occurrence
+        numbers is included in Supplementary Data I.</p>
       </list-item>
       <list-item>
         <p><bold>Geometric morphometric landmark coordinates</bold> –
@@ -716,135 +716,184 @@ constant concern.</p>
   </sec>
   <sec id="occurrence-dataset1">
     <title>3.2 Occurrence data(set1)</title>
-    <p>The root mean square error (RMSE) values for dataset 1 imputation
-    of MAR and MNAR data are given in
-    <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>, and displayed in
-    <xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>. For the MAR
-    data imputation, MIDASpy and mice had higher RMSE values across all
-    missingness proportions, suggesting poorer performance (particularly
-    by MIDASpy) as the post-imputation datasets were less similar to the
-    complete datasets. In comparison, kNN, missRanger and mlim showed
-    lower, and very comparable, RMSEs, with missRanger performing very
-    slightly better based on the RMSE values
-    (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). Interestingly,
-    RMSE did not increase in line with the proportion of missing data
-    for the kNN, missRanger and mlim tests, with the RMSE consistently
-    slightly lower at p = 0.7 than at 0.05. The RMSE results were
-    similar for MNAR data imputation, with all methods (including mice)
-    performing comparably well except for MIDASpy
-    (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>;
-    <xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>), and with
-    similar RMSE values to the best-performing methods imputing MAR
-    data. If anything, the RMSE values were slightly lower in general
-    for imputation of MNAR than MAR data (excepting for MIDASpy). Again,
-    RMSE did not show an increasing trend with missingness proportion,
-    except for the worst-performing method MIDASpy
-    (<xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>).</p>
-    <fig id="tbl-ds1">
-      <caption><p>Table 3: Root mean square error (RMSE) values and time
-      taken for each data imputation method for dataset 1 (PBDB
-      occurrence data), for both Missing at Random (MAR) and Missing Not
-      at Random (MNAR) data. The mlim tests used the XGB algorithm
-      rather than the standard ELNET algorithm because it resulted in
-      fewer errors, though took a longer time to complete. The MNAR mice
-      tests used the sample algorithm rather than pmm (used for the MAR
-      tests) for the same reason.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="15%" />
-            <col width="9%" />
-            <col width="27%" />
-            <col width="7%" />
-            <col width="28%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
-              <td>4</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
-              <td>4</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
-              <td>1</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
-              <td>&gt;700<break/>(i.e., &gt;1 day)</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
-              <td>488</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
-              <td>42</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
-              <td>355</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
-              <td>27</td>
-              <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
-              <td>33</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
-    <fig id="fig-ds1error">
-      <caption><p>Figure 3: Root mean square error (RMSE) values for
-      each data imputation method for dataset 1 (PBDB occurrence data)
-      performed on a MacBook Pro 2020. All analyses performed in R,
-      except for MIDASpy in Python. Missing At Random (MAR) data at top;
-      Missing Not At Random (MNAR) data at bottom.</p></caption>
-      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1error-1.png" />
-    </fig>
-    <p>Further investigation brought to light additional problems with
-    the mice-imputed final datasets, above the long computational time;
-    no error messages were generated, however, the order variable often
-    failed to be imputed for either the MAR or MNAR data, though all
-    other categorical variables were successfully imputed. This was the
-    case using either the pmm or sample imputation methods, both of
-    which are noted as suitable for all data types in the package
-    instructions, presumably explaining their higher RMSE values
-    (particularly for the MAR data, for which there were more
-    non-imputed values;
-    <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). This means, for
-    the p = 0.1 MAR dataset, 616 occurrences did not have order
-    assignments, and 10 occurrences did not for the MNAR dataset, and so
-    the mice datasets are not included in this comparison in FIGURE.
-    However, the mice-imputed datasets are otherwise comparable in their
-    downstream palaeolatitude and diversity results.</p>
+    <sec id="error">
+      <title>3.2.1 Error</title>
+      <p>The root mean square error (RMSE) values for dataset 1
+      imputation of MAR and MNAR data are given in
+      <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>, and displayed in
+      <xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>. For the
+      MAR data imputation, MIDASpy and mice had higher RMSE values
+      across all missingness proportions, suggesting poorer performance
+      (particularly by MIDASpy) as the post-imputation datasets were
+      less similar to the complete datasets. In comparison, kNN,
+      missRanger and mlim showed lower, and very comparable, RMSEs, with
+      missRanger performing very slightly better based on the RMSE
+      values (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>).
+      Interestingly, RMSE did not increase in line with the proportion
+      of missing data for the kNN, missRanger and mlim tests, with the
+      RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE
+      results were similar for MNAR data imputation, with all methods
+      (including mice) performing comparably well except for MIDASpy
+      (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>;
+      <xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>), and with
+      similar RMSE values to the best-performing methods imputing MAR
+      data. If anything, the RMSE values were slightly lower in general
+      for imputation of MNAR than MAR data (excepting for MIDASpy).
+      Again, RMSE did not show an increasing trend with missingness
+      proportion, except for the worst-performing method MIDASpy
+      (<xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>).</p>
+      <fig id="tbl-ds1">
+        <caption><p>Table 3: Root mean square error (RMSE) values and
+        time taken for each data imputation method for dataset 1 (PBDB
+        occurrence data), for both Missing at Random (MAR) and Missing
+        Not at Random (MNAR) data. The mlim tests used the XGB algorithm
+        rather than the standard ELNET algorithm because it resulted in
+        fewer errors, though took a longer time to complete. The MNAR
+        mice tests used the sample algorithm rather than pmm (used for
+        the MAR tests) for the same reason.</p></caption>
+        <table-wrap>
+          <table>
+            <colgroup>
+              <col width="12%" />
+              <col width="15%" />
+              <col width="9%" />
+              <col width="27%" />
+              <col width="7%" />
+              <col width="28%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Imputation method</th>
+                <th>Proportion missing data</th>
+                <th>MAR RMSE</th>
+                <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+                <th>MNAR RMSE</th>
+                <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>kNN</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
+                <td>4</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>missRanger</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
+                <td>1</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>mice single</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
+                <td>&gt;700<break/>(i.e., &gt;1 day)</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
+                <td>488</td>
+              </tr>
+              <tr>
+                <td>mlim single</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
+                <td>42</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
+                <td>355</td>
+              </tr>
+              <tr>
+                <td>MIDASpy single</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
+                <td>27</td>
+                <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
+                <td>33</td>
+              </tr>
+            </tbody>
+          </table>
+        </table-wrap>
+      </fig>
+      <fig id="fig-ds1error">
+        <caption><p>Figure 3: Root mean square error (RMSE) values for
+        each data imputation method for dataset 1 (PBDB occurrence data)
+        performed on a MacBook Pro 2020. All analyses performed in R,
+        except for MIDASpy in Python. Missing At Random (MAR) data at
+        top; Missing Not At Random (MNAR) data at bottom.</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1error-1.png" />
+      </fig>
+    </sec>
+    <sec id="downstream-analyses">
+      <title>3.2.2 Downstream analyses</title>
+      <p>Further investigation brought to light additional problems with
+      the mice-imputed final datasets, above the long computational
+      time; no error messages were generated, however, the order
+      variable often failed to be imputed for either the MAR or MNAR
+      data, though all other categorical variables were successfully
+      imputed. This was the case using either the pmm or sample
+      imputation methods (and having re-run these imputation tests),
+      both of which are noted as suitable for all data types in the
+      package instructions, presumably explaining their higher RMSE
+      values (particularly for the MAR data, for which there were more
+      non-imputed values;
+      <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). This means, for
+      the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not
+      have order assignments, and 10 occurrences did not for the MNAR
+      dataset, and so the mice datasets are not included in this
+      comparison in
+      <xref alt="Figure 4" rid="fig-ds1orders">Figure 4</xref>. However,
+      the mice-imputed datasets are otherwise comparable in their
+      downstream palaeolatitude and diversity results.</p>
+      <p><xref alt="Figure 4" rid="fig-ds1orders">Figure 4</xref>
+      displays the differences in occurrence frequency for each
+      trilobite order, for the original data and all imputed datasets
+      (except that use mice, see above). Downstream analyses such as
+      these demonstrate the comparable impact that the different
+      imputation methods might have on the results of palaeontological
+      analyses, rather than relying solely on the
+      difficult-to-rationalise RMSE values. For example, for the MAR
+      data most orders have comparable counts to that of the original
+      dataset except for MIDASpy imputed data, which has overestimated
+      the number of Asaphida and consequently underestimated the
+      prevalence of all other orders
+      (<xref alt="Figure 4" rid="fig-ds1orders">Figure 4</xref>). For
+      the MNAR data, despite its low RMSE value (@tbl-ds1), kNN, as well
+      as MIDASpy, is doing a comparably poor job of imputing the order
+      variable, underestimating counts of Asaphida and notably
+      overestimating Phacopida.</p>
+      <fig id="fig-ds1orders">
+        <caption><p>Figure 4: Occurrence frequency for all represented
+        trilobite orders in the PBDB occurrence dataset. Frequency
+        counts are presented for the original complete dataset against
+        datasets imputed by each of the methods (except mice); see
+        legend for imputation method.</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1orders-1.png" />
+      </fig>
+      <p>Looking at different variables in downstream analyses can
+      reveal additional nuances to the successes of the different
+      imputation methods, helping to better inform choice of imputation
+      method. For example, occurrence datasets such as this are used not
+      just for summary statistics as above, but frequently for
+      broad-scale palaeodiversity and biogeography analyses. On plotting
+      palaeodiversity through time (@fig-ds1diversity), we can see that
+      …</p>
+      <fig id="fig-ds1diversity">
+        <caption><p>Figure 5: Diversity through the Palaeozoic,
+        reconstructed for each dataset (see legend). Occurrence data is
+        summed for each geological stage of the Palaeozoic, and plotted
+        at the mid-point for each stage.</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1diversity-1.png" />
+      </fig>
+    </sec>
   </sec>
   <sec id="semilandmark-dataset2">
     <title>3.3 Semilandmark data(set2)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 4" rid="tbl-ds2">Table 4</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 4" rid="fig-ds2error">Figure 4</xref>. As for
+    <xref alt="Figure 6" rid="fig-ds2error">Figure 6</xref>. As for
     dataset 1, the kNN, missRanger and MIDASpy methods were all fast,
     with mice taking a significantly longer amount of computational
     time. For dataset 2, mlim imputation was effectively impossible,
@@ -857,7 +906,7 @@ constant concern.</p>
     across all tests. The kNN RMSE results were also quite low, with
     MIDASpy performing worst when evaluating RMSE across both types of
     missing data
-    (<xref alt="Figure 4" rid="fig-ds2error">Figure 4</xref>).</p>
+    (<xref alt="Figure 6" rid="fig-ds2error">Figure 6</xref>).</p>
     <fig id="tbl-ds2">
       <caption><p>Table 4: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -931,7 +980,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds2error">
-      <caption><p>Figure 4: RMSE values for each data imputation method
+      <caption><p>Figure 6: RMSE values for each data imputation method
       for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -944,7 +993,7 @@ constant concern.</p>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 5" rid="tbl-ds3">Table 5</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 5" rid="fig-ds3error">Figure 5</xref>. All
+    <xref alt="Figure 7" rid="fig-ds3error">Figure 7</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
     again took longer than the other methods. RMSE for mice imputation
@@ -955,7 +1004,7 @@ constant concern.</p>
     for MAR data, but performed quite poorly on MNAR data, with
     missRanger and mlim both having almost as low RMSE values for MAR
     data and performing better on MNAR data
-    (<xref alt="Figure 5" rid="fig-ds3error">Figure 5</xref>).</p>
+    (<xref alt="Figure 7" rid="fig-ds3error">Figure 7</xref>).</p>
     <fig id="tbl-ds3">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -1030,7 +1079,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds3error">
-      <caption><p>Figure 5: RMSE values for each data imputation method
+      <caption><p>Figure 7: RMSE values for each data imputation method
       for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -1046,14 +1095,14 @@ constant concern.</p>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 6" rid="fig-ds4error">Figure 6</xref>. Again,
+    <xref alt="Figure 8" rid="fig-ds4error">Figure 8</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 6" rid="fig-ds4error">Figure 6</xref>).</p>
+    (<xref alt="Figure 8" rid="fig-ds4error">Figure 8</xref>).</p>
     <fig id="tbl-ds4">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -1128,7 +1177,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds4error">
-      <caption><p>Figure 6: RMSE values for each data imputation method
+      <caption><p>Figure 8: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -1613,16 +1662,16 @@ constant concern.</p>
         that might be used for analyses of palaeobiodiversity,
         biogeography, dispersal, etc., downloaded from the Paleobiology
         Database (PBDB) on 6.11.24. This contains all PBDB records of
-        Ordovician trilobites, totalling 22572 occurrences. To reduce
-        dataset size and focus only data columns genus, species, early
-        geological interval (appearance Stage), maximum age in Ma,
-        minimum age in Ma, order, family, country, latitude, and
-        longitude were retained, and any entries with missing data were
-        removed wholesale. Entries not assigned down to at least genus
-        level and uncertain taxonomic assignments (e.g., ‘aff.’, genus
-        ‘n. sp.’, ‘cf’, etc.) were also deleted. A file representing
-        this dataset but containing the PBDB occurrence numbers is
-        included in Supplementary Data I.</p>
+        Ordovician trilobites, totalling 22572/22480???*** occurrences.
+        To reduce dataset size and focus only data columns genus,
+        species, early geological interval (appearance Stage), maximum
+        age in Ma, minimum age in Ma, order, family, country, latitude,
+        and longitude were retained, and any entries with missing data
+        were removed wholesale. Entries not assigned down to at least
+        genus level and uncertain taxonomic assignments (e.g., ‘aff.’,
+        genus ‘n. sp.’, ‘cf’, etc.) were also deleted. A file
+        representing this dataset but containing the PBDB occurrence
+        numbers is included in Supplementary Data I.</p>
       </list-item>
       <list-item>
         <p><bold>Geometric morphometric landmark coordinates</bold> –
@@ -2088,19 +2137,19 @@ timeMoult &lt;- c(1, 1, 7, 7, 1)
 timedata &lt;- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
 timePBDBplot &lt;- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab(&quot;&quot;) + ylab(&quot;Time taken (min)&quot;) + ylim(0,730) + ggtitle(&quot;Dataset 1: occurrences&quot;)
 
 timeOutlineplot &lt;- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab(&quot;&quot;) + ylab(&quot;&quot;) + ylim(0,150) + ggtitle(&quot;Dataset 2: semilandmarks&quot;)
 
 timePCplot &lt;- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab(&quot;Imputation method&quot;) + ylab(&quot;Time taken (min)&quot;) + ylim(0,50) + ggtitle(&quot;Dataset 3: PC coordinates&quot;)
 
 timeMoultplot &lt;- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab(&quot;Imputation method&quot;) + ylab(&quot;&quot;) + ylim(0,7.5) + ggtitle(&quot;Dataset 4: traditional morphometrics&quot;)
 
 grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)</code>
@@ -2127,19 +2176,19 @@ timeMoult &lt;- c(1, 1, 11, 700, 1)
 timedata &lt;- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
 timePBDBplot &lt;- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab(&quot;&quot;) + ylab(&quot;Time taken (min)&quot;) + ylim(0,730) + ggtitle(&quot;Dataset 1: occurrences&quot;)
 
 timeOutlineplot &lt;- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab(&quot;&quot;) + ylab(&quot;&quot;) + ylim(0,160) + ggtitle(&quot;Dataset 2: semilandmarks&quot;)
 
 timePCplot &lt;- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab(&quot;Imputation method&quot;) + ylab(&quot;Time taken (min)&quot;) + ylim(0,50) + ggtitle(&quot;Dataset 3: PC coordinates&quot;)
 
 timeMoultplot &lt;- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = &quot;identity&quot;) +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = &quot;Set2&quot;) + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab(&quot;Imputation method&quot;) + ylab(&quot;&quot;) + ylim(0,700) + ggtitle(&quot;Dataset 4: traditional morphometrics&quot;)
 
 grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)</code>
@@ -2157,106 +2206,108 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
   </sec>
   <sec id="occurrence-dataset1-nb-article">
     <title>3.2 Occurrence data(set1)</title>
-    <p>The root mean square error (RMSE) values for dataset 1 imputation
-    of MAR and MNAR data are given in
-    <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>, and displayed in
-    <xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>. For the MAR
-    data imputation, MIDASpy and mice had higher RMSE values across all
-    missingness proportions, suggesting poorer performance (particularly
-    by MIDASpy) as the post-imputation datasets were less similar to the
-    complete datasets. In comparison, kNN, missRanger and mlim showed
-    lower, and very comparable, RMSEs, with missRanger performing very
-    slightly better based on the RMSE values
-    (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). Interestingly,
-    RMSE did not increase in line with the proportion of missing data
-    for the kNN, missRanger and mlim tests, with the RMSE consistently
-    slightly lower at p = 0.7 than at 0.05. The RMSE results were
-    similar for MNAR data imputation, with all methods (including mice)
-    performing comparably well except for MIDASpy
-    (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>;
-    <xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>), and with
-    similar RMSE values to the best-performing methods imputing MAR
-    data. If anything, the RMSE values were slightly lower in general
-    for imputation of MNAR than MAR data (excepting for MIDASpy). Again,
-    RMSE did not show an increasing trend with missingness proportion,
-    except for the worst-performing method MIDASpy
-    (<xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>).</p>
-    <fig id="tbl-ds1-nb-article">
-      <caption><p>Table 3: Root mean square error (RMSE) values and time
-      taken for each data imputation method for dataset 1 (PBDB
-      occurrence data), for both Missing at Random (MAR) and Missing Not
-      at Random (MNAR) data. The mlim tests used the XGB algorithm
-      rather than the standard ELNET algorithm because it resulted in
-      fewer errors, though took a longer time to complete. The MNAR mice
-      tests used the sample algorithm rather than pmm (used for the MAR
-      tests) for the same reason.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="15%" />
-            <col width="9%" />
-            <col width="27%" />
-            <col width="7%" />
-            <col width="28%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
-              <td>4</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
-              <td>4</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
-              <td>1</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
-              <td>&gt;700<break/>(i.e., &gt;1 day)</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
-              <td>488</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
-              <td>42</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
-              <td>355</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
-              <td>27</td>
-              <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
-              <td>33</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
-    <sec id="cell-fig-ds1error-nb-article" specific-use="notebook-content">
-    <code language="r script">library(ggplot2)
+    <sec id="error-nb-article">
+      <title>3.2.1 Error</title>
+      <p>The root mean square error (RMSE) values for dataset 1
+      imputation of MAR and MNAR data are given in
+      <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>, and displayed in
+      <xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>. For the
+      MAR data imputation, MIDASpy and mice had higher RMSE values
+      across all missingness proportions, suggesting poorer performance
+      (particularly by MIDASpy) as the post-imputation datasets were
+      less similar to the complete datasets. In comparison, kNN,
+      missRanger and mlim showed lower, and very comparable, RMSEs, with
+      missRanger performing very slightly better based on the RMSE
+      values (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>).
+      Interestingly, RMSE did not increase in line with the proportion
+      of missing data for the kNN, missRanger and mlim tests, with the
+      RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE
+      results were similar for MNAR data imputation, with all methods
+      (including mice) performing comparably well except for MIDASpy
+      (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>;
+      <xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>), and with
+      similar RMSE values to the best-performing methods imputing MAR
+      data. If anything, the RMSE values were slightly lower in general
+      for imputation of MNAR than MAR data (excepting for MIDASpy).
+      Again, RMSE did not show an increasing trend with missingness
+      proportion, except for the worst-performing method MIDASpy
+      (<xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>).</p>
+      <fig id="tbl-ds1-nb-article">
+        <caption><p>Table 3: Root mean square error (RMSE) values and
+        time taken for each data imputation method for dataset 1 (PBDB
+        occurrence data), for both Missing at Random (MAR) and Missing
+        Not at Random (MNAR) data. The mlim tests used the XGB algorithm
+        rather than the standard ELNET algorithm because it resulted in
+        fewer errors, though took a longer time to complete. The MNAR
+        mice tests used the sample algorithm rather than pmm (used for
+        the MAR tests) for the same reason.</p></caption>
+        <table-wrap>
+          <table>
+            <colgroup>
+              <col width="12%" />
+              <col width="15%" />
+              <col width="9%" />
+              <col width="27%" />
+              <col width="7%" />
+              <col width="28%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Imputation method</th>
+                <th>Proportion missing data</th>
+                <th>MAR RMSE</th>
+                <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+                <th>MNAR RMSE</th>
+                <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>kNN</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
+                <td>4</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>missRanger</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
+                <td>1</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>mice single</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
+                <td>&gt;700<break/>(i.e., &gt;1 day)</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
+                <td>488</td>
+              </tr>
+              <tr>
+                <td>mlim single</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
+                <td>42</td>
+                <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
+                <td>355</td>
+              </tr>
+              <tr>
+                <td>MIDASpy single</td>
+                <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+                <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
+                <td>27</td>
+                <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
+                <td>33</td>
+              </tr>
+            </tbody>
+          </table>
+        </table-wrap>
+      </fig>
+      <sec id="cell-fig-ds1error-nb-article" specific-use="notebook-content">
+      <code language="r script">library(ggplot2)
 library(geomtextpath)
 library(ggrepel)
 
@@ -2271,38 +2322,229 @@ theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_tex
 geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle(&quot;MNAR data&quot;)
 
 grid.arrange(errorMAR1, errorMNAR1, nrow = 2, ncol = 1) </code>
-    <fig id="fig-ds1error-nb-article">
-      <caption><p>Figure 3: Root mean square error (RMSE) values for
-      each data imputation method for dataset 1 (PBDB occurrence data)
-      performed on a MacBook Pro 2020. All analyses performed in R,
-      except for MIDASpy in Python. Missing At Random (MAR) data at top;
-      Missing Not At Random (MNAR) data at bottom.</p></caption>
-      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1error-1.png" />
-    </fig>
+      <fig id="fig-ds1error-nb-article">
+        <caption><p>Figure 3: Root mean square error (RMSE) values for
+        each data imputation method for dataset 1 (PBDB occurrence data)
+        performed on a MacBook Pro 2020. All analyses performed in R,
+        except for MIDASpy in Python. Missing At Random (MAR) data at
+        top; Missing Not At Random (MNAR) data at bottom.</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1error-1.png" />
+      </fig>
+      </sec>
     </sec>
-    <p>Further investigation brought to light additional problems with
-    the mice-imputed final datasets, above the long computational time;
-    no error messages were generated, however, the order variable often
-    failed to be imputed for either the MAR or MNAR data, though all
-    other categorical variables were successfully imputed. This was the
-    case using either the pmm or sample imputation methods, both of
-    which are noted as suitable for all data types in the package
-    instructions, presumably explaining their higher RMSE values
-    (particularly for the MAR data, for which there were more
-    non-imputed values;
-    <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). This means, for
-    the p = 0.1 MAR dataset, 616 occurrences did not have order
-    assignments, and 10 occurrences did not for the MNAR dataset, and so
-    the mice datasets are not included in this comparison in FIGURE.
-    However, the mice-imputed datasets are otherwise comparable in their
-    downstream palaeolatitude and diversity results.</p>
+    <sec id="downstream-analyses-nb-article">
+      <title>3.2.2 Downstream analyses</title>
+      <p>Further investigation brought to light additional problems with
+      the mice-imputed final datasets, above the long computational
+      time; no error messages were generated, however, the order
+      variable often failed to be imputed for either the MAR or MNAR
+      data, though all other categorical variables were successfully
+      imputed. This was the case using either the pmm or sample
+      imputation methods (and having re-run these imputation tests),
+      both of which are noted as suitable for all data types in the
+      package instructions, presumably explaining their higher RMSE
+      values (particularly for the MAR data, for which there were more
+      non-imputed values;
+      <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). This means, for
+      the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not
+      have order assignments, and 10 occurrences did not for the MNAR
+      dataset, and so the mice datasets are not included in this
+      comparison in
+      <xref alt="Figure 4" rid="fig-ds1orders-nb-article">Figure 4</xref>. However,
+      the mice-imputed datasets are otherwise comparable in their
+      downstream palaeolatitude and diversity results.</p>
+      <p><xref alt="Figure 4" rid="fig-ds1orders-nb-article">Figure 4</xref>
+      displays the differences in occurrence frequency for each
+      trilobite order, for the original data and all imputed datasets
+      (except that use mice, see above). Downstream analyses such as
+      these demonstrate the comparable impact that the different
+      imputation methods might have on the results of palaeontological
+      analyses, rather than relying solely on the
+      difficult-to-rationalise RMSE values. For example, for the MAR
+      data most orders have comparable counts to that of the original
+      dataset except for MIDASpy imputed data, which has overestimated
+      the number of Asaphida and consequently underestimated the
+      prevalence of all other orders
+      (<xref alt="Figure 4" rid="fig-ds1orders-nb-article">Figure 4</xref>). For
+      the MNAR data, despite its low RMSE value (@tbl-ds1), kNN, as well
+      as MIDASpy, is doing a comparably poor job of imputing the order
+      variable, underestimating counts of Asaphida and notably
+      overestimating Phacopida.</p>
+      <sec id="cell-fig-ds1orders-nb-article" specific-use="notebook-content">
+      <code language="r script">library(plyr)
+library(dplyr)</code>
+      <boxed-text>
+        <preformat>
+Attaching package: 'dplyr'</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>The following objects are masked from 'package:plyr':
+
+    arrange, count, desc, failwith, id, mutate, rename, summarise,
+    summarize</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>The following object is masked from 'package:gridExtra':
+
+    combine</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>The following objects are masked from 'package:stats':
+
+    filter, lag</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</preformat>
+      </boxed-text>
+      <code language="r script">library(ggplot2)
+library(viridis)</code>
+      <boxed-text>
+        <preformat>Loading required package: viridisLite</preformat>
+      </boxed-text>
+      <code language="r script">data1ordersplottingMAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MAR.csv&quot;)
+data1ordersplottingMNAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MNAR.csv&quot;)
+
+orderMARplot &lt;- ggplot(data1ordersplottingMAR, aes(x=order, y=freq, colour = test)) +
+  geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
+  geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = &quot;inside&quot;, legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + xlab(&quot;Order&quot;) + ylab(&quot;Occurrence count&quot;) + ggtitle(&quot;MAR data&quot;)
+
+orderMNARplot &lt;- ggplot(data1ordersplottingMNAR, aes(x=order, y=freq, colour = test)) +
+  geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
+  geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = &quot;inside&quot;, legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + xlab(&quot;Order&quot;) + ylab(&quot;Occurrence count&quot;) + ggtitle(&quot;MNAR data&quot;)
+  
+grid.arrange(orderMARplot, orderMNARplot, nrow = 2, ncol = 1) </code>
+      <fig id="fig-ds1orders-nb-article">
+        <caption><p>Figure 4: Occurrence frequency for all represented
+        trilobite orders in the PBDB occurrence dataset. Frequency
+        counts are presented for the original complete dataset against
+        datasets imputed by each of the methods (except mice); see
+        legend for imputation method.</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1orders-1.png" />
+      </fig>
+      </sec>
+      <p>Looking at different variables in downstream analyses can
+      reveal additional nuances to the successes of the different
+      imputation methods, helping to better inform choice of imputation
+      method. For example, occurrence datasets such as this are used not
+      just for summary statistics as above, but frequently for
+      broad-scale palaeodiversity and biogeography analyses. On plotting
+      palaeodiversity through time (@fig-ds1diversity), we can see that
+      …</p>
+      <sec id="cell-fig-ds1diversity-nb-article" specific-use="notebook-content">
+      <code language="r script">library(palaeoverse)
+library(reshape2)
+library(deeptime)
+library(geomtextpath)
+library(ggrepel)
+
+data1original &lt;- read.csv(&quot;./datasets/Missingdatatest1_PBDB_USE.csv&quot;)
+
+data1midasMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMIDASpy_0.1p100epoch_error1.68.csv&quot;)
+data1mlimMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMLIMsingle0.1p_1.42error.csv&quot;)
+data1knnMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationkNNsingle0.1p_1.42error_v2.csv&quot;)
+data1miceMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMICEsingle0.1p10iter_1.52error_pmm_v2.csv&quot;)
+data1mrangerMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationmissranger0.1p_1.42error.csv&quot;)
+
+data1midasMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMIDASpy_0.1p100epoch_error1.92.csv&quot;)
+data1mlimMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMLIMsingle0.1p_1.38error.csv&quot;)
+data1knnMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationkNNsingle0.1p_1.38error.csv&quot;)
+data1miceMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMICEsingle0.1p10iter_1.38error_pmm.csv&quot;)
+data1mrangerMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationmissranger0.1p_1.38error.csv&quot;)
+
+#define bins to use - to count occurrences per stage
+bins &lt;- time_bins(interval = c(&quot;Phanerozoic&quot;), rank = &quot;stage&quot;)
+
+#count occurrences by time bin defined above for each dataset
+data1originaltime &lt;- bin_time(occdf = data1original, bins = bins, method = &quot;all&quot;)
+data1midasMAR &lt;- subset(data1midasMAR, max_ma &lt;=541)
+data1midastimeMAR &lt;- bin_time(occdf = data1midasMAR, bins = bins, method = &quot;all&quot;) #put limits on the graph below because midas imputed many occurrences outside of the Ordovician (as much as 900-150Ma!)
+data1knntimeMAR &lt;- bin_time(occdf = data1knnMAR, bins = bins, method = &quot;all&quot;)
+data1micetimeMAR &lt;- bin_time(occdf = data1miceMAR, bins = bins, method = &quot;all&quot;)
+data1mlimtimeMAR &lt;- bin_time(occdf = data1mlimMAR, bins = bins, method = &quot;all&quot;)
+data1mrangertimeMAR &lt;- bin_time(occdf = data1mrangerMAR, bins = bins, method = &quot;all&quot;)
+
+data1originaltime &lt;- group_apply(occdf = data1originaltime, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1midastimeMAR &lt;- group_apply(occdf = data1midastimeMAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1knntimeMAR &lt;- group_apply(occdf = data1knntimeMAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1micetimeMAR &lt;- group_apply(occdf = data1micetimeMAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1mlimtimeMAR &lt;- group_apply(occdf = data1mlimtimeMAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1mrangertimeMAR &lt;- group_apply(occdf = data1mrangertimeMAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+
+data1midasMNAR &lt;- subset(data1midasMNAR, max_ma &lt;=541)
+data1midastimeMNAR &lt;- bin_time(occdf = data1midasMNAR, bins = bins, method = &quot;all&quot;) #put limits on the graph below because midas imputed many occurrences outside of the Ordovician (as much as 900-150Ma!)
+data1knntimeMNAR &lt;- bin_time(occdf = data1knnMNAR, bins = bins, method = &quot;all&quot;)
+data1micetimeMNAR &lt;- bin_time(occdf = data1miceMNAR, bins = bins, method = &quot;all&quot;)
+data1mlimtimeMNAR &lt;- bin_time(occdf = data1mlimMNAR, bins = bins, method = &quot;all&quot;)
+data1mrangertimeMNAR &lt;- bin_time(occdf = data1mrangerMNAR, bins = bins, method = &quot;all&quot;)
+
+data1midastimeMNAR &lt;- group_apply(occdf = data1midastimeMNAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1knntimeMNAR &lt;- group_apply(occdf = data1knntimeMNAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1micetimeMNAR &lt;- group_apply(occdf = data1micetimeMNAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1mlimtimeMNAR &lt;- group_apply(occdf = data1mlimtimeMNAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+data1mrangertimeMNAR &lt;- group_apply(occdf = data1mrangertimeMNAR, group = &quot;bin_midpoint&quot;, fun = nrow)
+
+#bind datasets to make one graph below
+diversitydataMAR &lt;-rbind(data1originaltime, data1knntimeMAR, data1micetimeMAR, data1mlimtimeMAR, data1midastimeMAR, data1mrangertimeMAR)
+diversitydataMAR &lt;- melt(list(original = data1originaltime, kNN = data1knntimeMAR, mice = data1micetimeMAR, mlim = data1mlimtimeMAR, MIDASpy = data1midastimeMAR, missRanger = data1mrangertimeMAR), id.vars = &quot;bin_midpoint&quot;)
+
+diversitydataMNAR &lt;-rbind(data1originaltime, data1knntimeMNAR, data1micetimeMNAR, data1mlimtimeMNAR, data1midastimeMNAR, data1mrangertimeMNAR)
+diversitydataMNAR &lt;- melt(list(original = data1originaltime, kNN = data1knntimeMNAR, mice = data1micetimeMNAR, mlim = data1mlimtimeMNAR, MIDASpy = data1midastimeMNAR, missRanger = data1mrangertimeMNAR), id.vars = &quot;bin_midpoint&quot;)
+
+#plot all dataset occurrence counts on same graph
+diversitydataMAR$bin_midpoint=as.numeric(diversitydataMAR$bin_midpoint)
+diversitydataMNAR$bin_midpoint=as.numeric(diversitydataMNAR$bin_midpoint) #bin midpoint x axis needs to be numeric for scaling to work in plot
+
+diversityplotMAR &lt;- ggplot(diversitydataMAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
+  scale_fill_brewer(palette = &quot;Set2&quot;) + theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = &quot;inside&quot;, legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + scale_x_continuous(name = &quot;Time (Ma)&quot;, breaks = seq(440,500,by=5), limits = c(435,500)) + scale_y_continuous(name = &quot;Occurrence count&quot;, breaks = seq(0,8000,by=2000), limits = c(0,8000)) + geom_textline(aes(label = L1), hjust = 1, vjust = -0.1, size = 5, show.legend = FALSE) + ggtitle(&quot;MAR data&quot;)
+
+diversityplotMNAR &lt;- ggplot(diversitydataMNAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
+  scale_fill_brewer(palette = &quot;Set2&quot;) + theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = &quot;inside&quot;, legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + scale_x_continuous(name = &quot;Time (Ma)&quot;, breaks = seq(440,500,by=5), limits = c(435,500)) + scale_y_continuous(name = &quot;Occurrence count&quot;, breaks = seq(0,8000,by=2000), limits = c(0,8000)) + geom_textline(aes(label = L1), hjust = 1, vjust = 1.3, size = 5, show.legend = FALSE) + ggtitle(&quot;MNAR data&quot;)
+
+grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) </code>
+      <boxed-text>
+        <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
+(`geom_point()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
+(`geom_line()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
+(`geom_textline()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
+(`geom_point()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
+(`geom_line()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
+(`geom_textline()`).</preformat>
+      </boxed-text>
+      <fig id="fig-ds1diversity-nb-article">
+        <caption><p>Figure 5: Diversity through the Palaeozoic,
+        reconstructed for each dataset (see legend). Occurrence data is
+        summed for each geological stage of the Palaeozoic, and plotted
+        at the mid-point for each stage.</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1diversity-1.png" />
+      </fig>
+      </sec>
+    </sec>
   </sec>
   <sec id="semilandmark-dataset2-nb-article">
     <title>3.3 Semilandmark data(set2)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 4" rid="tbl-ds2-nb-article">Table 4</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 4" rid="fig-ds2error-nb-article">Figure 4</xref>. As for
+    <xref alt="Figure 6" rid="fig-ds2error-nb-article">Figure 6</xref>. As for
     dataset 1, the kNN, missRanger and MIDASpy methods were all fast,
     with mice taking a significantly longer amount of computational
     time. For dataset 2, mlim imputation was effectively impossible,
@@ -2315,7 +2557,7 @@ grid.arrange(errorMAR1, errorMNAR1, nrow = 2, ncol = 1) </code>
     across all tests. The kNN RMSE results were also quite low, with
     MIDASpy performing worst when evaluating RMSE across both types of
     missing data
-    (<xref alt="Figure 4" rid="fig-ds2error-nb-article">Figure 4</xref>).</p>
+    (<xref alt="Figure 6" rid="fig-ds2error-nb-article">Figure 6</xref>).</p>
     <fig id="tbl-ds2-nb-article">
       <caption><p>Table 4: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -2405,7 +2647,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds2error-nb-article">
-      <caption><p>Figure 4: RMSE values for each data imputation method
+      <caption><p>Figure 6: RMSE values for each data imputation method
       for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -2419,7 +2661,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 5" rid="tbl-ds3-nb-article">Table 5</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 5" rid="fig-ds3error-nb-article">Figure 5</xref>. All
+    <xref alt="Figure 7" rid="fig-ds3error-nb-article">Figure 7</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
     again took longer than the other methods. RMSE for mice imputation
@@ -2430,7 +2672,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     for MAR data, but performed quite poorly on MNAR data, with
     missRanger and mlim both having almost as low RMSE values for MAR
     data and performing better on MNAR data
-    (<xref alt="Figure 5" rid="fig-ds3error-nb-article">Figure 5</xref>).</p>
+    (<xref alt="Figure 7" rid="fig-ds3error-nb-article">Figure 7</xref>).</p>
     <fig id="tbl-ds3-nb-article">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -2521,7 +2763,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds3error-nb-article">
-      <caption><p>Figure 5: RMSE values for each data imputation method
+      <caption><p>Figure 7: RMSE values for each data imputation method
       for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -2538,14 +2780,14 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 6" rid="fig-ds4error-nb-article">Figure 6</xref>. Again,
+    <xref alt="Figure 8" rid="fig-ds4error-nb-article">Figure 8</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 6" rid="fig-ds4error-nb-article">Figure 6</xref>).</p>
+    (<xref alt="Figure 8" rid="fig-ds4error-nb-article">Figure 8</xref>).</p>
     <fig id="tbl-ds4-nb-article">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -2636,7 +2878,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR4, errorMNAR4, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds4error-nb-article">
-      <caption><p>Figure 6: RMSE values for each data imputation method
+      <caption><p>Figure 8: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random

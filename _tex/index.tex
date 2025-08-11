@@ -356,15 +356,15 @@ taxonomic groups and geological times. The datasets are:
   used for analyses of palaeobiodiversity, biogeography, dispersal,
   etc., downloaded from the Paleobiology Database (PBDB) on 6.11.24.
   This contains all PBDB records of Ordovician trilobites, totalling
-  22572 occurrences. To reduce dataset size and focus only data columns
-  genus, species, early geological interval (appearance Stage), maximum
-  age in Ma, minimum age in Ma, order, family, country, latitude, and
-  longitude were retained, and any entries with missing data were
-  removed wholesale. Entries not assigned down to at least genus level
-  and uncertain taxonomic assignments (e.g., `aff.', genus `n.~sp.',
-  `cf', etc.) were also deleted. A file representing this dataset but
-  containing the PBDB occurrence numbers is included in Supplementary
-  Data I.
+  22572/22480???*** occurrences. To reduce dataset size and focus only
+  data columns genus, species, early geological interval (appearance
+  Stage), maximum age in Ma, minimum age in Ma, order, family, country,
+  latitude, and longitude were retained, and any entries with missing
+  data were removed wholesale. Entries not assigned down to at least
+  genus level and uncertain taxonomic assignments (e.g., `aff.', genus
+  `n.~sp.', `cf', etc.) were also deleted. A file representing this
+  dataset but containing the PBDB occurrence numbers is included in
+  Supplementary Data I.
 \item
   \textbf{Geometric morphometric landmark coordinates} -- the raw data
   used for geometric morphometric analyses, obtained from dividing
@@ -836,6 +836,8 @@ Notebook}}
 
 \subsection{Occurrence data(set1)}\label{occurrence-dataset1}
 
+\subsubsection{Error}\label{error}
+
 The root mean square error (RMSE) values for dataset 1 imputation of MAR
 and MNAR data are given in Table~\ref{tbl-ds1}, and displayed in
 Figure~\ref{fig-ds1error}. For the MAR data imputation, MIDASpy and mice
@@ -1056,20 +1058,86 @@ Random (MNAR) data at bottom.}
 \href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
+\subsubsection{Downstream analyses}\label{downstream-analyses}
+
 Further investigation brought to light additional problems with the
 mice-imputed final datasets, above the long computational time; no error
 messages were generated, however, the order variable often failed to be
 imputed for either the MAR or MNAR data, though all other categorical
 variables were successfully imputed. This was the case using either the
-pmm or sample imputation methods, both of which are noted as suitable
-for all data types in the package instructions, presumably explaining
-their higher RMSE values (particularly for the MAR data, for which there
-were more non-imputed values; Table~\ref{tbl-ds1}). This means, for the
-p = 0.1 MAR dataset, 616 occurrences did not have order assignments, and
-10 occurrences did not for the MNAR dataset, and so the mice datasets
-are not included in this comparison in FIGURE. However, the mice-imputed
-datasets are otherwise comparable in their downstream palaeolatitude and
-diversity results.
+pmm or sample imputation methods (and having re-run these imputation
+tests), both of which are noted as suitable for all data types in the
+package instructions, presumably explaining their higher RMSE values
+(particularly for the MAR data, for which there were more non-imputed
+values; Table~\ref{tbl-ds1}). This means, for the p = 0.1 MAR dataset,
+616 occurrences (out of 22,480) did not have order assignments, and 10
+occurrences did not for the MNAR dataset, and so the mice datasets are
+not included in this comparison in Figure~\ref{fig-ds1orders}. However,
+the mice-imputed datasets are otherwise comparable in their downstream
+palaeolatitude and diversity results.
+
+Figure~\ref{fig-ds1orders} displays the differences in occurrence
+frequency for each trilobite order, for the original data and all
+imputed datasets (except that use mice, see above). Downstream analyses
+such as these demonstrate the comparable impact that the different
+imputation methods might have on the results of palaeontological
+analyses, rather than relying solely on the difficult-to-rationalise
+RMSE values. For example, for the MAR data most orders have comparable
+counts to that of the original dataset except for MIDASpy imputed data,
+which has overestimated the number of Asaphida and consequently
+underestimated the prevalence of all other orders
+(Figure~\ref{fig-ds1orders}). For the MNAR data, despite its low RMSE
+value (@tbl-ds1), kNN, as well as MIDASpy, is doing a comparably poor
+job of imputing the order variable, underestimating counts of Asaphida
+and notably overestimating Phacopida.
+
+\phantomsection\label{cell-fig-ds1orders}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds1orders-1.pdf}}
+
+}
+
+\caption{\label{fig-ds1orders}Occurrence frequency for all represented
+trilobite orders in the PBDB occurrence dataset. Frequency counts are
+presented for the original complete dataset against datasets imputed by
+each of the methods (except mice); see legend for imputation method.}
+
+\end{figure}%
+
+\textsubscript{Source:
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
+Notebook}}
+
+Looking at different variables in downstream analyses can reveal
+additional nuances to the successes of the different imputation methods,
+helping to better inform choice of imputation method. For example,
+occurrence datasets such as this are used not just for summary
+statistics as above, but frequently for broad-scale palaeodiversity and
+biogeography analyses. On plotting palaeodiversity through time
+(@fig-ds1diversity), we can see that \ldots{}
+
+\phantomsection\label{cell-fig-ds1diversity}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds1diversity-1.pdf}}
+
+}
+
+\caption{\label{fig-ds1diversity}Diversity through the Palaeozoic,
+reconstructed for each dataset (see legend). Occurrence data is summed
+for each geological stage of the Palaeozoic, and plotted at the
+mid-point for each stage.}
+
+\end{figure}%
+
+\textsubscript{Source:
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
+Notebook}}
 
 \subsection{Semilandmark data(set2)}\label{semilandmark-dataset2}
 
