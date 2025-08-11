@@ -202,19 +202,19 @@ timeMoult <- c(1, 1, 7, 7, 1)
 timedata <- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
 timePBDBplot <- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab("") + ylab("Time taken (min)") + ylim(0,730) + ggtitle("Dataset 1: occurrences")
 
 timeOutlineplot <- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("") + ylab("") + ylim(0,150) + ggtitle("Dataset 2: semilandmarks")
 
 timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,50) + ggtitle("Dataset 3: PC coordinates")
 
 timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("") + ylim(0,7.5) + ggtitle("Dataset 4: traditional morphometrics")
 
 grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)
@@ -236,19 +236,19 @@ timeMoult <- c(1, 1, 11, 700, 1)
 timedata <- data.frame(test, timePBDB, timeOutline, timePC, timeMoult)
 
 timePBDBplot <- ggplot(timedata, aes(x=reorder(test,-timePBDB), y=timePBDB, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePBDB, vjust = -0.5), size = 3) + xlab("") + ylab("Time taken (min)") + ylim(0,730) + ggtitle("Dataset 1: occurrences")
 
 timeOutlineplot <- ggplot(timedata, aes(x=reorder(test,-timeOutline), y=timeOutline, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeOutline, vjust = -0.5),  size = 3) + xlab("") + ylab("") + ylim(0,160) + ggtitle("Dataset 2: semilandmarks")
 
 timePCplot <- ggplot(timedata, aes(x=reorder(test,-timePC), y=timePC, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timePC, vjust = -0.5),  size = 3) + xlab("Imputation method") + ylab("Time taken (min)") + ylim(0,50) + ggtitle("Dataset 3: PC coordinates")
 
 timeMoultplot <- ggplot(timedata, aes(x=reorder(test,-timeMoult), y=timeMoult, fill = as.factor(test))) + geom_bar(stat = "identity") +
-  theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12), axis.text.x = element_text(angle = 45, hjust = 1)) + 
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16), axis.text.x = element_text(angle = 45, hjust = 1)) + 
   scale_fill_brewer(palette = "Set2") + geom_text(aes(label = timeMoult, vjust = -0.5), size = 3) + xlab("Imputation method") + ylab("") + ylim(0,700) + ggtitle("Dataset 4: traditional morphometrics")
 
 grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2, ncol = 2)
@@ -352,12 +352,12 @@ data1ordersplottingMNAR <- read.csv("./datasets/Results-comparisonplots/Dataset1
 orderMARplot <- ggplot(data1ordersplottingMAR, aes(x=order, y=freq, colour = test)) +
   geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
   geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
-  theme_bw() + theme(axis.text = element_text(size = 15), axis.title = element_text(size = 15), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MAR data")
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MAR data")
 
 orderMNARplot <- ggplot(data1ordersplottingMNAR, aes(x=order, y=freq, colour = test)) +
   geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
   geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
-  theme_bw() + theme(axis.text = element_text(size = 15), axis.title = element_text(size = 15), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MNAR data")
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MNAR data")
   
 grid.arrange(orderMARplot, orderMNARplot, nrow = 2, ncol = 1) 
 ```
@@ -366,8 +366,70 @@ Looking at different variables in downstream analyses can reveal additional nuan
 
 ```{r}
 #| label: fig-ds1diversity
+#| fig-cap: Diversity through the Palaeozoic, reconstructed for each dataset (see legend). Occurrence data is summed for each geological stage of the Palaeozoic, and plotted at the mid-point for each stage. 
 #| fig-height: 16
 #| fig-width: 10
+
+library(palaeoverse)
+library(reshape2)
+library(deeptime)
+library(geomtextpath)
+library(ggrepel)
+
+#define bins to use - to count occurrences per stage
+bins <- time_bins(interval = c("Phanerozoic"), rank = "stage")
+
+#count occurrences by time bin defined above for each dataset
+data1originaltime <- bin_time(occdf = data1original, bins = bins, method = "all")
+data1midasMAR <- subset(data1midasMAR, max_ma <=541)
+data1midastimeMAR <- bin_time(occdf = data1midasMAR, bins = bins, method = "all") #put limits on the graph below because midas imputed many occurrences outside of the Ordovician (as much as 900-150Ma!)
+data1knntimeMAR <- bin_time(occdf = data1knnMAR, bins = bins, method = "all")
+data1micetimeMAR <- bin_time(occdf = data1miceMAR, bins = bins, method = "all")
+data1mlimtimeMAR <- bin_time(occdf = data1mlimMAR, bins = bins, method = "all")
+data1mrangertimeMAR <- bin_time(occdf = data1mrangerMAR, bins = bins, method = "all")
+
+data1originaltime <- group_apply(occdf = data1originaltime, group = "bin_midpoint", fun = nrow)
+data1midastimeMAR <- group_apply(occdf = data1midastimeMAR, group = "bin_midpoint", fun = nrow)
+data1knntimeMAR <- group_apply(occdf = data1knntimeMAR, group = "bin_midpoint", fun = nrow)
+data1micetimeMAR <- group_apply(occdf = data1micetimeMAR, group = "bin_midpoint", fun = nrow)
+data1mlimtimeMAR <- group_apply(occdf = data1mlimtimeMAR, group = "bin_midpoint", fun = nrow)
+data1mrangertimeMAR <- group_apply(occdf = data1mrangertimeMAR, group = "bin_midpoint", fun = nrow)
+
+data1midasMNAR <- subset(data1midasMNAR, max_ma <=541)
+data1midastimeMNAR <- bin_time(occdf = data1midasMNAR, bins = bins, method = "all") #put limits on the graph below because midas imputed many occurrences outside of the Ordovician (as much as 900-150Ma!)
+data1knntimeMNAR <- bin_time(occdf = data1knnMNAR, bins = bins, method = "all")
+data1micetimeMNAR <- bin_time(occdf = data1miceMNAR, bins = bins, method = "all")
+data1mlimtimeMNAR <- bin_time(occdf = data1mlimMNAR, bins = bins, method = "all")
+data1mrangertimeMNAR <- bin_time(occdf = data1mrangerMNAR, bins = bins, method = "all")
+
+data1midastimeMNAR <- group_apply(occdf = data1midastimeMNAR, group = "bin_midpoint", fun = nrow)
+data1knntimeMNAR <- group_apply(occdf = data1knntimeMNAR, group = "bin_midpoint", fun = nrow)
+data1micetimeMNAR <- group_apply(occdf = data1micetimeMNAR, group = "bin_midpoint", fun = nrow)
+data1mlimtimeMNAR <- group_apply(occdf = data1mlimtimeMNAR, group = "bin_midpoint", fun = nrow)
+data1mrangertimeMNAR <- group_apply(occdf = data1mrangertimeMNAR, group = "bin_midpoint", fun = nrow)
+
+#bind datasets to make one graph below
+diversitydataMAR <-rbind(data1originaltime, data1knntimeMAR, data1micetimeMAR, data1mlimtimeMAR, data1midastimeMAR, data1mrangertimeMAR)
+diversitydataMAR <- melt(list(original = data1originaltime, kNN = data1knntimeMAR, mice = data1micetimeMAR, mlim = data1mlimtimeMAR, MIDASpy = data1midastimeMAR, missRanger = data1mrangertimeMAR), id.vars = "bin_midpoint")
+
+diversitydataMNAR <-rbind(data1originaltime, data1knntimeMNAR, data1micetimeMNAR, data1mlimtimeMNAR, data1midastimeMNAR, data1mrangertimeMNAR)
+diversitydataMNAR <- melt(list(original = data1originaltime, kNN = data1knntimeMNAR, mice = data1micetimeMNAR, mlim = data1mlimtimeMNAR, MIDASpy = data1midastimeMNAR, missRanger = data1mrangertimeMNAR), id.vars = "bin_midpoint")
+
+#plot all dataset occurrence counts on same graph
+diversitydataMAR$bin_midpoint=as.numeric(diversitydataMAR$bin_midpoint)
+diversitydataMNAR$bin_midpoint=as.numeric(diversitydataMNAR$bin_midpoint) #bin midpoint x axis needs to be numeric for scaling to work in plot
+
+diversityplotMAR <- ggplot(diversitydataMAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
+  scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) +
+  scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) +
+  geom_textline(aes(label = L1), hjust = 1, vjust = -0.1, size = 5) + ggtitle("MAR data")
+
+diversityplotMNAR <- ggplot(diversitydataMNAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
+  scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) +
+  scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) +
+  geom_textline(aes(label = L1), hjust = 1, vjust = -0.1, size = 5) + ggtitle("MNAR data")
+
+grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) 
 ```
 
 ## Semilandmark data(set2)
