@@ -515,9 +515,6 @@ plot(x = data1mrangerMNARplace$max_ma,
 axis_geo(side = 1, intervals = "periods")
 
 
-#comparison kernel density estimates - I would need to run the imputations again I think as it uses the mice files
-densityplot(diversitydata$bin_midpoint, colour = "L1")
-#not sure this is needed
 
 
 
