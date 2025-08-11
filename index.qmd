@@ -421,8 +421,7 @@ diversitydataMNAR$bin_midpoint=as.numeric(diversitydataMNAR$bin_midpoint) #bin m
 
 diversityplotMAR <- ggplot(diversitydataMAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
   scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) +
-  scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) +
-  geom_textline(aes(label = L1), hjust = 1, vjust = -0.1, size = 5) + ggtitle("MAR data")
+  scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) + geom_label_repel(aes(label = round(L1)), box.padding = 0.5, point.padding = 0.5) + ggtitle("MAR data")
 
 diversityplotMNAR <- ggplot(diversitydataMNAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
   scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) +
