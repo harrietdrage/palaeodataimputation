@@ -352,12 +352,12 @@ data1ordersplottingMNAR <- read.csv("./datasets/Results-comparisonplots/Dataset1
 orderMARplot <- ggplot(data1ordersplottingMAR, aes(x=order, y=freq, colour = test)) +
   geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
   geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
-  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MAR data")
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + xlab("Order") + ylab("Occurrence count") + ggtitle("MAR data")
 
 orderMNARplot <- ggplot(data1ordersplottingMNAR, aes(x=order, y=freq, colour = test)) +
   geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
   geom_segment(aes(x=order, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
-  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) + xlab("Order") + ylab("Occurrence count") + ggtitle("MNAR data")
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + xlab("Order") + ylab("Occurrence count") + ggtitle("MNAR data")
   
 grid.arrange(orderMARplot, orderMNARplot, nrow = 2, ncol = 1) 
 ```
@@ -375,6 +375,20 @@ library(reshape2)
 library(deeptime)
 library(geomtextpath)
 library(ggrepel)
+
+data1original <- read.csv("./datasets/Missingdatatest1_PBDB_USE.csv")
+
+data1midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMIDASpy_0.1p100epoch_error1.68.csv")
+data1mlimMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMLIMsingle0.1p_1.42error.csv")
+data1knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationkNNsingle0.1p_1.42error_v2.csv")
+data1miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMICEsingle0.1p10iter_1.52error_pmm_v2.csv")
+data1mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationmissranger0.1p_1.42error.csv")
+
+data1midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMIDASpy_0.1p100epoch_error1.92.csv")
+data1mlimMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMLIMsingle0.1p_1.38error.csv")
+data1knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationkNNsingle0.1p_1.38error.csv")
+data1miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMICEsingle0.1p10iter_1.38error_pmm.csv")
+data1mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationmissranger0.1p_1.38error.csv")
 
 #define bins to use - to count occurrences per stage
 bins <- time_bins(interval = c("Phanerozoic"), rank = "stage")
@@ -420,13 +434,10 @@ diversitydataMAR$bin_midpoint=as.numeric(diversitydataMAR$bin_midpoint)
 diversitydataMNAR$bin_midpoint=as.numeric(diversitydataMNAR$bin_midpoint) #bin midpoint x axis needs to be numeric for scaling to work in plot
 
 diversityplotMAR <- ggplot(diversitydataMAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
-  scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) +
-  scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) + geom_label_repel(aes(label = round(L1)), box.padding = 0.5, point.padding = 0.5) + ggtitle("MAR data")
+  scale_fill_brewer(palette = "Set2") + theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) + scale_y_continuous(name = "Occurrence count", breaks = seq(0,8000,by=2000), limits = c(0,8000)) + geom_textline(aes(label = L1), hjust = 1, vjust = -0.1, size = 5, show.legend = FALSE) + ggtitle("MAR data")
 
 diversityplotMNAR <- ggplot(diversitydataMNAR, aes(x = bin_midpoint, y = value, colour = L1, group = L1)) + geom_point() + geom_line() + 
-  scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8)) +
-  scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) +
-  geom_textline(aes(label = L1), hjust = 1, vjust = -0.1, size = 5) + ggtitle("MNAR data")
+  scale_fill_brewer(palette = "Set2") + theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + scale_x_continuous(name = "Time (Ma)", breaks = seq(440,500,by=5), limits = c(435,500)) + scale_y_continuous(name = "Occurrence count", breaks = seq(0,8000,by=2000), limits = c(0,8000)) + geom_textline(aes(label = L1), hjust = 1, vjust = 1.3, size = 5, show.legend = FALSE) + ggtitle("MNAR data")
 
 grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) 
 ```
