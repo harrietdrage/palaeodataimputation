@@ -498,8 +498,23 @@ ggplot(diversitydata, aes(x = bin_midpoint, y = value, colour = L1, group = L1))
 
 
 ####also use palaeorotate from palaeoverse to check the coordinates for PBDB occurrences
-data1mrangerMNARplace <- palaeorotate(occdf = data1mrangerMNAR, age = "max_ma", lng = "lng", lat = "lat",
-                                   method = "point", model = "PALEOMAP")
+#rotate occurrences back to Ordovician with paleomap model
+data1originalplace <- palaeorotate(occdf = data1original, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+
+data1knnMARplace <- palaeorotate(occdf = data1knnMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+
+data1midasMARplace <- palaeorotate(occdf = data1midasMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+
+data1knnMNARplace <- palaeorotate(occdf = data1knnMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+
+data1midasMNARplace <- palaeorotate(occdf = data1midasMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+
+write.csv(data1originalplace, "./datasets/Results-comparisonplots/Dataset1_original_paleomap.csv")
+write.csv(data1knnMARplace, "./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv")
+write.csv(data1midasMARplace, "./datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv")
+write.csv(data1knnMNARplace, "./datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv")
+write.csv(data1midasMNARplace, "./datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv")
+
 
 plot(x = data1mrangerMNARplace$max_ma,
      y = data1mrangerMNARplace$p_lat,

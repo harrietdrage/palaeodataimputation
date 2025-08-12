@@ -260,49 +260,49 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
 
 The root mean square error (RMSE) values for dataset 1 imputation of MAR and MNAR data are given in @tbl-ds1, and displayed in @fig-ds1error. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower, and very comparable, RMSEs, with missRanger performing very slightly better based on the RMSE values (@tbl-ds1). Interestingly, RMSE did not increase in line with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE results were similar for MNAR data imputation, with all methods (including mice) performing comparably well except for MIDASpy (@tbl-ds1; @fig-ds1error), and with similar RMSE values to the best-performing methods imputing MAR data. If anything, the RMSE values were slightly lower in general for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show an increasing trend with missingness proportion, except for the worst-performing method MIDASpy (@fig-ds1error).
 
-+-------------------+-------------------------+--------------+---------------------------------------------+-----------+----------------------------------------------+
-| Imputation method | Proportion missing data | MAR RMSE     | Approx. time taken (min) at p = 0.1 for MAR | MNAR RMSE | Approx. time taken (min) at p = 0.1 for MNAR |
-+===================+=========================+==============+=============================================+===========+==============================================+
-| kNN               | 0.05\                   | 1.45\        | 4                                           | 1.38\     | 4                                            |
-|                   | **0.1**\                | **1.42**\    |                                             | **1.38**\ |                                              |
-|                   | 0.2\                    | 1.42\        |                                             | 1.40\     |                                              |
-|                   | 0.3\                    | 1.43\        |                                             | 1.42\     |                                              |
-|                   | 0.4\                    | 1.42\        |                                             | 1.40\     |                                              |
-|                   | 0.5\                    | 1.41\        |                                             | 1.42\     |                                              |
-|                   | 0.7                     | 1.40         |                                             | 1.35      |                                              |
-+-------------------+-------------------------+--------------+---------------------------------------------+-----------+----------------------------------------------+
-| missRanger        | 0.05\                   | 1.44\        | 1                                           | 1.38\     | 1                                            |
-|                   | **0.1**\                | **1.42**\    |                                             | **1.38**\ |                                              |
-|                   | 0.2\                    | 1.42\        |                                             | 1.41\     |                                              |
-|                   | 0.3\                    | 1.43\        |                                             | 1.44\     |                                              |
-|                   | 0.4\                    | 1.41\        |                                             | 1.42\     |                                              |
-|                   | 0.5\                    | 1.41\        |                                             | 1.43\     |                                              |
-|                   | 0.7                     | 1.39         |                                             | 1.31      |                                              |
-+-------------------+-------------------------+--------------+---------------------------------------------+-----------+----------------------------------------------+
-| mice single       | 0.05\                   | 1.48\        | \>700\                                      | 1.38\     | 488                                          |
-|                   | **0.1**\                | **1.52**\    | (i.e., \>1 day)                             | **1.38**\ |                                              |
-|                   | 0.2\                    | 1.61\        |                                             | 1.41\     |                                              |
-|                   | 0.3\                    | 1.69\        |                                             | 1.43\     |                                              |
-|                   | 0.4\                    | 1.79\        |                                             | 1.42\     |                                              |
-|                   | 0.5\                    | 1.92\        |                                             | 1.43\     |                                              |
-|                   | 0.7                     | 1.94         |                                             | 1.41      |                                              |
-+-------------------+-------------------------+--------------+---------------------------------------------+-----------+----------------------------------------------+
-| mlim single       | 0.05\                   | 1.44\        | 42                                          | 1.38\     | 355                                          |
-|                   | **0.1**\                | **1.42**\    |                                             | **1.38**\ |                                              |
-|                   | 0.2\                    | 1.43\        |                                             | 1.41\     |                                              |
-|                   | 0.3\                    | 1.43\        |                                             | 1.44\     |                                              |
-|                   | 0.4\                    | 1.42\        |                                             | 1.42\     |                                              |
-|                   | 0.5\                    | 1.42\        |                                             | 1.44\     |                                              |
-|                   | 0.7                     | 1.40         |                                             | 1.34      |                                              |
-+-------------------+-------------------------+--------------+---------------------------------------------+-----------+----------------------------------------------+
-| MIDASpy single    | 0.05\                   | 1.60\        | 27                                          | 1.74\     | 33                                           |
-|                   | **0.1**\                | **1.68**\    |                                             | **1.92**\ |                                              |
-|                   | 0.2\                    | 1.87\        |                                             | 2.65\     |                                              |
-|                   | 0.3\                    | 2.03\        |                                             | 2.90\     |                                              |
-|                   | 0.4\                    | 2.17\        |                                             | 3.42\     |                                              |
-|                   | 0.5\                    | 2.33\        |                                             | 4.24\     |                                              |
-|                   | 0.7                     | 3.07         |                                             | 8.71      |                                              |
-+-------------------+-------------------------+--------------+---------------------------------------------+-----------+----------------------------------------------+
++-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
+| Imputation method | Proportion missing data | MAR RMSE  | Approx. time taken (min) at p = 0.1 for MAR | MNAR RMSE | Approx. time taken (min) at p = 0.1 for MNAR |
++===================+=========================+===========+=============================================+===========+==============================================+
+| kNN               | 0.05\                   | 1.45\     | 4                                           | 1.38\     | 4                                            |
+|                   | **0.1**\                | **1.42**\ |                                             | **1.38**\ |                                              |
+|                   | 0.2\                    | 1.42\     |                                             | 1.40\     |                                              |
+|                   | 0.3\                    | 1.43\     |                                             | 1.42\     |                                              |
+|                   | 0.4\                    | 1.42\     |                                             | 1.40\     |                                              |
+|                   | 0.5\                    | 1.41\     |                                             | 1.42\     |                                              |
+|                   | 0.7                     | 1.40      |                                             | 1.35      |                                              |
++-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
+| missRanger        | 0.05\                   | 1.44\     | 1                                           | 1.38\     | 1                                            |
+|                   | **0.1**\                | **1.42**\ |                                             | **1.38**\ |                                              |
+|                   | 0.2\                    | 1.42\     |                                             | 1.41\     |                                              |
+|                   | 0.3\                    | 1.43\     |                                             | 1.44\     |                                              |
+|                   | 0.4\                    | 1.41\     |                                             | 1.42\     |                                              |
+|                   | 0.5\                    | 1.41\     |                                             | 1.43\     |                                              |
+|                   | 0.7                     | 1.39      |                                             | 1.31      |                                              |
++-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
+| mice single       | 0.05\                   | 1.48\     | \>700\                                      | 1.38\     | 488                                          |
+|                   | **0.1**\                | **1.52**\ | (i.e., \>1 day)                             | **1.38**\ |                                              |
+|                   | 0.2\                    | 1.61\     |                                             | 1.41\     |                                              |
+|                   | 0.3\                    | 1.69\     |                                             | 1.43\     |                                              |
+|                   | 0.4\                    | 1.79\     |                                             | 1.42\     |                                              |
+|                   | 0.5\                    | 1.92\     |                                             | 1.43\     |                                              |
+|                   | 0.7                     | 1.94      |                                             | 1.41      |                                              |
++-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
+| mlim single       | 0.05\                   | 1.44\     | 42                                          | 1.38\     | 355                                          |
+|                   | **0.1**\                | **1.42**\ |                                             | **1.38**\ |                                              |
+|                   | 0.2\                    | 1.43\     |                                             | 1.41\     |                                              |
+|                   | 0.3\                    | 1.43\     |                                             | 1.44\     |                                              |
+|                   | 0.4\                    | 1.42\     |                                             | 1.42\     |                                              |
+|                   | 0.5\                    | 1.42\     |                                             | 1.44\     |                                              |
+|                   | 0.7                     | 1.40      |                                             | 1.34      |                                              |
++-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
+| MIDASpy single    | 0.05\                   | 1.60\     | 27                                          | 1.74\     | 33                                           |
+|                   | **0.1**\                | **1.68**\ |                                             | **1.92**\ |                                              |
+|                   | 0.2\                    | 1.87\     |                                             | 2.65\     |                                              |
+|                   | 0.3\                    | 2.03\     |                                             | 2.90\     |                                              |
+|                   | 0.4\                    | 2.17\     |                                             | 3.42\     |                                              |
+|                   | 0.5\                    | 2.33\     |                                             | 4.24\     |                                              |
+|                   | 0.7                     | 3.07      |                                             | 8.71      |                                              |
++-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
 
 : Root mean square error (RMSE) values and time taken for each data imputation method for dataset 1 (PBDB occurrence data), for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. The mlim tests used the XGB algorithm rather than the standard ELNET algorithm because it resulted in fewer errors, though took a longer time to complete. The MNAR mice tests used the sample algorithm rather than pmm (used for the MAR tests) for the same reason. {#tbl-ds1}
 
@@ -450,30 +450,11 @@ Simple biogeographic analyses also reveal large differences in the performance o
 #| fig-height: 16
 #| fig-width: 10
 
-data1original <- read.csv("./datasets/Missingdatatest1_PBDB_USE.csv")
-
-data1midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMIDASpy_0.1p100epoch_error1.68.csv")
-data1mlimMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMLIMsingle0.1p_1.42error.csv")
-data1knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationkNNsingle0.1p_1.42error_v2.csv")
-data1miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationMICEsingle0.1p10iter_1.52error_pmm_v2.csv")
-data1mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest1_PBDB_postimputationmissranger0.1p_1.42error.csv")
-
-data1midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMIDASpy_0.1p100epoch_error1.92.csv")
-data1mlimMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMLIMsingle0.1p_1.38error.csv")
-data1knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationkNNsingle0.1p_1.38error.csv")
-data1miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationMICEsingle0.1p10iter_1.38error_pmm.csv")
-data1mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest1_PBDB_MNAR_postimputationmissranger0.1p_1.38error.csv")
-
-#rotate occurrences back to Ordovician with paleomap model
-data1originalplace <- palaeorotate(occdf = data1original, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-
-data1knnMARplace <- palaeorotate(occdf = data1knnMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-
-data1midasMARplace <- palaeorotate(occdf = data1midasMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-
-data1knnMNARplace <- palaeorotate(occdf = data1knnMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-
-data1midasMNARplace <- palaeorotate(occdf = data1midasMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1originalplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_original_paleomap.csv")
+plotknnMARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv")
+plotmidasMARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv")
+plotknnMNARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv")
+plotmidasMNARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv")
 
 #plots
 plotoriginalplace <- ggplot(data1originalplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("original")
@@ -493,43 +474,43 @@ grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARp
 
 The MAR and MNAR imputation RMSE and time results are given in @tbl-ds2, and the RMSE results displayed in @fig-ds2error. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (\@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (@fig-ds2error). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (\@fig-ds2error).
 
-+-------------------+-------------------------+-------------+---------------------------------------------+------------------+----------------------------------------------+
-| Imputation method | Proportion missing data | MAR RMSE    | Approx. time taken (min) at p = 0.1 for MAR | MNAR RMSE        | Approx. time taken (min) at p = 0.1 for MNAR |
-+===================+=========================+=============+=============================================+==================+==============================================+
-| kNN               | 0.05\                   | 0.113\      | 1                                           | 0.150\           | 1                                            |
-|                   | **0.1**\                | **0.129**\  |                                             | **0.173**\       |                                              |
-|                   | 0.2\                    | 0.152\      |                                             | 0.219\           |                                              |
-|                   | 0.3\                    | 0.178\      |                                             | 0.253\           |                                              |
-|                   | 0.4\                    | 0.205\      |                                             | 0.435\           |                                              |
-|                   | 0.5\                    | 0.276\      |                                             | 0.619\           |                                              |
-|                   | 0.7                     | 1.19        |                                             | 0.776            |                                              |
-+-------------------+-------------------------+-------------+---------------------------------------------+------------------+----------------------------------------------+
-| missRanger        | 0.05\                   | 0.0323\     | 2                                           | 0.0374\          | 2                                            |
-|                   | **0.1**\                | **0.0345**\ |                                             | **0.0410**\      |                                              |
-|                   | 0.2\                    | 0.0384\     |                                             | 0.0499\          |                                              |
-|                   | 0.3\                    | 0.0424\     |                                             | 0.0625\          |                                              |
-|                   | 0.4\                    | 0.0495\     |                                             | 0.0807\          |                                              |
-|                   | 0.5\                    | 0.0583\     |                                             | 0.115\           |                                              |
-|                   | 0.7                     | 0.0871      |                                             | 0.295            |                                              |
-+-------------------+-------------------------+-------------+---------------------------------------------+------------------+----------------------------------------------+
-| mice single       | 0.05\                   | 0.0494\     | 145                                         | 0.0607\          | 155                                          |
-|                   | **0.1**\                | **0.0495**\ |                                             | **0.0594**\      |                                              |
-|                   | 0.2\                    | 0.0516\     |                                             | 0.0671\          |                                              |
-|                   | 0.3\                    | 0.0543\     |                                             | 0.0767\          |                                              |
-|                   | 0.4\                    | 0.0595\     |                                             | 0.0989\          |                                              |
-|                   | 0.5\                    | 0.0673\     |                                             | 0.208\           |                                              |
-|                   | 0.7                     | 1.69        |                                             | 1.54             |                                              |
-+-------------------+-------------------------+-------------+---------------------------------------------+------------------+----------------------------------------------+
-| mlim single       | N/A                     | N/A         | N/A                                         | N/A              | N/A                                          |
-+-------------------+-------------------------+-------------+---------------------------------------------+------------------+----------------------------------------------+
-| MIDASpy single    | 0.05\                   | 0.314\      | 2                                           | 0.362\           | 2                                            |
-|                   | **0.1**\                | **0.307**\  |                                             | **0.361**\       |                                              |
-|                   | 0.2\                    | 0.316\      |                                             | 0.365\           |                                              |
-|                   | 0.3\                    | 0.319\      |                                             | 0.373\           |                                              |
-|                   | 0.4\                    | 0.325\      |                                             | 0.396\           |                                              |
-|                   | 0.5\                    | 0.323\      |                                             | 0.503\           |                                              |
-|                   | 0.7                     | 0.328       |                                             | 0.577            |                                              |
-+-------------------+-------------------------+-------------+---------------------------------------------+------------------+----------------------------------------------+
++-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
+| Imputation method | Proportion missing data | MAR RMSE    | Approx. time taken (min) at p = 0.1 for MAR | MNAR RMSE   | Approx. time taken (min) at p = 0.1 for MNAR |
++===================+=========================+=============+=============================================+=============+==============================================+
+| kNN               | 0.05\                   | 0.113\      | 1                                           | 0.150\      | 1                                            |
+|                   | **0.1**\                | **0.129**\  |                                             | **0.173**\  |                                              |
+|                   | 0.2\                    | 0.152\      |                                             | 0.219\      |                                              |
+|                   | 0.3\                    | 0.178\      |                                             | 0.253\      |                                              |
+|                   | 0.4\                    | 0.205\      |                                             | 0.435\      |                                              |
+|                   | 0.5\                    | 0.276\      |                                             | 0.619\      |                                              |
+|                   | 0.7                     | 1.19        |                                             | 0.776       |                                              |
++-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
+| missRanger        | 0.05\                   | 0.0323\     | 2                                           | 0.0374\     | 2                                            |
+|                   | **0.1**\                | **0.0345**\ |                                             | **0.0410**\ |                                              |
+|                   | 0.2\                    | 0.0384\     |                                             | 0.0499\     |                                              |
+|                   | 0.3\                    | 0.0424\     |                                             | 0.0625\     |                                              |
+|                   | 0.4\                    | 0.0495\     |                                             | 0.0807\     |                                              |
+|                   | 0.5\                    | 0.0583\     |                                             | 0.115\      |                                              |
+|                   | 0.7                     | 0.0871      |                                             | 0.295       |                                              |
++-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
+| mice single       | 0.05\                   | 0.0494\     | 145                                         | 0.0607\     | 155                                          |
+|                   | **0.1**\                | **0.0495**\ |                                             | **0.0594**\ |                                              |
+|                   | 0.2\                    | 0.0516\     |                                             | 0.0671\     |                                              |
+|                   | 0.3\                    | 0.0543\     |                                             | 0.0767\     |                                              |
+|                   | 0.4\                    | 0.0595\     |                                             | 0.0989\     |                                              |
+|                   | 0.5\                    | 0.0673\     |                                             | 0.208\      |                                              |
+|                   | 0.7                     | 1.69        |                                             | 1.54        |                                              |
++-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
+| mlim single       | N/A                     | N/A         | N/A                                         | N/A         | N/A                                          |
++-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
+| MIDASpy single    | 0.05\                   | 0.314\      | 2                                           | 0.362\      | 2                                            |
+|                   | **0.1**\                | **0.307**\  |                                             | **0.361**\  |                                              |
+|                   | 0.2\                    | 0.316\      |                                             | 0.365\      |                                              |
+|                   | 0.3\                    | 0.319\      |                                             | 0.373\      |                                              |
+|                   | 0.4\                    | 0.325\      |                                             | 0.396\      |                                              |
+|                   | 0.5\                    | 0.323\      |                                             | 0.503\      |                                              |
+|                   | 0.7                     | 0.328       |                                             | 0.577       |                                              |
++-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
 
 : RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. Mlim did not successfully impute this dataset; many errors were generated during computation, regardless of which algorithm was used (ELNET, XGB, a combination, etc.). {#tbl-ds2}
 
