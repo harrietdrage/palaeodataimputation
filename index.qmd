@@ -451,10 +451,10 @@ Simple biogeographic analyses also reveal large differences in the performance o
 #| fig-width: 10
 
 data1originalplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_original_paleomap.csv")
-plotknnMARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv")
-plotmidasMARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv")
-plotknnMNARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv")
-plotmidasMNARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv")
+data1knnMARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv")
+data1midasMARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv")
+data1knnMNARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv")
+data1midasMNARplace <- read.csv("./datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv")
 
 #plots
 plotoriginalplace <- ggplot(data1originalplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("original")
