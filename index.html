@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Harriet B. Drage">
-<meta name="dcterms.date" content="2025-08-11">
+<meta name="dcterms.date" content="2025-08-12">
 <meta name="keywords" content="Data imputation, Missing data, Trilobites, Palaeontological data, Occurrence data, Machine learning">
 
 <title>Palaeontological data imputation performance using standard computing power</title>
@@ -73,10 +73,10 @@ div.csl-indent {
 ">
 <meta name="citation_keywords" content="Data imputation,Missing data,Trilobites,Palaeontological data,Occurrence data,Machine learning">
 <meta name="citation_author" content="Harriet B. Drage">
-<meta name="citation_publication_date" content="2025-08-11">
-<meta name="citation_cover_date" content="2025-08-11">
+<meta name="citation_publication_date" content="2025-08-12">
+<meta name="citation_cover_date" content="2025-08-12">
 <meta name="citation_year" content="2025">
-<meta name="citation_online_date" content="2025-08-11">
+<meta name="citation_online_date" content="2025-08-12">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="BioRxiv">
 <meta name="citation_reference" content="citation_title=The coevolution of rostral keratin and tooth distribution in dinosaurs;,citation_abstract=Teeth evolved early in vertebrate evolution, and their morphology reflects important specializations in diet and ecology among species. The toothless jaws (edentulism) in extant birds likely coevolved with beak keratin, which functionally replaced teeth. However, extinct dinosaurs lost teeth multiple times independently and exhibited great variation in toothrow distribution and rhamphotheca-like keratin structures. Here, we use rostral jawbone surface texture as a proxy for rostral keratin covering and phylogenetic comparative models to test for the influence of rostral keratin on toothrow distribution in Mesozoic dinosaurs. We find that the evolution of rostral keratin covering explains partial toothrow reduction but not jaw toothlessness. Toothrow reduction preceded the evolution of rostral keratin cover in theropods. Non-theropod dinosaurs evolved continuous toothrows despite evolving rostral keratin covers (e.g. some ornithischians and sauropodomorphs). We also show that rostral keratin covers did not significantly increase the evolutionary rate of tooth loss, which further delineates the antagonistic relationship between these structures. Our results suggest that the evolution of rostral keratin had a limited effect on suppressing tooth development. Independent changes in jaw development may have facilitated further tooth loss. Furthermore, the evolution of strong chemical digestion, a gizzard, and a dietary shift to omnivory or herbivory likely alleviated selective pressures for tooth development.;,citation_author=Isaura Aguilar-Pedrayes;,citation_author=Jacob D. Gardner;,citation_author=Chris L. Organ;,citation_publication_date=2024-01;,citation_cover_date=2024-01;,citation_year=2024;,citation_issue=2015;,citation_doi=10.1098/rspb.2023.1713;,citation_volume=291;,citation_journal_title=Proceedings of the Royal Society B: Biological Sciences;,citation_publisher=Royal Society;">
@@ -162,7 +162,7 @@ div.csl-indent {
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">August 11, 2025</p>
+              <p class="date">August 12, 2025</p>
             </div>
           </div>
           
@@ -494,10 +494,10 @@ Table&nbsp;3: Root mean square error (RMSE) values and time taken for each data 
 <colgroup>
 <col style="width: 11%">
 <col style="width: 15%">
-<col style="width: 8%">
-<col style="width: 27%">
 <col style="width: 7%">
 <col style="width: 27%">
+<col style="width: 7%">
+<col style="width: 28%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -679,16 +679,31 @@ Figure&nbsp;4: Occurrence frequency for all represented trilobite orders in the 
 </div>
 </div>
 </div>
-<p>Looking at different variables in downstream analyses can reveal additional nuances to the successes of the different imputation methods, helping to better inform choice of imputation method. For example, occurrence datasets such as this are used not just for summary statistics as above, but frequently for broad-scale palaeodiversity and biogeography analyses. On plotting palaeodiversity through time (@fig-ds1diversity), we can see that …</p>
+<p>Looking at different variables in downstream analyses can reveal additional nuances to the successes of the different imputation methods, helping to better inform choice of imputation method. For example, occurrence datasets such as this are used not just for summary statistics as above, but frequently for broad-scale palaeodiversity and biogeography analyses. On plotting palaeodiversity through time (@fig-ds1diversity), we can see that there are clear differences in the success of the different imputation methods in replicating the original complete dataset. Firstly, MIDASpy did a reasonable job of replicating occurrence counts within the central part of the time studied for both MAR and MNAR data, but inflated the occurrence counts towards the tails of the Ordovician. Moreover, the dataset imputed by MIDASpy actually had to be filtered during analysis to remove occurrences outside of the Ordovician, because it imputed occurrences of trilobites as early as 900Ma and late as 150Ma. This is patently problematic given the original dataset included only Ordovician occurrences and trilobites had not yet evolved at this earliest time nor did they survive until this latest time. In general, most methods were close to the original occurrence data at the start and end point of the sampled time period (though this may be a result of sampling, as less data had to be time-averaged at the start and ends), though for the MAR data mice hugely overestimated occurrence diversity at the start of the Ordovician (@fig-ds1diversity). Prior to about 449Ma, mice greatly overestimated occurrences in all stages of the Ordovician for the MAR and MNAR data, with this trend only stopping for the MNAR data after ~474Ma. For the MAR data, missRanger and mlim imputed datasets replicated the original dataset very well across the entire time period (@fig-ds1diversity), and kNN replicated the original dataset almost exactly (in fact, it is difficult to see the plotted diversity behind that of the original line because they track so closely). For the MNAR data, missRanger and mlim did a slightly worse job, generally marginally overestimating occurrences, as did kNN though the occurrence counts still closely tracked those of the original dataset (@fig-ds1diversity).</p>
 <div id="cell-fig-ds1diversity" class="cell">
 <div class="cell-output-display">
 <div id="fig-ds1diversity" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ds1diversity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-ds1diversity-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Diversity through the Palaeozoic, reconstructed for each dataset (see legend). Occurrence data is summed for each geological stage of the Palaeozoic, and plotted at the mid-point for each stage."><img src="index_files/figure-html/fig-ds1diversity-1.png" class="img-fluid figure-img" width="960"></a>
+<a href="index_files/figure-html/fig-ds1diversity-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Diversity through the Ordovician, reconstructed for each dataset (see legend). Occurrence data is summed for each geological stage of the Ordovician, and plotted at the mid-point for each stage."><img src="index_files/figure-html/fig-ds1diversity-1.png" class="img-fluid figure-img" width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds1diversity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Diversity through the Palaeozoic, reconstructed for each dataset (see legend). Occurrence data is summed for each geological stage of the Palaeozoic, and plotted at the mid-point for each stage.
+Figure&nbsp;5: Diversity through the Ordovician, reconstructed for each dataset (see legend). Occurrence data is summed for each geological stage of the Ordovician, and plotted at the mid-point for each stage.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Simple biogeographic analyses also reveal large differences in the performance of the data imputation methods for the PBDB occurrence dataset. Taking the most and least effective imputation methods, as compared to the original dataset, from the occurrence counts (@fig-ds1diversity), demonstrate they show similar capabilities for biogeography results (@fig-ds1geog). For the MAR data, kNN replicates the original latitudinal data well, while MIDASpy shows similar trends but much higher noise in any biogeographic signal. For the MNAR data both imputed datasets show much more noise, though slightly less for kNN than for MIDASpy. Only kNN and MIDASpy imputed datasets have been plotted here as examples of the extremes of imputation method performance, however, the results for the mice, missForest, and mlim imputed datasets for the MAR and MNAR data are available in Supplementary II.</p>
+<div id="cell-fig-ds1geog" class="cell">
+<div class="cell-output-display">
+<div id="fig-ds1geog" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ds1geog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-ds1geog-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Palaeogeography of occurrences through the Ordovician, reconstructed for each dataset (see legend)."><img src="index_files/figure-html/fig-ds1geog-1.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds1geog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Palaeogeography of occurrences through the Ordovician, reconstructed for each dataset (see legend).
 </figcaption>
 </figure>
 </div>
@@ -698,7 +713,7 @@ Figure&nbsp;5: Diversity through the Palaeozoic, reconstructed for each dataset 
 </section>
 <section id="semilandmark-dataset2" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds2" class="quarto-xref">Table&nbsp;4</a>, and the RMSE results displayed in <a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;6</a>. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer amount of computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results, with the MAR RMSE results being, in general, slightly lower across all tests. The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data (<a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;6</a>).</p>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds2" class="quarto-xref">Table&nbsp;4</a>, and the RMSE results displayed in <a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (<a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (@fig-ds2error).</p>
 <div id="tbl-ds2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -708,11 +723,11 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
-<col style="width: 14%">
-<col style="width: 7%">
+<col style="width: 15%">
+<col style="width: 8%">
 <col style="width: 26%">
-<col style="width: 10%">
-<col style="width: 26%">
+<col style="width: 8%">
+<col style="width: 27%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -847,19 +862,20 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 <div id="fig-ds2error" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ds2error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-ds2error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: RMSE values for each data imputation method for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds2error-1.png" class="img-fluid figure-img" width="960"></a>
+<a href="index_files/figure-html/fig-ds2error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: RMSE values for each data imputation method for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds2error-1.png" class="img-fluid figure-img" width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds2error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: RMSE values for each data imputation method for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
+Figure&nbsp;7: RMSE values for each data imputation method for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Dataset 2 represents semilandmark coordinates used as the base input for 2D morphometric analyses. We can thereby also assess the efficacy of the different imputation methods by analysing whether the imputed datasets can build realistic trilobite cephalon outlines, as in the original dataset 2.</p>
 </section>
 <section id="principal-component-dataset3" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds3" class="quarto-xref">Table&nbsp;5</a>, and the RMSE results displayed in <a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;7</a>. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again took longer than the other methods. RMSE for mice imputation was far higher for both missing data types than for the other methods (though mice performed better at MNAR than MAR data), with MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than those for mice imputation). kNN was the best-performing method for MAR data, but performed quite poorly on MNAR data, with missRanger and mlim both having almost as low RMSE values for MAR data and performing better on MNAR data (<a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;7</a>).</p>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds3" class="quarto-xref">Table&nbsp;5</a>, and the RMSE results displayed in <a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;8</a>. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again took longer than the other methods. RMSE for mice imputation was far higher for both missing data types than for the other methods (though mice performed better at MNAR than MAR data), with MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than those for mice imputation). kNN was the best-performing method for MAR data, but performed quite poorly on MNAR data, with missRanger and mlim both having almost as low RMSE values for MAR data and performing better on MNAR data (<a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;8</a>).</p>
 <div id="tbl-ds3" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1027,10 +1043,10 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 <div id="fig-ds3error" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ds3error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-ds3error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds3error-1.png" class="img-fluid figure-img" width="960"></a>
+<a href="index_files/figure-html/fig-ds3error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds3error-1.png" class="img-fluid figure-img" width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds3error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
+Figure&nbsp;8: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
 </figcaption>
 </figure>
 </div>
@@ -1040,7 +1056,7 @@ Figure&nbsp;7: RMSE values for each data imputation method for dataset 3 MAR and
 </section>
 <section id="traditional-morphometric-dataset4" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, and the RMSE results displayed in <a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;8</a>. Again, missRanger and kNN performed well, with low RMSE values (though higher for kNN on MNAR data), but mlim actually had the lowest RMSE values for the MAR data, and second-lowest for the MNAR data. MIDASpy imputation had higher RMSE values than these three methods, but with mice results performing least-well, though mice again performed better with MNAR than MAR data (<a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;8</a>).</p>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, and the RMSE results displayed in <a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;9</a>. Again, missRanger and kNN performed well, with low RMSE values (though higher for kNN on MNAR data), but mlim actually had the lowest RMSE values for the MAR data, and second-lowest for the MNAR data. MIDASpy imputation had higher RMSE values than these three methods, but with mice results performing least-well, though mice again performed better with MNAR than MAR data (<a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;9</a>).</p>
 <div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1209,10 +1225,10 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 <div id="fig-ds4error" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ds4error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-ds4error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds4error-1.png" class="img-fluid figure-img" width="960"></a>
+<a href="index_files/figure-html/fig-ds4error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds4error-1.png" class="img-fluid figure-img" width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds4error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
+Figure&nbsp;9: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
 </figcaption>
 </figure>
 </div>
@@ -1294,7 +1310,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
   author = {B. Drage, Harriet},
   title = {Palaeontological Data Imputation Performance Using Standard
     Computing Power},
-  date = {2025-08-11},
+  date = {2025-08-12},
   langid = {en},
   abstract = {Missing data is a notorious problem when considering
     fossil data for big data analyses of, for example, diversity trends
@@ -1320,7 +1336,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-b._drage2025" class="csl-entry quarto-appendix-citeas" role="listitem">
 B. Drage, Harriet. 2025. <span>“Palaeontological Data Imputation
-Performance Using Standard Computing Power.”</span> BioRxiv. August 11,
+Performance Using Standard Computing Power.”</span> BioRxiv. August 12,
 2025.
 </div></div></section></div></main>
 <!-- /main column -->

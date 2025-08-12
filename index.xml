@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-11">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-12">
 <year>2025</year>
 <month>8</month>
-<day>11</day>
+<day>12</day>
 </pub-date>
 
 
@@ -755,9 +755,9 @@ constant concern.</p>
           <table>
             <colgroup>
               <col width="12%" />
-              <col width="15%" />
-              <col width="9%" />
-              <col width="27%" />
+              <col width="16%" />
+              <col width="7%" />
+              <col width="28%" />
               <col width="7%" />
               <col width="28%" />
             </colgroup>
@@ -878,13 +878,62 @@ constant concern.</p>
       just for summary statistics as above, but frequently for
       broad-scale palaeodiversity and biogeography analyses. On plotting
       palaeodiversity through time (@fig-ds1diversity), we can see that
-      …</p>
+      there are clear differences in the success of the different
+      imputation methods in replicating the original complete dataset.
+      Firstly, MIDASpy did a reasonable job of replicating occurrence
+      counts within the central part of the time studied for both MAR
+      and MNAR data, but inflated the occurrence counts towards the
+      tails of the Ordovician. Moreover, the dataset imputed by MIDASpy
+      actually had to be filtered during analysis to remove occurrences
+      outside of the Ordovician, because it imputed occurrences of
+      trilobites as early as 900Ma and late as 150Ma. This is patently
+      problematic given the original dataset included only Ordovician
+      occurrences and trilobites had not yet evolved at this earliest
+      time nor did they survive until this latest time. In general, most
+      methods were close to the original occurrence data at the start
+      and end point of the sampled time period (though this may be a
+      result of sampling, as less data had to be time-averaged at the
+      start and ends), though for the MAR data mice hugely overestimated
+      occurrence diversity at the start of the Ordovician
+      (@fig-ds1diversity). Prior to about 449Ma, mice greatly
+      overestimated occurrences in all stages of the Ordovician for the
+      MAR and MNAR data, with this trend only stopping for the MNAR data
+      after ~474Ma. For the MAR data, missRanger and mlim imputed
+      datasets replicated the original dataset very well across the
+      entire time period (@fig-ds1diversity), and kNN replicated the
+      original dataset almost exactly (in fact, it is difficult to see
+      the plotted diversity behind that of the original line because
+      they track so closely). For the MNAR data, missRanger and mlim did
+      a slightly worse job, generally marginally overestimating
+      occurrences, as did kNN though the occurrence counts still closely
+      tracked those of the original dataset (@fig-ds1diversity).</p>
       <fig id="fig-ds1diversity">
-        <caption><p>Figure 5: Diversity through the Palaeozoic,
+        <caption><p>Figure 5: Diversity through the Ordovician,
         reconstructed for each dataset (see legend). Occurrence data is
-        summed for each geological stage of the Palaeozoic, and plotted
+        summed for each geological stage of the Ordovician, and plotted
         at the mid-point for each stage.</p></caption>
         <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1diversity-1.png" />
+      </fig>
+      <p>Simple biogeographic analyses also reveal large differences in
+      the performance of the data imputation methods for the PBDB
+      occurrence dataset. Taking the most and least effective imputation
+      methods, as compared to the original dataset, from the occurrence
+      counts (@fig-ds1diversity), demonstrate they show similar
+      capabilities for biogeography results (@fig-ds1geog). For the MAR
+      data, kNN replicates the original latitudinal data well, while
+      MIDASpy shows similar trends but much higher noise in any
+      biogeographic signal. For the MNAR data both imputed datasets show
+      much more noise, though slightly less for kNN than for MIDASpy.
+      Only kNN and MIDASpy imputed datasets have been plotted here as
+      examples of the extremes of imputation method performance,
+      however, the results for the mice, missForest, and mlim imputed
+      datasets for the MAR and MNAR data are available in Supplementary
+      II.</p>
+      <fig id="fig-ds1geog">
+        <caption><p>Figure 6: Palaeogeography of occurrences through the
+        Ordovician, reconstructed for each dataset (see
+        legend).</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1geog-1.png" />
       </fig>
     </sec>
   </sec>
@@ -893,20 +942,24 @@ constant concern.</p>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 4" rid="tbl-ds2">Table 4</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 6" rid="fig-ds2error">Figure 6</xref>. As for
+    <xref alt="Figure 7" rid="fig-ds2error">Figure 7</xref>. As for
     dataset 1, the kNN, missRanger and MIDASpy methods were all fast,
-    with mice taking a significantly longer amount of computational
-    time. For dataset 2, mlim imputation was effectively impossible,
-    with some tests completing successfully, but with most tests
-    reporting numerous model-creation errors and taking well over 24
-    hours of run-time (regardless of algorithm tested); mlim results
-    could therefore not be fairly evaluated. missRanger, followed by
-    mice, performed best for both MAR and MNAR data based on the RMSE
-    results, with the MAR RMSE results being, in general, slightly lower
-    across all tests. The kNN RMSE results were also quite low, with
-    MIDASpy performing worst when evaluating RMSE across both types of
-    missing data
-    (<xref alt="Figure 6" rid="fig-ds2error">Figure 6</xref>).</p>
+    with mice taking a significantly longer computational time. For
+    dataset 2, mlim imputation was effectively impossible, with some
+    tests completing successfully, but with most tests reporting
+    numerous model-creation errors and taking well over 24 hours of
+    run-time (regardless of algorithm tested); mlim results could
+    therefore not be fairly evaluated. missRanger, followed by mice,
+    performed best for both MAR and MNAR data based on the RMSE results
+    (@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy
+    performing worst when evaluating RMSE across both types of missing
+    data, though at very high proportions of missing data (p = 0.7)
+    MIDASpy actually had a lower RMSE than kNN
+    (<xref alt="Figure 7" rid="fig-ds2error">Figure 7</xref>).
+    Additionally, despite its generally low RMSE values, being only
+    slightly higher across all tests than for missRanger, mice performed
+    badly at the highest missing data proportions (0.7), having the
+    highest RMSE of all methods (@fig-ds2error).</p>
     <fig id="tbl-ds2">
       <caption><p>Table 4: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -917,11 +970,11 @@ constant concern.</p>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="11%" />
+            <col width="12%" />
             <col width="15%" />
             <col width="8%" />
-            <col width="26%" />
-            <col width="11%" />
+            <col width="27%" />
+            <col width="8%" />
             <col width="27%" />
           </colgroup>
           <thead>
@@ -980,20 +1033,25 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds2error">
-      <caption><p>Figure 6: RMSE values for each data imputation method
+      <caption><p>Figure 7: RMSE values for each data imputation method
       for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
       (MNAR) data at bottom.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds2error-1.png" />
     </fig>
+    <p>Dataset 2 represents semilandmark coordinates used as the base
+    input for 2D morphometric analyses. We can thereby also assess the
+    efficacy of the different imputation methods by analysing whether
+    the imputed datasets can build realistic trilobite cephalon
+    outlines, as in the original dataset 2.</p>
   </sec>
   <sec id="principal-component-dataset3">
     <title>3.4 Principal Component data(set3)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 5" rid="tbl-ds3">Table 5</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 7" rid="fig-ds3error">Figure 7</xref>. All
+    <xref alt="Figure 8" rid="fig-ds3error">Figure 8</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
     again took longer than the other methods. RMSE for mice imputation
@@ -1004,7 +1062,7 @@ constant concern.</p>
     for MAR data, but performed quite poorly on MNAR data, with
     missRanger and mlim both having almost as low RMSE values for MAR
     data and performing better on MNAR data
-    (<xref alt="Figure 7" rid="fig-ds3error">Figure 7</xref>).</p>
+    (<xref alt="Figure 8" rid="fig-ds3error">Figure 8</xref>).</p>
     <fig id="tbl-ds3">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -1079,7 +1137,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds3error">
-      <caption><p>Figure 7: RMSE values for each data imputation method
+      <caption><p>Figure 8: RMSE values for each data imputation method
       for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -1095,14 +1153,14 @@ constant concern.</p>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 8" rid="fig-ds4error">Figure 8</xref>. Again,
+    <xref alt="Figure 9" rid="fig-ds4error">Figure 9</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 8" rid="fig-ds4error">Figure 8</xref>).</p>
+    (<xref alt="Figure 9" rid="fig-ds4error">Figure 9</xref>).</p>
     <fig id="tbl-ds4">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -1177,7 +1235,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds4error">
-      <caption><p>Figure 8: RMSE values for each data imputation method
+      <caption><p>Figure 9: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -2245,9 +2303,9 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
           <table>
             <colgroup>
               <col width="12%" />
-              <col width="15%" />
-              <col width="9%" />
-              <col width="27%" />
+              <col width="16%" />
+              <col width="7%" />
+              <col width="28%" />
               <col width="7%" />
               <col width="28%" />
             </colgroup>
@@ -2433,7 +2491,35 @@ grid.arrange(orderMARplot, orderMNARplot, nrow = 2, ncol = 1) </code>
       just for summary statistics as above, but frequently for
       broad-scale palaeodiversity and biogeography analyses. On plotting
       palaeodiversity through time (@fig-ds1diversity), we can see that
-      …</p>
+      there are clear differences in the success of the different
+      imputation methods in replicating the original complete dataset.
+      Firstly, MIDASpy did a reasonable job of replicating occurrence
+      counts within the central part of the time studied for both MAR
+      and MNAR data, but inflated the occurrence counts towards the
+      tails of the Ordovician. Moreover, the dataset imputed by MIDASpy
+      actually had to be filtered during analysis to remove occurrences
+      outside of the Ordovician, because it imputed occurrences of
+      trilobites as early as 900Ma and late as 150Ma. This is patently
+      problematic given the original dataset included only Ordovician
+      occurrences and trilobites had not yet evolved at this earliest
+      time nor did they survive until this latest time. In general, most
+      methods were close to the original occurrence data at the start
+      and end point of the sampled time period (though this may be a
+      result of sampling, as less data had to be time-averaged at the
+      start and ends), though for the MAR data mice hugely overestimated
+      occurrence diversity at the start of the Ordovician
+      (@fig-ds1diversity). Prior to about 449Ma, mice greatly
+      overestimated occurrences in all stages of the Ordovician for the
+      MAR and MNAR data, with this trend only stopping for the MNAR data
+      after ~474Ma. For the MAR data, missRanger and mlim imputed
+      datasets replicated the original dataset very well across the
+      entire time period (@fig-ds1diversity), and kNN replicated the
+      original dataset almost exactly (in fact, it is difficult to see
+      the plotted diversity behind that of the original line because
+      they track so closely). For the MNAR data, missRanger and mlim did
+      a slightly worse job, generally marginally overestimating
+      occurrences, as did kNN though the occurrence counts still closely
+      tracked those of the original dataset (@fig-ds1diversity).</p>
       <sec id="cell-fig-ds1diversity-nb-article" specific-use="notebook-content">
       <code language="r script">library(palaeoverse)
 library(reshape2)
@@ -2530,11 +2616,72 @@ grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) </code>
 (`geom_textline()`).</preformat>
       </boxed-text>
       <fig id="fig-ds1diversity-nb-article">
-        <caption><p>Figure 5: Diversity through the Palaeozoic,
+        <caption><p>Figure 5: Diversity through the Ordovician,
         reconstructed for each dataset (see legend). Occurrence data is
-        summed for each geological stage of the Palaeozoic, and plotted
+        summed for each geological stage of the Ordovician, and plotted
         at the mid-point for each stage.</p></caption>
         <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1diversity-1.png" />
+      </fig>
+      </sec>
+      <p>Simple biogeographic analyses also reveal large differences in
+      the performance of the data imputation methods for the PBDB
+      occurrence dataset. Taking the most and least effective imputation
+      methods, as compared to the original dataset, from the occurrence
+      counts (@fig-ds1diversity), demonstrate they show similar
+      capabilities for biogeography results (@fig-ds1geog). For the MAR
+      data, kNN replicates the original latitudinal data well, while
+      MIDASpy shows similar trends but much higher noise in any
+      biogeographic signal. For the MNAR data both imputed datasets show
+      much more noise, though slightly less for kNN than for MIDASpy.
+      Only kNN and MIDASpy imputed datasets have been plotted here as
+      examples of the extremes of imputation method performance,
+      however, the results for the mice, missForest, and mlim imputed
+      datasets for the MAR and MNAR data are available in Supplementary
+      II.</p>
+      <sec id="cell-fig-ds1geog-nb-article" specific-use="notebook-content">
+      <code language="r script">data1originalplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_original_paleomap.csv&quot;)
+data1knnMARplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv&quot;)
+data1midasMARplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv&quot;)
+data1knnMNARplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv&quot;)
+data1midasMNARplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv&quot;)
+
+#plots
+plotoriginalplace &lt;- ggplot(data1originalplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = &quot;stages&quot;, xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab(&quot;Palaeolatitude (\u00B0)&quot;) + xlab(&quot;Time (Ma)&quot;) + ggtitle(&quot;original&quot;)
+
+plotknnMARplace &lt;- ggplot(data1knnMARplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = &quot;stages&quot;, xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab(&quot;Palaeolatitude (\u00B0)&quot;) + xlab(&quot;Time (Ma)&quot;) + ggtitle(&quot;kNN MAR data&quot;)
+
+plotmidasMARplace &lt;- ggplot(data1midasMARplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = &quot;stages&quot;, xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab(&quot;Palaeolatitude (\u00B0)&quot;) + xlab(&quot;Time (Ma)&quot;) + ggtitle(&quot;MIDASpy MAR data&quot;)
+
+plotknnMNARplace &lt;- ggplot(data1knnMNARplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = &quot;stages&quot;, xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab(&quot;Palaeolatitude (\u00B0)&quot;) + xlab(&quot;Time (Ma)&quot;) + ggtitle(&quot;kNN MNAR data&quot;)
+
+plotmidasMNARplace &lt;- ggplot(data1midasMNARplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = &quot;stages&quot;, xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab(&quot;Palaeolatitude (\u00B0)&quot;) + xlab(&quot;Time (Ma)&quot;) + ggtitle(&quot;MIDASpy MNAR data&quot;)
+
+grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARplace, plotmidasMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(NA,1,1,NA),c(2,2,4,4),c(3,3,5,5))) </code>
+      <boxed-text>
+        <preformat>Warning: Removed 437 rows containing missing values or values outside the scale range
+(`geom_point()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 500 rows containing missing values or values outside the scale range
+(`geom_point()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 2028 rows containing missing values or values outside the scale range
+(`geom_point()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 883 rows containing missing values or values outside the scale range
+(`geom_point()`).</preformat>
+      </boxed-text>
+      <boxed-text>
+        <preformat>Warning: Removed 2412 rows containing missing values or values outside the scale range
+(`geom_point()`).</preformat>
+      </boxed-text>
+      <fig id="fig-ds1geog-nb-article">
+        <caption><p>Figure 6: Palaeogeography of occurrences through the
+        Ordovician, reconstructed for each dataset (see
+        legend).</p></caption>
+        <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1geog-1.png" />
       </fig>
       </sec>
     </sec>
@@ -2544,20 +2691,24 @@ grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) </code>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 4" rid="tbl-ds2-nb-article">Table 4</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 6" rid="fig-ds2error-nb-article">Figure 6</xref>. As for
+    <xref alt="Figure 7" rid="fig-ds2error-nb-article">Figure 7</xref>. As for
     dataset 1, the kNN, missRanger and MIDASpy methods were all fast,
-    with mice taking a significantly longer amount of computational
-    time. For dataset 2, mlim imputation was effectively impossible,
-    with some tests completing successfully, but with most tests
-    reporting numerous model-creation errors and taking well over 24
-    hours of run-time (regardless of algorithm tested); mlim results
-    could therefore not be fairly evaluated. missRanger, followed by
-    mice, performed best for both MAR and MNAR data based on the RMSE
-    results, with the MAR RMSE results being, in general, slightly lower
-    across all tests. The kNN RMSE results were also quite low, with
-    MIDASpy performing worst when evaluating RMSE across both types of
-    missing data
-    (<xref alt="Figure 6" rid="fig-ds2error-nb-article">Figure 6</xref>).</p>
+    with mice taking a significantly longer computational time. For
+    dataset 2, mlim imputation was effectively impossible, with some
+    tests completing successfully, but with most tests reporting
+    numerous model-creation errors and taking well over 24 hours of
+    run-time (regardless of algorithm tested); mlim results could
+    therefore not be fairly evaluated. missRanger, followed by mice,
+    performed best for both MAR and MNAR data based on the RMSE results
+    (@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy
+    performing worst when evaluating RMSE across both types of missing
+    data, though at very high proportions of missing data (p = 0.7)
+    MIDASpy actually had a lower RMSE than kNN
+    (<xref alt="Figure 7" rid="fig-ds2error-nb-article">Figure 7</xref>).
+    Additionally, despite its generally low RMSE values, being only
+    slightly higher across all tests than for missRanger, mice performed
+    badly at the highest missing data proportions (0.7), having the
+    highest RMSE of all methods (@fig-ds2error).</p>
     <fig id="tbl-ds2-nb-article">
       <caption><p>Table 4: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -2568,11 +2719,11 @@ grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) </code>
       <table-wrap>
         <table>
           <colgroup>
-            <col width="11%" />
+            <col width="12%" />
             <col width="15%" />
             <col width="8%" />
-            <col width="26%" />
-            <col width="11%" />
+            <col width="27%" />
+            <col width="8%" />
             <col width="27%" />
           </colgroup>
           <thead>
@@ -2647,7 +2798,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds2error-nb-article">
-      <caption><p>Figure 6: RMSE values for each data imputation method
+      <caption><p>Figure 7: RMSE values for each data imputation method
       for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -2655,13 +2806,18 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds2error-1.png" />
     </fig>
     </sec>
+    <p>Dataset 2 represents semilandmark coordinates used as the base
+    input for 2D morphometric analyses. We can thereby also assess the
+    efficacy of the different imputation methods by analysing whether
+    the imputed datasets can build realistic trilobite cephalon
+    outlines, as in the original dataset 2.</p>
   </sec>
   <sec id="principal-component-dataset3-nb-article">
     <title>3.4 Principal Component data(set3)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 5" rid="tbl-ds3-nb-article">Table 5</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 7" rid="fig-ds3error-nb-article">Figure 7</xref>. All
+    <xref alt="Figure 8" rid="fig-ds3error-nb-article">Figure 8</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
     again took longer than the other methods. RMSE for mice imputation
@@ -2672,7 +2828,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     for MAR data, but performed quite poorly on MNAR data, with
     missRanger and mlim both having almost as low RMSE values for MAR
     data and performing better on MNAR data
-    (<xref alt="Figure 7" rid="fig-ds3error-nb-article">Figure 7</xref>).</p>
+    (<xref alt="Figure 8" rid="fig-ds3error-nb-article">Figure 8</xref>).</p>
     <fig id="tbl-ds3-nb-article">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -2763,7 +2919,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds3error-nb-article">
-      <caption><p>Figure 7: RMSE values for each data imputation method
+      <caption><p>Figure 8: RMSE values for each data imputation method
       for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -2780,14 +2936,14 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 8" rid="fig-ds4error-nb-article">Figure 8</xref>. Again,
+    <xref alt="Figure 9" rid="fig-ds4error-nb-article">Figure 9</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 8" rid="fig-ds4error-nb-article">Figure 8</xref>).</p>
+    (<xref alt="Figure 9" rid="fig-ds4error-nb-article">Figure 9</xref>).</p>
     <fig id="tbl-ds4-nb-article">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -2878,7 +3034,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR4, errorMNAR4, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds4error-nb-article">
-      <caption><p>Figure 8: RMSE values for each data imputation method
+      <caption><p>Figure 9: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
