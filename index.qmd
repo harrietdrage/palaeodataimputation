@@ -540,20 +540,9 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1)
 Dataset 2 represents semilandmark coordinates used as the base input for 2D morphometric analyses. We can thereby also assess the efficacy of the different imputation methods by analysing whether the imputed datasets can build realistic trilobite cephalon outlines, as in the original dataset 2. Again, only the extremes of the imputation method performances are displayed (the results for missRanger and MIDASpy) to limit the number of plots displayed, but all other results are plotted in Supplementary II. (ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)
 
 ![test](images/DS1_ORIGINAL_paleomap.pdf){#fig-test}
-
-::: {#fig-ds2outlines layout-nrow="3"}
-![ ](/datasets/Results-comparisonplots/DS2original_outlineplot.pdf)
-
-![ ](/datasets/Results-comparisonplots/DS2mrangerMAR_outlineplot.pdf)
-
-![ ](/datasets/Results-comparisonplots/DS2midasMAR_outlineplot.pdf)
-
-![ ](/datasets/Results-comparisonplots/DS2mrangerMNAR_outlineplot.pdf)
-
-![ ](/datasets/Results-comparisonplots/DS2midasMNAR_outlineplot.pdf)
-
 Trilobite cephalic outlines reconstructed from semilandmark coordinates first published in \*Drage & Pates 2024. The original dataset has complete cephalic outlines for XXX specimens, constructed of two curves of 128 semilandmarks each. The other datasets have data imputed at p = 0.1 by the methods given in the plot titles. The remaining plots for the imputation methods are available in Supplementary II.
-:::
+
+
 
 ## Principal Component data(set3)
 
