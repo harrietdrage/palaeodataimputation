@@ -347,7 +347,7 @@ ggplot(timedata, aes(x=reorder(test,-errorMoult), y=errorMoult, fill = as.factor
 # ===============================================================================
 setwd("/Users/hdrage/Documents/Projects/Missing data")
 
-data2original <- read.csv("Missingdatatest2_outlines.csv")
+
 data3original <- read.csv("Missingdatatest3_PCs.csv")
 data4original <- read.csv("Missingdatatest4_Moults.csv")
 
@@ -355,15 +355,6 @@ data4original <- read.csv("Missingdatatest4_Moults.csv")
 setwd("/Users/hdrage/Documents/Projects/Missing data/Results-imputeddataMAR/USE_datasets_MAR")
 
 
-data2midas <- read.csv("Missingdatatest2_Outlines_postimputationMIDASpy_0.1p100epoch_error0.307.csv")
-data2knn <- read.csv("Missingdatatest2_outlines_postimputationkNNsingle0.1p_0.129error.csv")
-data2mice <- read.csv("Missingdatatest2_Outlines_postimputationMICEsingle0.1p10iter_0.0495error_pmm.csv")
-data2mranger <- read.csv("Missingdatatest2_Outlines_postimputationmissranger0.1p_0.0345error.csv")
-
-data2midasMNAR <- read.csv("Missingdatatest2_outlines_MNAR_postimputationMIDASpy_0.1p100epoch_error0.361.csv")
-data2knnMNAR <- read.csv("Missingdatatest2_outlines_MNAR_postimputationkNNsingle0.1p_0.173error.csv")
-data2miceMNAR <- read.csv("Missingdatatest2_outlines_MNAR_postimputationMICEsingle0.1p10iter_0.0594error_pmm.csv")
-data2mrangerMNAR <- read.csv("Missingdatatest2_outlines_MNAR_postimputationmissranger0.1p_0.0412error.csv")
 
 data3midas <- read.csv("Missingdatatest3_PCs_postimputationMIDASpy_0.1p100epoch_error0.997.csv")
 data3mlim <- read.csv("Missingdatatest3_PCs_postimputationMLIMsingle0.1p_0.696error.csv")
@@ -515,7 +506,24 @@ write.csv(data1midasMARplace, "./datasets/Results-comparisonplots/Dataset1_midas
 write.csv(data1knnMNARplace, "./datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv")
 write.csv(data1midasMNARplace, "./datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv")
 
+#only included in supplementary
+data1mrangerMARplace <- palaeorotate(occdf = data1mrangerMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1mrangerMNARplace <- palaeorotate(occdf = data1mrangerMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1mlimMARplace <- palaeorotate(occdf = data1mlimMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1mlimMNARplace <- palaeorotate(occdf = data1mlimMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1miceMARplace <- palaeorotate(occdf = data1miceMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1miceMNARplace <- palaeorotate(occdf = data1miceMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
 
+write.csv(data1mrangerMARplace, "./datasets/Results-comparisonplots/Dataset1_mrangerMAR_paleomap.csv")
+write.csv(data1mrangerMNARplace, "./datasets/Results-comparisonplots/Dataset1_mrangerMNAR_paleomap.csv")
+write.csv(data1mlimMARplace, "./datasets/Results-comparisonplots/Dataset1_mlimMAR_paleomap.csv")
+write.csv(data1mlimMNARplace, "./datasets/Results-comparisonplots/Dataset1_mlimMNAR_paleomap.csv")
+write.csv(data1miceMARplace, "./datasets/Results-comparisonplots/Dataset1_miceMAR_paleomap.csv")
+write.csv(data1miceMNARplace, "./datasets/Results-comparisonplots/Dataset1_miceMNAR_paleomap.csv")
+
+
+
+#example plot
 plot(x = data1mrangerMNARplace$max_ma,
      y = data1mrangerMNARplace$p_lat,
      xlab = "Time (Ma)",
@@ -535,10 +543,27 @@ axis_geo(side = 1, intervals = "periods")
 
 ###################### geometric morphometrics plots to compare methods
 
+data2original <- read.csv("./datasets/Missingdatatest2_outlines.csv")
+
+data2midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest2_Outlines_postimputationMIDASpy_0.1p100epoch_error0.307.csv")
+data2knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest2_outlines_postimputationkNNsingle0.1p_0.129error.csv")
+data2miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest2_Outlines_postimputationMICEsingle0.1p10iter_0.0495error_pmm.csv")
+data2mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest2_Outlines_postimputationmissranger0.1p_0.0345error.csv")
+
+data2midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest2_outlines_MNAR_postimputationMIDASpy_0.1p100epoch_error0.361.csv")
+data2knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest2_outlines_MNAR_postimputationkNNsingle0.1p_0.173error.csv")
+data2miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest2_outlines_MNAR_postimputationMICEsingle0.1p10iter_0.0594error_pmm.csv")
+data2mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest2_outlines_MNAR_postimputationmissranger0.1p_0.0412error.csv")
+
+data2knnMAR <- subset(data2knnMAR, select = -c(X))
+data2miceMAR <- subset(data2miceMAR, select = -c(X))
+data2mrangerMAR <- subset(data2mrangerMAR, select = -c(X))
 data2knnMNAR <- subset(data2knnMNAR, select = -c(X))
 data2miceMNAR <- subset(data2miceMNAR, select = -c(X))
 data2mrangerMNAR <- subset(data2mrangerMNAR, select = -c(X))
 
+
+#SHAPE ANALYSIS
 library(geomorph)
 library(Momocs)
 library(abind)
@@ -560,11 +585,11 @@ DS2categories<-c("System_Period","Order","Family","Genus","Species")
 #SETrilobitaStructure<-lf_structure(SEPCnames, names = SEcategories, split = "_", trim.extension = FALSE)
 
 #get data from spreadsheet
-DS2Age<-data2original[,1]
-DS2Order<-data2original[,2]
-DS2Family<-data2original[,3]
-DS2Genus<-data2original[,4]
-DS2Species<-data2original[,5]
+DS2Age<-data2mrangerMNAR[,1]
+DS2Order<-data2mrangerMNAR[,2]
+DS2Family<-data2mrangerMNAR[,3]
+DS2Genus<-data2mrangerMNAR[,4]
+DS2Species<-data2mrangerMNAR[,5]
 #make additional column, Class = Trilobita, for all 400 entries
 #HDPCClass<-rep('Trilobita', times = 171)
 #make additional column, SuarezEsteve, to show that is where this data comes from
@@ -584,12 +609,20 @@ DS2TrilobitaStructure<-lf_structure(DS2TrilobitaStructureManualPasted, names = c
 DS2Out <- Out(DS2reordered, fac = DS2TrilobitaStructure)
 
 #Procrustes to align and resize the data
-stack(DS2Out) #check bad
 DS2crust_finaldata <- fgProcrustes(DS2Out, coo = T)
 stack(DS2crust_finaldata) #check good
 
-#DONE HARRIE DATA
-panel(DS2crust_finaldata)#, names = DS2crust_finaldata$Family)
+
+#DONE DATA
+#save all the plots so we don't have to rerun data
+pdf(file = "./datasets/Results-comparisonplots/DS2mrangerMNAR_outlineplot.pdf", height = 6, width = 6)
+outlineplot <- panel(DS2crust_finaldata)#, names = DS2crust_finaldata$Family)
+dev.off()
+
+
+
+
+
 
 
 
