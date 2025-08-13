@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-12">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-13">
 <year>2025</year>
 <month>8</month>
-<day>12</day>
+<day>13</day>
 </pub-date>
 
 
@@ -922,17 +922,18 @@ constant concern.</p>
       capabilities for biogeography results (@fig-ds1geog). For the MAR
       data, kNN replicates the original latitudinal data well, while
       MIDASpy shows similar trends but much higher noise in any
-      biogeographic signal. For the MNAR data both imputed datasets show
-      much more noise, though slightly less for kNN than for MIDASpy.
-      Only kNN and MIDASpy imputed datasets have been plotted here as
-      examples of the extremes of imputation method performance,
-      however, the results for the mice, missForest, and mlim imputed
-      datasets for the MAR and MNAR data are available in Supplementary
-      II.</p>
+      biogeographic signal. [***WRITE ABOUT THE SUPPLEMENTARY FIGS!] For
+      the MNAR data both imputed datasets show much more noise, though
+      slightly less for kNN than for MIDASpy. Only kNN and MIDASpy
+      imputed datasets have been plotted here as examples of the
+      extremes of imputation method performance, however, the results
+      for the mice, missForest, and mlim imputed datasets for the MAR
+      and MNAR data are available in Supplementary II.</p>
       <fig id="fig-ds1geog">
         <caption><p>Figure 6: Palaeogeography of occurrences through the
-        Ordovician, reconstructed for each dataset (see
-        legend).</p></caption>
+        Ordovician, reconstructed for each dataset (see titles of each
+        plot). The remaining plots for the imputation methods are
+        available in Supplementary II.</p></caption>
         <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1geog-1.png" />
       </fig>
     </sec>
@@ -1035,16 +1036,29 @@ constant concern.</p>
     <fig id="fig-ds2error">
       <caption><p>Figure 7: RMSE values for each data imputation method
       for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a
-      MacBook Pro XX. All analyses performed in R, except for MIDASpy in
-      Python. Missing At Random (MAR) data at top; Missing Not At Random
-      (MNAR) data at bottom.</p></caption>
+      MacBook Pro 2020. All analyses performed in R, except for MIDASpy
+      in Python. Missing At Random (MAR) data at top; Missing Not At
+      Random (MNAR) data at bottom.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds2error-1.png" />
     </fig>
     <p>Dataset 2 represents semilandmark coordinates used as the base
     input for 2D morphometric analyses. We can thereby also assess the
     efficacy of the different imputation methods by analysing whether
     the imputed datasets can build realistic trilobite cephalon
-    outlines, as in the original dataset 2.</p>
+    outlines, as in the original dataset 2. Again, only the extremes of
+    the imputation method performances are displayed (the results for
+    missRanger and MIDASpy) to limit the number of plots displayed, but
+    all other results are plotted in Supplementary II. (ALSO WRITE ABOUT
+    SUPPLEMENTARY FIGURES!)</p>
+    <p><inline-graphic id="fig-test" mimetype="application" mime-subtype="pdf" xlink:href="images/DS1_ORIGINAL_paleomap.pdf">
+      <alt-text>test</alt-text>
+    </inline-graphic> Trilobite cephalic outlines reconstructed from
+    semilandmark coordinates first published in *Drage &amp; Pates 2024.
+    The original dataset has complete cephalic outlines for XXX
+    specimens, constructed of two curves of 128 semilandmarks each. The
+    other datasets have data imputed at p = 0.1 by the methods given in
+    the plot titles. The remaining plots for the imputation methods are
+    available in Supplementary II.</p>
   </sec>
   <sec id="principal-component-dataset3">
     <title>3.4 Principal Component data(set3)</title>
@@ -2631,13 +2645,13 @@ grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) </code>
       capabilities for biogeography results (@fig-ds1geog). For the MAR
       data, kNN replicates the original latitudinal data well, while
       MIDASpy shows similar trends but much higher noise in any
-      biogeographic signal. For the MNAR data both imputed datasets show
-      much more noise, though slightly less for kNN than for MIDASpy.
-      Only kNN and MIDASpy imputed datasets have been plotted here as
-      examples of the extremes of imputation method performance,
-      however, the results for the mice, missForest, and mlim imputed
-      datasets for the MAR and MNAR data are available in Supplementary
-      II.</p>
+      biogeographic signal. [***WRITE ABOUT THE SUPPLEMENTARY FIGS!] For
+      the MNAR data both imputed datasets show much more noise, though
+      slightly less for kNN than for MIDASpy. Only kNN and MIDASpy
+      imputed datasets have been plotted here as examples of the
+      extremes of imputation method performance, however, the results
+      for the mice, missForest, and mlim imputed datasets for the MAR
+      and MNAR data are available in Supplementary II.</p>
       <sec id="cell-fig-ds1geog-nb-article" specific-use="notebook-content">
       <code language="r script">data1originalplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_original_paleomap.csv&quot;)
 data1knnMARplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv&quot;)
@@ -2679,8 +2693,9 @@ grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARp
       </boxed-text>
       <fig id="fig-ds1geog-nb-article">
         <caption><p>Figure 6: Palaeogeography of occurrences through the
-        Ordovician, reconstructed for each dataset (see
-        legend).</p></caption>
+        Ordovician, reconstructed for each dataset (see titles of each
+        plot). The remaining plots for the imputation methods are
+        available in Supplementary II.</p></caption>
         <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1geog-1.png" />
       </fig>
       </sec>
@@ -2800,9 +2815,9 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds2error-nb-article">
       <caption><p>Figure 7: RMSE values for each data imputation method
       for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a
-      MacBook Pro XX. All analyses performed in R, except for MIDASpy in
-      Python. Missing At Random (MAR) data at top; Missing Not At Random
-      (MNAR) data at bottom.</p></caption>
+      MacBook Pro 2020. All analyses performed in R, except for MIDASpy
+      in Python. Missing At Random (MAR) data at top; Missing Not At
+      Random (MNAR) data at bottom.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds2error-1.png" />
     </fig>
     </sec>
@@ -2810,7 +2825,20 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     input for 2D morphometric analyses. We can thereby also assess the
     efficacy of the different imputation methods by analysing whether
     the imputed datasets can build realistic trilobite cephalon
-    outlines, as in the original dataset 2.</p>
+    outlines, as in the original dataset 2. Again, only the extremes of
+    the imputation method performances are displayed (the results for
+    missRanger and MIDASpy) to limit the number of plots displayed, but
+    all other results are plotted in Supplementary II. (ALSO WRITE ABOUT
+    SUPPLEMENTARY FIGURES!)</p>
+    <p><inline-graphic id="fig-test-nb-article" mimetype="application" mime-subtype="pdf" xlink:href="images/DS1_ORIGINAL_paleomap.pdf">
+      <alt-text>test</alt-text>
+    </inline-graphic> Trilobite cephalic outlines reconstructed from
+    semilandmark coordinates first published in *Drage &amp; Pates 2024.
+    The original dataset has complete cephalic outlines for XXX
+    specimens, constructed of two curves of 128 semilandmarks each. The
+    other datasets have data imputed at p = 0.1 by the methods given in
+    the plot titles. The remaining plots for the imputation methods are
+    available in Supplementary II.</p>
   </sec>
   <sec id="principal-component-dataset3-nb-article">
     <title>3.4 Principal Component data(set3)</title>
