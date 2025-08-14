@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-13">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-14">
 <year>2025</year>
 <month>8</month>
-<day>13</day>
+<day>14</day>
 </pub-date>
 
 
@@ -1048,24 +1048,39 @@ constant concern.</p>
     outlines, as in the original dataset 2. Again, only the extremes of
     the imputation method performances are displayed (the results for
     missRanger and MIDASpy) to limit the number of plots displayed, but
-    all other results are plotted in Supplementary II. (ALSO WRITE ABOUT
-    SUPPLEMENTARY FIGURES!)</p>
-    <p><inline-graphic id="fig-test" mimetype="application" mime-subtype="pdf" xlink:href="images/DS1_ORIGINAL_paleomap.pdf">
-      <alt-text>test</alt-text>
-    </inline-graphic> Trilobite cephalic outlines reconstructed from
-    semilandmark coordinates first published in *Drage &amp; Pates 2024.
-    The original dataset has complete cephalic outlines for XXX
-    specimens, constructed of two curves of 128 semilandmarks each. The
-    other datasets have data imputed at p = 0.1 by the methods given in
-    the plot titles. The remaining plots for the imputation methods are
-    available in Supplementary II.</p>
+    all other results are plotted in Supplementary II. It is clear from
+    <xref alt="Figure 8" rid="fig-ds2outlines">Figure 8</xref> that the
+    differences in the RMSE values
+    (<xref alt="Figure 7" rid="fig-ds2error">Figure 7</xref>) reflect
+    huge differences in data output that would have clear impacts on
+    downstream analyses. Of the imputation methods, missRanger seemed to
+    perform best (commensurate with its lowest RMSE values) for both the
+    MAR and MNAR data, with many outlines reasonably well replicating
+    the original cephalon outlines. However, more divergent cephalon
+    shapes (e.g., those with long spines) were still replicated quite
+    poorly (Supplementary 2).</p>
+    <p>(ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)</p>
+    <p>…some of the cephalic outlines are particularly bad, even for
+    missRanger (Supplementary II), but in general are ok…</p>
+    <fig id="fig-ds2outlines">
+      <caption><p>Figure 8: Trilobite cephalic outlines reconstructed
+      from semilandmark coordinates first published in Drage &amp; Pates
+      2024. The original dataset has complete cephalic outlines for XXX
+      specimens, constructed of two curves of 128 semilandmarks each.
+      The other datasets have data imputed at p = 0.1 by the methods
+      given in the plot titles. Outline panels have been cut in half to
+      save space; the full plots and the remaining plots for the other
+      imputation methods are available in Supplementary
+      II.</p></caption>
+      <graphic mimetype="application" mime-subtype="pdf" xlink:href="datasets/Results-comparisonplots/DS2outlinespanel.pdf" />
+    </fig>
   </sec>
   <sec id="principal-component-dataset3">
     <title>3.4 Principal Component data(set3)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 5" rid="tbl-ds3">Table 5</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 8" rid="fig-ds3error">Figure 8</xref>. All
+    <xref alt="Figure 9" rid="fig-ds3error">Figure 9</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
     again took longer than the other methods. RMSE for mice imputation
@@ -1076,7 +1091,7 @@ constant concern.</p>
     for MAR data, but performed quite poorly on MNAR data, with
     missRanger and mlim both having almost as low RMSE values for MAR
     data and performing better on MNAR data
-    (<xref alt="Figure 8" rid="fig-ds3error">Figure 8</xref>).</p>
+    (<xref alt="Figure 9" rid="fig-ds3error">Figure 9</xref>).</p>
     <fig id="tbl-ds3">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -1151,7 +1166,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds3error">
-      <caption><p>Figure 8: RMSE values for each data imputation method
+      <caption><p>Figure 9: RMSE values for each data imputation method
       for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -1167,14 +1182,14 @@ constant concern.</p>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 9" rid="fig-ds4error">Figure 9</xref>. Again,
+    <xref alt="Figure 10" rid="fig-ds4error">Figure 10</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 9" rid="fig-ds4error">Figure 9</xref>).</p>
+    (<xref alt="Figure 10" rid="fig-ds4error">Figure 10</xref>).</p>
     <fig id="tbl-ds4">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -1249,7 +1264,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds4error">
-      <caption><p>Figure 9: RMSE values for each data imputation method
+      <caption><p>Figure 10: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -2804,11 +2819,11 @@ library(ggrepel)
 errords2 &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Errordataset2.csv&quot;)
 
 errorMAR2 &lt;- ggplot(errords2, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle(&quot;MAR data&quot;)
 
 errorMNAR2 &lt;- ggplot(errords2, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle(&quot;MNAR data&quot;)
 
 grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
@@ -2828,24 +2843,39 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     outlines, as in the original dataset 2. Again, only the extremes of
     the imputation method performances are displayed (the results for
     missRanger and MIDASpy) to limit the number of plots displayed, but
-    all other results are plotted in Supplementary II. (ALSO WRITE ABOUT
-    SUPPLEMENTARY FIGURES!)</p>
-    <p><inline-graphic id="fig-test-nb-article" mimetype="application" mime-subtype="pdf" xlink:href="images/DS1_ORIGINAL_paleomap.pdf">
-      <alt-text>test</alt-text>
-    </inline-graphic> Trilobite cephalic outlines reconstructed from
-    semilandmark coordinates first published in *Drage &amp; Pates 2024.
-    The original dataset has complete cephalic outlines for XXX
-    specimens, constructed of two curves of 128 semilandmarks each. The
-    other datasets have data imputed at p = 0.1 by the methods given in
-    the plot titles. The remaining plots for the imputation methods are
-    available in Supplementary II.</p>
+    all other results are plotted in Supplementary II. It is clear from
+    <xref alt="Figure 8" rid="fig-ds2outlines-nb-article">Figure 8</xref> that the
+    differences in the RMSE values
+    (<xref alt="Figure 7" rid="fig-ds2error-nb-article">Figure 7</xref>) reflect
+    huge differences in data output that would have clear impacts on
+    downstream analyses. Of the imputation methods, missRanger seemed to
+    perform best (commensurate with its lowest RMSE values) for both the
+    MAR and MNAR data, with many outlines reasonably well replicating
+    the original cephalon outlines. However, more divergent cephalon
+    shapes (e.g., those with long spines) were still replicated quite
+    poorly (Supplementary 2).</p>
+    <p>(ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)</p>
+    <p>…some of the cephalic outlines are particularly bad, even for
+    missRanger (Supplementary II), but in general are ok…</p>
+    <fig id="fig-ds2outlines-nb-article">
+      <caption><p>Figure 8: Trilobite cephalic outlines reconstructed
+      from semilandmark coordinates first published in Drage &amp; Pates
+      2024. The original dataset has complete cephalic outlines for XXX
+      specimens, constructed of two curves of 128 semilandmarks each.
+      The other datasets have data imputed at p = 0.1 by the methods
+      given in the plot titles. Outline panels have been cut in half to
+      save space; the full plots and the remaining plots for the other
+      imputation methods are available in Supplementary
+      II.</p></caption>
+      <graphic mimetype="application" mime-subtype="pdf" xlink:href="datasets/Results-comparisonplots/DS2outlinespanel.pdf" />
+    </fig>
   </sec>
   <sec id="principal-component-dataset3-nb-article">
     <title>3.4 Principal Component data(set3)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 5" rid="tbl-ds3-nb-article">Table 5</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 8" rid="fig-ds3error-nb-article">Figure 8</xref>. All
+    <xref alt="Figure 9" rid="fig-ds3error-nb-article">Figure 9</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
     again took longer than the other methods. RMSE for mice imputation
@@ -2856,7 +2886,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     for MAR data, but performed quite poorly on MNAR data, with
     missRanger and mlim both having almost as low RMSE values for MAR
     data and performing better on MNAR data
-    (<xref alt="Figure 8" rid="fig-ds3error-nb-article">Figure 8</xref>).</p>
+    (<xref alt="Figure 9" rid="fig-ds3error-nb-article">Figure 9</xref>).</p>
     <fig id="tbl-ds3-nb-article">
       <caption><p>Table 5: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -2947,7 +2977,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds3error-nb-article">
-      <caption><p>Figure 8: RMSE values for each data imputation method
+      <caption><p>Figure 9: RMSE values for each data imputation method
       for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -2964,14 +2994,14 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 9" rid="fig-ds4error-nb-article">Figure 9</xref>. Again,
+    <xref alt="Figure 10" rid="fig-ds4error-nb-article">Figure 10</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 9" rid="fig-ds4error-nb-article">Figure 9</xref>).</p>
+    (<xref alt="Figure 10" rid="fig-ds4error-nb-article">Figure 10</xref>).</p>
     <fig id="tbl-ds4-nb-article">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -3062,7 +3092,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR4, errorMNAR4, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds4error-nb-article">
-      <caption><p>Figure 9: RMSE values for each data imputation method
+      <caption><p>Figure 10: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random

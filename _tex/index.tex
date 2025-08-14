@@ -1398,15 +1398,39 @@ can build realistic trilobite cephalon outlines, as in the original
 dataset 2. Again, only the extremes of the imputation method
 performances are displayed (the results for missRanger and MIDASpy) to
 limit the number of plots displayed, but all other results are plotted
-in Supplementary II. (ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)
+in Supplementary II. It is clear from Figure~\ref{fig-ds2outlines} that
+the differences in the RMSE values (Figure~\ref{fig-ds2error}) reflect
+huge differences in data output that would have clear impacts on
+downstream analyses. Of the imputation methods, missRanger seemed to
+perform best (commensurate with its lowest RMSE values) for both the MAR
+and MNAR data, with many outlines reasonably well replicating the
+original cephalon outlines. However, more divergent cephalon shapes
+(e.g., those with long spines) were still replicated quite poorly
+(Supplementary 2).
 
-\pandocbounded{\includegraphics[keepaspectratio]{images/DS1_ORIGINAL_paleomap.pdf}}
-Trilobite cephalic outlines reconstructed from semilandmark coordinates
-first published in *Drage \& Pates 2024. The original dataset has
-complete cephalic outlines for XXX specimens, constructed of two curves
-of 128 semilandmarks each. The other datasets have data imputed at p =
-0.1 by the methods given in the plot titles. The remaining plots for the
-imputation methods are available in Supplementary II.
+(ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)
+
+\ldots some of the cephalic outlines are particularly bad, even for
+missRanger (Supplementary II), but in general are ok\ldots{}
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=9in,height=9in]{datasets/Results-comparisonplots/DS2outlinespanel.pdf}
+
+}
+
+\caption{\label{fig-ds2outlines}Trilobite cephalic outlines
+reconstructed from semilandmark coordinates first published in Drage \&
+Pates 2024. The original dataset has complete cephalic outlines for XXX
+specimens, constructed of two curves of 128 semilandmarks each. The
+other datasets have data imputed at p = 0.1 by the methods given in the
+plot titles. Outline panels have been cut in half to save space; the
+full plots and the remaining plots for the other imputation methods are
+available in Supplementary II.}
+
+\end{figure}%
 
 \subsection{Principal Component
 data(set3)}\label{principal-component-dataset3}
