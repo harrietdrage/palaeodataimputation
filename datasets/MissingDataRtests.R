@@ -647,14 +647,14 @@ library(gghighlight)
 library(tidyverse)
 
 
-pdf(file = "./datasets/Results-comparisonplots/DS3original_PC.pdf", height = 10, width = 10)
-orderhulldata <- ggplot(data3original, aes(x = PC1, y = PC2)) +
+pdf(file = "./datasets/Results-comparisonplots/DS3midasMAR_PC.pdf", height = 10, width = 10)
+orderhulldata <- ggplot(data3midasMAR, aes(x = PC1, y = PC2)) +
   geom_point(aes(colour = Order), show.legend = FALSE) +
   scale_fill_viridis(discrete = TRUE, name = "Order") +
   scale_color_viridis(discrete = TRUE) + theme_bw() + 
   theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), 
     legend.text = element_text(size = 14), legend.title = element_text(size = 16)) + ggtitle("original")
-orderhulldata2 <- data3original %>% #this just to make convex hulls to add to the plot above
+orderhulldata2 <- data3midasMAR %>% #this just to make convex hulls to add to the plot above
   group_by(Order) %>% 
   slice(chull(PC1, PC2))
 orderhulldata + aes(fill = factor(Order)) + geom_polygon(data = orderhulldata2, alpha = 0.5) +
@@ -680,12 +680,14 @@ stat_chull <- function(mapping = NULL, data = NULL, geom = "polygon",
     params = list(na.rm = na.rm, ...)
   )
 }
-  
+
+pdf(file = "./datasets/Results-comparisonplots/DS3midasMAR_PC.pdf", height = 10, width = 10)
 ggplot(data3original, aes(PC1, PC2, colour = Order)) + 
   geom_point() +
   scale_fill_viridis(discrete = TRUE) +
   scale_color_viridis(discrete = TRUE) + theme_bw() +
   stat_chull(fill = NA) + ggtitle("original")
+dev.off()
 
 ggplot(data3mrangerMNAR, aes(PC1, PC2, colour = Order)) + 
   geom_point() +
