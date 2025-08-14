@@ -537,13 +537,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) 
 ```
 
-Dataset 2 represents semilandmark coordinates used as the base input for 2D morphometric analyses. We can thereby also assess the efficacy of the different imputation methods by analysing whether the imputed datasets can build realistic trilobite cephalon outlines, as in the original dataset 2. Again, only the extremes of the imputation method performances are displayed (the results for missRanger and MIDASpy) to limit the number of plots displayed, but all other results are plotted in Supplementary II. It is clear from @fig-ds2outlines that the differences in the RMSE values (@fig-ds2error) reflect huge differences in data output that would have clear impacts on downstream analyses. Of the imputation methods, missRanger seemed to perform best (commensurate with its lowest RMSE values) for both the MAR and MNAR data, with many outlines reasonably well replicating the original cephalon outlines. However, more divergent cephalon shapes (e.g., those with long spines) were still replicated quite poorly (Supplementary 2).
-
-(ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)
-
-...some of the cephalic outlines are particularly bad, even for missRanger (Supplementary II), but in general are ok...
-
-
+Dataset 2 represents semilandmark coordinates used as the base input for 2D morphometric analyses. We can thereby also assess the efficacy of the different imputation methods by analysing whether the imputed datasets can build realistic trilobite cephalon outlines, as in the original dataset 2. Again, only the extremes of the imputation method performances are displayed (the results for missRanger and MIDASpy) to limit the number of plots displayed, but all other results are plotted in Supplementary II. It is clear from @fig-ds2outlines that the differences in the RMSE values (@fig-ds2error) reflect huge differences in data output that would have clear impacts on downstream analyses. Of the imputation methods, missRanger seemed to perform best (commensurate with its lowest RMSE values) for both the MAR and MNAR data, with many outlines reasonably well replicating the original cephalon outlines. However, more divergent cephalon shapes (e.g., those with long spines) were still replicated quite poorly (Supplementary II). mice had RMSE values almost as low as missRanger (@fig-ds2error), however, it is clear from the plotted outlines that these low RMSE values do not reflect a dataset useful for downstream analyses; most of the cephalon outlines show some anomalies in coordinate placement, and many of the outlines are nonsensical (Supplementary II). This problem is magnified in the kNN results, which vaguely represent trilobite cephalon shapes but none of which would be usable for morphometric analyses (Supplementary II). MIDASpy clearly replicated the worse cephalon outlines, with all shapes being almost unrecognisable as trilobite cephala (@fig-ds2outlines). There is little difference between the imputed results for the MAR and MNAR data, though at least for the mice dataset the MNAR outlines seem to better replicate the original data (Supplementary II).
 
 ::: {#fig-ds2outlines}
 
@@ -615,11 +609,11 @@ library(ggrepel)
 errords3 <- read.csv("./datasets/Results-comparisonplots/Errordataset3.csv")
 
 errorMAR3 <- ggplot(errords3, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle("MAR data")
 
 errorMNAR3 <- ggplot(errords3, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = "none", plot.title = element_text(size = 12)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = "none", plot.title = element_text(size = 16)) + scale_color_brewer(palette = "Set2") + scale_y_continuous(name = "RMSE", breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = "Missingness proportion", breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle("MNAR data")
 
 grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) 

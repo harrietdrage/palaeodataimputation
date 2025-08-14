@@ -1406,12 +1406,19 @@ perform best (commensurate with its lowest RMSE values) for both the MAR
 and MNAR data, with many outlines reasonably well replicating the
 original cephalon outlines. However, more divergent cephalon shapes
 (e.g., those with long spines) were still replicated quite poorly
-(Supplementary 2).
-
-(ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)
-
-\ldots some of the cephalic outlines are particularly bad, even for
-missRanger (Supplementary II), but in general are ok\ldots{}
+(Supplementary II). mice had RMSE values almost as low as missRanger
+(Figure~\ref{fig-ds2error}), however, it is clear from the plotted
+outlines that these low RMSE values do not reflect a dataset useful for
+downstream analyses; most of the cephalon outlines show some anomalies
+in coordinate placement, and many of the outlines are nonsensical
+(Supplementary II). This problem is magnified in the kNN results, which
+vaguely represent trilobite cephalon shapes but none of which would be
+usable for morphometric analyses (Supplementary II). MIDASpy clearly
+replicated the worse cephalon outlines, with all shapes being almost
+unrecognisable as trilobite cephala (Figure~\ref{fig-ds2outlines}).
+There is little difference between the imputed results for the MAR and
+MNAR data, though at least for the mice dataset the MNAR outlines seem
+to better replicate the original data (Supplementary II).
 
 \begin{figure}
 

@@ -1058,10 +1058,22 @@ constant concern.</p>
     MAR and MNAR data, with many outlines reasonably well replicating
     the original cephalon outlines. However, more divergent cephalon
     shapes (e.g., those with long spines) were still replicated quite
-    poorly (Supplementary 2).</p>
-    <p>(ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)</p>
-    <p>…some of the cephalic outlines are particularly bad, even for
-    missRanger (Supplementary II), but in general are ok…</p>
+    poorly (Supplementary II). mice had RMSE values almost as low as
+    missRanger
+    (<xref alt="Figure 7" rid="fig-ds2error">Figure 7</xref>), however,
+    it is clear from the plotted outlines that these low RMSE values do
+    not reflect a dataset useful for downstream analyses; most of the
+    cephalon outlines show some anomalies in coordinate placement, and
+    many of the outlines are nonsensical (Supplementary II). This
+    problem is magnified in the kNN results, which vaguely represent
+    trilobite cephalon shapes but none of which would be usable for
+    morphometric analyses (Supplementary II). MIDASpy clearly replicated
+    the worse cephalon outlines, with all shapes being almost
+    unrecognisable as trilobite cephala
+    (<xref alt="Figure 8" rid="fig-ds2outlines">Figure 8</xref>). There
+    is little difference between the imputed results for the MAR and
+    MNAR data, though at least for the mice dataset the MNAR outlines
+    seem to better replicate the original data (Supplementary II).</p>
     <fig id="fig-ds2outlines">
       <caption><p>Figure 8: Trilobite cephalic outlines reconstructed
       from semilandmark coordinates first published in Drage &amp; Pates
@@ -2853,10 +2865,22 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     MAR and MNAR data, with many outlines reasonably well replicating
     the original cephalon outlines. However, more divergent cephalon
     shapes (e.g., those with long spines) were still replicated quite
-    poorly (Supplementary 2).</p>
-    <p>(ALSO WRITE ABOUT SUPPLEMENTARY FIGURES!)</p>
-    <p>…some of the cephalic outlines are particularly bad, even for
-    missRanger (Supplementary II), but in general are ok…</p>
+    poorly (Supplementary II). mice had RMSE values almost as low as
+    missRanger
+    (<xref alt="Figure 7" rid="fig-ds2error-nb-article">Figure 7</xref>), however,
+    it is clear from the plotted outlines that these low RMSE values do
+    not reflect a dataset useful for downstream analyses; most of the
+    cephalon outlines show some anomalies in coordinate placement, and
+    many of the outlines are nonsensical (Supplementary II). This
+    problem is magnified in the kNN results, which vaguely represent
+    trilobite cephalon shapes but none of which would be usable for
+    morphometric analyses (Supplementary II). MIDASpy clearly replicated
+    the worse cephalon outlines, with all shapes being almost
+    unrecognisable as trilobite cephala
+    (<xref alt="Figure 8" rid="fig-ds2outlines-nb-article">Figure 8</xref>). There
+    is little difference between the imputed results for the MAR and
+    MNAR data, though at least for the mice dataset the MNAR outlines
+    seem to better replicate the original data (Supplementary II).</p>
     <fig id="fig-ds2outlines-nb-article">
       <caption><p>Figure 8: Trilobite cephalic outlines reconstructed
       from semilandmark coordinates first published in Drage &amp; Pates
@@ -2968,11 +2992,11 @@ library(ggrepel)
 errords3 &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Errordataset3.csv&quot;)
 
 errorMAR3 &lt;- ggplot(errords3, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle(&quot;MAR data&quot;)
 
 errorMNAR3 &lt;- ggplot(errords3, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle(&quot;MNAR data&quot;)
 
 grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
