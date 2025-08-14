@@ -348,7 +348,7 @@ ggplot(timedata, aes(x=reorder(test,-errorMoult), y=errorMoult, fill = as.factor
 setwd("/Users/hdrage/Documents/Projects/Missing data")
 
 
-data3original <- read.csv("Missingdatatest3_PCs.csv")
+
 data4original <- read.csv("Missingdatatest4_Moults.csv")
 
 
@@ -356,17 +356,6 @@ setwd("/Users/hdrage/Documents/Projects/Missing data/Results-imputeddataMAR/USE_
 
 
 
-data3midas <- read.csv("Missingdatatest3_PCs_postimputationMIDASpy_0.1p100epoch_error0.997.csv")
-data3mlim <- read.csv("Missingdatatest3_PCs_postimputationMLIMsingle0.1p_0.696error.csv")
-data3knn <- read.csv("RERANMissingdatatest3_PCs_postimputationkNNsingle0.1p_1.03error.csv")
-data3mice <- read.csv("Missingdatatest3_PCs_postimputationMICEsingle0.1p10iter_3.291error.csv")
-data3mranger <- read.csv("Missingdatatest3_PCs_postimputationmissranger0.1p_0.684error.csv")
-
-data3midasMNAR <- read.csv("Missingdatatest3_PCs_MNAR_postimputationMIDASpy_0.1p100epoch_error1.32.csv")
-data3mlimMNAR <- read.csv("Missingdatatest3_PCs_MNAR_postimputationMLIMsingle0.1p_0.726error.csv")
-data3knnMNAR <- read.csv("Missingdatatest3_PCs_MNAR_postimputationkNNsingle0.1p_0.963error.csv")
-data3miceMNAR <- read.csv("Missingdatatest3_PCs_MNAR_postimputationMICEsingle0.1p10iter_1.324error_pmm.csv")
-data3mrangerMNAR <- read.csv("Missingdatatest3_PCs_MNAR_postimputationmissranger0.1p_0.694error.csv")
 
 data4midas <- read.csv("Missingdatatest4_Moults_MAR_postimputationMIDASpy_0.1p100epoch_error0.952.csv")
 data4mlim <- read.csv("Missingdatatest4_Moults_postimputationMLIMsingle0.1p_0.216error.csv")
@@ -628,6 +617,24 @@ dev.off()
 
 ######### Dataset 3 - the PC1/2 coordinates derived from the original outline dataset above
 
+data3original <- read.csv("./datasets/Missingdatatest3_PCs.csv")
+
+data3midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMIDASpy_0.1p100epoch_error0.997.csv")
+data3mlimMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMLIMsingle0.1p_0.696error.csv")
+data3knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationkNNsingle0.1p_1.03error.csv")
+data3miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMICEsingle0.1p10iter_3.291error.csv")
+data3mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationmissranger0.1p_0.684error.csv")
+
+data3midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMIDASpy_0.1p100epoch_error1.32.csv")
+data3mlimMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMLIMsingle0.1p_0.726error.csv")
+data3knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationkNNsingle0.1p_0.963error.csv")
+data3miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMICEsingle0.1p10iter_1.324error_pmm.csv")
+data3mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationmissranger0.1p_0.694error.csv")
+
+data3knnMAR <- subset(data3knnMAR, select = -c(X))
+data3mrangerMAR <- subset(data3mrangerMAR, select = -c(X))
+data3mlimMAR <- subset(data3mlimMAR, select = -c(X))
+data3miceMAR <- subset(data3miceMAR, select = -c(X))
 data3knnMNAR <- subset(data3knnMNAR, select = -c(X))
 data3mrangerMNAR <- subset(data3mrangerMNAR, select = -c(X))
 data3mlimMNAR <- subset(data3mlimMNAR, select = -c(X))
@@ -636,22 +643,26 @@ data3miceMNAR <- subset(data3miceMNAR, select = -c(X))
 
 library(viridis)
 library(ggplot2)
-library(wesanderson)
 library(gghighlight)
 library(tidyverse)
 
+
+pdf(file = "./datasets/Results-comparisonplots/DS3original_PC.pdf", height = 10, width = 10)
 orderhulldata <- ggplot(data3original, aes(x = PC1, y = PC2)) +
-  geom_point(aes(colour = Order)) +
-  scale_fill_manual(values = wes_palette("Darjeeling2", n = 12, type = "continuous")) +
-  scale_color_manual(values = wes_palette("Darjeeling2", n = 12, type = "continuous")) + theme_bw()
+  geom_point(aes(colour = Order), show.legend = FALSE) +
+  scale_fill_viridis(discrete = TRUE, name = "Order") +
+  scale_color_viridis(discrete = TRUE) + theme_bw() + 
+  theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), 
+    legend.text = element_text(size = 14), legend.title = element_text(size = 16)) + ggtitle("original")
 orderhulldata2 <- data3original %>% #this just to make convex hulls to add to the plot above
   group_by(Order) %>% 
   slice(chull(PC1, PC2))
-orderhulldata + aes(fill = factor(Order)) + geom_polygon(data = orderhulldata2, aes(alpha = 0.5)) +
-  theme(panel.grid.minor = element_blank()) + geom_text(aes(label=Order), stat="unique")
+orderhulldata + aes(fill = factor(Order)) + geom_polygon(data = orderhulldata2, alpha = 0.5) +
+  theme(panel.grid.minor = element_blank()) 
+dev.off()
 
 
-###below method to get chulls in ggplot compared to the above is from https://cran.r-project.org/web/packages/ggplot2/vignettes/extending-ggplot2.html
+###below a different method to get chulls in ggplot compared to the above is from https://cran.r-project.org/web/packages/ggplot2/vignettes/extending-ggplot2.html
 StatChull <- ggproto("StatChull", Stat,
                      compute_group = function(data, scales) {
                        data[chull(data$x, data$y), , drop = FALSE]
@@ -672,8 +683,8 @@ stat_chull <- function(mapping = NULL, data = NULL, geom = "polygon",
   
 ggplot(data3original, aes(PC1, PC2, colour = Order)) + 
   geom_point() +
-  scale_fill_manual(values = wes_palette("Darjeeling2", n = 12, type = "continuous")) +
-  scale_color_manual(values = wes_palette("Darjeeling2", n = 12, type = "continuous")) + theme_bw() +
+  scale_fill_viridis(discrete = TRUE) +
+  scale_color_viridis(discrete = TRUE) + theme_bw() +
   stat_chull(fill = NA) + ggtitle("original")
 
 ggplot(data3mrangerMNAR, aes(PC1, PC2, colour = Order)) + 
@@ -681,6 +692,10 @@ ggplot(data3mrangerMNAR, aes(PC1, PC2, colour = Order)) +
   scale_fill_manual(values = wes_palette("Darjeeling2", n = 12, type = "continuous")) +
   scale_color_manual(values = wes_palette("Darjeeling2", n = 12, type = "continuous")) + theme_bw() +
   stat_chull(fill = NA) + ggtitle("missRanger")
+
+
+
+
 
 
 
