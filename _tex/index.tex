@@ -1219,7 +1219,9 @@ actually had a lower RMSE than kNN (Figure~\ref{fig-ds2error}).
 Additionally, despite its generally low RMSE values, being only slightly
 higher across all tests than for missRanger, mice performed badly at the
 highest missing data proportions (0.7), having the highest RMSE of all
-methods (@fig-ds2error).
+methods (@fig-ds2error). Interestingly, missRanger and MIDASpy were
+reasonably consistent across all missingness levels, performing only
+slightly worse at p = 0.7 than p = 0.05 (@fig-ds2error).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1170}}
@@ -1446,14 +1448,20 @@ The MAR and MNAR imputation RMSE and time results are given in
 Table~\ref{tbl-ds3}, and the RMSE results displayed in
 Figure~\ref{fig-ds3error}. All imputation tests took, what the author
 considers, a reasonable length of computational time for dataset 3,
-though mice and mlim again took longer than the other methods. RMSE for
-mice imputation was far higher for both missing data types than for the
-other methods (though mice performed better at MNAR than MAR data), with
-MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than
-those for mice imputation). kNN was the best-performing method for MAR
-data, but performed quite poorly on MNAR data, with missRanger and mlim
-both having almost as low RMSE values for MAR data and performing better
-on MNAR data (Figure~\ref{fig-ds3error}).
+though mice and mlim again generally took longer than the other methods.
+RMSE values for mice imputation were far higher for the MAR data than
+for all other imputation methods, and were joint-highest with MIDASpy
+for the MNAR data, though mice performed better at p = 0.5 and 0.7 than
+MIDASpy (@fig-ds3error). kNN, missRanger, and mlim performed best
+overall, with missRanger marginally performing the best on average for
+both missing data types. kNN performed extremely well on MAR data, but
+had higher RMSE values for MNAR data. Interestingly, the RMSE values for
+dataset 3 again do not obviously increase in line with missingness
+proportion; for the MAR data the RMSE values are fairly consistent
+across all missingness proportions, and for mice MRSE overall decreases
+to p = 0.7. For the MNAR data, RMSE generally increases with missingness
+for kNN, mlim and missRanger, but the RMSE results are quite sporadic
+for MIDASpy and mice (@fig-ds3error).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1124}}
@@ -1641,7 +1649,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 
 \caption{\label{fig-ds3error}RMSE values for each data imputation method
 for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook
-Pro XX. All analyses performed in R, except for MIDASpy in Python.
+Pro 2020. All analyses performed in R, except for MIDASpy in Python.
 Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data
 at bottom.}
 
@@ -1652,8 +1660,39 @@ at bottom.}
 Notebook}}
 
 The efficacy of imputation of the dataset 3 PC coordinates can also be
-evaluated by plotting on morphospaces, and comparing these morphospaces
-to those created using the original data.
+evaluated by plotting them on morphospaces, and comparing these
+morphospaces to those created using the original data.
+
+\phantomsection\label{cell-fig-ds3PCs}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds3PCs-1.pdf}}
+
+}
+
+\caption{\label{fig-ds3PCs-1}Morphospaces - The remaining plots for the
+other imputation methods are available in Supplementary II.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds3PCs-2.pdf}}
+
+}
+
+\caption{\label{fig-ds3PCs-2}Morphospaces - The remaining plots for the
+other imputation methods are available in Supplementary II.}
+
+\end{figure}%
+
+\textsubscript{Source:
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
+Notebook}}
 
 \subsection{Traditional morphometric
 data(set4)}\label{traditional-morphometric-dataset4}
@@ -1876,6 +1915,8 @@ much?}\label{how-much-missing-data-is-too-much}
 Compare the end biological results at 0.7, or 0.5, in addition to the
 0.1 results to see not whch is best but whether any imputation methods
 are worth using at 0.5+
+
+Error does not generally increase in line with missingness proportion!
 
 \section{Discussion}\label{discussion}
 

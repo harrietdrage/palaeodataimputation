@@ -713,7 +713,7 @@ Figure&nbsp;6: Palaeogeography of occurrences through the Ordovician, reconstruc
 </section>
 <section id="semilandmark-dataset2" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds2" class="quarto-xref">Table&nbsp;4</a>, and the RMSE results displayed in <a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (<a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (@fig-ds2error).</p>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds2" class="quarto-xref">Table&nbsp;4</a>, and the RMSE results displayed in <a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (<a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (@fig-ds2error). Interestingly, missRanger and MIDASpy were reasonably consistent across all missingness levels, performing only slightly worse at p = 0.7 than p = 0.05 (@fig-ds2error).</p>
 <div id="tbl-ds2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -885,7 +885,7 @@ Figure&nbsp;8: Trilobite cephalic outlines reconstructed from semilandmark coord
 </section>
 <section id="principal-component-dataset3" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds3" class="quarto-xref">Table&nbsp;5</a>, and the RMSE results displayed in <a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;9</a>. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again took longer than the other methods. RMSE for mice imputation was far higher for both missing data types than for the other methods (though mice performed better at MNAR than MAR data), with MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than those for mice imputation). kNN was the best-performing method for MAR data, but performed quite poorly on MNAR data, with missRanger and mlim both having almost as low RMSE values for MAR data and performing better on MNAR data (<a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;9</a>).</p>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds3" class="quarto-xref">Table&nbsp;5</a>, and the RMSE results displayed in <a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;9</a>. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again generally took longer than the other methods. RMSE values for mice imputation were far higher for the MAR data than for all other imputation methods, and were joint-highest with MIDASpy for the MNAR data, though mice performed better at p = 0.5 and 0.7 than MIDASpy (@fig-ds3error). kNN, missRanger, and mlim performed best overall, with missRanger marginally performing the best on average for both missing data types. kNN performed extremely well on MAR data, but had higher RMSE values for MNAR data. Interestingly, the RMSE values for dataset 3 again do not obviously increase in line with missingness proportion; for the MAR data the RMSE values are fairly consistent across all missingness proportions, and for mice MRSE overall decreases to p = 0.7. For the MNAR data, RMSE generally increases with missingness for kNN, mlim and missRanger, but the RMSE results are quite sporadic for MIDASpy and mice (@fig-ds3error).</p>
 <div id="tbl-ds3" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1053,20 +1053,46 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 <div id="fig-ds3error" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ds3error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-ds3error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds3error-1.png" class="img-fluid figure-img" width="960"></a>
+<a href="index_files/figure-html/fig-ds3error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro 2020. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds3error-1.png" class="img-fluid figure-img" width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds3error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
+Figure&nbsp;9: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro 2020. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting on morphospaces, and comparing these morphospaces to those created using the original data.</p>
+<p>The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting them on morphospaces, and comparing these morphospaces to those created using the original data.</p>
+<div id="cell-fig-ds3PCs" class="cell">
+<div class="cell-output-display">
+<div id="fig-ds3PCs-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ds3PCs-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-ds3PCs-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Morphospaces - The remaining plots for the other imputation methods are available in Supplementary II."><img src="index_files/figure-html/fig-ds3PCs-1.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds3PCs-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Morphospaces - The remaining plots for the other imputation methods are available in Supplementary II.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="fig-ds3PCs-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ds3PCs-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="index_files/figure-html/fig-ds3PCs-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Morphospaces - The remaining plots for the other imputation methods are available in Supplementary II."><img src="index_files/figure-html/fig-ds3PCs-2.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds3PCs-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Morphospaces - The remaining plots for the other imputation methods are available in Supplementary II.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="traditional-morphometric-dataset4" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, and the RMSE results displayed in <a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;10</a>. Again, missRanger and kNN performed well, with low RMSE values (though higher for kNN on MNAR data), but mlim actually had the lowest RMSE values for the MAR data, and second-lowest for the MNAR data. MIDASpy imputation had higher RMSE values than these three methods, but with mice results performing least-well, though mice again performed better with MNAR than MAR data (<a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;10</a>).</p>
+<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, and the RMSE results displayed in <a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;12</a>. Again, missRanger and kNN performed well, with low RMSE values (though higher for kNN on MNAR data), but mlim actually had the lowest RMSE values for the MAR data, and second-lowest for the MNAR data. MIDASpy imputation had higher RMSE values than these three methods, but with mice results performing least-well, though mice again performed better with MNAR than MAR data (<a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;12</a>).</p>
 <div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1235,10 +1261,10 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 <div id="fig-ds4error" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ds4error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-ds4error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds4error-1.png" class="img-fluid figure-img" width="960"></a>
+<a href="index_files/figure-html/fig-ds4error-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom."><img src="index_files/figure-html/fig-ds4error-1.png" class="img-fluid figure-img" width="960"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ds4error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
+Figure&nbsp;12: RMSE values for each data imputation method for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
 </figcaption>
 </figure>
 </div>
@@ -1249,6 +1275,7 @@ Figure&nbsp;10: RMSE values for each data imputation method for dataset 4 MAR an
 <section id="how-much-missing-data-is-too-much" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="how-much-missing-data-is-too-much"><span class="header-section-number">3.6</span> How much missing data is too much?</h2>
 <p>Compare the end biological results at 0.7, or 0.5, in addition to the 0.1 results to see not whch is best but whether any imputation methods are worth using at 0.5+</p>
+<p>Error does not generally increase in line with missingness proportion!</p>
 </section>
 </section>
 <section id="discussion" class="level1" data-number="4">

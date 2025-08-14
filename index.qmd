@@ -472,7 +472,7 @@ grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARp
 
 ## Semilandmark data(set2)
 
-The MAR and MNAR imputation RMSE and time results are given in @tbl-ds2, and the RMSE results displayed in @fig-ds2error. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (\@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (@fig-ds2error). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (\@fig-ds2error).
+The MAR and MNAR imputation RMSE and time results are given in @tbl-ds2, and the RMSE results displayed in @fig-ds2error. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (\@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (@fig-ds2error). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (\@fig-ds2error). Interestingly, missRanger and MIDASpy were reasonably consistent across all missingness levels, performing only slightly worse at p = 0.7 than p = 0.05 (\@fig-ds2error).
 
 +-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
 | Imputation method | Proportion missing data | MAR RMSE    | Approx. time taken (min) at p = 0.1 for MAR | MNAR RMSE   | Approx. time taken (min) at p = 0.1 for MNAR |
@@ -540,15 +540,14 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1)
 Dataset 2 represents semilandmark coordinates used as the base input for 2D morphometric analyses. We can thereby also assess the efficacy of the different imputation methods by analysing whether the imputed datasets can build realistic trilobite cephalon outlines, as in the original dataset 2. Again, only the extremes of the imputation method performances are displayed (the results for missRanger and MIDASpy) to limit the number of plots displayed, but all other results are plotted in Supplementary II. It is clear from @fig-ds2outlines that the differences in the RMSE values (@fig-ds2error) reflect huge differences in data output that would have clear impacts on downstream analyses. Of the imputation methods, missRanger seemed to perform best (commensurate with its lowest RMSE values) for both the MAR and MNAR data, with many outlines reasonably well replicating the original cephalon outlines. However, more divergent cephalon shapes (e.g., those with long spines) were still replicated quite poorly (Supplementary II). mice had RMSE values almost as low as missRanger (@fig-ds2error), however, it is clear from the plotted outlines that these low RMSE values do not reflect a dataset useful for downstream analyses; most of the cephalon outlines show some anomalies in coordinate placement, and many of the outlines are nonsensical (Supplementary II). This problem is magnified in the kNN results, which vaguely represent trilobite cephalon shapes but none of which would be usable for morphometric analyses (Supplementary II). MIDASpy clearly replicated the worse cephalon outlines, with all shapes being almost unrecognisable as trilobite cephala (@fig-ds2outlines). There is little difference between the imputed results for the MAR and MNAR data, though at least for the mice dataset the MNAR outlines seem to better replicate the original data (Supplementary II).
 
 ::: {#fig-ds2outlines}
-
-![](datasets/Results-comparisonplots/DS2outlinespanel.pdf){width=9in height=9in}
+![](datasets/Results-comparisonplots/DS2outlinespanel.pdf){width="9in" height="9in"}
 
 Trilobite cephalic outlines reconstructed from semilandmark coordinates first published in Drage & Pates 2024. The original dataset has complete cephalic outlines for XXX specimens, constructed of two curves of 128 semilandmarks each. The other datasets have data imputed at p = 0.1 by the methods given in the plot titles. Outline panels have been cut in half to save space; the full plots and the remaining plots for the other imputation methods are available in Supplementary II.
 :::
 
 ## Principal Component data(set3)
 
-The MAR and MNAR imputation RMSE and time results are given in @tbl-ds3, and the RMSE results displayed in @fig-ds3error. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again took longer than the other methods. RMSE for mice imputation was far higher for both missing data types than for the other methods (though mice performed better at MNAR than MAR data), with MIDASpy also having relatively high RMSE values (MNAR RMSEs higher than those for mice imputation). kNN was the best-performing method for MAR data, but performed quite poorly on MNAR data, with missRanger and mlim both having almost as low RMSE values for MAR data and performing better on MNAR data (@fig-ds3error).
+The MAR and MNAR imputation RMSE and time results are given in @tbl-ds3, and the RMSE results displayed in @fig-ds3error. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again generally took longer than the other methods. RMSE values for mice imputation were far higher for the MAR data than for all other imputation methods, and were joint-highest with MIDASpy for the MNAR data, though mice performed better at p = 0.5 and 0.7 than MIDASpy (\@fig-ds3error). kNN, missRanger, and mlim performed best overall, with missRanger marginally performing the best on average for both missing data types. kNN performed extremely well on MAR data, but had higher RMSE values for MNAR data. Interestingly, the RMSE values for dataset 3 again do not obviously increase in line with missingness proportion; for the MAR data the RMSE values are fairly consistent across all missingness proportions, and for mice MRSE overall decreases to p = 0.7. For the MNAR data, RMSE generally increases with missingness for kNN, mlim and missRanger, but the RMSE results are quite sporadic for MIDASpy and mice (\@fig-ds3error).
 
 +-------------------+-------------------------+-------------+-------------------------------------------------+------------+--------------------------------------------------+
 | Imputation method | Proportion missing data | MAR RMSE    | **Approx. time taken (min) at p = 0.1 for MAR** | MNAR RMSE  | **Approx. time taken (min) at p = 0.1 for MNAR** |
@@ -598,7 +597,7 @@ The MAR and MNAR imputation RMSE and time results are given in @tbl-ds3, and the
 
 ```{r}
 #| label: fig-ds3error
-#| fig-cap: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro XX. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
+#| fig-cap: RMSE values for each data imputation method for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a MacBook Pro 2020. All analyses performed in R, except for MIDASpy in Python. Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data at bottom.
 #| fig-height: 16
 #| fig-width: 10
 
@@ -619,7 +618,54 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) 
 ```
 
-The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting on morphospaces, and comparing these morphospaces to those created using the original data.
+The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting them on morphospaces, and comparing these morphospaces to those created using the original data.
+
+```{r}
+#| label: fig-ds3PCs
+#| fig-cap: Morphospaces - The remaining plots for the other imputation methods are available in Supplementary II.
+#| fig-height: 16
+#| fig-width: 10
+
+data3original <- read.csv("./datasets/Missingdatatest3_PCs.csv")
+
+data3midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMIDASpy_0.1p100epoch_error0.997.csv")
+data3mlimMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMLIMsingle0.1p_0.696error.csv")
+data3knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationkNNsingle0.1p_1.03error.csv")
+data3miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMICEsingle0.1p10iter_3.291error.csv")
+data3mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationmissranger0.1p_0.684error.csv")
+
+data3midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMIDASpy_0.1p100epoch_error1.32.csv")
+data3mlimMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMLIMsingle0.1p_0.726error.csv")
+data3knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationkNNsingle0.1p_0.963error.csv")
+data3miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMICEsingle0.1p10iter_1.324error_pmm.csv")
+data3mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationmissranger0.1p_0.694error.csv")
+
+data3knnMAR <- subset(data3knnMAR, select = -c(X))
+data3mrangerMAR <- subset(data3mrangerMAR, select = -c(X))
+data3mlimMAR <- subset(data3mlimMAR, select = -c(X))
+data3miceMAR <- subset(data3miceMAR, select = -c(X))
+data3knnMNAR <- subset(data3knnMNAR, select = -c(X))
+data3mrangerMNAR <- subset(data3mrangerMNAR, select = -c(X))
+data3mlimMNAR <- subset(data3mlimMNAR, select = -c(X))
+data3miceMNAR <- subset(data3miceMNAR, select = -c(X))
+
+orderhulldata <- ggplot(data3original, aes(x = PC1, y = PC2)) +
+  geom_point(aes(colour = Order), show.legend = FALSE) +
+  scale_fill_viridis(discrete = TRUE, name = "Order") +
+  scale_color_viridis(discrete = TRUE) + theme_bw() + 
+  theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), 
+    legend.text = element_text(size = 14), legend.title = element_text(size = 16)) + ggtitle("original")
+orderhulldata2 <- data3original %>% #this just to make convex hulls to add to the plot above
+  group_by(Order) %>% 
+  slice(chull(PC1, PC2))
+orderhulldata + aes(fill = factor(Order)) + geom_polygon(data = orderhulldata2, alpha = 0.5) +
+  theme(panel.grid.minor = element_blank()) 
+
+
+
+
+grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARplace, plotmidasMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(NA,1,1,NA),c(2,2,4,4),c(3,3,5,5))) 
+```
 
 ## Traditional morphometric data(set4)
 
@@ -699,6 +745,8 @@ Imputation performance of dataset 4 can also be evaluated based on the counts an
 ## How much missing data is too much?
 
 Compare the end biological results at 0.7, or 0.5, in addition to the 0.1 results to see not whch is best but whether any imputation methods are worth using at 0.5+
+
+Error does not generally increase in line with missingness proportion!
 
 # Discussion
 
