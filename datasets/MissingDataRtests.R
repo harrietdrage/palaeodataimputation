@@ -345,23 +345,8 @@ ggplot(timedata, aes(x=reorder(test,-errorMoult), y=errorMoult, fill = as.factor
 
 # Tests of efficacy by plotting imputed datasets and comparing against real datasets
 # ===============================================================================
-setwd("/Users/hdrage/Documents/Projects/Missing data")
 
 
-
-data4original <- read.csv("Missingdatatest4_Moults.csv")
-
-
-setwd("/Users/hdrage/Documents/Projects/Missing data/Results-imputeddataMAR/USE_datasets_MAR")
-
-
-
-
-data4midas <- read.csv("Missingdatatest4_Moults_MAR_postimputationMIDASpy_0.1p100epoch_error0.952.csv")
-data4mlim <- read.csv("Missingdatatest4_Moults_postimputationMLIMsingle0.1p_0.216error.csv")
-data4knn <- read.csv("Missingdatatest4_Moults_postimputationkNNsingle0.1p_0.485error.csv")
-data4mice <- read.csv("Missingdatatest4_Moults_postimputationMICEsingle0.1p10iter_2.67error_pmm.csv")
-data4mranger <- read.csv("Missingdatatest4_Moults_postimputationmissranger0.1p_0.276error.csv")
 
 
 
@@ -703,18 +688,49 @@ ggplot(data3mrangerMNAR, aes(PC1, PC2, colour = Order)) +
 
 ################Dataset 4 - moulting and traditional morphometrics
 
-a1 <- data4original %>% count(Segment)
-data4midas[, 5] <- round(data4midas[, 5], digits = 0)
-a2 <- data4midas %>% count(Segment)
-a3 <- data4mlim %>% count(Segment)
-a4 <- data4knn %>% count(Segment)
-a5 <- data4mice %>% count(Segment)
-data4mranger[, 6] <- round(data4mranger[, 6], digits = 0)
-a6 <- data4mranger %>% count(Segment)
+data4original <- read.csv("./datasets/Missingdatatest4_Moults.csv")
 
-data4segments <- data.frame(a1, a2, a3, a4, a5, a6)
-write.csv(data4segments, "Dataset4_Moults_MAR_segmentcounts.csv")
-data4segmentplotting <- read.csv("Dataset4_Moults_MAR_segmentcounts_USE.csv")
+data4midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest4_Moults_MAR_postimputationMIDASpy_0.1p100epoch_error0.952.csv")
+data4mlimMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest4_Moults_postimputationMLIMsingle0.1p_0.216error.csv")
+data4knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest4_Moults_postimputationkNNsingle0.1p_0.485error.csv")
+data4miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest4_Moults_postimputationMICEsingle0.1p10iter_2.67error_pmm.csv")
+data4mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest4_Moults_postimputationmissranger0.1p_0.276error.csv")
+
+data4midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest4_Moults_MNAR_postimputationMIDASpy_0.1p100epoch_error1.00.csv")
+data4mlimMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest4_Moults_MNAR_postimputationMLIMsingle0.1p_0.309error.csv")
+data4knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest4_Moults_MNAR_postimputationkNNsingle0.1p_0.839error.csv")
+data4miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest4_Moults_MNAR_postimputationMICEsingle0.1p10iter_1.43error_pmm.csv")
+data4mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest4_Moults_MNAR_postimputationmissranger0.1p_0.297error.csv")
+
+a1 <- data4original %>% count(Segment)
+data4midasMAR[, 5] <- round(data4midasMAR[, 5], digits = 0)
+a2 <- data4midasMAR %>% count(Segment)
+a3 <- data4mlimMAR %>% count(Segment)
+a4 <- data4knnMAR %>% count(Segment)
+a5 <- data4miceMAR %>% count(Segment)
+data4mrangerMAR[, 6] <- round(data4mrangerMAR[, 6], digits = 0)
+a6 <- data4mrangerMAR %>% count(Segment)
+
+data4midasMNAR[, 5] <- round(data4midasMNAR[, 5], digits = 0)
+b2 <- data4midasMNAR %>% count(Segment)
+b3 <- data4mlimMNAR %>% count(Segment)
+b4 <- data4knnMNAR %>% count(Segment)
+b5 <- data4miceMNAR %>% count(Segment)
+data4mrangerMNAR[, 6] <- round(data4mrangerMNAR[, 6], digits = 0)
+b6 <- data4mrangerMNAR %>% count(Segment)
+
+data4segmentsMAR <- data.frame(a1, a2, a3, a4, a5, a6)
+write.csv(data4segmentsMAR, "./datasets/Results-comparisonplots/Dataset4_Moults_MAR_segmentcounts.csv")
+
+data4segmentsMNAR <-rbind(a1, b2, b3, b4, b5, b6)
+data4segmentsMNAR <- melt(list(original = a1, kNN = b4, mice = b5, mlim = b3, MIDASpy = b2, missRanger = b6), id.vars = "Segment")
+write.csv(data4segmentsMNAR, "./datasets/Results-comparisonplots/Dataset4_Moults_MNAR_segmentcounts.csv")
+
+
+
+data4segmentplottingMAR <- read.csv("./datasets/Results-comparisonplots/Dataset4_Moults_MAR_segmentcounts.csv")
+data4segmentplottingMNAR <- read.csv("./datasets/Results-comparisonplots/Dataset4_Moults_MNAR_segmentcounts.csv")
+
 
 ggplot(data4segmentplotting, aes(x = segment, y = freq, fill = test)) + geom_col(position = "dodge") +
   theme_bw() + theme(axis.text = element_text(size = 15), axis.title = element_text(size = 15), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = "inside", legend.position.inside = c(0.90,0.85)) + 
@@ -725,6 +741,7 @@ ggplot(data4segmentplotting, aes(x = segment, y = freq, colour = test, shape = t
   scale_fill_brewer(palette = "Set2") + xlab("Order") + ylab("Occurrence count") + scale_x_continuous(breaks = seq(6,20,by=1))
 
 library(plyr)
+
 
 a1 <- count(data4original, "Suture")
 a2 <- count(data4midas, "Suture")
@@ -740,24 +757,41 @@ ggplot(data4suturesplotting, aes(x = suture, y = freq, fill = test)) + geom_col(
   scale_fill_brewer(palette = "Set2") + xlab("Suture type") + ylab("Occurrence count")
 
 
+a1 <- subset(data4original, select = c(Thorax_Width, TBL))
+#add new column to a1 saying 'original', then do for all tests, and combine datasets together
+
+
+
+
+
+
+####I DONT THINK I WANT TO COUNT THE FREQUENCIES - I WANT SCATTERPLOTS SO JUST BIND THE TBL AND THORAX WIDTH COLUMNS TOGETHER FOR ALL THE TESTS
 a1 <- data4original %>% count(TBL)
-a2 <- data4midas %>% count(TBL)
-a3 <- data4mlim %>% count(TBL)
-a4 <- data4knn %>% count(TBL)
-a5 <- data4mice %>% count(TBL)
-a6 <- data4mranger %>% count(TBL)
+a2 <- data4midasMAR %>% count(TBL)
+a3 <- data4mlimMAR %>% count(TBL)
+a4 <- data4knnMAR %>% count(TBL)
+a5 <- data4miceMAR %>% count(TBL)
+a6 <- data4mrangerMAR %>% count(TBL)
+b1 <- data4original %>% count(Thorax_Width)
+b2 <- data4midasMAR %>% count(Thorax_Width)
+b3 <- data4mlimMAR %>% count(Thorax_Width)
+b4 <- data4knnMAR %>% count(Thorax_Width)
+b5 <- data4miceMAR %>% count(Thorax_Width)
+b6 <- data4mrangerMAR %>% count(Thorax_Width)
 TBLdata <-rbind(a1, a2, a3, a4, a5, a6)
 TBLdata <- melt(list(original = a1, kNN = a4, mice = a5, mlim = a3, MIDASpy = a2, missRanger = a6), id.vars = "TBL")
-write.csv(TBLdata, "TBLdata_USE.csv")
-TBLdata <- read.csv("TBLdata_USE.csv")
+write.csv(TBLdata, "./datasets/Results-comparisonplots/Dataset4_Moults_TBLdata.csv")
+thoraxwidthdata <- rbind(b1, b2, b3, b4, b5, b6)
+thoraxwidthdata <- melt(list(original = b1, kNN = b4, mice = b5, mlim = b3, MIDASpy = b2, missRanger = b6), id.vars = "Thorax_Width")
 
-ggplot(TBLdata, aes(x = TBL, y = freq, colour = test, group = test)) + geom_line() + scale_colour_brewer(palette = "Set2") + theme_bw() + 
+
+ggplot(TBLdata, aes(x = TBL, y = freq, colour = test, group = test)) + geom_point() + scale_colour_brewer(palette = "Set2") + theme_bw() + 
   labs(x = "Total body length (mm)", y = "Occurrence count")
 
 ggplot(TBLdata, aes(x = TBL, y = freq, colour = test, group = test)) + geom_point() + geom_line() + 
   scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme() +
   scale_x_continuous(name = "Total body length (mm)", breaks = seq(0,150,by=10)) +
-  geom_textline(aes(label = L1), hjust = 0.9, vjust = -0.1, size = 5)
+  geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
 
 
 
