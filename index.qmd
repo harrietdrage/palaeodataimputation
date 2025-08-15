@@ -620,52 +620,11 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1)
 
 The efficacy of imputation of the dataset 3 PC coordinates can also be evaluated by plotting them on morphospaces, and comparing these morphospaces to those created using the original data.
 
-```{r}
-#| label: fig-ds3PCs
-#| fig-cap: Morphospaces - The remaining plots for the other imputation methods are available in Supplementary II.
-#| fig-height: 16
-#| fig-width: 10
+::: {#fig-ds3PCs}
+![](datasets/Results-comparisonplots/DS3pcplot.pdf){width="9in" height="10in"}
 
-data3original <- read.csv("./datasets/Missingdatatest3_PCs.csv")
-
-data3midasMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMIDASpy_0.1p100epoch_error0.997.csv")
-data3mlimMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMLIMsingle0.1p_0.696error.csv")
-data3knnMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationkNNsingle0.1p_1.03error.csv")
-data3miceMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMICEsingle0.1p10iter_3.291error.csv")
-data3mrangerMAR <- read.csv("./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationmissranger0.1p_0.684error.csv")
-
-data3midasMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMIDASpy_0.1p100epoch_error1.32.csv")
-data3mlimMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMLIMsingle0.1p_0.726error.csv")
-data3knnMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationkNNsingle0.1p_0.963error.csv")
-data3miceMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMICEsingle0.1p10iter_1.324error_pmm.csv")
-data3mrangerMNAR <- read.csv("./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationmissranger0.1p_0.694error.csv")
-
-data3knnMAR <- subset(data3knnMAR, select = -c(X))
-data3mrangerMAR <- subset(data3mrangerMAR, select = -c(X))
-data3mlimMAR <- subset(data3mlimMAR, select = -c(X))
-data3miceMAR <- subset(data3miceMAR, select = -c(X))
-data3knnMNAR <- subset(data3knnMNAR, select = -c(X))
-data3mrangerMNAR <- subset(data3mrangerMNAR, select = -c(X))
-data3mlimMNAR <- subset(data3mlimMNAR, select = -c(X))
-data3miceMNAR <- subset(data3miceMNAR, select = -c(X))
-
-orderhulldata <- ggplot(data3original, aes(x = PC1, y = PC2)) +
-  geom_point(aes(colour = Order), show.legend = FALSE) +
-  scale_fill_viridis(discrete = TRUE, name = "Order") +
-  scale_color_viridis(discrete = TRUE) + theme_bw() + 
-  theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), 
-    legend.text = element_text(size = 14), legend.title = element_text(size = 16)) + ggtitle("original")
-orderhulldata2 <- data3original %>% #this just to make convex hulls to add to the plot above
-  group_by(Order) %>% 
-  slice(chull(PC1, PC2))
-orderhulldata + aes(fill = factor(Order)) + geom_polygon(data = orderhulldata2, alpha = 0.5) +
-  theme(panel.grid.minor = element_blank()) 
-
-
-
-
-grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARplace, plotmidasMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(NA,1,1,NA),c(2,2,4,4),c(3,3,5,5))) 
-```
+Trilobite cephalic outlines plotted on Principal Components Morphospaces, derived from data first published in Drage & Pates 2024 (see dataset 2, here). The imputed datasets have data imputed at p = 0.1 by the methods given in the plot titles. Plots are only given for the original Principal Coordinates, and those imputed by missRanger and mice; the remaining plots for the other imputation methods are available in Supplementary II.
+:::
 
 ## Traditional morphometric data(set4)
 

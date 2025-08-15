@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-14">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-15">
 <year>2025</year>
 <month>8</month>
-<day>14</day>
+<day>15</day>
 </pub-date>
 
 
@@ -1197,17 +1197,16 @@ constant concern.</p>
     <p>The efficacy of imputation of the dataset 3 PC coordinates can
     also be evaluated by plotting them on morphospaces, and comparing
     these morphospaces to those created using the original data.</p>
-    <fig id="fig-ds3PCs-1">
-      <caption><p>Figure 10: Morphospaces - The remaining plots for the
-      other imputation methods are available in Supplementary
-      II.</p></caption>
-      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds3PCs-1.png" />
-    </fig>
-    <fig id="fig-ds3PCs-2">
-      <caption><p>Figure 11: Morphospaces - The remaining plots for the
-      other imputation methods are available in Supplementary
-      II.</p></caption>
-      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds3PCs-2.png" />
+    <fig id="fig-ds3PCs">
+      <caption><p>Figure 10: Trilobite cephalic outlines plotted on
+      Principal Components Morphospaces, derived from data first
+      published in Drage &amp; Pates 2024 (see dataset 2, here). The
+      imputed datasets have data imputed at p = 0.1 by the methods given
+      in the plot titles. Plots are only given for the original
+      Principal Coordinates, and those imputed by missRanger and mice;
+      the remaining plots for the other imputation methods are available
+      in Supplementary II.</p></caption>
+      <graphic mimetype="application" mime-subtype="pdf" xlink:href="datasets/Results-comparisonplots/DS3pcplot.pdf" />
     </fig>
   </sec>
   <sec id="traditional-morphometric-dataset4">
@@ -1215,14 +1214,14 @@ constant concern.</p>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 12" rid="fig-ds4error">Figure 12</xref>. Again,
+    <xref alt="Figure 11" rid="fig-ds4error">Figure 11</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 12" rid="fig-ds4error">Figure 12</xref>).</p>
+    (<xref alt="Figure 11" rid="fig-ds4error">Figure 11</xref>).</p>
     <fig id="tbl-ds4">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -1297,7 +1296,7 @@ constant concern.</p>
       </table-wrap>
     </fig>
     <fig id="fig-ds4error">
-      <caption><p>Figure 12: RMSE values for each data imputation method
+      <caption><p>Figure 11: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
@@ -3044,93 +3043,31 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <p>The efficacy of imputation of the dataset 3 PC coordinates can
     also be evaluated by plotting them on morphospaces, and comparing
     these morphospaces to those created using the original data.</p>
-    <sec id="cell-fig-ds3PCs-nb-article" specific-use="notebook-content">
-    <code language="r script">data3original &lt;- read.csv(&quot;./datasets/Missingdatatest3_PCs.csv&quot;)
-
-data3midasMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMIDASpy_0.1p100epoch_error0.997.csv&quot;)
-data3mlimMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMLIMsingle0.1p_0.696error.csv&quot;)
-data3knnMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationkNNsingle0.1p_1.03error.csv&quot;)
-data3miceMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationMICEsingle0.1p10iter_3.291error.csv&quot;)
-data3mrangerMAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMAR/USE_datasets_MAR/Missingdatatest3_PCs_postimputationmissranger0.1p_0.684error.csv&quot;)
-
-data3midasMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMIDASpy_0.1p100epoch_error1.32.csv&quot;)
-data3mlimMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMLIMsingle0.1p_0.726error.csv&quot;)
-data3knnMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationkNNsingle0.1p_0.963error.csv&quot;)
-data3miceMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationMICEsingle0.1p10iter_1.324error_pmm.csv&quot;)
-data3mrangerMNAR &lt;- read.csv(&quot;./datasets/Results-imputeddataMNAR/USE_datasets_MNAR/Missingdatatest3_PCs_MNAR_postimputationmissranger0.1p_0.694error.csv&quot;)
-
-data3knnMAR &lt;- subset(data3knnMAR, select = -c(X))
-data3mrangerMAR &lt;- subset(data3mrangerMAR, select = -c(X))
-data3mlimMAR &lt;- subset(data3mlimMAR, select = -c(X))
-data3miceMAR &lt;- subset(data3miceMAR, select = -c(X))
-data3knnMNAR &lt;- subset(data3knnMNAR, select = -c(X))
-data3mrangerMNAR &lt;- subset(data3mrangerMNAR, select = -c(X))
-data3mlimMNAR &lt;- subset(data3mlimMNAR, select = -c(X))
-data3miceMNAR &lt;- subset(data3miceMNAR, select = -c(X))
-
-orderhulldata &lt;- ggplot(data3original, aes(x = PC1, y = PC2)) +
-  geom_point(aes(colour = Order), show.legend = FALSE) +
-  scale_fill_viridis(discrete = TRUE, name = &quot;Order&quot;) +
-  scale_color_viridis(discrete = TRUE) + theme_bw() + 
-  theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), 
-    legend.text = element_text(size = 14), legend.title = element_text(size = 16)) + ggtitle(&quot;original&quot;)
-orderhulldata2 &lt;- data3original %&gt;% #this just to make convex hulls to add to the plot above
-  group_by(Order) %&gt;% 
-  slice(chull(PC1, PC2))
-orderhulldata + aes(fill = factor(Order)) + geom_polygon(data = orderhulldata2, alpha = 0.5) +
-  theme(panel.grid.minor = element_blank()) 
-
-
-
-
-grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARplace, plotmidasMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(NA,1,1,NA),c(2,2,4,4),c(3,3,5,5))) </code>
-    <boxed-text>
-      <preformat>Warning: Removed 437 rows containing missing values or values outside the scale range
-(`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 500 rows containing missing values or values outside the scale range
-(`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 2028 rows containing missing values or values outside the scale range
-(`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 883 rows containing missing values or values outside the scale range
-(`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 2412 rows containing missing values or values outside the scale range
-(`geom_point()`).</preformat>
-    </boxed-text>
-    <fig id="fig-ds3PCs-1-nb-article">
-      <caption><p>Figure 10: Morphospaces - The remaining plots for the
-      other imputation methods are available in Supplementary
-      II.</p></caption>
-      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds3PCs-1.png" />
+    <fig id="fig-ds3PCs-nb-article">
+      <caption><p>Figure 10: Trilobite cephalic outlines plotted on
+      Principal Components Morphospaces, derived from data first
+      published in Drage &amp; Pates 2024 (see dataset 2, here). The
+      imputed datasets have data imputed at p = 0.1 by the methods given
+      in the plot titles. Plots are only given for the original
+      Principal Coordinates, and those imputed by missRanger and mice;
+      the remaining plots for the other imputation methods are available
+      in Supplementary II.</p></caption>
+      <graphic mimetype="application" mime-subtype="pdf" xlink:href="datasets/Results-comparisonplots/DS3pcplot.pdf" />
     </fig>
-    <fig id="fig-ds3PCs-2-nb-article">
-      <caption><p>Figure 11: Morphospaces - The remaining plots for the
-      other imputation methods are available in Supplementary
-      II.</p></caption>
-      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds3PCs-2.png" />
-    </fig>
-    </sec>
   </sec>
   <sec id="traditional-morphometric-dataset4-nb-article">
     <title>3.5 Traditional morphometric data(set4)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 12" rid="fig-ds4error-nb-article">Figure 12</xref>. Again,
+    <xref alt="Figure 11" rid="fig-ds4error-nb-article">Figure 11</xref>. Again,
     missRanger and kNN performed well, with low RMSE values (though
     higher for kNN on MNAR data), but mlim actually had the lowest RMSE
     values for the MAR data, and second-lowest for the MNAR data.
     MIDASpy imputation had higher RMSE values than these three methods,
     but with mice results performing least-well, though mice again
     performed better with MNAR than MAR data
-    (<xref alt="Figure 12" rid="fig-ds4error-nb-article">Figure 12</xref>).</p>
+    (<xref alt="Figure 11" rid="fig-ds4error-nb-article">Figure 11</xref>).</p>
     <fig id="tbl-ds4-nb-article">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
@@ -3221,7 +3158,7 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR4, errorMNAR4, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds4error-nb-article">
-      <caption><p>Figure 12: RMSE values for each data imputation method
+      <caption><p>Figure 11: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
       MacBook Pro XX. All analyses performed in R, except for MIDASpy in
       Python. Missing At Random (MAR) data at top; Missing Not At Random
