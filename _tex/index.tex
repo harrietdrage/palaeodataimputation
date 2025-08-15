@@ -1707,13 +1707,13 @@ data(set4)}\label{traditional-morphometric-dataset4}
 
 The MAR and MNAR imputation RMSE and time results are given in
 Table~\ref{tbl-ds4}, and the RMSE results displayed in
-Figure~\ref{fig-ds4error}. Again, missRanger and kNN performed well,
-with low RMSE values (though higher for kNN on MNAR data), but mlim
-actually had the lowest RMSE values for the MAR data, and second-lowest
-for the MNAR data. MIDASpy imputation had higher RMSE values than these
-three methods, but with mice results performing least-well, though mice
-again performed better with MNAR than MAR data
-(Figure~\ref{fig-ds4error}).
+Figure~\ref{fig-ds4error}. missRanger and mlim performed well, followed
+by kNN, then MIDASpy and mice were again worst performing. mlim and
+missRanger performed comparably across both MAR and MNAR data, though
+kNN and MIDASpy performed worse with MNAR data and mice the opposite
+(@tbl-ds4). In general, RMSE did increase with missingness proportion
+for this dataset, except for mice with both data types and the 0.7
+results for mlim and missRanger (@fig-ds4error).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1183}}
@@ -1725,7 +1725,7 @@ again performed better with MNAR than MAR data
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1. The mice tests used the pmm algorithm for the MAR data and
 the sample algorithm for the MNAR data. The mlim MNAR tests encountered
-multiple computational errors from p=0.4}\label{tbl-ds4}\tabularnewline
+multiple computational errors from p=0.4.}\label{tbl-ds4}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1903,7 +1903,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 
 \caption{\label{fig-ds4error}RMSE values for each data imputation method
 for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a MacBook
-Pro XX. All analyses performed in R, except for MIDASpy in Python.
+Pro 2020. All analyses performed in R, except for MIDASpy in Python.
 Missing At Random (MAR) data at top; Missing Not At Random (MNAR) data
 at bottom.}
 
@@ -1915,7 +1915,32 @@ Notebook}}
 
 Imputation performance of dataset 4 can also be evaluated based on the
 counts and distributions of the various categorical and continuous
-morphometric variables.
+morphometric variables. Summaries of thoracic segment counts in
+comparison to the original dataset (@fig-ds4segments) show that most
+imputation methods did a reasonably good job for both types of data.
+mice and MIDASpy had more difficulty, particularly overestimating at
+high segment counts for mice. Interestingly, for the MNAR data, MIDASpy
+and missRanger both imputed thoracic segment counts that did not exist
+in the original dataset, which could be problematic for data analysis
+(@fig-ds4segments).
+
+\phantomsection\label{cell-fig-ds4segments}
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-ds4segments-1.pdf}}
+
+}
+
+\caption{\label{fig-ds4segments}RMSE values for each data imputation
+method for dataset 4 MAR and MNAR (PBDB occurrence data)}
+
+\end{figure}%
+
+\textsubscript{Source:
+\href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
+Notebook}}
 
 \subsection{How much missing data is too
 much?}\label{how-much-missing-data-is-too-much}

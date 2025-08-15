@@ -1236,20 +1236,20 @@ constant concern.</p>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 11" rid="fig-ds4error">Figure 11</xref>. Again,
-    missRanger and kNN performed well, with low RMSE values (though
-    higher for kNN on MNAR data), but mlim actually had the lowest RMSE
-    values for the MAR data, and second-lowest for the MNAR data.
-    MIDASpy imputation had higher RMSE values than these three methods,
-    but with mice results performing least-well, though mice again
-    performed better with MNAR than MAR data
-    (<xref alt="Figure 11" rid="fig-ds4error">Figure 11</xref>).</p>
+    <xref alt="Figure 11" rid="fig-ds4error">Figure 11</xref>.
+    missRanger and mlim performed well, followed by kNN, then MIDASpy
+    and mice were again worst performing. mlim and missRanger performed
+    comparably across both MAR and MNAR data, though kNN and MIDASpy
+    performed worse with MNAR data and mice the opposite (@tbl-ds4). In
+    general, RMSE did increase with missingness proportion for this
+    dataset, except for mice with both data types and the 0.7 results
+    for mlim and missRanger (@fig-ds4error).</p>
     <fig id="tbl-ds4">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
       algorithm for the MAR data and the sample algorithm for the MNAR
       data. The mlim MNAR tests encountered multiple computational
-      errors from p=0.4</p></caption>
+      errors from p=0.4.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
@@ -1320,14 +1320,26 @@ constant concern.</p>
     <fig id="fig-ds4error">
       <caption><p>Figure 11: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
-      MacBook Pro XX. All analyses performed in R, except for MIDASpy in
-      Python. Missing At Random (MAR) data at top; Missing Not At Random
-      (MNAR) data at bottom.</p></caption>
+      MacBook Pro 2020. All analyses performed in R, except for MIDASpy
+      in Python. Missing At Random (MAR) data at top; Missing Not At
+      Random (MNAR) data at bottom.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4error-1.png" />
     </fig>
     <p>Imputation performance of dataset 4 can also be evaluated based
     on the counts and distributions of the various categorical and
-    continuous morphometric variables.</p>
+    continuous morphometric variables. Summaries of thoracic segment
+    counts in comparison to the original dataset (@fig-ds4segments) show
+    that most imputation methods did a reasonably good job for both
+    types of data. mice and MIDASpy had more difficulty, particularly
+    overestimating at high segment counts for mice. Interestingly, for
+    the MNAR data, MIDASpy and missRanger both imputed thoracic segment
+    counts that did not exist in the original dataset, which could be
+    problematic for data analysis (@fig-ds4segments).</p>
+    <fig id="fig-ds4segments">
+      <caption><p>Figure 12: RMSE values for each data imputation method
+      for dataset 4 MAR and MNAR (PBDB occurrence data)</p></caption>
+      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4segments-1.png" />
+    </fig>
   </sec>
   <sec id="how-much-missing-data-is-too-much">
     <title>3.6 How much missing data is too much?</title>
@@ -3104,20 +3116,20 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     <p>The MAR and MNAR imputation RMSE and time results are given in
     <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, and the RMSE
     results displayed in
-    <xref alt="Figure 11" rid="fig-ds4error-nb-article">Figure 11</xref>. Again,
-    missRanger and kNN performed well, with low RMSE values (though
-    higher for kNN on MNAR data), but mlim actually had the lowest RMSE
-    values for the MAR data, and second-lowest for the MNAR data.
-    MIDASpy imputation had higher RMSE values than these three methods,
-    but with mice results performing least-well, though mice again
-    performed better with MNAR than MAR data
-    (<xref alt="Figure 11" rid="fig-ds4error-nb-article">Figure 11</xref>).</p>
+    <xref alt="Figure 11" rid="fig-ds4error-nb-article">Figure 11</xref>.
+    missRanger and mlim performed well, followed by kNN, then MIDASpy
+    and mice were again worst performing. mlim and missRanger performed
+    comparably across both MAR and MNAR data, though kNN and MIDASpy
+    performed worse with MNAR data and mice the opposite (@tbl-ds4). In
+    general, RMSE did increase with missingness proportion for this
+    dataset, except for mice with both data types and the 0.7 results
+    for mlim and missRanger (@fig-ds4error).</p>
     <fig id="tbl-ds4-nb-article">
       <caption><p>Table 6: RMSE values and time taken for each data
       imputation method for dataset 1. The mice tests used the pmm
       algorithm for the MAR data and the sample algorithm for the MNAR
       data. The mlim MNAR tests encountered multiple computational
-      errors from p=0.4</p></caption>
+      errors from p=0.4.</p></caption>
       <table-wrap>
         <table>
           <colgroup>
@@ -3193,26 +3205,54 @@ library(ggrepel)
 errords4 &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Errordataset4.csv&quot;)
 
 errorMAR4 &lt;- ggplot(errords4, aes(x=missingness, y=MARerror, colour=test, label=MARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,2,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle(&quot;MAR data&quot;)
 
 errorMNAR4 &lt;- ggplot(errords4, aes(x=missingness, y=MNARerror, colour=test, label=MNARerror)) +  geom_point() + geom_line() +
-theme_bw() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), legend.position = &quot;none&quot;, plot.title = element_text(size = 12)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
+theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), legend.position = &quot;none&quot;, plot.title = element_text(size = 16)) + scale_color_brewer(palette = &quot;Set2&quot;) + scale_y_continuous(name = &quot;RMSE&quot;, breaks = seq(0,6,by=0.5)) + scale_x_continuous(name = &quot;Missingness proportion&quot;, breaks = seq(0,1,by=0.1)) +
 geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, point.padding = 0.5) + geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5) + ggtitle(&quot;MNAR data&quot;)
 
 grid.arrange(errorMAR4, errorMNAR4, nrow = 2, ncol = 1) </code>
     <fig id="fig-ds4error-nb-article">
       <caption><p>Figure 11: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
-      MacBook Pro XX. All analyses performed in R, except for MIDASpy in
-      Python. Missing At Random (MAR) data at top; Missing Not At Random
-      (MNAR) data at bottom.</p></caption>
+      MacBook Pro 2020. All analyses performed in R, except for MIDASpy
+      in Python. Missing At Random (MAR) data at top; Missing Not At
+      Random (MNAR) data at bottom.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4error-1.png" />
     </fig>
     </sec>
     <p>Imputation performance of dataset 4 can also be evaluated based
     on the counts and distributions of the various categorical and
-    continuous morphometric variables.</p>
+    continuous morphometric variables. Summaries of thoracic segment
+    counts in comparison to the original dataset (@fig-ds4segments) show
+    that most imputation methods did a reasonably good job for both
+    types of data. mice and MIDASpy had more difficulty, particularly
+    overestimating at high segment counts for mice. Interestingly, for
+    the MNAR data, MIDASpy and missRanger both imputed thoracic segment
+    counts that did not exist in the original dataset, which could be
+    problematic for data analysis (@fig-ds4segments).</p>
+    <sec id="cell-fig-ds4segments-nb-article" specific-use="notebook-content">
+    <code language="r script">data4segmentplottingMAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset4_Moults_MAR_segmentcounts.csv&quot;)
+data4segmentplottingMNAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset4_Moults_MNAR_segmentcounts.csv&quot;)
+
+segmentMARplot &lt;- ggplot(data4segmentplottingMAR, aes(x=segment, y=freq, colour = test)) +
+  geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
+  geom_segment(aes(x=segment, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = &quot;inside&quot;, legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + xlab(&quot;Thoracic segment count&quot;) + ylab(&quot;Frequency&quot;) + ggtitle(&quot;MAR data&quot;)
+
+segmentMNARplot &lt;- ggplot(data4segmentplottingMNAR, aes(x=segment, y=freq, colour = test)) +
+  geom_point(aes(colour = test), position = position_dodge(width = 1)) + 
+  geom_segment(aes(x=segment, y=0, yend=freq), position = position_dodge(width = 1)) + scale_colour_viridis(discrete = TRUE) +
+  theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = &quot;inside&quot;, legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + xlab(&quot;Thoracic segment count&quot;) + ylab(&quot;Frequency&quot;) + ggtitle(&quot;MNAR data&quot;)
+  
+grid.arrange(segmentMARplot, segmentMNARplot, nrow = 2, ncol = 1) </code>
+    <fig id="fig-ds4segments-nb-article">
+      <caption><p>Figure 12: RMSE values for each data imputation method
+      for dataset 4 MAR and MNAR (PBDB occurrence data)</p></caption>
+      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4segments-1.png" />
+    </fig>
+    </sec>
   </sec>
   <sec id="how-much-missing-data-is-too-much-nb-article">
     <title>3.6 How much missing data is too much?</title>
