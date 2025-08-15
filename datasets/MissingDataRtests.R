@@ -681,7 +681,7 @@ stat_chull <- function(mapping = NULL, data = NULL, geom = "polygon",
   )
 }
 
-pdf(file = "./datasets/Results-comparisonplots/DS3midasMAR_PC.pdf", height = 10, width = 10)
+pdf(file = "./datasets/Results-comparisonplots/DS3original_PC.pdf", height = 5, width = 8)
 ggplot(data3original, aes(PC1, PC2, colour = Order)) + 
   geom_point() +
   scale_fill_viridis(discrete = TRUE) +
