@@ -757,42 +757,45 @@ ggplot(data4suturesplotting, aes(x = suture, y = freq, fill = test)) + geom_col(
   scale_fill_brewer(palette = "Set2") + xlab("Suture type") + ylab("Occurrence count")
 
 
-a1 <- subset(data4original, select = c(Thorax_Width, TBL))
+
 #add new column to a1 saying 'original', then do for all tests, and combine datasets together
+a1 <- subset(data4original, select = c(Thorax_Width, TBL))
+a1$test <- "original"
+a2 <- subset(data4midasMAR, select = c(Thorax_Width, TBL))
+a2$test <- "MIDASpy"
+a3 <- subset(data4mlimMAR, select = c(Thorax_Width, TBL))
+a3$test <- "mlim"
+a4 <- subset(data4knnMAR, select = c(Thorax_Width, TBL))
+a4$test <- "kNN"
+a5 <- subset(data4miceMAR, select = c(Thorax_Width, TBL))
+a5$test <- "mice"
+a6 <- subset(data4mrangerMAR, select = c(Thorax_Width, TBL))
+a6$test <- "missRanger"
 
+bodysizeMAR <- rbind(a1,a2,a3,a4,a5,a6)
+write.csv(bodysizeMAR, "./datasets/Results-comparisonplots/bodysizeMARplots.csv")
 
+b2 <- subset(data4midasMNAR, select = c(Thorax_Width, TBL))
+b2$test <- "MIDASpy"
+b3 <- subset(data4mlimMNAR, select = c(Thorax_Width, TBL))
+b3$test <- "mlim"
+b4 <- subset(data4knnMNAR, select = c(Thorax_Width, TBL))
+b4$test <- "kNN"
+b5 <- subset(data4miceMNAR, select = c(Thorax_Width, TBL))
+b5$test <- "mice"
+b6 <- subset(data4mrangerMNAR, select = c(Thorax_Width, TBL))
+b6$test <- "missRanger"
 
+bodysizeMNAR <- rbind(a1,b2,b3,b4,b5,b6)
+write.csv(bodysizeMNAR, "./datasets/Results-comparisonplots/bodysizeMNARplots.csv")
 
+ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test)) + geom_point() + scale_colour_brewer(palette = "Set2") + theme_bw() + 
+  labs(x = "Thoracic width (mm)", y = "Total body length (mm)") + facet_grid(vars(test)) + theme(legend.position = "none")
 
-
-####I DONT THINK I WANT TO COUNT THE FREQUENCIES - I WANT SCATTERPLOTS SO JUST BIND THE TBL AND THORAX WIDTH COLUMNS TOGETHER FOR ALL THE TESTS
-a1 <- data4original %>% count(TBL)
-a2 <- data4midasMAR %>% count(TBL)
-a3 <- data4mlimMAR %>% count(TBL)
-a4 <- data4knnMAR %>% count(TBL)
-a5 <- data4miceMAR %>% count(TBL)
-a6 <- data4mrangerMAR %>% count(TBL)
-b1 <- data4original %>% count(Thorax_Width)
-b2 <- data4midasMAR %>% count(Thorax_Width)
-b3 <- data4mlimMAR %>% count(Thorax_Width)
-b4 <- data4knnMAR %>% count(Thorax_Width)
-b5 <- data4miceMAR %>% count(Thorax_Width)
-b6 <- data4mrangerMAR %>% count(Thorax_Width)
-TBLdata <-rbind(a1, a2, a3, a4, a5, a6)
-TBLdata <- melt(list(original = a1, kNN = a4, mice = a5, mlim = a3, MIDASpy = a2, missRanger = a6), id.vars = "TBL")
-write.csv(TBLdata, "./datasets/Results-comparisonplots/Dataset4_Moults_TBLdata.csv")
-thoraxwidthdata <- rbind(b1, b2, b3, b4, b5, b6)
-thoraxwidthdata <- melt(list(original = b1, kNN = b4, mice = b5, mlim = b3, MIDASpy = b2, missRanger = b6), id.vars = "Thorax_Width")
-
-
-ggplot(TBLdata, aes(x = TBL, y = freq, colour = test, group = test)) + geom_point() + scale_colour_brewer(palette = "Set2") + theme_bw() + 
-  labs(x = "Total body length (mm)", y = "Occurrence count")
-
-ggplot(TBLdata, aes(x = TBL, y = freq, colour = test, group = test)) + geom_point() + geom_line() + 
-  scale_fill_brewer(palette = "Set2") + theme_bw() + labs(y = "Occurrence count") + theme() +
-  scale_x_continuous(name = "Total body length (mm)", breaks = seq(0,150,by=10)) +
-  geom_textline(aes(label = test), hjust = 0.9, vjust = -0.1, size = 5)
-
+pdf(file = "./datasets/Results-comparisonplots/bodysizeMNARplot.pdf", height = 10, width = 8)
+ggplot(bodysizeMNAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test)) + geom_point() + scale_colour_brewer(palette = "Set2") + theme_bw() + 
+  labs(x = "Thoracic width (mm)", y = "Total body length (mm)") + facet_grid(vars(test)) + theme(legend.position = "none")
+dev.off()
 
 
 
