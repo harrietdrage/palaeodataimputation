@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-15">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-18">
 <year>2025</year>
 <month>8</month>
-<day>15</day>
+<day>18</day>
 </pub-date>
 
 
@@ -1340,6 +1340,26 @@ constant concern.</p>
       for dataset 4 MAR and MNAR (PBDB occurrence data)</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4segments-1.png" />
     </fig>
+    <p>We can also evaluate the imputed datasets by assessing how well
+    they reconstructed trends in continuous morphometric variables. We
+    can see from
+    <xref alt="Figure 13" rid="fig-ds4bodysize">Figure 13</xref> that
+    the body size trends plotted for the missRanger and mlim datasets
+    are very similar to the original dataset, and the kNN plot is also
+    reasonably similar. However, the mlim plot shows a number of
+    outliers compared to the original dataset, and the mice imputed
+    dataset notably differs from the original, with many outliers along
+    both the x- and y-axes.
+    <xref alt="Figure 13" rid="fig-ds4bodysize">Figure 13</xref> shows
+    only the results for the MAR data, but the results for the MNAR data
+    are available in Supplementary II. These show comparable results to
+    for the MAR data, though the mice result has slightly fewer outliers
+    for the MNAR data.</p>
+    <fig id="fig-ds4bodysize">
+      <caption><p>Figure 13: Body size data…</p></caption>
+      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4bodysize-1.png" />
+    </fig>
+    <p>!!!!DO I WANT TO DO ANY MORE PLOTS FOR DS4?</p>
   </sec>
   <sec id="how-much-missing-data-is-too-much">
     <title>3.6 How much missing data is too much?</title>
@@ -3253,6 +3273,32 @@ grid.arrange(segmentMARplot, segmentMNARplot, nrow = 2, ncol = 1) </code>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4segments-1.png" />
     </fig>
     </sec>
+    <p>We can also evaluate the imputed datasets by assessing how well
+    they reconstructed trends in continuous morphometric variables. We
+    can see from
+    <xref alt="Figure 13" rid="fig-ds4bodysize-nb-article">Figure 13</xref> that
+    the body size trends plotted for the missRanger and mlim datasets
+    are very similar to the original dataset, and the kNN plot is also
+    reasonably similar. However, the mlim plot shows a number of
+    outliers compared to the original dataset, and the mice imputed
+    dataset notably differs from the original, with many outliers along
+    both the x- and y-axes.
+    <xref alt="Figure 13" rid="fig-ds4bodysize-nb-article">Figure 13</xref> shows
+    only the results for the MAR data, but the results for the MNAR data
+    are available in Supplementary II. These show comparable results to
+    for the MAR data, though the mice result has slightly fewer outliers
+    for the MNAR data.</p>
+    <sec id="cell-fig-ds4bodysize-nb-article" specific-use="notebook-content">
+    <code language="r script">bodysizeMAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/bodysizeMARplots.csv&quot;)
+
+ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test)) + geom_point() + scale_colour_brewer(palette = &quot;Set2&quot;) + theme_bw() + 
+  labs(x = &quot;Thoracic width (mm)&quot;, y = &quot;Total body length (mm)&quot;) + facet_grid(vars(test)) + theme(legend.position = &quot;none&quot;)</code>
+    <fig id="fig-ds4bodysize-nb-article">
+      <caption><p>Figure 13: Body size data…</p></caption>
+      <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds4bodysize-1.png" />
+    </fig>
+    </sec>
+    <p>!!!!DO I WANT TO DO ANY MORE PLOTS FOR DS4?</p>
   </sec>
   <sec id="how-much-missing-data-is-too-much-nb-article">
     <title>3.6 How much missing data is too much?</title>
