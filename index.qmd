@@ -737,17 +737,11 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
   labs(x = "Thoracic width (mm)", y = "Total body length (mm)") + facet_grid(vars(test)) + theme(legend.position = "none")
 ```
 
-!!!!DO I WANT TO DO ANY MORE PLOTS FOR DS4?
-
-## How much missing data is too much?
-
-Compare the end biological results at 0.7, or 0.5, in addition to the 0.1 results to see not whch is best but whether any imputation methods are worth using at 0.5+
-
-Error does not generally increase in line with missingness proportion!
-
 # Discussion
 
-I chose to run all analyses on a standard computer (here a MacBook Pro YEAR) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology... Further because we can include more incomplete data... (e.g., tropical/sub-tropical rock exposures that might have biased preservation...)... The results presented here make clear that computing power does not necessarily correlate with success of data imputation...
+## Comparison of the imputation methods
+
+I chose to run all analyses on a standard computer (here a MacBook Pro 2020) because many researchers across the globe do not necessarily have access to higher computing power (e.g., a cluster). Data imputation methods should not be restricted to researchers (and, indeed, non-professional palaeontologists) that are based in financially well-off institutions or with extensive grants. The use of data imputation methods that do not require high computing power can support global data access equity in palaeontology... Further because we can include more incomplete data... (e.g., tropical/sub-tropical rock exposures that might have biased preservation...)... The results presented here make clear that computing power does not necessarily correlate with success of data imputation...
 
 There are clear winners if computing time is an important consideration [@fig-time]...\
 However, despite these relative differences in speed, the time taken for all imputation tests presented [@fig-time] seems reasonable across all methods for all datasets except dataset 1, which was by far the largest dataset. When imputing a dataset with thousands of rows, like dataset 1, with standard computing power, mice cannot be recommended and mlim may also be slower than acceptable. If multiple imputation is desired, then a better option for speed would be MIDAS (\*do others do multiple...?).
@@ -756,7 +750,17 @@ Discuss success levels in recommendations (error level, downstream output). Also
 
 \*\*ADD summary table with ticks for time winners, error winners, and biological result accuracy!
 
+## How much missing data is too much?
+
+Compare the end biological results at 0.7, or 0.5, in addition to the 0.1 results to see not whch is best but whether any imputation methods are worth using at 0.5+
+
+Error does not generally increase in line with missingness proportion!
+
 # Conclusion
+
+An important caveat is that the success of these different methods can vary depending on the data variable types, the size of dataset, computing power available, and input parameters (of which there are many choices for several methods).
+
+A good approach, if imputation of missing palaeontological data is desired, would be to try several imputation methods, chosen based on the researcher's personal restrictions and trade-offs (computational time, accuracy, etc.). Further, this author encourages full transparency in the entire research process, and this includes ensuring to fully document all imputation steps and parameter choices you make (Jones et al. (2015 REF). Ideally, this includes presenting the results, such as occupation of a morphometric space, using both the original incomplete dataset and the imputed dataset, to allow examination of the difference.
 
 # References {.unnumbered}
 
