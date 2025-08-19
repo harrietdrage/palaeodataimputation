@@ -335,11 +335,7 @@
   <li><a href="#sec-results" id="toc-sec-results" class="nav-link" data-scroll-target="#sec-results"><span class="header-section-number">3</span> Results</a>
   <ul class="collapse">
   <li><a href="#general-ability-of-the-imputation-methods" id="toc-general-ability-of-the-imputation-methods" class="nav-link" data-scroll-target="#general-ability-of-the-imputation-methods"><span class="header-section-number">3.1</span> General ability of the imputation methods</a></li>
-  <li><a href="#occurrence-dataset1" id="toc-occurrence-dataset1" class="nav-link" data-scroll-target="#occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</a>
-  <ul class="collapse">
-  <li><a href="#error" id="toc-error" class="nav-link" data-scroll-target="#error"><span class="header-section-number">3.2.1</span> Error</a></li>
-  <li><a href="#downstream-analyses" id="toc-downstream-analyses" class="nav-link" data-scroll-target="#downstream-analyses"><span class="header-section-number">3.2.2</span> Downstream analyses</a></li>
-  </ul></li>
+  <li><a href="#occurrence-dataset1" id="toc-occurrence-dataset1" class="nav-link" data-scroll-target="#occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</a></li>
   <li><a href="#semilandmark-dataset2" id="toc-semilandmark-dataset2" class="nav-link" data-scroll-target="#semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</a></li>
   <li><a href="#principal-component-dataset3" id="toc-principal-component-dataset3" class="nav-link" data-scroll-target="#principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</a></li>
   <li><a href="#traditional-morphometric-dataset4" id="toc-traditional-morphometric-dataset4" class="nav-link" data-scroll-target="#traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</a></li>
@@ -662,8 +658,6 @@ Figure&nbsp;2: Time taken for each data imputation method, for each MNAR dataset
 </section>
 <section id="occurrence-dataset1" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</h2>
-<section id="error" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="error"><span class="header-section-number">3.2.1</span> Error</h3>
 <p>The root mean square error (RMSE) values for dataset 1 imputation of MAR and MNAR data are given in <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>, and displayed in <a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower, and very comparable, RMSEs, with missRanger performing very slightly better based on the RMSE values (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>). Interestingly, RMSE did not increase in line with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE results were similar for MNAR data imputation, with all methods (including mice) performing comparably well except for MIDASpy (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>; <a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>), and with similar RMSE values to the best-performing methods imputing MAR data. If anything, the RMSE values were slightly lower in general for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show an increasing trend with missingness proportion, except for the worst-performing method MIDASpy (<a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>).</p>
 <div id="tbl-ds1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -856,9 +850,6 @@ Figure&nbsp;3: Root mean square error (RMSE) values for each data imputation met
 </div>
 </div>
 </div></div>
-</section>
-<section id="downstream-analyses" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="downstream-analyses"><span class="header-section-number">3.2.2</span> Downstream analyses</h3>
 <p>Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable often failed to be imputed for either the MAR or MNAR data, though all other categorical variables were successfully imputed. This was the case using either the pmm or sample imputation methods (and having re-run these imputation tests), both of which are noted as suitable for all data types in the package instructions, presumably explaining their higher RMSE values (particularly for the MAR data, for which there were more non-imputed values; <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>). This means, for the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in <a href="#fig-ds1orders" class="quarto-xref">Figure&nbsp;4</a>. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.</p>
 <p><a href="#fig-ds1orders" class="quarto-xref">Figure&nbsp;4</a> displays the differences in occurrence frequency for each trilobite order, for the original data and all imputed datasets (except that use mice, see above). Downstream analyses such as these demonstrate the comparable impact that the different imputation methods might have on the results of palaeontological analyses, rather than relying solely on the difficult-to-rationalise RMSE values. For example, for the MAR data most orders have comparable counts to that of the original dataset except for MIDASpy imputed data, which has overestimated the number of Asaphida and consequently underestimated the prevalence of all other orders (<a href="#fig-ds1orders" class="quarto-xref">Figure&nbsp;4</a>). For the MNAR data, despite its low RMSE value (@tbl-ds1), kNN, as well as MIDASpy, is doing a comparably poor job of imputing the order variable, underestimating counts of Asaphida and notably overestimating Phacopida.</p>
 <div class="cell-container"><div class="cell-decorator"><pre>In [4]:</pre></div><div id="cell-fig-ds1orders" class="cell">
@@ -1083,7 +1074,6 @@ Figure&nbsp;6: Palaeogeography of occurrences through the Ordovician, reconstruc
 </div>
 </div>
 </div></div>
-</section>
 </section>
 <section id="semilandmark-dataset2" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</h2>
@@ -1731,7 +1721,203 @@ Figure&nbsp;13: Body size data…
 <p>There are clear winners if computing time is an important consideration <strong>?@fig-time</strong>…<br>
 However, despite these relative differences in speed, the time taken for all imputation tests presented <strong>?@fig-time</strong> seems reasonable across all methods for all datasets except dataset 1, which was by far the largest dataset. When imputing a dataset with thousands of rows, like dataset 1, with standard computing power, mice cannot be recommended and mlim may also be slower than acceptable. If multiple imputation is desired, then a better option for speed would be MIDAS (*do others do multiple…?).</p>
 <p>Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.</p>
-<p>**ADD summary table with ticks for time winners, error winners, and biological result accuracy!</p>
+<p>Maybe DON’T impute semilandmarks! Even the winner is dodgy…</p>
+<table class="caption-top table">
+<caption>Summary of results for this study.</caption>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 6%">
+<col style="width: 24%">
+<col style="width: 17%">
+<col style="width: 24%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Imputation method</th>
+<th>Dataset</th>
+<th>Computational time</th>
+<th>RMSE</th>
+<th>Downstream analysis result</th>
+<th>Overall score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kNN</td>
+<td>1</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>y</td>
+<td><p>y</p>
+<p>mid order, best diversity/biogeog</p></td>
+<td>great</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>2</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>mid<br>
+until 0.5</td>
+<td>n</td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>3</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>mid</td>
+<td>y</td>
+<td>good</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>4</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>mid</td>
+<td>y</td>
+<td>good</td>
+</tr>
+<tr class="odd">
+<td>mice</td>
+<td>1</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td>mid</td>
+<td><p>n</p>
+<p>failed order, n on diversity</p></td>
+<td>bad</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>2</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td>y<br>
+until 0.5</td>
+<td>mid</td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>3</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>n</td>
+<td>n<br>
+MNAR mid, MAR n</td>
+<td>bad</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>4</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>n</td>
+<td>n</td>
+<td>bad</td>
+</tr>
+<tr class="odd">
+<td>MIDASpy</td>
+<td>1</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td>n</td>
+<td>n</td>
+<td>bad</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>2</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>mid</td>
+<td>n</td>
+<td>bad</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>3</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>mid<br>
+y for MAR, n for MNAR</td>
+<td>mid<br>
+MAR y, MNAR n</td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>4</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>n<br>
+mid for MAR, n for MNAR</td>
+<td>n</td>
+<td>bad</td>
+</tr>
+<tr class="odd">
+<td>missRanger</td>
+<td>1</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>y</td>
+<td>y</td>
+<td>great</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>2</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>y</td>
+<td>best</td>
+<td>great<br>
+but don’t</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>3</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>y</td>
+<td>best</td>
+<td>great</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>4</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td>y</td>
+<td>best</td>
+<td>great</td>
+</tr>
+<tr class="odd">
+<td>mlim</td>
+<td>1</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td>y</td>
+<td>y</td>
+<td>good</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>2</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A<br>
+</td>
+<td>bad</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>3</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td>y<br>
+until 0.5</td>
+<td>best</td>
+<td>good</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>4</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td>y</td>
+<td>best</td>
+<td>good</td>
+</tr>
+</tbody>
+</table>
+<p>…overall, missRanger and mlim usually perform similarly on the RMSE values (except for dataset 2, which mlim would not impute), but missRanger takes the final recommendation because imputation also completely extremely rapidly.</p>
+<p>I expected more from the more recently developed methods that use deep ML techniques (e.g., MIDASpy), but this might be due to its newness, with the algorithms ironed out with more development. It might also be that varying the parameters, or using more computational power, might comparably improve the error results.</p>
 </section>
 <section id="how-much-missing-data-is-too-much" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="how-much-missing-data-is-too-much"><span class="header-section-number">4.2</span> How much missing data is too much?</h2>

@@ -256,8 +256,6 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
 
 ## Occurrence data(set1)
 
-### Error
-
 The root mean square error (RMSE) values for dataset 1 imputation of MAR and MNAR data are given in @tbl-ds1, and displayed in @fig-ds1error. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower, and very comparable, RMSEs, with missRanger performing very slightly better based on the RMSE values (@tbl-ds1). Interestingly, RMSE did not increase in line with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE results were similar for MNAR data imputation, with all methods (including mice) performing comparably well except for MIDASpy (@tbl-ds1; @fig-ds1error), and with similar RMSE values to the best-performing methods imputing MAR data. If anything, the RMSE values were slightly lower in general for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show an increasing trend with missingness proportion, except for the worst-performing method MIDASpy (@fig-ds1error).
 
 +-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
@@ -328,8 +326,6 @@ geom_label_repel(aes(label = round(MNARerror, digits = 3)), box.padding = 0.5, p
 
 grid.arrange(errorMAR1, errorMNAR1, nrow = 2, ncol = 1) 
 ```
-
-### Downstream analyses
 
 Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable often failed to be imputed for either the MAR or MNAR data, though all other categorical variables were successfully imputed. This was the case using either the pmm or sample imputation methods (and having re-run these imputation tests), both of which are noted as suitable for all data types in the package instructions, presumably explaining their higher RMSE values (particularly for the MAR data, for which there were more non-imputed values; @tbl-ds1). This means, for the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in @fig-ds1orders. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.
 
@@ -748,7 +744,68 @@ However, despite these relative differences in speed, the time taken for all imp
 
 Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.
 
-\*\*ADD summary table with ticks for time winners, error winners, and biological result accuracy!
+Maybe DON'T impute semilandmarks! Even the winner is dodgy...
+
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+| Imputation method | Dataset | Computational time                 | RMSE                    | Downstream analysis result        | Overall score |
++===================+=========+====================================+=========================+===================================+===============+
+| kNN               | 1       | ![](images/3power.png){width="30"} | y                       | y                                 | great         |
+|                   |         |                                    |                         |                                   |               |
+|                   |         |                                    |                         | mid order, best diversity/biogeog |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 2       | ![](images/3power.png){width="30"} | mid\                    | n                                 | ok            |
+|                   |         |                                    | until 0.5               |                                   |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 3       | ![](images/3power.png){width="30"} | mid                     | y                                 | good          |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 4       | ![](images/3power.png){width="30"} | mid                     | y                                 | good          |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+| mice              | 1       | ![](images/1power.png){width="30"} | mid                     | n                                 | bad           |
+|                   |         |                                    |                         |                                   |               |
+|                   |         |                                    |                         | failed order, n on diversity      |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 2       | ![](images/1power.png){width="30"} | y\                      | mid                               | ok            |
+|                   |         |                                    | until 0.5               |                                   |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 3       | ![](images/3power.png){width="30"} | n                       | n\                                | bad           |
+|                   |         |                                    |                         | MNAR mid, MAR n                   |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 4       | ![](images/3power.png){width="30"} | n                       | n                                 | bad           |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+| MIDASpy           | 1       | ![](images/2power.png){width="30"} | n                       | n                                 | bad           |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 2       | ![](images/3power.png){width="30"} | mid                     | n                                 | bad           |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 3       | ![](images/3power.png){width="30"} | mid\                    | mid\                              | ok            |
+|                   |         |                                    | y for MAR, n for MNAR   | MAR y, MNAR n                     |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 4       | ![](images/3power.png){width="30"} | n\                      | n                                 | bad           |
+|                   |         |                                    | mid for MAR, n for MNAR |                                   |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+| missRanger        | 1       | ![](images/3power.png){width="30"} | y                       | y                                 | great         |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 2       | ![](images/3power.png){width="30"} | y                       | best                              | great\        |
+|                   |         |                                    |                         |                                   | but don't     |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 3       | ![](images/3power.png){width="30"} | y                       | best                              | great         |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 4       | ![](images/3power.png){width="30"} | y                       | best                              | great         |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+| mlim              | 1       | ![](images/1power.png){width="30"} | y                       | y                                 | good          |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 2       | N/A                                | N/A                     | N/A\                              | bad           |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 3       | ![](images/2power.png){width="30"} | y\                      | best                              | good          |
+|                   |         |                                    | until 0.5               |                                   |               |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+|                   | 4       | ![](images/1power.png){width="30"} | y                       | best                              | good          |
++-------------------+---------+------------------------------------+-------------------------+-----------------------------------+---------------+
+
+: Summary of results for this study.
+
+...overall, missRanger and mlim usually perform similarly on the RMSE values (except for dataset 2, which mlim would not impute), but missRanger takes the final recommendation because imputation also completely extremely rapidly.
+
+I expected more from the more recently developed methods that use deep ML techniques (e.g., MIDASpy), but this might be due to its newness, with the algorithms ironed out with more development. It might also be that varying the parameters, or using more computational power, might comparably improve the error results.
 
 ## How much missing data is too much?
 
