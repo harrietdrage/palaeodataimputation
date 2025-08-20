@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Harriet B. Drage">
-<meta name="dcterms.date" content="2025-08-19">
+<meta name="dcterms.date" content="2025-08-20">
 <meta name="keywords" content="Data imputation, Missing data, Trilobites, Palaeontological data, Occurrence data, Machine learning">
 
 <title>Palaeontological data imputation performance using standard computing power</title>
@@ -73,10 +73,10 @@ div.csl-indent {
 ">
 <meta name="citation_keywords" content="Data imputation,Missing data,Trilobites,Palaeontological data,Occurrence data,Machine learning">
 <meta name="citation_author" content="Harriet B. Drage">
-<meta name="citation_publication_date" content="2025-08-19">
-<meta name="citation_cover_date" content="2025-08-19">
+<meta name="citation_publication_date" content="2025-08-20">
+<meta name="citation_cover_date" content="2025-08-20">
 <meta name="citation_year" content="2025">
-<meta name="citation_online_date" content="2025-08-19">
+<meta name="citation_online_date" content="2025-08-20">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="BioRxiv">
 <meta name="citation_reference" content="citation_title=The coevolution of rostral keratin and tooth distribution in dinosaurs;,citation_abstract=Teeth evolved early in vertebrate evolution, and their morphology reflects important specializations in diet and ecology among species. The toothless jaws (edentulism) in extant birds likely coevolved with beak keratin, which functionally replaced teeth. However, extinct dinosaurs lost teeth multiple times independently and exhibited great variation in toothrow distribution and rhamphotheca-like keratin structures. Here, we use rostral jawbone surface texture as a proxy for rostral keratin covering and phylogenetic comparative models to test for the influence of rostral keratin on toothrow distribution in Mesozoic dinosaurs. We find that the evolution of rostral keratin covering explains partial toothrow reduction but not jaw toothlessness. Toothrow reduction preceded the evolution of rostral keratin cover in theropods. Non-theropod dinosaurs evolved continuous toothrows despite evolving rostral keratin covers (e.g. some ornithischians and sauropodomorphs). We also show that rostral keratin covers did not significantly increase the evolutionary rate of tooth loss, which further delineates the antagonistic relationship between these structures. Our results suggest that the evolution of rostral keratin had a limited effect on suppressing tooth development. Independent changes in jaw development may have facilitated further tooth loss. Furthermore, the evolution of strong chemical digestion, a gizzard, and a dietary shift to omnivory or herbivory likely alleviated selective pressures for tooth development.;,citation_author=Isaura Aguilar-Pedrayes;,citation_author=Jacob D. Gardner;,citation_author=Chris L. Organ;,citation_publication_date=2024-01;,citation_cover_date=2024-01;,citation_year=2024;,citation_issue=2015;,citation_doi=10.1098/rspb.2023.1713;,citation_volume=291;,citation_journal_title=Proceedings of the Royal Society B: Biological Sciences;,citation_publisher=Royal Society;">
@@ -162,7 +162,7 @@ div.csl-indent {
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">August 19, 2025</p>
+              <p class="date">August 20, 2025</p>
             </div>
           </div>
           
@@ -1289,14 +1289,14 @@ However, despite these relative differences in speed, the time taken for all imp
 <p>Discuss success levels in recommendations (error level, downstream output). Also that you should probably carry out at least the preliminary analyses (e.g., PCA) on the raw dataset without data imputation, then the imputed dataset, in case spurious conclusions can be made from the latter. Make sure you report all imputation steps in as much detail as possible.</p>
 <p>Maybe DON’T impute semilandmarks! Even the winner is dodgy…</p>
 <table class="caption-top table">
-<caption>Summary of results for this study.</caption>
+<caption>Summary of results for this study. <sup>1</sup> until p = 0.5 inclusive; <sup>2</sup> mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); <sup>3</sup> N/A result for imputation of orders, but remainder of imputation completed; <sup>4</sup> the best result, but reconsider imputing this type of data.</caption>
 <colgroup>
-<col style="width: 13%">
-<col style="width: 6%">
-<col style="width: 24%">
-<col style="width: 17%">
-<col style="width: 24%">
 <col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 18%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1310,175 +1310,164 @@ However, despite these relative differences in speed, the time taken for all imp
 </thead>
 <tbody>
 <tr class="odd">
-<td>kNN</td>
+<td><strong>kNN</strong></td>
 <td>1</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>y</td>
-<td><p>y</p>
-<p>mid order, best diversity/biogeog</p></td>
-<td>great</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>mid<br>
-until 0.5</td>
-<td>n</td>
-<td>ok</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"> <sup>1</sup></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal3.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>mid</td>
-<td>y</td>
-<td>good</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>mid</td>
-<td>y</td>
-<td>good</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
-<td>mice</td>
+<td><strong>mice</strong></td>
 <td>1</td>
 <td><img src="images/1power.png" class="img-fluid" width="30"></td>
-<td>mid</td>
-<td><p>n</p>
-<p>failed order, n on diversity</p></td>
-<td>bad</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"> <sup>3</sup></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
 <td><img src="images/1power.png" class="img-fluid" width="30"></td>
-<td>y<br>
-until 0.5</td>
-<td>mid</td>
-<td>ok</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"> <sup>1</sup></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal3.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>n</td>
-<td>n<br>
-MNAR mid, MAR n</td>
-<td>bad</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>n</td>
-<td>n</td>
-<td>bad</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
-<td>MIDASpy</td>
+<td><strong>MIDASpy</strong></td>
 <td>1</td>
 <td><img src="images/2power.png" class="img-fluid" width="30"></td>
-<td>n</td>
-<td>n</td>
-<td>bad</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>mid</td>
-<td>n</td>
-<td>bad</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>mid<br>
-y for MAR, n for MNAR</td>
-<td>mid<br>
-MAR y, MNAR n</td>
-<td>ok</td>
+<td><img src="images/2power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/medal3.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>n<br>
-mid for MAR, n for MNAR</td>
-<td>n</td>
-<td>bad</td>
+<td><img src="images/1power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
-<td>missRanger</td>
+<td><strong>missRanger</strong></td>
 <td>1</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>y</td>
-<td>y</td>
-<td>great</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>y</td>
-<td>best</td>
-<td>great<br>
-but don’t</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"> <sup>4</sup></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>y</td>
-<td>best</td>
-<td>great</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
 <td><img src="images/3power.png" class="img-fluid" width="30"></td>
-<td>y</td>
-<td>best</td>
-<td>great</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
-<td>mlim</td>
+<td><strong>mlim</strong></td>
 <td>1</td>
 <td><img src="images/1power.png" class="img-fluid" width="30"></td>
-<td>y</td>
-<td>y</td>
-<td>good</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
 <td>N/A</td>
 <td>N/A</td>
-<td>N/A<br>
-</td>
-<td>bad</td>
+<td>N/A</td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
 <td><img src="images/2power.png" class="img-fluid" width="30"></td>
-<td>y<br>
-until 0.5</td>
-<td>best</td>
-<td>good</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"> <sup>1</sup></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
 <td><img src="images/1power.png" class="img-fluid" width="30"></td>
-<td>y</td>
-<td>best</td>
-<td>good</td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 </tbody>
 </table>
@@ -1554,7 +1543,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
   author = {B. Drage, Harriet},
   title = {Palaeontological Data Imputation Performance Using Standard
     Computing Power},
-  date = {2025-08-19},
+  date = {2025-08-20},
   langid = {en},
   abstract = {Missing data is a notorious problem when considering
     fossil data for big data analyses of, for example, diversity trends
@@ -1580,7 +1569,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-b._drage2025" class="csl-entry quarto-appendix-citeas" role="listitem">
 B. Drage, Harriet. 2025. <span>“Palaeontological Data Imputation
-Performance Using Standard Computing Power.”</span> BioRxiv. August 19,
+Performance Using Standard Computing Power.”</span> BioRxiv. August 20,
 2025.
 </div></div></section></div></main>
 <!-- /main column -->

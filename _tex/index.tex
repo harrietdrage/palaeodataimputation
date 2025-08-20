@@ -2007,13 +2007,19 @@ much detail as possible.
 Maybe DON'T impute semilandmarks! Even the winner is dodgy\ldots{}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1342}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0671}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2483}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1745}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2416}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1074}}@{}}
-\caption{Summary of results for this study.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1026}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0564}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1897}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2103}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2103}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2103}}@{}}
+\caption{Summary of results for this study. \textsuperscript{1} until p
+= 0.5 inclusive; \textsuperscript{2} mixed result, differing between the
+MAR and MNAR data or between different downstream analyses (see the
+Results section); \textsuperscript{3} N/A result for imputation of
+orders, but remainder of imputation completed; \textsuperscript{4} the
+best result, but reconsider imputing this type of
+data.}\label{tbl-summary}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -2048,95 +2054,161 @@ Overall score
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-kNN & 1 &
+\textbf{kNN} & 1 &
 \includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& y & y
-
-mid order, best diversity/biogeog & great \\
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+\textsuperscript{2} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal1.png} \\
 & 2 &
 \includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& \begin{minipage}[t]{\linewidth}\raggedright
-mid\\
-until 0.5\strut
-\end{minipage} & n & ok \\
-& 3 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& mid & y & good \\
-& 4 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& mid & y & good \\
-mice & 1 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
-& mid & n
-
-failed order, n on diversity & bad \\
-& 2 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
-& \begin{minipage}[t]{\linewidth}\raggedright
-y\\
-until 0.5\strut
-\end{minipage} & mid & ok \\
-& 3 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& n & \begin{minipage}[t]{\linewidth}\raggedright
-n\\
-MNAR mid, MAR n\strut
-\end{minipage} & bad \\
-& 4 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& n & n & bad \\
-MIDASpy & 1 &
+&
 \includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
-& n & n & bad \\
-& 2 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& mid & n & bad \\
-& 3 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& \begin{minipage}[t]{\linewidth}\raggedright
-mid\\
-y for MAR, n for MNAR\strut
-\end{minipage} & \begin{minipage}[t]{\linewidth}\raggedright
-mid\\
-MAR y, MNAR n\strut
-\end{minipage} & ok \\
-& 4 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& \begin{minipage}[t]{\linewidth}\raggedright
-n\\
-mid for MAR, n for MNAR\strut
-\end{minipage} & n & bad \\
-missRanger & 1 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& y & y & great \\
-& 2 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& y & best & \begin{minipage}[t]{\linewidth}\raggedright
-great\\
-but don't\strut
-\end{minipage} \\
-& 3 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& y & best & great \\
-& 4 &
-\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
-& y & best & great \\
-mlim & 1 &
+\textsuperscript{1} &
 \includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
-& y & y & good \\
-& 2 & N/A & N/A & \begin{minipage}[t]{\linewidth}\raggedright
-N/A\\
-\strut
-\end{minipage} & bad \\
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal3.png} \\
+& 3 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal2.png} \\
+& 4 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal2.png} \\
+\textbf{mice} & 1 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+\textsuperscript{3} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/skull.png} \\
+& 2 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+\textsuperscript{1} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal3.png} \\
+& 3 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+\textsuperscript{2} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/skull.png} \\
+& 4 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/skull.png} \\
+\textbf{MIDASpy} & 1 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/skull.png} \\
+& 2 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/skull.png} \\
+& 3 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+\textsuperscript{2} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
+\textsuperscript{2} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal3.png} \\
+& 4 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+\textsuperscript{2} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/skull.png} \\
+\textbf{missRanger} & 1 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal1.png} \\
+& 2 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal1.png}
+\textsuperscript{4} \\
+& 3 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal1.png} \\
+& 4 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal1.png} \\
+\textbf{mlim} & 1 &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal2.png} \\
+& 2 & N/A & N/A & N/A &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/skull.png} \\
 & 3 &
 \includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/2power.png}
-& \begin{minipage}[t]{\linewidth}\raggedright
-y\\
-until 0.5\strut
-\end{minipage} & best & good \\
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+\textsuperscript{1} &
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal2.png} \\
 & 4 &
 \includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/1power.png}
-& y & best & good \\
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/3power.png}
+&
+\includegraphics[width=0.3125in,height=\textheight,keepaspectratio]{images/medal2.png} \\
 \end{longtable}
 
 \ldots overall, missRanger and mlim usually perform similarly on the

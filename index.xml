@@ -58,10 +58,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unil.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-19">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-20">
 <year>2025</year>
 <month>8</month>
-<day>19</day>
+<day>20</day>
 </pub-date>
 
 
@@ -1387,195 +1387,209 @@ constant concern.</p>
     can be made from the latter. Make sure you report all imputation
     steps in as much detail as possible.</p>
     <p>Maybe DON’T impute semilandmarks! Even the winner is dodgy…</p>
-    <table-wrap>
-      <caption>
-        <p>Summary of results for this study.</p>
-      </caption>
-      <table>
-        <colgroup>
-          <col width="13%" />
-          <col width="7%" />
-          <col width="25%" />
-          <col width="17%" />
-          <col width="24%" />
-          <col width="11%" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Imputation method</th>
-            <th>Dataset</th>
-            <th>Computational time</th>
-            <th>RMSE</th>
-            <th>Downstream analysis result</th>
-            <th>Overall score</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>kNN</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td><p>y</p>
-            <p>mid order, best diversity/biogeog</p></td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid<break/>until 0.5</td>
-            <td>n</td>
-            <td>ok</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid</td>
-            <td>y</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid</td>
-            <td>y</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td>mice</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>mid</td>
-            <td><p>n</p>
-            <p>failed order, n on diversity</p></td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>y<break/>until 0.5</td>
-            <td>mid</td>
-            <td>ok</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>n</td>
-            <td>n<break/>MNAR mid, MAR n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>n</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td>MIDASpy</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-            <td>n</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid<break/>y for MAR, n for MNAR</td>
-            <td>mid<break/>MAR y, MNAR n</td>
-            <td>ok</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>n<break/>mid for MAR, n for MNAR</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td>missRanger</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>y</td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>great<break/>but don’t</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td>mlim</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>y</td>
-            <td>y</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td>N/A</td>
-            <td>N/A</td>
-            <td>N/A<break/></td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-            <td>y<break/>until 0.5</td>
-            <td>best</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>good</td>
-          </tr>
-        </tbody>
-      </table>
-    </table-wrap>
+    <fig id="tbl-summary">
+      <caption><p>Table 7: Summary of results for this study.
+      <sup>1</sup> until p = 0.5 inclusive; <sup>2</sup> mixed result,
+      differing between the MAR and MNAR data or between different
+      downstream analyses (see the Results section); <sup>3</sup> N/A
+      result for imputation of orders, but remainder of imputation
+      completed; <sup>4</sup> the best result, but reconsider imputing
+      this type of data.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="10%" />
+            <col width="6%" />
+            <col width="19%" />
+            <col width="21%" />
+            <col width="21%" />
+            <col width="21%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Dataset</th>
+              <th>Computational time</th>
+              <th>RMSE</th>
+              <th>Downstream analysis result</th>
+              <th>Overall score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><bold>kNN</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+              <sup>1</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>mice</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+              <sup>3</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+              <sup>1</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>MIDASpy</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>missRanger</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" />
+              <sup>4</sup></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>mlim</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+              <sup>1</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
     <p>…overall, missRanger and mlim usually perform similarly on the
     RMSE values (except for dataset 2, which mlim would not impute), but
     missRanger takes the final recommendation because imputation also
@@ -3532,195 +3546,209 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
     can be made from the latter. Make sure you report all imputation
     steps in as much detail as possible.</p>
     <p>Maybe DON’T impute semilandmarks! Even the winner is dodgy…</p>
-    <table-wrap>
-      <caption>
-        <p>Summary of results for this study.</p>
-      </caption>
-      <table>
-        <colgroup>
-          <col width="13%" />
-          <col width="7%" />
-          <col width="25%" />
-          <col width="17%" />
-          <col width="24%" />
-          <col width="11%" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Imputation method</th>
-            <th>Dataset</th>
-            <th>Computational time</th>
-            <th>RMSE</th>
-            <th>Downstream analysis result</th>
-            <th>Overall score</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>kNN</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td><p>y</p>
-            <p>mid order, best diversity/biogeog</p></td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid<break/>until 0.5</td>
-            <td>n</td>
-            <td>ok</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid</td>
-            <td>y</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid</td>
-            <td>y</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td>mice</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>mid</td>
-            <td><p>n</p>
-            <p>failed order, n on diversity</p></td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>y<break/>until 0.5</td>
-            <td>mid</td>
-            <td>ok</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>n</td>
-            <td>n<break/>MNAR mid, MAR n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>n</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td>MIDASpy</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-            <td>n</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>mid<break/>y for MAR, n for MNAR</td>
-            <td>mid<break/>MAR y, MNAR n</td>
-            <td>ok</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>n<break/>mid for MAR, n for MNAR</td>
-            <td>n</td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td>missRanger</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>y</td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>great<break/>but don’t</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>great</td>
-          </tr>
-          <tr>
-            <td>mlim</td>
-            <td>1</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>y</td>
-            <td>y</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>2</td>
-            <td>N/A</td>
-            <td>N/A</td>
-            <td>N/A<break/></td>
-            <td>bad</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>3</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-            <td>y<break/>until 0.5</td>
-            <td>best</td>
-            <td>good</td>
-          </tr>
-          <tr>
-            <td></td>
-            <td>4</td>
-            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-            <td>y</td>
-            <td>best</td>
-            <td>good</td>
-          </tr>
-        </tbody>
-      </table>
-    </table-wrap>
+    <fig id="tbl-summary-nb-article">
+      <caption><p>Table 7: Summary of results for this study.
+      <sup>1</sup> until p = 0.5 inclusive; <sup>2</sup> mixed result,
+      differing between the MAR and MNAR data or between different
+      downstream analyses (see the Results section); <sup>3</sup> N/A
+      result for imputation of orders, but remainder of imputation
+      completed; <sup>4</sup> the best result, but reconsider imputing
+      this type of data.</p></caption>
+      <table-wrap>
+        <table>
+          <colgroup>
+            <col width="10%" />
+            <col width="6%" />
+            <col width="19%" />
+            <col width="21%" />
+            <col width="21%" />
+            <col width="21%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Imputation method</th>
+              <th>Dataset</th>
+              <th>Computational time</th>
+              <th>RMSE</th>
+              <th>Downstream analysis result</th>
+              <th>Overall score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><bold>kNN</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+              <sup>1</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>mice</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+              <sup>3</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+              <sup>1</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>MIDASpy</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+              <sup>2</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>missRanger</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" />
+              <sup>4</sup></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+            </tr>
+            <tr>
+              <td><bold>mlim</bold></td>
+              <td>1</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>2</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>3</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+              <sup>1</sup></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td>4</td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </fig>
     <p>…overall, missRanger and mlim usually perform similarly on the
     RMSE values (except for dataset 2, which mlim would not impute), but
     missRanger takes the final recommendation because imputation also
