@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Harriet B. Drage">
-<meta name="dcterms.date" content="2025-08-20">
+<meta name="dcterms.date" content="2025-08-21">
 <meta name="keywords" content="Data imputation, Missing data, Trilobites, Palaeontological data, Occurrence data, Machine learning">
 
 <title>Palaeontological data imputation performance using standard computing power</title>
@@ -73,10 +73,10 @@ div.csl-indent {
 ">
 <meta name="citation_keywords" content="Data imputation,Missing data,Trilobites,Palaeontological data,Occurrence data,Machine learning">
 <meta name="citation_author" content="Harriet B. Drage">
-<meta name="citation_publication_date" content="2025-08-20">
-<meta name="citation_cover_date" content="2025-08-20">
+<meta name="citation_publication_date" content="2025-08-21">
+<meta name="citation_cover_date" content="2025-08-21">
 <meta name="citation_year" content="2025">
-<meta name="citation_online_date" content="2025-08-20">
+<meta name="citation_online_date" content="2025-08-21">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="BioRxiv">
 <meta name="citation_reference" content="citation_title=The coevolution of rostral keratin and tooth distribution in dinosaurs;,citation_abstract=Teeth evolved early in vertebrate evolution, and their morphology reflects important specializations in diet and ecology among species. The toothless jaws (edentulism) in extant birds likely coevolved with beak keratin, which functionally replaced teeth. However, extinct dinosaurs lost teeth multiple times independently and exhibited great variation in toothrow distribution and rhamphotheca-like keratin structures. Here, we use rostral jawbone surface texture as a proxy for rostral keratin covering and phylogenetic comparative models to test for the influence of rostral keratin on toothrow distribution in Mesozoic dinosaurs. We find that the evolution of rostral keratin covering explains partial toothrow reduction but not jaw toothlessness. Toothrow reduction preceded the evolution of rostral keratin cover in theropods. Non-theropod dinosaurs evolved continuous toothrows despite evolving rostral keratin covers (e.g. some ornithischians and sauropodomorphs). We also show that rostral keratin covers did not significantly increase the evolutionary rate of tooth loss, which further delineates the antagonistic relationship between these structures. Our results suggest that the evolution of rostral keratin had a limited effect on suppressing tooth development. Independent changes in jaw development may have facilitated further tooth loss. Furthermore, the evolution of strong chemical digestion, a gizzard, and a dietary shift to omnivory or herbivory likely alleviated selective pressures for tooth development.;,citation_author=Isaura Aguilar-Pedrayes;,citation_author=Jacob D. Gardner;,citation_author=Chris L. Organ;,citation_publication_date=2024-01;,citation_cover_date=2024-01;,citation_year=2024;,citation_issue=2015;,citation_doi=10.1098/rspb.2023.1713;,citation_volume=291;,citation_journal_title=Proceedings of the Royal Society B: Biological Sciences;,citation_publisher=Royal Society;">
@@ -162,7 +162,7 @@ div.csl-indent {
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">August 20, 2025</p>
+              <p class="date">August 21, 2025</p>
             </div>
           </div>
           
@@ -1484,11 +1484,8 @@ Table&nbsp;7: Summary of results for this study. <sup>1</sup> until p = 0.5, the
 </section>
 <section id="conclusion" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Conclusion</h1>
-<p>An important caveat is that the success of these different methods can vary depending on the data variable types, the size of dataset, computing power available, and input parameters (of which there are many choices for several methods).</p>
-<p>A good approach, if imputation of missing palaeontological data is desired, would be to try several imputation methods, chosen based on the researcher’s personal restrictions and trade-offs (computational time, accuracy, etc.). Further, this author encourages full transparency in the entire research process, and this includes ensuring to fully document all imputation steps and parameter choices you make (Jones et al.&nbsp;(2015 REF). Ideally, this includes presenting the results, such as occupation of a morphometric space, using both the original incomplete dataset and the imputed dataset, to allow examination of the differences so that spurious conclusions are not made.</p>
-<p>This author does not suggest the use of imputation to complete landmark datasets for morphometric analyses</p>
-<p>Encourages it for occurrence or traditional morphological datasets</p>
-<p>There doesn’t seem to be ‘too much’ missing data for these imputation methods</p>
+<p>This study presented the first comparison of the efficacy of five data imputation methods to model missing palaeontological data. Four commonplace palaeontological datasets were tested, covering occurrence datasets to morphometric data, with generation of both Missing At Random (MAR) and Missing Not At Random (MNAR) data. All tests were run on a laptop with standard computing power (MacBook Pro 2020) in order to test the methods in a computing scenario realistic to the majority of researchers worldwide. The results demonstrated clear variation in the performance of the different imputation methods. mlim and mice tests were too slow for the majority of uses without greater computing power. Despite this, mlim showed good performance in both RMSE values and downstream analyses; however, kNN, and above all missRanger, completed their analyses quickly with low RMSE values and good results in downstream analyses. Testing the imputation methods at different proportions of missing data (p = 0.05 to 0.7) surprisingly demonstrated that there is no point at which there is ‘too much’ missing data for these imputation methods. Performance (evaluated by RMSE) did not linearly decrease with missingness proportion for all the datasets and methods, the two being frequently uncoupled. In addition, for most tests there was little difference in the performance of the methods on MAR data versus MNAR data. This means that data imputation can be considered regardless of the quantity and types of data missing.</p>
+<p>An important caveat is that the success of these different methods can vary depending on the data variable types, the size of dataset, computing power available, and input parameters (of which there are many choices for several methods). The results of this study suggest semilandmark data (the raw data going into geometric morphometric analyses) should not be subject to imputation, and specimens too poorly preserved for gathering of a complete suite of semilandmarks should be excluded from datasets. However, the author encourages the consideration of data imputation to model missing palaeontological data for occurrence datasets or traditional morphological datasets. A good approach, if imputation of missing palaeontological data is desired, would be to try several imputation methods, chosen based on the researcher’s personal restrictions and trade-offs (computational time, accuracy, etc.). Further, this author encourages full transparency in the entire research process, and this includes ensuring to fully document all imputation steps and parameter choices you make (Jones et al.&nbsp;(2025 REF). Ideally, this includes presenting the results, such as occupation of a morphometric space, produced with both the original incomplete dataset and the imputed dataset, to allow examination of the differences so that spurious conclusions are not made. Overall, this study demonstrates that imputation is possible of even large datasets regardless of available computing power, which can support data access equity in palaeontology and the inclusion of more global data, including from less-ideal preservational regimes.</p>
 </section>
 <section id="references" class="level1 unnumbered">
 <h1 class="unnumbered">References</h1>
@@ -1548,7 +1545,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
   author = {B. Drage, Harriet},
   title = {Palaeontological Data Imputation Performance Using Standard
     Computing Power},
-  date = {2025-08-20},
+  date = {2025-08-21},
   langid = {en},
   abstract = {Missing data is a notorious problem when considering
     fossil data for big data analyses of, for example, diversity trends
@@ -1574,7 +1571,7 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-b._drage2025" class="csl-entry quarto-appendix-citeas" role="listitem">
 B. Drage, Harriet. 2025. <span>“Palaeontological Data Imputation
-Performance Using Standard Computing Power.”</span> BioRxiv. August 20,
+Performance Using Standard Computing Power.”</span> BioRxiv. August 21,
 2025.
 </div></div></section></div></main>
 <!-- /main column -->

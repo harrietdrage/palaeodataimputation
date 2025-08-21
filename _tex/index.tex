@@ -2316,29 +2316,53 @@ dataset should be discarded or that imputation should not be used.
 
 \section{Conclusion}\label{conclusion}
 
+This study presented the first comparison of the efficacy of five data
+imputation methods to model missing palaeontological data. Four
+commonplace palaeontological datasets were tested, covering occurrence
+datasets to morphometric data, with generation of both Missing At Random
+(MAR) and Missing Not At Random (MNAR) data. All tests were run on a
+laptop with standard computing power (MacBook Pro 2020) in order to test
+the methods in a computing scenario realistic to the majority of
+researchers worldwide. The results demonstrated clear variation in the
+performance of the different imputation methods. mlim and mice tests
+were too slow for the majority of uses without greater computing power.
+Despite this, mlim showed good performance in both RMSE values and
+downstream analyses; however, kNN, and above all missRanger, completed
+their analyses quickly with low RMSE values and good results in
+downstream analyses. Testing the imputation methods at different
+proportions of missing data (p = 0.05 to 0.7) surprisingly demonstrated
+that there is no point at which there is `too much' missing data for
+these imputation methods. Performance (evaluated by RMSE) did not
+linearly decrease with missingness proportion for all the datasets and
+methods, the two being frequently uncoupled. In addition, for most tests
+there was little difference in the performance of the methods on MAR
+data versus MNAR data. This means that data imputation can be considered
+regardless of the quantity and types of data missing.
+
 An important caveat is that the success of these different methods can
 vary depending on the data variable types, the size of dataset,
 computing power available, and input parameters (of which there are many
-choices for several methods).
-
-A good approach, if imputation of missing palaeontological data is
-desired, would be to try several imputation methods, chosen based on the
-researcher's personal restrictions and trade-offs (computational time,
-accuracy, etc.). Further, this author encourages full transparency in
-the entire research process, and this includes ensuring to fully
-document all imputation steps and parameter choices you make (Jones et
-al.~(2015 REF). Ideally, this includes presenting the results, such as
-occupation of a morphometric space, using both the original incomplete
-dataset and the imputed dataset, to allow examination of the differences
-so that spurious conclusions are not made.
-
-This author does not suggest the use of imputation to complete landmark
-datasets for morphometric analyses
-
-Encourages it for occurrence or traditional morphological datasets
-
-There doesn't seem to be `too much' missing data for these imputation
-methods
+choices for several methods). The results of this study suggest
+semilandmark data (the raw data going into geometric morphometric
+analyses) should not be subject to imputation, and specimens too poorly
+preserved for gathering of a complete suite of semilandmarks should be
+excluded from datasets. However, the author encourages the consideration
+of data imputation to model missing palaeontological data for occurrence
+datasets or traditional morphological datasets. A good approach, if
+imputation of missing palaeontological data is desired, would be to try
+several imputation methods, chosen based on the researcher's personal
+restrictions and trade-offs (computational time, accuracy, etc.).
+Further, this author encourages full transparency in the entire research
+process, and this includes ensuring to fully document all imputation
+steps and parameter choices you make (Jones et al.~(2025 REF). Ideally,
+this includes presenting the results, such as occupation of a
+morphometric space, produced with both the original incomplete dataset
+and the imputed dataset, to allow examination of the differences so that
+spurious conclusions are not made. Overall, this study demonstrates that
+imputation is possible of even large datasets regardless of available
+computing power, which can support data access equity in palaeontology
+and the inclusion of more global data, including from less-ideal
+preservational regimes.
 
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
