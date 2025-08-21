@@ -74,33 +74,42 @@ Switzerland</institution>
 
 
 <abstract>
-<p>Missing data is a notorious problem when considering fossil data for
-big data analyses of, for example, diversity trends or morphological
-evolution in deep time. Mathematical solutions for data imputation offer
-a solution to deleting samples with missing data, allowing analysis of
-larger and more diverse datasets. However, data imputation methods are
-very infrequently used for palaeontological data, and, due to their
-diverse methodologies, can greatly differ in performance. I compare
-several commonly used methods of data imputation, plus two recently
-published methods focusing on complex machine learning techniques. To do
-this, I used varied datasets of trilobite occurrence, phylogenetic and
-morphological data, artificially introducing missing data at different
-proportions and using different methods. I then imputed these missing
-data using the different methods, comparing the results against the
-original, complete datasets to estimate their performance under
-different metrics. X results… … … These results demonstrate that data
-imputation on palaeontological datasets is not only feasible, but can
-produce high quality results usable for downstream analyses, enabling
-retaining of larger datasets in a field in which data completeness is a
-constant concern.</p>
+<p>Missing data is a notorious problem when using palaeontological data
+for broad-scale analyses of, for example, diversity trends or
+morphological evolution in deep time. Mathematical solutions for data
+imputation offer a solution to wholesale deletion of incomplete data
+entries, allowing analysis of larger and more diverse datasets. However,
+imputation methods are very infrequently used for palaeontological data
+and, due to their diverse methodologies, can greatly differ in
+performance. I compare several commonly used methods of data imputation,
+plus two recently published methods underlain by more complex machine
+learning techniques. Four complete datasets were tested, including an
+occurrence dataset derived from the Paleobiology Database, a dataset of
+morphometric semilandmarks, the geometric morphometric principal
+coordinates derived from these semilandmarks, and a traditional
+morphometric dataset. Missing data was artifically introduced to these
+datasets at proportions between 0.05 and 0.7. These missing data were
+then imputed using the five different methods, and the results compared
+against the original, complete datasets to estimate the performance of
+the different methods under different metrics. Several imputation
+methods performed well and quickly completed imputation across all the
+datasets, particularly missRanger, but the more computationally complex
+methods generally performed less well in both error values and
+downstream analyses. Using these imputed datasets in downstream analyses
+(e.g., diversity plots, morphospaces) compared to the original results
+demonstrate that data imputation on palaeontological datasets is not
+only feasible, but can produce high quality results usable for
+downstream analyses, enabling retaining of larger datasets in a field in
+which data completeness is a constant concern.</p>
 </abstract>
 <kwd-group kwd-group-type="author">
 <kwd>Data imputation</kwd>
 <kwd>Missing data</kwd>
 <kwd>Trilobites</kwd>
-<kwd>Palaeontological data</kwd>
+<kwd>Data access equity</kwd>
 <kwd>Occurrence data</kwd>
 <kwd>Machine learning</kwd>
+<kwd>Morphometrics</kwd>
 </kwd-group>
 
 
@@ -282,24 +291,11 @@ constant concern.</p>
         width, thorax length, anterior thorax width, pygidium length,
         cranidium width, cranidium length, and total body length.</p>
       </list-item>
-      <list-item>
-        <p><bold>Phylogenetic character matrix of morphological
-        data</bold> - comprising 47 trilobite species described by 76
-        discrete morphological characters, published by Beech and
-        Lamsdell
-        (<xref alt="2021" rid="ref-beech2021" ref-type="bibr">2021</xref>).
-        This dataset was not complete (XX proportion of NA character
-        states), as is typical for palaeontological phylogenetic
-        datasets.</p>
-      </list-item>
     </list>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
     artificially generated; this enables quantification of the success
-    of the different data imputation methods. This was not the case for
-    dataset 5, therefore efficacy of imputation can only be tested by
-    comparing the results to those using the original incomplete
-    dataset. All pre-imputation datasets are available in Supplementary
-    Data I.</p>
+    of the different data imputation methods. All pre-imputation
+    datasets are available in Supplementary Data I.</p>
     <p>*I want to have a flow chart which goes through the entire
     methods process…</p>
   </sec>
@@ -1943,23 +1939,6 @@ constant concern.</p>
       <pub-id pub-id-type="doi">10.26879/940</pub-id>
     </element-citation>
   </ref>
-  <ref id="ref-beech2021">
-    <element-citation publication-type="article-journal">
-      <person-group person-group-type="author">
-        <name><surname>Beech</surname><given-names>James D.</given-names></name>
-        <name><surname>Lamsdell</surname><given-names>James C.</given-names></name>
-      </person-group>
-      <article-title>Phylogeny, disparity and mass extinction response in the trilobite order Harpetida</article-title>
-      <source>Papers in Palaeontology</source>
-      <year iso-8601-date="2021">2021</year>
-      <volume>7</volume>
-      <issue>4</issue>
-      <uri>https://onlinelibrary.wiley.com/doi/abs/10.1002/spp2.1399</uri>
-      <pub-id pub-id-type="doi">10.1002/spp2.1399</pub-id>
-      <fpage>2205</fpage>
-      <lpage>2225</lpage>
-    </element-citation>
-  </ref>
   <ref id="ref-vanbuuren2018">
     <element-citation publication-type="book">
       <person-group person-group-type="author">
@@ -2041,25 +2020,33 @@ Switzerland</institution>
 <corresp id="cor-1-nb-article">harriet.drage@unil.ch</corresp>
 </author-notes>
 <abstract>
-<p>Missing data is a notorious problem when considering fossil data for
-big data analyses of, for example, diversity trends or morphological
-evolution in deep time. Mathematical solutions for data imputation offer
-a solution to deleting samples with missing data, allowing analysis of
-larger and more diverse datasets. However, data imputation methods are
-very infrequently used for palaeontological data, and, due to their
-diverse methodologies, can greatly differ in performance. I compare
-several commonly used methods of data imputation, plus two recently
-published methods focusing on complex machine learning techniques. To do
-this, I used varied datasets of trilobite occurrence, phylogenetic and
-morphological data, artificially introducing missing data at different
-proportions and using different methods. I then imputed these missing
-data using the different methods, comparing the results against the
-original, complete datasets to estimate their performance under
-different metrics. X results… … … These results demonstrate that data
-imputation on palaeontological datasets is not only feasible, but can
-produce high quality results usable for downstream analyses, enabling
-retaining of larger datasets in a field in which data completeness is a
-constant concern.</p>
+<p>Missing data is a notorious problem when using palaeontological data
+for broad-scale analyses of, for example, diversity trends or
+morphological evolution in deep time. Mathematical solutions for data
+imputation offer a solution to wholesale deletion of incomplete data
+entries, allowing analysis of larger and more diverse datasets. However,
+imputation methods are very infrequently used for palaeontological data
+and, due to their diverse methodologies, can greatly differ in
+performance. I compare several commonly used methods of data imputation,
+plus two recently published methods underlain by more complex machine
+learning techniques. Four complete datasets were tested, including an
+occurrence dataset derived from the Paleobiology Database, a dataset of
+morphometric semilandmarks, the geometric morphometric principal
+coordinates derived from these semilandmarks, and a traditional
+morphometric dataset. Missing data was artifically introduced to these
+datasets at proportions between 0.05 and 0.7. These missing data were
+then imputed using the five different methods, and the results compared
+against the original, complete datasets to estimate the performance of
+the different methods under different metrics. Several imputation
+methods performed well and quickly completed imputation across all the
+datasets, particularly missRanger, but the more computationally complex
+methods generally performed less well in both error values and
+downstream analyses. Using these imputed datasets in downstream analyses
+(e.g., diversity plots, morphospaces) compared to the original results
+demonstrate that data imputation on palaeontological datasets is not
+only feasible, but can produce high quality results usable for
+downstream analyses, enabling retaining of larger datasets in a field in
+which data completeness is a constant concern.</p>
 </abstract>
 </front-stub>
 
@@ -2235,24 +2222,11 @@ constant concern.</p>
         width, thorax length, anterior thorax width, pygidium length,
         cranidium width, cranidium length, and total body length.</p>
       </list-item>
-      <list-item>
-        <p><bold>Phylogenetic character matrix of morphological
-        data</bold> - comprising 47 trilobite species described by 76
-        discrete morphological characters, published by Beech and
-        Lamsdell
-        (<xref alt="2021" rid="ref-beech2021-nb-article" ref-type="bibr">2021</xref>).
-        This dataset was not complete (XX proportion of NA character
-        states), as is typical for palaeontological phylogenetic
-        datasets.</p>
-      </list-item>
     </list>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
     artificially generated; this enables quantification of the success
-    of the different data imputation methods. This was not the case for
-    dataset 5, therefore efficacy of imputation can only be tested by
-    comparing the results to those using the original incomplete
-    dataset. All pre-imputation datasets are available in Supplementary
-    Data I.</p>
+    of the different data imputation methods. All pre-imputation
+    datasets are available in Supplementary Data I.</p>
     <p>*I want to have a flow chart which goes through the entire
     methods process…</p>
   </sec>
@@ -4228,23 +4202,6 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
       <year iso-8601-date="2019">2019</year>
       <uri>http://dx.doi.org/10.26879/940</uri>
       <pub-id pub-id-type="doi">10.26879/940</pub-id>
-    </element-citation>
-  </ref>
-  <ref id="ref-beech2021-nb-article">
-    <element-citation publication-type="article-journal">
-      <person-group person-group-type="author">
-        <name><surname>Beech</surname><given-names>James D.</given-names></name>
-        <name><surname>Lamsdell</surname><given-names>James C.</given-names></name>
-      </person-group>
-      <article-title>Phylogeny, disparity and mass extinction response in the trilobite order Harpetida</article-title>
-      <source>Papers in Palaeontology</source>
-      <year iso-8601-date="2021">2021</year>
-      <volume>7</volume>
-      <issue>4</issue>
-      <uri>https://onlinelibrary.wiley.com/doi/abs/10.1002/spp2.1399</uri>
-      <pub-id pub-id-type="doi">10.1002/spp2.1399</pub-id>
-      <fpage>2205</fpage>
-      <lpage>2225</lpage>
     </element-citation>
   </ref>
   <ref id="ref-vanbuuren2018-nb-article">
