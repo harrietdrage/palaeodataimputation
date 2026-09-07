@@ -1,11 +1,12 @@
 ---
-title: Palaeontological data imputation performance using standard computing power
+title: Palaeontological data imputation and method performance using standard computing power
 author:
   - name: Harriet B. Drage
     orcid: 0000-0002-0759-5970
     corresponding: true
-    email: harriet.drage@unil.ch
+    email: harriet.drage@unige.ch
     affiliations:
+      - Department of Earth Sciences, University of Geneva, Switzerland
       - Institute of Earth Sciences, University of Lausanne, Switzerland
 keywords:
   - Data imputation
@@ -113,7 +114,7 @@ For each of datasets 1--4, missing data generation was multivariate, with the ma
 |                                  |                                                                                         | total body length                                       |
 +----------------------------------+-----------------------------------------------------------------------------------------+---------------------------------------------------------+
 
-: Variables in each dataset for which data was designated as missing (MAR or MNAR). {#tbl-mdata}
+: Variables in each dataset for which data was designated as missing (MAR or MNAR).
 
 ## Data imputation methods
 
@@ -157,7 +158,7 @@ As an exercise designed to compare imputation methods for the 'average palaeonto
 |                                                                                                             |                                                                  | nonparametric model                                                                                              |                                                           |
 +-------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------+
 
-: A brief comparison of the data imputation methods used here; detailed information on the methods and their underlying algorithms can be found at the cited works. {#tbl-methods}
+: A brief comparison of the data imputation methods used here; detailed information on the methods and their underlying algorithms can be found at the cited works.
 
 For kNN imputation all settings were left as the defaults, including using the default of median for *k* values aggregation of continuous variables. 100 trees were used for imputation by missRanger, though with predictive mean matching turned off because this caused a failure to impute categorical variables. For mice 10 maximum iterations were performed, generally using the 'pmm' (predictive mean matching) algorithm, though changing to the 'sample' algorithm for MNAR datasets 1 and 4. This algorithm change was made because the mice method was failing to impute categorical variables in these instances. Imputation was set to ignore collinear variables; variables in dataset 2 and 3 were clearly collinear, so this was required to be able to use this method to impute these data. Note that categorical variables must be converted in R to factors prior to imputation by mice: running imputation with categorical variables results in no error message, but these variables are simply skipped during imputation. For mlim, a variety of the inbuilt algorithms were tested with a tuning time of 600 s, and with several algorithms in combination, including ELNET (suggested as the most effective and fasted algorithm in most cases; @e.f.haghishMlimSingleMultiple2022), XGB (Mac and Linux only), RF, and ensemble, with XGB pursued as it gave the fewest errors. These errors were due to a failure to create an imputation model, and occurred frequently when carrying out mlim analyses (most often with datasets 1 and 2), though generally did not prevent the imputation process from completing.
 
@@ -299,7 +300,7 @@ The root mean square error (RMSE) values for dataset 1 imputation of MAR and MNA
 |                   | 0.7                     | 3.07      |                                             | 8.71      |                                              |
 +-------------------+-------------------------+-----------+---------------------------------------------+-----------+----------------------------------------------+
 
-: Root mean square error (RMSE) values and time taken for each data imputation method for dataset 1 (PBDB occurrence data), for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. The mlim tests used the XGB algorithm rather than the standard ELNET algorithm because it resulted in fewer errors, though took a longer time to complete. The MNAR mice tests used the sample algorithm rather than pmm (used for the MAR tests) for the same reason. {#tbl-ds1}
+: Root mean square error (RMSE) values and time taken for each data imputation method for dataset 1 (PBDB occurrence data), for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. The mlim tests used the XGB algorithm rather than the standard ELNET algorithm because it resulted in fewer errors, though took a longer time to complete. The MNAR mice tests used the sample algorithm rather than pmm (used for the MAR tests) for the same reason.
 
 ```{r}
 #| label: fig-ds1error
@@ -505,7 +506,7 @@ The MAR and MNAR imputation RMSE and time results are given in @tbl-ds2, and the
 |                   | 0.7                     | 0.328       |                                             | 0.577       |                                              |
 +-------------------+-------------------------+-------------+---------------------------------------------+-------------+----------------------------------------------+
 
-: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. Mlim did not successfully impute this dataset; many errors were generated during computation, regardless of which algorithm was used (ELNET, XGB, a combination, etc.). {#tbl-ds2}
+: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. Mlim did not successfully impute this dataset; many errors were generated during computation, regardless of which algorithm was used (ELNET, XGB, a combination, etc.).
 
 ```{r}
 #| label: fig-ds2error
@@ -586,7 +587,7 @@ The MAR and MNAR imputation RMSE and time results are given in @tbl-ds3, and the
 |                   | 0.7                     | 0.973       |                                                 | 1.89       |                                                  |
 +-------------------+-------------------------+-------------+-------------------------------------------------+------------+--------------------------------------------------+
 
-: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. \*This result comes from rerunning the dataset at a later date; it is unclear why this error value is anomalous. {#tbl-ds3}
+: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. \*This result comes from rerunning the dataset at a later date; it is unclear why this error value is anomalous.
 
 ```{r}
 #| label: fig-ds3error
@@ -667,7 +668,7 @@ The MAR and MNAR imputation RMSE and time results are given in @tbl-ds4, and the
 |                   | 0.7                     | 1.12       |                                             | 1.89       |                                              |
 +-------------------+-------------------------+------------+---------------------------------------------+------------+----------------------------------------------+
 
-: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm for the MAR data and the sample algorithm for the MNAR data. The mlim MNAR tests encountered multiple computational errors from p=0.4. {#tbl-ds4}
+: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm for the MAR data and the sample algorithm for the MNAR data. The mlim MNAR tests encountered multiple computational errors from p=0.4.
 
 ```{r}
 #| label: fig-ds4error
@@ -780,7 +781,7 @@ Fundamentally, the decision of which imputation method to use for palaeontologic
 |                   | 4        | ![](images/1power.png){width="30"} | ![](images/3power.png){width="30"}     | ![](images/3power.png){width="30"}     | ![](images/medal2.png){width="30"}     |
 +-------------------+----------+------------------------------------+----------------------------------------+----------------------------------------+----------------------------------------+
 
-: Summary of results for this study. ^1^ until p = 0.5, the 0.7 result being worse than this; ^2^ mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); ^3^ N/A result for imputation of orders, but remainder of imputation completed; ^4^ the best result, but reconsider imputing this type of data. {#tbl-summary}
+: Summary of results for this study. ^1^ until p = 0.5, the 0.7 result being worse than this; ^2^ mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); ^3^ N/A result for imputation of orders, but remainder of imputation completed; ^4^ the best result, but reconsider imputing this type of data.
 
 In some ways these results are quite surprising; we might expect the more recently developed methods that use deep ML techniques CHECK\* (e.g., MIDASpy, mice) to perform best as they use more sophisticated development of the models on which the data imputation is based. The reference vignette for MIDASpy even discusses the improved performance of MIDASpy in comparison to other imputation methods in their tests (REF CHECK\*), in contrast to the overall result obtained here. This result might be improved by using higher computing power and more complex input parameters (e.g., more iterations for mice). MIDASpy is also particularly new, and the method might be ironed out with more development. Further, all of these methods (except kNN; @tbl-methods) allow for multiple imputation, where the imputed datasets are modelled more than once, and a single summary or average dataset taken. Only single imputation was performed here to keep the tests feasible on a standard computer, given computing power and time required quickly increase with multiple imputation. Multiple imputation is likely to be a better choice than single if the required computing power is easily accessible as it should produce a more accurate result (REF). REF\* suggested to carry out as many imputations as your proportion of missing data (obviously not followed here given the additional computing power and time required), but this might show some of the more complex methods like MIDASpy, mlim or mice in a better light.
 
