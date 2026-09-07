@@ -2,20 +2,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Harriet B. Drage">
-<meta name="dcterms.date" content="2025-08-21">
+<meta name="dcterms.date" content="2026-09-07">
 <meta name="keywords" content="Data imputation, Missing data, Trilobites, Data access equity, Occurrence data, Machine learning, Morphometrics">
 
-<title>Palaeontological data imputation performance using standard computing power</title>
+<title>Palaeontological data imputation and method performance using standard computing power</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -27,7 +33,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -53,10 +58,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d24ab4a4f01adf7b6391c077e236a78f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c05cdaedc027ad77e42160dcdd2892ef.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -68,15 +73,15 @@ div.csl-indent {
 </script>
 
 
-<meta name="citation_title" content="Palaeontological data imputation performance using standard computing power">
+<meta name="citation_title" content="Palaeontological data imputation and method performance using standard computing power">
 <meta name="citation_abstract" content="Missing data is a notorious problem when using palaeontological data for broad-scale analyses of, for example, diversity trends or morphological evolution in deep time. Mathematical solutions for data imputation offer a solution to wholesale deletion of incomplete data entries, allowing analysis of larger and more diverse datasets. However, imputation methods are very infrequently used for palaeontological data and, due to their diverse methodologies, can greatly differ in performance. I compare several commonly used methods of data imputation, plus two recently published methods underlain by more complex machine learning techniques. Four complete datasets were tested, including an occurrence dataset derived from the Paleobiology Database, a dataset of morphometric semilandmarks, the geometric morphometric principal coordinates derived from these semilandmarks, and a traditional morphometric dataset. Missing data was artifically introduced to these datasets at proportions between 0.05 and 0.7. These missing data were then imputed using the five different methods, and the results compared against the original, complete datasets to estimate the performance of the different methods under different metrics. Several imputation methods performed well and quickly completed imputation across all the datasets, particularly missRanger, but the more computationally complex methods generally performed less well in both error values and downstream analyses. Using these imputed datasets in downstream analyses (e.g., diversity plots, morphospaces) compared to the original results demonstrate that data imputation on palaeontological datasets is not only feasible, but can produce high quality results usable for downstream analyses, enabling retaining of larger datasets in a field in which data completeness is a constant concern.
 ">
 <meta name="citation_keywords" content="Data imputation,Missing data,Trilobites,Data access equity,Occurrence data,Machine learning,Morphometrics">
 <meta name="citation_author" content="Harriet B. Drage">
-<meta name="citation_publication_date" content="2025-08-21">
-<meta name="citation_cover_date" content="2025-08-21">
-<meta name="citation_year" content="2025">
-<meta name="citation_online_date" content="2025-08-21">
+<meta name="citation_publication_date" content="2026-09-07">
+<meta name="citation_cover_date" content="2026-09-07">
+<meta name="citation_year" content="2026">
+<meta name="citation_online_date" content="2026-09-07">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="BioRxiv">
 <meta name="citation_reference" content="citation_title=The coevolution of rostral keratin and tooth distribution in dinosaurs;,citation_abstract=Teeth evolved early in vertebrate evolution, and their morphology reflects important specializations in diet and ecology among species. The toothless jaws (edentulism) in extant birds likely coevolved with beak keratin, which functionally replaced teeth. However, extinct dinosaurs lost teeth multiple times independently and exhibited great variation in toothrow distribution and rhamphotheca-like keratin structures. Here, we use rostral jawbone surface texture as a proxy for rostral keratin covering and phylogenetic comparative models to test for the influence of rostral keratin on toothrow distribution in Mesozoic dinosaurs. We find that the evolution of rostral keratin covering explains partial toothrow reduction but not jaw toothlessness. Toothrow reduction preceded the evolution of rostral keratin cover in theropods. Non-theropod dinosaurs evolved continuous toothrows despite evolving rostral keratin covers (e.g. some ornithischians and sauropodomorphs). We also show that rostral keratin covers did not significantly increase the evolutionary rate of tooth loss, which further delineates the antagonistic relationship between these structures. Our results suggest that the evolution of rostral keratin had a limited effect on suppressing tooth development. Independent changes in jaw development may have facilitated further tooth loss. Furthermore, the evolution of strong chemical digestion, a gizzard, and a dietary shift to omnivory or herbivory likely alleviated selective pressures for tooth development.;,citation_author=Isaura Aguilar-Pedrayes;,citation_author=Jacob D. Gardner;,citation_author=Chris L. Organ;,citation_publication_date=2024-01;,citation_cover_date=2024-01;,citation_year=2024;,citation_issue=2015;,citation_doi=10.1098/rspb.2023.1713;,citation_volume=291;,citation_journal_title=Proceedings of the Royal Society B: Biological Sciences;,citation_publisher=Royal Society;">
@@ -124,11 +129,11 @@ div.csl-indent {
 <meta name="citation_reference" content="citation_title=Distinct causes underlie double-peaked trilobite morphological disparity in cephalic shape;,citation_author=Harriet B. Drage;,citation_author=Stephen Pates;,citation_publication_date=2024-11-12;,citation_cover_date=2024-11-12;,citation_year=2024;,citation_fulltext_html_url=https://www.nature.com/articles/s42003-024-07221-2;,citation_issue=1;,citation_doi=10.1038/s42003-024-07221-2;,citation_volume=7;,citation_language=en;,citation_journal_title=Communications Biology;">
 <meta name="citation_reference" content="citation_title=Trilobite moulting behaviour variability had little association with body proportions;,citation_author=Harriet Drage;,citation_publication_date=2024;,citation_cover_date=2024;,citation_year=2024;,citation_fulltext_html_url=http://dx.doi.org/10.26879/1265;,citation_doi=10.26879/1265;,citation_journal_title=Palaeontologia Electronica;">
 <meta name="citation_reference" content="citation_title=Quantifying intra- and interspecific variability in trilobite moulting behaviour across the palaeozoic;,citation_author=Harriet Drage;,citation_publication_date=2019;,citation_cover_date=2019;,citation_year=2019;,citation_fulltext_html_url=http://dx.doi.org/10.26879/940;,citation_doi=10.26879/940;,citation_journal_title=Palaeontologia Electronica;">
-<meta name="citation_reference" content="citation_title=Phylogeny, disparity and mass extinction response in the trilobite order Harpetida;,citation_author=James D. Beech;,citation_author=James C. Lamsdell;,citation_publication_date=2021;,citation_cover_date=2021;,citation_year=2021;,citation_fulltext_html_url=https://onlinelibrary.wiley.com/doi/abs/10.1002/spp2.1399;,citation_issue=4;,citation_doi=10.1002/spp2.1399;,citation_volume=7;,citation_language=en;,citation_journal_title=Papers in Palaeontology;">
+<meta name="citation_reference" content="citation_title=Phylogeny, disparity and mass extinction response in the trilobite order harpetida;,citation_author=James D. Beech;,citation_author=James C. Lamsdell;,citation_publication_date=2021;,citation_cover_date=2021;,citation_year=2021;,citation_fulltext_html_url=https://onlinelibrary.wiley.com/doi/abs/10.1002/spp2.1399;,citation_issue=4;,citation_doi=10.1002/spp2.1399;,citation_volume=7;,citation_language=en;,citation_journal_title=Papers in Palaeontology;">
 <meta name="citation_reference" content="citation_title=missRanger r;,citation_fulltext_html_url=https://cran.r-project.org/web/packages/missRanger/vignettes/missRanger.html;">
 <meta name="citation_reference" content="citation_title=Flexible imputation of missing data;,citation_author=Stef Van Buuren;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=https://stefvanbuuren.name/fimd/;">
-<meta name="citation_reference" content="citation_title=ggplot2: Elegant Graphics for Data Analysis;,citation_author=Hadley Wickham;,citation_publication_date=2016;,citation_cover_date=2016;,citation_year=2016;,citation_fulltext_html_url=https://ggplot2.tidyverse.org/;,citation_language=en;">
-<meta name="citation_reference" content="citation_title=Momocs: Outline Analysis Using R;,citation_author=Vincent Bonhomme;,citation_author=Sandrine Picq;,citation_author=Cédric Gaucherel;,citation_author=Julien Claude;,citation_publication_date=2014-02-18;,citation_cover_date=2014-02-18;,citation_year=2014;,citation_fulltext_html_url=https://doi.org/10.18637/jss.v056.i13;,citation_doi=10.18637/jss.v056.i13;,citation_volume=56;,citation_language=en;,citation_journal_title=Journal of Statistical Software;">
+<meta name="citation_reference" content="citation_title=ggplot2: Elegant graphics for data analysis;,citation_author=Hadley Wickham;,citation_publication_date=2016;,citation_cover_date=2016;,citation_year=2016;,citation_fulltext_html_url=https://ggplot2.tidyverse.org/;,citation_language=en;">
+<meta name="citation_reference" content="citation_title=Momocs: Outline analysis using r;,citation_author=Vincent Bonhomme;,citation_author=Sandrine Picq;,citation_author=Cédric Gaucherel;,citation_author=Julien Claude;,citation_publication_date=2014-02-18;,citation_cover_date=2014-02-18;,citation_year=2014;,citation_fulltext_html_url=https://doi.org/10.18637/jss.v056.i13;,citation_doi=10.18637/jss.v056.i13;,citation_volume=56;,citation_language=en;,citation_journal_title=Journal of Statistical Software;">
 </head>
 
 <body class="quarto-light">
@@ -136,7 +141,7 @@ div.csl-indent {
 <header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Palaeontological data imputation performance using standard computing power</h1>
+      <h1 class="title">Palaeontological data imputation and method performance using standard computing power</h1>
           </div>
 
     
@@ -144,12 +149,15 @@ div.csl-indent {
       <div class="quarto-title-meta-column-start">
             <div class="quarto-title-meta-author">
           <div class="quarto-title-meta-heading">Author</div>
-          <div class="quarto-title-meta-heading">Affiliation</div>
+          <div class="quarto-title-meta-heading">Affiliations</div>
           
                 <div class="quarto-title-meta-contents">
-            <p class="author">Harriet B. Drage <a href="mailto:harriet.drage@unil.ch" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0000-0002-0759-5970" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+            <p class="author">Harriet B. Drage <a href="mailto:harriet.drage@unige.ch" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0000-0002-0759-5970" class="quarto-title-author-orcid" aria-label="ORCID profile for Harriet B. Drage"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
           </div>
                 <div class="quarto-title-meta-contents">
+                    <p class="affiliation">
+                        Department of Earth Sciences, University of Geneva, Switzerland
+                      </p>
                     <p class="affiliation">
                         Institute of Earth Sciences, University of Lausanne, Switzerland
                       </p>
@@ -162,7 +170,7 @@ div.csl-indent {
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">August 21, 2025</p>
+              <p class="date">September 7, 2026</p>
             </div>
           </div>
           
@@ -256,9 +264,9 @@ div.csl-indent {
 <p>Five datasets were used for imputation testing, chosen because they represent typical data formats and analytical objectives that palaeontologists frequently come across. All datasets comprised trilobite data, in keeping with the expertise of the author, enabling better evaluation of the post-imputation data quality. However, the study results and recommendations are equally applicable to other taxonomic groups and geological times. The datasets are:</p>
 <ol type="1">
 <li><p><strong>Occurrence data</strong> - a typical occurrence dataset that might be used for analyses of palaeobiodiversity, biogeography, dispersal, etc., downloaded from the Paleobiology Database (PBDB) on 6.11.24. This contains all PBDB records of Ordovician trilobites, totalling 22572/22480???*** occurrences. To reduce dataset size and focus only data columns genus, species, early geological interval (appearance Stage), maximum age in Ma, minimum age in Ma, order, family, country, latitude, and longitude were retained, and any entries with missing data were removed wholesale. Entries not assigned down to at least genus level and uncertain taxonomic assignments (e.g., ‘aff.’, genus ‘n.&nbsp;sp.’, ‘cf’, etc.) were also deleted. A file representing this dataset but containing the PBDB occurrence numbers is included in Supplementary Data I.</p></li>
-<li><p><strong>Geometric morphometric landmark coordinates</strong> – the raw data used for geometric morphometric analyses, obtained from dividing curves into semilandmarks (256 total for each specimen) that represent the cephalic outline of 597 trilobite specimens, originally published by <span class="citation" data-cites="drage2024">H. B. Drage and Pates (<a href="#ref-drage2024" role="doc-biblioref">2024</a>)</span>. The dataset also contains columns for geological Period, order, family, genus, and species assignment.</p></li>
-<li><p><strong>Geometric morphometric principal component coordinates</strong> - the principal component coordinates (for principal components 1 and 2) derived from each cephalic outline in dataset 2, following Procrustes superimposition and principal components analysis, also originally published by <span class="citation" data-cites="drage2024">H. B. Drage and Pates (<a href="#ref-drage2024" role="doc-biblioref">2024</a>)</span>. The dataset is otherwise the same as for dataset 2, containing the same columns for 597 specimens.</p></li>
-<li><p><strong>Traditional morphometric data</strong> - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by <span class="citation" data-cites="drage2019">H. Drage (<a href="#ref-drage2019" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="drage2024a">H. Drage (<a href="#ref-drage2024a" role="doc-biblioref">2024</a>)</span>. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium length, cranidium width, cranidium length, and total body length.</p></li>
+<li><p><strong>Geometric morphometric landmark coordinates</strong> – the raw data used for geometric morphometric analyses, obtained from dividing curves into semilandmarks (256 total for each specimen) that represent the cephalic outline of 597 trilobite specimens, originally published by <span class="citation" data-cites="drage2024">Drage and Pates (<a href="#ref-drage2024" role="doc-biblioref">2024</a>)</span>. The dataset also contains columns for geological Period, order, family, genus, and species assignment.</p></li>
+<li><p><strong>Geometric morphometric principal component coordinates</strong> - the principal component coordinates (for principal components 1 and 2) derived from each cephalic outline in dataset 2, following Procrustes superimposition and principal components analysis, also originally published by <span class="citation" data-cites="drage2024">Drage and Pates (<a href="#ref-drage2024" role="doc-biblioref">2024</a>)</span>. The dataset is otherwise the same as for dataset 2, containing the same columns for 597 specimens.</p></li>
+<li><p><strong>Traditional morphometric data</strong> - data used for studies of evolutionary patterns, recording categorical and traditional morphometric (e.g., body size measurements) morphological data, along with taxonomic, geographic and temporal data. Dataset modified from that originally published by <span class="citation" data-cites="drage2019">Drage (<a href="#ref-drage2019" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="drage2024a">Drage (<a href="#ref-drage2024a" role="doc-biblioref">2024</a>)</span>. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium length, cranidium width, cranidium length, and total body length.</p></li>
 </ol>
 <p>Datasets 1–4 are 100% complete, and will have their missing data artificially generated; this enables quantification of the success of the different data imputation methods. All pre-imputation datasets are available in Supplementary Data I.</p>
 <p>*I want to have a flow chart which goes through the entire methods process…</p>
@@ -266,14 +274,9 @@ div.csl-indent {
 <section id="generation-of-missing-data" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="generation-of-missing-data"><span class="header-section-number">2.2</span> Generation of missing data</h2>
 <p>To test different imputation methods for palaeontological data of different types, we need some missing data to impute. The benefit of artificially generating missing data (i.e., masking observed data) in complete datasets is that we are able to compare the post-imputation datasets to the original complete datasets to evaluate efficacy of imputation. Missing data can be of three different types (see <span class="citation" data-cites="vanbuuren2018">Van Buuren (<a href="#ref-vanbuuren2018" role="doc-biblioref">2018</a>)</span>): Missing Completely at Random (MCAR), …; Missing at Random (MAR), …; and Missing not at Random (MNAR),… . I tested datasets (1–4) made incomplete by both MAR data and MNAR data; MAR data was generated by using the mlim R package <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span>, and MNAR using the missMethods package <span class="citation" data-cites="rockelMissMethodsMethodsMissing2020">(<a href="#ref-rockelMissMethodsMethodsMissing2020" role="doc-biblioref">Rockel 2020</a>)</span>. MNAR data was generated with the following settings…</p>
-<p>For each of datasets 1–4, missing data generation was multivariate, with the majority of dataset variables having missing data generated in line with those variables that might be incomplete for palaeontological data. The variables that contained artificial missing data are outlined in <a href="#tbl-mdata" class="quarto-xref">Table&nbsp;1</a>. Different proportions of missing data were generated and tested for imputation methods; these included 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, and 0.7 proportions of missingness.</p>
-<div id="tbl-mdata" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Variables in each dataset for which data was designated as missing (MAR or MNAR).
-</figcaption>
-<div aria-describedby="tbl-mdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>For each of datasets 1–4, missing data generation was multivariate, with the majority of dataset variables having missing data generated in line with those variables that might be incomplete for palaeontological data. The variables that contained artificial missing data are outlined in <strong>?@tbl-mdata</strong>. Different proportions of missing data were generated and tested for imputation methods; these included 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, and 0.7 proportions of missingness.</p>
 <table class="caption-top table">
+<caption>Variables in each dataset for which data was designated as missing (MAR or MNAR).</caption>
 <colgroup>
 <col style="width: 19%">
 <col style="width: 48%">
@@ -344,21 +347,13 @@ total body length</td>
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 </section>
 <section id="data-imputation-methods" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="data-imputation-methods"><span class="header-section-number">2.3</span> Data imputation methods</h2>
-<p>Numerous data imputation methods were tested, amongst the great many that exist and are implementable in R or Python, using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. Computational packages typically also provide additional features, such as visualisation of missing and imputed data to support dataset exploration, or generation of articial missing data. The methods tested are mice <span class="citation" data-cites="vanbuurenMiceMultivariateImputation2006">(<a href="#ref-vanbuurenMiceMultivariateImputation2006" role="doc-biblioref">Van Buuren and Groothuis-Oudshoorn 2006</a>)</span>, mlim <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span>, missRanger <span class="citation" data-cites="mayerMissRangerFastImputation2017">(<a href="#ref-mayerMissRangerFastImputation2017" role="doc-biblioref">Mayer 2017</a>)</span>, kNN [REF], MIDAS [REF] (and missMDA?*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (i.e., MIDASpy; python version REF) using Anaconda (REF). missForest [REF] was originally used in place of missRanger, however, the former cannot handle &gt;53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in <a href="#tbl-methods" class="quarto-xref">Table&nbsp;2</a>, with more detail available in the original literature cited.</p>
+<p>Numerous data imputation methods were tested, amongst the great many that exist and are implementable in R or Python, using the above datasets, spanning several well-established methods in biological research to two newly published methods incorporating complex machine learning techniques. Computational packages typically also provide additional features, such as visualisation of missing and imputed data to support dataset exploration, or generation of articial missing data. The methods tested are mice <span class="citation" data-cites="vanbuurenMiceMultivariateImputation2006">(<a href="#ref-vanbuurenMiceMultivariateImputation2006" role="doc-biblioref">Van Buuren and Groothuis-Oudshoorn 2006</a>)</span>, mlim <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">(<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">Haghish, E. F. 2022</a>)</span>, missRanger <span class="citation" data-cites="mayerMissRangerFastImputation2017">(<a href="#ref-mayerMissRangerFastImputation2017" role="doc-biblioref">Mayer 2017</a>)</span>, kNN [REF], MIDAS [REF] (and missMDA?*) (add REFS to all); imputation under all methods was carried out in R (version REF) using RStudio (version REF), except MIDAS, which was run in Python (i.e., MIDASpy; python version REF) using Anaconda (REF). missForest [REF] was originally used in place of missRanger, however, the former cannot handle &gt;53 categories for a single variable. Unfortunately, this is common for palaeontological data (e.g., imputing family assignments, or geographical locations), and so missRanger was used instead, which is able to handle a higher number of categories. These imputation methods vary widely in their underlying methodology, the data they can handle, the required computational power, and the benefits they provide; these are summarised in <strong>?@tbl-methods</strong>, with more detail available in the original literature cited.</p>
 <p>As an exercise designed to compare imputation methods for the ‘average palaeontologist’, all imputation analyses were carried out on a MacBook Pro (2020, 2.3 GHz quad-core i7, 16 GB RAM) rather than a high-powered cluster. This often rules out multiple imputation (though not always, this depends on the imputation method), and can be difficult for some of the more intensive methods, such as those using MCMC. @<a href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</a> [other REFs} provide some useful discussions of the various trade-offs of different imputation methods. When carrying out multiple imputation, it is suggested to use the number of imputations that equate to the proportion of missing data (e.g., 20 imputations for p = 0.2; van buuren book); this is computationally unfeasible in the majority of cases without using a high-end computer or computer cluster.</p>
-<div id="tbl-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: A brief comparison of the data imputation methods used here; detailed information on the methods and their underlying algorithms can be found at the cited works.
-</figcaption>
-<div aria-describedby="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<caption>A brief comparison of the data imputation methods used here; detailed information on the methods and their underlying algorithms can be found at the cited works.</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Name</th>
@@ -419,9 +414,6 @@ Table&nbsp;2: A brief comparison of the data imputation methods used here; detai
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <p>For kNN imputation all settings were left as the defaults, including using the default of median for <em>k</em> values aggregation of continuous variables. 100 trees were used for imputation by missRanger, though with predictive mean matching turned off because this caused a failure to impute categorical variables. For mice 10 maximum iterations were performed, generally using the ‘pmm’ (predictive mean matching) algorithm, though changing to the ‘sample’ algorithm for MNAR datasets 1 and 4. This algorithm change was made because the mice method was failing to impute categorical variables in these instances. Imputation was set to ignore collinear variables; variables in dataset 2 and 3 were clearly collinear, so this was required to be able to use this method to impute these data. Note that categorical variables must be converted in R to factors prior to imputation by mice: running imputation with categorical variables results in no error message, but these variables are simply skipped during imputation. For mlim, a variety of the inbuilt algorithms were tested with a tuning time of 600 s, and with several algorithms in combination, including ELNET (suggested as the most effective and fasted algorithm in most cases; <span class="citation" data-cites="e.f.haghishMlimSingleMultiple2022">Haghish, E. F. (<a href="#ref-e.f.haghishMlimSingleMultiple2022" role="doc-biblioref">2022</a>)</span>), XGB (Mac and Linux only), RF, and ensemble, with XGB pursued as it gave the fewest errors. These errors were due to a failure to create an imputation model, and occurred frequently when carrying out mlim analyses (most often with datasets 1 and 2), though generally did not prevent the imputation process from completing.</p>
 <p>MIDASpy was the only data imputation method run using Python. MIDAS is also available for R (RMidas, see REF), however, the R package requires running a virtual Python instance within the R shell, which consistently failed at the model training stage on this computer. It is unclear why this is the case, given the same datasets were imputed successfully using MIDASpy, and failure was manifested in RStudio crashing and restarting, rather than generation of an error message. Settings used for MIDASpy were those suggested in the accompanying vignettes XXX (REFS), with the method under ongoing development by the original developer for refinement of parameter choices. Note that MIDASpy treated data entries of ‘None’ as ‘NA’, meaning they were subject to imputation erroneously: these had to be converted to ‘N’ to prevent this. All R and python code for missing data generation and all data imputation is available in Supplementary Data II (link*).</p>
 </section>
@@ -474,14 +466,9 @@ Figure&nbsp;2: Time taken for each data imputation method, for each MNAR dataset
 </section>
 <section id="occurrence-dataset1" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="occurrence-dataset1"><span class="header-section-number">3.2</span> Occurrence data(set1)</h2>
-<p>The root mean square error (RMSE) values for dataset 1 imputation of MAR and MNAR data are given in <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>, and displayed in <a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower, and very comparable, RMSEs, with missRanger performing very slightly better based on the RMSE values (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>). Interestingly, RMSE did not increase in line with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE results were similar for MNAR data imputation, with all methods (including mice) performing comparably well except for MIDASpy (<a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>; <a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>), and with similar RMSE values to the best-performing methods imputing MAR data. If anything, the RMSE values were slightly lower in general for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show an increasing trend with missingness proportion, except for the worst-performing method MIDASpy (<a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>).</p>
-<div id="tbl-ds1" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Root mean square error (RMSE) values and time taken for each data imputation method for dataset 1 (PBDB occurrence data), for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. The mlim tests used the XGB algorithm rather than the standard ELNET algorithm because it resulted in fewer errors, though took a longer time to complete. The MNAR mice tests used the sample algorithm rather than pmm (used for the MAR tests) for the same reason.
-</figcaption>
-<div aria-describedby="tbl-ds1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>The root mean square error (RMSE) values for dataset 1 imputation of MAR and MNAR data are given in <strong>?@tbl-ds1</strong>, and displayed in <a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>. For the MAR data imputation, MIDASpy and mice had higher RMSE values across all missingness proportions, suggesting poorer performance (particularly by MIDASpy) as the post-imputation datasets were less similar to the complete datasets. In comparison, kNN, missRanger and mlim showed lower, and very comparable, RMSEs, with missRanger performing very slightly better based on the RMSE values (<strong>?@tbl-ds1</strong>). Interestingly, RMSE did not increase in line with the proportion of missing data for the kNN, missRanger and mlim tests, with the RMSE consistently slightly lower at p = 0.7 than at 0.05. The RMSE results were similar for MNAR data imputation, with all methods (including mice) performing comparably well except for MIDASpy (<strong>?@tbl-ds1</strong>; <a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>), and with similar RMSE values to the best-performing methods imputing MAR data. If anything, the RMSE values were slightly lower in general for imputation of MNAR than MAR data (excepting for MIDASpy). Again, RMSE did not show an increasing trend with missingness proportion, except for the worst-performing method MIDASpy (<a href="#fig-ds1error" class="quarto-xref">Figure&nbsp;3</a>).</p>
 <table class="caption-top table">
+<caption>Root mean square error (RMSE) values and time taken for each data imputation method for dataset 1 (PBDB occurrence data), for both Missing at Random (MAR) and Missing Not at Random (MNAR) data. The mlim tests used the XGB algorithm rather than the standard ELNET algorithm because it resulted in fewer errors, though took a longer time to complete. The MNAR mice tests used the sample algorithm rather than pmm (used for the MAR tests) for the same reason.</caption>
 <colgroup>
 <col style="width: 11%">
 <col style="width: 15%">
@@ -634,9 +621,6 @@ Table&nbsp;3: Root mean square error (RMSE) values and time taken for each data 
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <div id="cell-fig-ds1error" class="cell">
 <div class="cell-output-display">
 <div id="fig-ds1error" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -651,7 +635,7 @@ Figure&nbsp;3: Root mean square error (RMSE) values for each data imputation met
 </div>
 </div>
 </div>
-<p>Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable often failed to be imputed for either the MAR or MNAR data, though all other categorical variables were successfully imputed. This was the case using either the pmm or sample imputation methods (and having re-run these imputation tests), both of which are noted as suitable for all data types in the package instructions, presumably explaining their higher RMSE values (particularly for the MAR data, for which there were more non-imputed values; <a href="#tbl-ds1" class="quarto-xref">Table&nbsp;3</a>). This means, for the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in <a href="#fig-ds1orders" class="quarto-xref">Figure&nbsp;4</a>. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.</p>
+<p>Further investigation brought to light additional problems with the mice-imputed final datasets, above the long computational time; no error messages were generated, however, the order variable often failed to be imputed for either the MAR or MNAR data, though all other categorical variables were successfully imputed. This was the case using either the pmm or sample imputation methods (and having re-run these imputation tests), both of which are noted as suitable for all data types in the package instructions, presumably explaining their higher RMSE values (particularly for the MAR data, for which there were more non-imputed values; <strong>?@tbl-ds1</strong>). This means, for the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not have order assignments, and 10 occurrences did not for the MNAR dataset, and so the mice datasets are not included in this comparison in <a href="#fig-ds1orders" class="quarto-xref">Figure&nbsp;4</a>. However, the mice-imputed datasets are otherwise comparable in their downstream palaeolatitude and diversity results.</p>
 <p><a href="#fig-ds1orders" class="quarto-xref">Figure&nbsp;4</a> displays the differences in occurrence frequency for each trilobite order, for the original data and all imputed datasets (except that use mice, see above). Downstream analyses such as these demonstrate the comparable impact that the different imputation methods might have on the results of palaeontological analyses, rather than relying solely on the difficult-to-rationalise RMSE values. For example, for the MAR data most orders have comparable counts to that of the original dataset except for MIDASpy imputed data, which has overestimated the number of Asaphida and consequently underestimated the prevalence of all other orders (<a href="#fig-ds1orders" class="quarto-xref">Figure&nbsp;4</a>). For the MNAR data, despite its low RMSE value (@tbl-ds1), kNN, as well as MIDASpy, is doing a comparably poor job of imputing the order variable, underestimating counts of Asaphida and notably overestimating Phacopida.</p>
 <div id="cell-fig-ds1orders" class="cell">
 <div class="cell-output-display">
@@ -700,14 +684,9 @@ Figure&nbsp;6: Palaeogeography of occurrences through the Ordovician, reconstruc
 </section>
 <section id="semilandmark-dataset2" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="semilandmark-dataset2"><span class="header-section-number">3.3</span> Semilandmark data(set2)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds2" class="quarto-xref">Table&nbsp;4</a>, and the RMSE results displayed in <a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (<a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (@fig-ds2error). Interestingly, missRanger and MIDASpy were reasonably consistent across all missingness levels, performing only slightly worse at p = 0.7 than p = 0.05 (@fig-ds2error).</p>
-<div id="tbl-ds2" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. Mlim did not successfully impute this dataset; many errors were generated during computation, regardless of which algorithm was used (ELNET, XGB, a combination, etc.).
-</figcaption>
-<div aria-describedby="tbl-ds2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>The MAR and MNAR imputation RMSE and time results are given in <strong>?@tbl-ds2</strong>, and the RMSE results displayed in <a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>. As for dataset 1, the kNN, missRanger and MIDASpy methods were all fast, with mice taking a significantly longer computational time. For dataset 2, mlim imputation was effectively impossible, with some tests completing successfully, but with most tests reporting numerous model-creation errors and taking well over 24 hours of run-time (regardless of algorithm tested); mlim results could therefore not be fairly evaluated. missRanger, followed by mice, performed best for both MAR and MNAR data based on the RMSE results (@tbl-ds2). The kNN RMSE results were also quite low, with MIDASpy performing worst when evaluating RMSE across both types of missing data, though at very high proportions of missing data (p = 0.7) MIDASpy actually had a lower RMSE than kNN (<a href="#fig-ds2error" class="quarto-xref">Figure&nbsp;7</a>). Additionally, despite its generally low RMSE values, being only slightly higher across all tests than for missRanger, mice performed badly at the highest missing data proportions (0.7), having the highest RMSE of all methods (@fig-ds2error). Interestingly, missRanger and MIDASpy were reasonably consistent across all missingness levels, performing only slightly worse at p = 0.7 than p = 0.05 (@fig-ds2error).</p>
 <table class="caption-top table">
+<caption>RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. Mlim did not successfully impute this dataset; many errors were generated during computation, regardless of which algorithm was used (ELNET, XGB, a combination, etc.).</caption>
 <colgroup>
 <col style="width: 11%">
 <col style="width: 15%">
@@ -841,9 +820,6 @@ Table&nbsp;4: RMSE values and time taken for each data imputation method for dat
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <div id="cell-fig-ds2error" class="cell">
 <div class="cell-output-display">
 <div id="fig-ds2error" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -872,14 +848,9 @@ Figure&nbsp;8: Trilobite cephalic outlines reconstructed from semilandmark coord
 </section>
 <section id="principal-component-dataset3" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="principal-component-dataset3"><span class="header-section-number">3.4</span> Principal Component data(set3)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds3" class="quarto-xref">Table&nbsp;5</a>, and the RMSE results displayed in <a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;9</a>. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again generally took longer than the other methods. RMSE values for mice imputation were far higher for the MAR data than for all other imputation methods, and were joint-highest with MIDASpy for the MNAR data, though mice performed better at p = 0.5 and 0.7 than MIDASpy (@fig-ds3error). kNN, missRanger, and mlim performed best overall, with missRanger marginally performing the best on average for both missing data types. kNN performed extremely well on MAR data, but had higher RMSE values for MNAR data. Interestingly, the RMSE values for dataset 3 again do not obviously increase in line with missingness proportion; for the MAR data the RMSE values are fairly consistent across all missingness proportions, and for mice MRSE overall decreases to p = 0.7. For the MNAR data, RMSE generally increases with missingness for kNN, mlim and missRanger, but the RMSE results are quite sporadic for MIDASpy and mice (@fig-ds3error).</p>
-<div id="tbl-ds3" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. *This result comes from rerunning the dataset at a later date; it is unclear why this error value is anomalous.
-</figcaption>
-<div aria-describedby="tbl-ds3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>The MAR and MNAR imputation RMSE and time results are given in <strong>?@tbl-ds3</strong>, and the RMSE results displayed in <a href="#fig-ds3error" class="quarto-xref">Figure&nbsp;9</a>. All imputation tests took, what the author considers, a reasonable length of computational time for dataset 3, though mice and mlim again generally took longer than the other methods. RMSE values for mice imputation were far higher for the MAR data than for all other imputation methods, and were joint-highest with MIDASpy for the MNAR data, though mice performed better at p = 0.5 and 0.7 than MIDASpy (@fig-ds3error). kNN, missRanger, and mlim performed best overall, with missRanger marginally performing the best on average for both missing data types. kNN performed extremely well on MAR data, but had higher RMSE values for MNAR data. Interestingly, the RMSE values for dataset 3 again do not obviously increase in line with missingness proportion; for the MAR data the RMSE values are fairly consistent across all missingness proportions, and for mice MRSE overall decreases to p = 0.7. For the MNAR data, RMSE generally increases with missingness for kNN, mlim and missRanger, but the RMSE results are quite sporadic for MIDASpy and mice (@fig-ds3error).</p>
 <table class="caption-top table">
+<caption>RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm. *This result comes from rerunning the dataset at a later date; it is unclear why this error value is anomalous.</caption>
 <colgroup>
 <col style="width: 11%">
 <col style="width: 14%">
@@ -1032,9 +1003,6 @@ Table&nbsp;5: RMSE values and time taken for each data imputation method for dat
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <div id="cell-fig-ds3error" class="cell">
 <div class="cell-output-display">
 <div id="fig-ds3error" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1063,14 +1031,9 @@ Figure&nbsp;10: Trilobite cephalic outlines plotted on Principal Components Morp
 </section>
 <section id="traditional-morphometric-dataset4" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="traditional-morphometric-dataset4"><span class="header-section-number">3.5</span> Traditional morphometric data(set4)</h2>
-<p>The MAR and MNAR imputation RMSE and time results are given in <a href="#tbl-ds4" class="quarto-xref">Table&nbsp;6</a>, and the RMSE results displayed in <a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;11</a>. missRanger and mlim performed well, followed by kNN, then MIDASpy and mice were again worst performing. mlim and missRanger performed comparably across both MAR and MNAR data, though kNN and MIDASpy performed worse with MNAR data and mice the opposite (@tbl-ds4). In general, RMSE did increase with missingness proportion for this dataset, except for mice with both data types and the 0.7 results for mlim and missRanger (@fig-ds4error).</p>
-<div id="tbl-ds4" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm for the MAR data and the sample algorithm for the MNAR data. The mlim MNAR tests encountered multiple computational errors from p=0.4.
-</figcaption>
-<div aria-describedby="tbl-ds4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>The MAR and MNAR imputation RMSE and time results are given in <strong>?@tbl-ds4</strong>, and the RMSE results displayed in <a href="#fig-ds4error" class="quarto-xref">Figure&nbsp;11</a>. missRanger and mlim performed well, followed by kNN, then MIDASpy and mice were again worst performing. mlim and missRanger performed comparably across both MAR and MNAR data, though kNN and MIDASpy performed worse with MNAR data and mice the opposite (@tbl-ds4). In general, RMSE did increase with missingness proportion for this dataset, except for mice with both data types and the 0.7 results for mlim and missRanger (@fig-ds4error).</p>
 <table class="caption-top table">
+<caption>RMSE values and time taken for each data imputation method for dataset 1. The mice tests used the pmm algorithm for the MAR data and the sample algorithm for the MNAR data. The mlim MNAR tests encountered multiple computational errors from p=0.4.</caption>
 <colgroup>
 <col style="width: 11%">
 <col style="width: 15%">
@@ -1224,9 +1187,6 @@ Table&nbsp;6: RMSE values and time taken for each data imputation method for dat
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <div id="cell-fig-ds4error" class="cell">
 <div class="cell-output-display">
 <div id="fig-ds4error" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1277,14 +1237,9 @@ Figure&nbsp;13: Body size data…
 <h1 data-number="4"><span class="header-section-number">4</span> Discussion</h1>
 <section id="comparison-of-the-imputation-methods" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="comparison-of-the-imputation-methods"><span class="header-section-number">4.1</span> Comparison of the imputation methods</h2>
-<p>Fundamentally, the decision of which imputation method to use for palaeontological data will be a trade-off depending on needs of the researcher. If a researcher is using standard computing hardware, such as that used here, then mice and mlim might be discounted (@tbl-summary). However, despite these relative differences, the time taken for all imputation tests seems acceptable in a real-world scenario for all datasets, except for the largest dataset 1 (and notably the mice imputation for dataset 2; <a href="#fig-timeMAR" class="quarto-xref">Figure&nbsp;1</a>, <a href="#fig-timeMNAR" class="quarto-xref">Figure&nbsp;2</a>). If performance is key, then missRanger and mlim undoubtedly performed best in terms of both quantitative comparisons (RMSE values) and the results in downstream analyses. However, performance also depends on the dataset; for example, mlim failed to impute dataset 2, and mice was frequently problematic having many computational errors (see Results). kNN in particular showed mixed performance, doing notably well with many datasets but less well with others (@tbl-summary). In general, the imputation methods did not greatly differ in performance with different types of missing data (except for a few specific results; <a href="#tbl-summary" class="quarto-xref">Table&nbsp;7</a>); this is positive, as it hopefully means that the type of missing data is less of a consideration when using imputation of real incomplete datasets. Overall, based on the tests performed for this study and when considering computational time and performance across different data types, missRanger is the final recommendation of a single imputation method.</p>
-<div id="tbl-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7: Summary of results for this study. <sup>1</sup> until p = 0.5, the 0.7 result being worse than this; <sup>2</sup> mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); <sup>3</sup> N/A result for imputation of orders, but remainder of imputation completed; <sup>4</sup> the best result, but reconsider imputing this type of data.
-</figcaption>
-<div aria-describedby="tbl-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>Fundamentally, the decision of which imputation method to use for palaeontological data will be a trade-off depending on needs of the researcher. If a researcher is using standard computing hardware, such as that used here, then mice and mlim might be discounted (@tbl-summary). However, despite these relative differences, the time taken for all imputation tests seems acceptable in a real-world scenario for all datasets, except for the largest dataset 1 (and notably the mice imputation for dataset 2; <a href="#fig-timeMAR" class="quarto-xref">Figure&nbsp;1</a>, <a href="#fig-timeMNAR" class="quarto-xref">Figure&nbsp;2</a>). If performance is key, then missRanger and mlim undoubtedly performed best in terms of both quantitative comparisons (RMSE values) and the results in downstream analyses. However, performance also depends on the dataset; for example, mlim failed to impute dataset 2, and mice was frequently problematic having many computational errors (see Results). kNN in particular showed mixed performance, doing notably well with many datasets but less well with others (@tbl-summary). In general, the imputation methods did not greatly differ in performance with different types of missing data (except for a few specific results; <strong>?@tbl-summary</strong>); this is positive, as it hopefully means that the type of missing data is less of a consideration when using imputation of real incomplete datasets. Overall, based on the tests performed for this study and when considering computational time and performance across different data types, missRanger is the final recommendation of a single imputation method.</p>
 <table class="caption-top table">
+<caption>Summary of results for this study. <sup>1</sup> until p = 0.5, the 0.7 result being worse than this; <sup>2</sup> mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); <sup>3</sup> N/A result for imputation of orders, but remainder of imputation completed; <sup>4</sup> the best result, but reconsider imputing this type of data.</caption>
 <colgroup>
 <col style="width: 10%">
 <col style="width: 5%">
@@ -1307,138 +1262,138 @@ Table&nbsp;7: Summary of results for this study. <sup>1</sup> until p = 0.5, the
 <tr class="odd">
 <td><strong>kNN</strong></td>
 <td>1</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a> <sup>2</sup></td>
-<td><a href="images/medal1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal1.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a> <sup>1</sup></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal3.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"> <sup>1</sup></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal3.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal2.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal2.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td><strong>mice</strong></td>
 <td>1</td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a> <sup>3</sup></td>
-<td><a href="images/skull.png" class="lightbox" data-gallery="quarto-lightbox-gallery-33" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/skull.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"> <sup>3</sup></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-34" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-35" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a> <sup>1</sup></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-36" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-37" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal3.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"> <sup>1</sup></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal3.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-38" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-39" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-40" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a> <sup>2</sup></td>
-<td><a href="images/skull.png" class="lightbox" data-gallery="quarto-lightbox-gallery-41" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/skull.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-42" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-43" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-44" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/skull.png" class="lightbox" data-gallery="quarto-lightbox-gallery-45" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/skull.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td><strong>MIDASpy</strong></td>
 <td>1</td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-46" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-47" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-48" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/skull.png" class="lightbox" data-gallery="quarto-lightbox-gallery-49" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/skull.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-50" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-51" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-52" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/skull.png" class="lightbox" data-gallery="quarto-lightbox-gallery-53" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/skull.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-54" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-55" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a> <sup>2</sup></td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-56" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a> <sup>2</sup></td>
-<td><a href="images/medal3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-57" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal3.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/medal3.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-58" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-59" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a> <sup>2</sup></td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-60" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/skull.png" class="lightbox" data-gallery="quarto-lightbox-gallery-61" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/skull.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"> <sup>2</sup></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td><strong>missRanger</strong></td>
 <td>1</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-62" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-63" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-64" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-65" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal1.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>2</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-66" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-67" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-68" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-69" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal1.png" class="img-fluid figure-img" width="30"></a> <sup>4</sup></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"> <sup>4</sup></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-70" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-71" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-72" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-73" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal1.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-74" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-75" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-76" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-77" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal1.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal1.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td><strong>mlim</strong></td>
 <td>1</td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-78" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-79" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-80" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-81" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal2.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
@@ -1446,30 +1401,27 @@ Table&nbsp;7: Summary of results for this study. <sup>1</sup> until p = 0.5, the
 <td>N/A</td>
 <td>N/A</td>
 <td>N/A</td>
-<td><a href="images/skull.png" class="lightbox" data-gallery="quarto-lightbox-gallery-82" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/skull.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/skull.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="odd">
 <td></td>
 <td>3</td>
-<td><a href="images/2power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-83" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/2power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-84" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a> <sup>1</sup></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-85" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-86" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal2.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/2power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"> <sup>1</sup></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 <tr class="even">
 <td></td>
 <td>4</td>
-<td><a href="images/1power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-87" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/1power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-88" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/3power.png" class="lightbox" data-gallery="quarto-lightbox-gallery-89" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/3power.png" class="img-fluid figure-img" width="30"></a></td>
-<td><a href="images/medal2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-90" title="Table&nbsp;7: Summary of results for this study. 1 until p = 0.5, the 0.7 result being worse than this; 2 mixed result, differing between the MAR and MNAR data or between different downstream analyses (see the Results section); 3 N/A result for imputation of orders, but remainder of imputation completed; 4 the best result, but reconsider imputing this type of data."><img src="images/medal2.png" class="img-fluid figure-img" width="30"></a></td>
+<td><img src="images/1power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/3power.png" class="img-fluid" width="30"></td>
+<td><img src="images/medal2.png" class="img-fluid" width="30"></td>
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
-<p>In some ways these results are quite surprising; we might expect the more recently developed methods that use deep ML techniques CHECK* (e.g., MIDASpy, mice) to perform best as they use more sophisticated development of the models on which the data imputation is based. The reference vignette for MIDASpy even discusses the improved performance of MIDASpy in comparison to other imputation methods in their tests (REF CHECK*), in contrast to the overall result obtained here. This result might be improved by using higher computing power and more complex input parameters (e.g., more iterations for mice). MIDASpy is also particularly new, and the method might be ironed out with more development. Further, all of these methods (except kNN; <a href="#tbl-methods" class="quarto-xref">Table&nbsp;2</a>) allow for multiple imputation, where the imputed datasets are modelled more than once, and a single summary or average dataset taken. Only single imputation was performed here to keep the tests feasible on a standard computer, given computing power and time required quickly increase with multiple imputation. Multiple imputation is likely to be a better choice than single if the required computing power is easily accessible as it should produce a more accurate result (REF). REF* suggested to carry out as many imputations as your proportion of missing data (obviously not followed here given the additional computing power and time required), but this might show some of the more complex methods like MIDASpy, mlim or mice in a better light.</p>
+<p>In some ways these results are quite surprising; we might expect the more recently developed methods that use deep ML techniques CHECK* (e.g., MIDASpy, mice) to perform best as they use more sophisticated development of the models on which the data imputation is based. The reference vignette for MIDASpy even discusses the improved performance of MIDASpy in comparison to other imputation methods in their tests (REF CHECK*), in contrast to the overall result obtained here. This result might be improved by using higher computing power and more complex input parameters (e.g., more iterations for mice). MIDASpy is also particularly new, and the method might be ironed out with more development. Further, all of these methods (except kNN; <strong>?@tbl-methods</strong>) allow for multiple imputation, where the imputed datasets are modelled more than once, and a single summary or average dataset taken. Only single imputation was performed here to keep the tests feasible on a standard computer, given computing power and time required quickly increase with multiple imputation. Multiple imputation is likely to be a better choice than single if the required computing power is easily accessible as it should produce a more accurate result (REF). REF* suggested to carry out as many imputations as your proportion of missing data (obviously not followed here given the additional computing power and time required), but this might show some of the more complex methods like MIDASpy, mlim or mice in a better light.</p>
 </section>
 <section id="uses-of-data-imputation" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="uses-of-data-imputation"><span class="header-section-number">4.2</span> Uses of data imputation</h2>
@@ -1488,60 +1440,60 @@ Table&nbsp;7: Summary of results for this study. <sup>1</sup> until p = 0.5, the
 </section>
 <section id="references" class="level1 unnumbered">
 <h1 class="unnumbered">References</h1>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-bensonReconstructedEvolutionaryPatterns2022" class="csl-entry" role="listitem">
 Benson, Roger B. J., Pedro Godoy, Mario Bronzati, Richard J. Butler, and William Gearty. 2022. <span>“Reconstructed Evolutionary Patterns for Crocodile-Line Archosaurs Demonstrate Impact of Failure to Log-Transform Body Size Data.”</span> <em>Communications Biology</em> 5 (1): 1–4. <a href="https://doi.org/10.1038/s42003-022-03071-y">https://doi.org/10.1038/s42003-022-03071-y</a>.
 </div>
 <div id="ref-bonhomme2014" class="csl-entry" role="listitem">
-Bonhomme, Vincent, Sandrine Picq, Cédric Gaucherel, and Julien Claude. 2014. <span>“Momocs: Outline Analysis Using R.”</span> <em>Journal of Statistical Software</em> 56 (February): 1–24. <a href="https://doi.org/10.18637/jss.v056.i13">https://doi.org/10.18637/jss.v056.i13</a>.
+Bonhomme, Vincent, Sandrine Picq, Cédric Gaucherel, and Julien Claude. 2014. <span>“Momocs: Outline Analysis Using r.”</span> <em>Journal of Statistical Software</em> 56 (February): 1–24. <a href="https://doi.org/10.18637/jss.v056.i13">https://doi.org/10.18637/jss.v056.i13</a>.
 </div>
 <div id="ref-danielj.stekhovenMissForestNonparametricMissing2011" class="csl-entry" role="listitem">
-Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;. 2011. <span>“<span class="nocase">missForest</span>: <span>Nonparametric Missing Value Imputation</span> Using <span>Random Forest</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missForest">https://doi.org/10.32614/CRAN.package.missForest</a>.
+Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;. 2011. <em><span class="nocase">missForest</span>: <span>Nonparametric Missing Value Imputation</span> Using <span>Random Forest</span></em>. Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missForest">https://doi.org/10.32614/CRAN.package.missForest</a>.
 </div>
 <div id="ref-drage2019" class="csl-entry" role="listitem">
-Drage, Harriet. 2019. <span>“Quantifying Intra- and Interspecific Variability in Trilobite Moulting Behaviour Across the Palaeozoic.”</span> <em>Palaeontologia Electronica</em>. <a href="https://doi.org/10.26879/940">https://doi.org/10.26879/940</a>.
+Drage, Harriet. 2019. <span>“Quantifying Intra- and Interspecific Variability in Trilobite Moulting Behaviour Across the Palaeozoic.”</span> <em>Palaeontologia Electronica</em>, ahead of print. <a href="https://doi.org/10.26879/940">https://doi.org/10.26879/940</a>.
 </div>
 <div id="ref-drage2024a" class="csl-entry" role="listitem">
-———. 2024. <span>“Trilobite Moulting Behaviour Variability Had Little Association with Body Proportions.”</span> <em>Palaeontologia Electronica</em>. <a href="https://doi.org/10.26879/1265">https://doi.org/10.26879/1265</a>.
+Drage, Harriet. 2024. <span>“Trilobite Moulting Behaviour Variability Had Little Association with Body Proportions.”</span> <em>Palaeontologia Electronica</em>, ahead of print. <a href="https://doi.org/10.26879/1265">https://doi.org/10.26879/1265</a>.
 </div>
 <div id="ref-drage2024" class="csl-entry" role="listitem">
 Drage, Harriet B., and Stephen Pates. 2024. <span>“Distinct Causes Underlie Double-Peaked Trilobite Morphological Disparity in Cephalic Shape.”</span> <em>Communications Biology</em> 7 (1): 1–18. <a href="https://doi.org/10.1038/s42003-024-07221-2">https://doi.org/10.1038/s42003-024-07221-2</a>.
 </div>
 <div id="ref-e.f.haghishMlimSingleMultiple2022" class="csl-entry" role="listitem">
-Haghish, E. F. 2022. <span>“Mlim: <span>Single</span> and <span>Multiple Imputation</span> with <span>Automated Machine Learning</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.mlim">https://doi.org/10.32614/CRAN.package.mlim</a>.
+Haghish, E. F. 2022. <em>Mlim: <span>Single</span> and <span>Multiple Imputation</span> with <span>Automated Machine Learning</span></em>. Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.mlim">https://doi.org/10.32614/CRAN.package.mlim</a>.
 </div>
 <div id="ref-lallMIDASTouchAccurate2022" class="csl-entry" role="listitem">
 Lall, Ranjit, and Thomas Robinson. 2022. <span>“The <span>MIDAS Touch</span>: <span>Accurate</span> and <span>Scalable Missing-Data Imputation</span> with <span>Deep Learning</span>.”</span> <em>Political Analysis</em> 30 (2): 179–96. <a href="https://doi.org/10.1017/pan.2020.49">https://doi.org/10.1017/pan.2020.49</a>.
 </div>
 <div id="ref-lallEfficientMultipleImputation2023" class="csl-entry" role="listitem">
-———. 2023. <span>“Efficient <span>Multiple Imputation</span> for <span>Diverse Data</span> in <span><em>Python</em></span> and <span><em>R</em></span> : <span><strong>MIDASpy</strong></span> and <span><strong>rMIDAS</strong></span>.”</span> <em>Journal of Statistical Software</em> 107 (9). <a href="https://doi.org/10.18637/jss.v107.i09">https://doi.org/10.18637/jss.v107.i09</a>.
+Lall, Ranjit, and Thomas Robinson. 2023. <span>“Efficient <span>Multiple Imputation</span> for <span>Diverse Data</span> in <span><em>Python</em></span> and <span><em>R</em></span> : <span><strong>MIDASpy</strong></span> and <span><strong>rMIDAS</strong></span>.”</span> <em>Journal of Statistical Software</em> 107 (9). <a href="https://doi.org/10.18637/jss.v107.i09">https://doi.org/10.18637/jss.v107.i09</a>.
 </div>
 <div id="ref-mayerMissRangerFastImputation2017" class="csl-entry" role="listitem">
-Mayer, Michael. 2017. <span>“<span class="nocase">missRanger</span>: <span>Fast Imputation</span> of <span>Missing Values</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missRanger">https://doi.org/10.32614/CRAN.package.missRanger</a>.
+Mayer, Michael. 2017. <em><span class="nocase">missRanger</span>: <span>Fast Imputation</span> of <span>Missing Values</span></em>. Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missRanger">https://doi.org/10.32614/CRAN.package.missRanger</a>.
 </div>
 <div id="ref-rockelMissMethodsMethodsMissing2020" class="csl-entry" role="listitem">
-Rockel, Tobias. 2020. <span>“<span class="nocase">missMethods</span>: <span>Methods</span> for <span>Missing Data</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missMethods">https://doi.org/10.32614/CRAN.package.missMethods</a>.
+Rockel, Tobias. 2020. <em><span class="nocase">missMethods</span>: <span>Methods</span> for <span>Missing Data</span></em>. Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.missMethods">https://doi.org/10.32614/CRAN.package.missMethods</a>.
 </div>
 <div id="ref-templVIMVisualizationImputation2012" class="csl-entry" role="listitem">
-Templ, Matthias, Alexander Kowarik, Andreas Alfons, Gregor De Cillia, and Wolfgang Rannetbauer. 2012. <span>“<span>VIM</span>: <span>Visualization</span> and <span>Imputation</span> of <span>Missing Values</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.VIM">https://doi.org/10.32614/CRAN.package.VIM</a>.
+Templ, Matthias, Alexander Kowarik, Andreas Alfons, Gregor De Cillia, and Wolfgang Rannetbauer. 2012. <em><span>VIM</span>: <span>Visualization</span> and <span>Imputation</span> of <span>Missing Values</span></em>. Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.VIM">https://doi.org/10.32614/CRAN.package.VIM</a>.
 </div>
 <div id="ref-vanbuuren2018" class="csl-entry" role="listitem">
 Van Buuren, Stef. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd ed. <a href="https://stefvanbuuren.name/fimd/">https://stefvanbuuren.name/fimd/</a>.
 </div>
 <div id="ref-vanbuurenMiceMultivariateImputation2006" class="csl-entry" role="listitem">
-Van Buuren, Stef, and Karin Groothuis-Oudshoorn. 2006. <span>“Mice: <span>Multivariate Imputation</span> by <span>Chained Equations</span>.”</span> Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.mice">https://doi.org/10.32614/CRAN.package.mice</a>.
+Van Buuren, Stef, and Karin Groothuis-Oudshoorn. 2006. <em>Mice: <span>Multivariate Imputation</span> by <span>Chained Equations</span></em>. Comprehensive R Archive Network. <a href="https://doi.org/10.32614/CRAN.package.mice">https://doi.org/10.32614/CRAN.package.mice</a>.
 </div>
 <div id="ref-wickham2016" class="csl-entry" role="listitem">
-Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New York: Springer-Verlag. <a href="https://ggplot2.tidyverse.org/">https://ggplot2.tidyverse.org/</a>.
+Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. Springer-Verlag. <a href="https://ggplot2.tidyverse.org/">https://ggplot2.tidyverse.org/</a>.
 </div>
 </div>
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{b._drage2025,
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{b._drage2026,
   author = {B. Drage, Harriet},
-  title = {Palaeontological Data Imputation Performance Using Standard
-    Computing Power},
-  date = {2025-08-21},
+  title = {Palaeontological Data Imputation and Method Performance Using
+    Standard Computing Power},
+  date = {2026-09-07},
   langid = {en},
   abstract = {Missing data is a notorious problem when using
     palaeontological data for broad-scale analyses of, for example,
@@ -1573,10 +1525,10 @@ Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. New
     enabling retaining of larger datasets in a field in which data
     completeness is a constant concern.}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-b._drage2025" class="csl-entry quarto-appendix-citeas" role="listitem">
-B. Drage, Harriet. 2025. <span>“Palaeontological Data Imputation
-Performance Using Standard Computing Power.”</span> BioRxiv. August 21,
-2025.
+</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-b._drage2026" class="csl-entry quarto-appendix-citeas" role="listitem">
+B. Drage, Harriet. 2026. <span>“Palaeontological Data Imputation and
+Method Performance Using Standard Computing Power.”</span> BioRxiv,
+September 7.
 </div></div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1630,13 +1582,14 @@ Performance Using Standard Computing Power.”</span> BioRxiv. August 21,
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

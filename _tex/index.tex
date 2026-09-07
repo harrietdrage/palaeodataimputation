@@ -65,6 +65,7 @@
 
 
 \usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -186,11 +187,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={Palaeontological data imputation performance using standard computing power},
+  pdftitle={Palaeontological data imputation and method performance using standard computing power},
   pdfauthor={Harriet B. Drage},
-  pdfkeywords={Data imputation, Missing data, Trilobites, Data access
-equity, Occurrence data, Machine learning, Morphometrics},
+  pdfkeywords={\xmpquote{Data imputation}, \xmpquote{Missing
+data}, \xmpquote{Trilobites}, \xmpquote{Data access
+equity}, \xmpquote{Occurrence data}, \xmpquote{Machine
+learning}, \xmpquote{Morphometrics}},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},
@@ -204,13 +211,14 @@ equity, Occurrence data, Machine learning, Morphometrics},
 \draftfalse
 
 \begin{document}
-\title{Palaeontological data imputation performance using standard
-computing power}
+\title{Palaeontological data imputation and method performance using
+standard computing power}
 
-\authors{Harriet B. Drage\affil{1}}
-\affiliation{1}{Institute of Earth Sciences, University of Lausanne,
-Switzerland, }
-\correspondingauthor{Harriet B. Drage}{harriet.drage@unil.ch}
+\authors{Harriet B. Drage\affil{1,2}}
+\affiliation{1}{Department of Earth Sciences, University of Geneva,
+Switzerland, }\affiliation{2}{Institute of Earth Sciences, University of
+Lausanne, Switzerland, }
+\correspondingauthor{Harriet B. Drage}{harriet.drage@unige.ch}
 
 
 \begin{abstract}
@@ -431,7 +439,7 @@ For each of datasets 1--4, missing data generation was multivariate,
 with the majority of dataset variables having missing data generated in
 line with those variables that might be incomplete for palaeontological
 data. The variables that contained artificial missing data are outlined
-in Table~\ref{tbl-mdata}. Different proportions of missing data were
+in \textbf{?@tbl-mdata}. Different proportions of missing data were
 generated and tested for imputation methods; these included 0.05, 0.1,
 0.2, 0.3, 0.4, 0.5, and 0.7 proportions of missingness.
 
@@ -440,7 +448,7 @@ generated and tested for imputation methods; these included 0.05, 0.1,
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4891}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3152}}@{}}
 \caption{Variables in each dataset for which data was designated as
-missing (MAR or MNAR).}\label{tbl-mdata}\tabularnewline
+missing (MAR or MNAR).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Dataset
@@ -542,7 +550,7 @@ geographical locations), and so missRanger was used instead, which is
 able to handle a higher number of categories. These imputation methods
 vary widely in their underlying methodology, the data they can handle,
 the required computational power, and the benefits they provide; these
-are summarised in Table~\ref{tbl-methods}, with more detail available in
+are summarised in \textbf{?@tbl-methods}, with more detail available in
 the original literature cited.
 
 As an exercise designed to compare imputation methods for the `average
@@ -566,7 +574,7 @@ cases without using a high-end computer or computer cluster.
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1695}}@{}}
 \caption{A brief comparison of the data imputation methods used here;
 detailed information on the methods and their underlying algorithms can
-be found at the cited works.}\label{tbl-methods}\tabularnewline
+be found at the cited works.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Name
@@ -789,7 +797,7 @@ imputation was also notably slower than other methods, except for
 dataset 2. In comparison, kNN, missRanger and MIDASpy all took
 \textless10 minutes to perform imputation for most datasets.
 
-\phantomsection\label{cell-fig-timeMAR}
+\protect\phantomsection\label{cell-fig-timeMAR}
 \begin{figure}[H]
 
 \centering{
@@ -811,7 +819,7 @@ indicates the method took \textgreater1 day to run.}
 \href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
-\phantomsection\label{cell-fig-timeMNAR}
+\protect\phantomsection\label{cell-fig-timeMNAR}
 \begin{figure}[H]
 
 \centering{
@@ -836,19 +844,19 @@ Notebook}}
 \subsection{Occurrence data(set1)}\label{occurrence-dataset1}
 
 The root mean square error (RMSE) values for dataset 1 imputation of MAR
-and MNAR data are given in Table~\ref{tbl-ds1}, and displayed in
+and MNAR data are given in \textbf{?@tbl-ds1}, and displayed in
 Figure~\ref{fig-ds1error}. For the MAR data imputation, MIDASpy and mice
 had higher RMSE values across all missingness proportions, suggesting
 poorer performance (particularly by MIDASpy) as the post-imputation
 datasets were less similar to the complete datasets. In comparison, kNN,
 missRanger and mlim showed lower, and very comparable, RMSEs, with
 missRanger performing very slightly better based on the RMSE values
-(Table~\ref{tbl-ds1}). Interestingly, RMSE did not increase in line with
+(\textbf{?@tbl-ds1}). Interestingly, RMSE did not increase in line with
 the proportion of missing data for the kNN, missRanger and mlim tests,
 with the RMSE consistently slightly lower at p = 0.7 than at 0.05. The
 RMSE results were similar for MNAR data imputation, with all methods
 (including mice) performing comparably well except for MIDASpy
-(Table~\ref{tbl-ds1}; Figure~\ref{fig-ds1error}), and with similar RMSE
+(\textbf{?@tbl-ds1}; Figure~\ref{fig-ds1error}), and with similar RMSE
 values to the best-performing methods imputing MAR data. If anything,
 the RMSE values were slightly lower in general for imputation of MNAR
 than MAR data (excepting for MIDASpy). Again, RMSE did not show an
@@ -868,8 +876,7 @@ Missing at Random (MAR) and Missing Not at Random (MNAR) data. The mlim
 tests used the XGB algorithm rather than the standard ELNET algorithm
 because it resulted in fewer errors, though took a longer time to
 complete. The MNAR mice tests used the sample algorithm rather than pmm
-(used for the MAR tests) for the same
-reason.}\label{tbl-ds1}\tabularnewline
+(used for the MAR tests) for the same reason.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1034,7 +1041,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 \end{minipage} & 33 \\
 \end{longtable}
 
-\phantomsection\label{cell-fig-ds1error}
+\protect\phantomsection\label{cell-fig-ds1error}
 \begin{figure}[H]
 
 \centering{
@@ -1064,7 +1071,7 @@ pmm or sample imputation methods (and having re-run these imputation
 tests), both of which are noted as suitable for all data types in the
 package instructions, presumably explaining their higher RMSE values
 (particularly for the MAR data, for which there were more non-imputed
-values; Table~\ref{tbl-ds1}). This means, for the p = 0.1 MAR dataset,
+values; \textbf{?@tbl-ds1}). This means, for the p = 0.1 MAR dataset,
 616 occurrences (out of 22,480) did not have order assignments, and 10
 occurrences did not for the MNAR dataset, and so the mice datasets are
 not included in this comparison in Figure~\ref{fig-ds1orders}. However,
@@ -1086,7 +1093,7 @@ value (@tbl-ds1), kNN, as well as MIDASpy, is doing a comparably poor
 job of imputing the order variable, underestimating counts of Asaphida
 and notably overestimating Phacopida.
 
-\phantomsection\label{cell-fig-ds1orders}
+\protect\phantomsection\label{cell-fig-ds1orders}
 \begin{figure}[H]
 
 \centering{
@@ -1140,7 +1147,7 @@ slightly worse job, generally marginally overestimating occurrences, as
 did kNN though the occurrence counts still closely tracked those of the
 original dataset (@fig-ds1diversity).
 
-\phantomsection\label{cell-fig-ds1diversity}
+\protect\phantomsection\label{cell-fig-ds1diversity}
 \begin{figure}[H]
 
 \centering{
@@ -1175,7 +1182,7 @@ extremes of imputation method performance, however, the results for the
 mice, missForest, and mlim imputed datasets for the MAR and MNAR data
 are available in Supplementary II.
 
-\phantomsection\label{cell-fig-ds1geog}
+\protect\phantomsection\label{cell-fig-ds1geog}
 \begin{figure}[H]
 
 \centering{
@@ -1198,7 +1205,7 @@ Notebook}}
 \subsection{Semilandmark data(set2)}\label{semilandmark-dataset2}
 
 The MAR and MNAR imputation RMSE and time results are given in
-Table~\ref{tbl-ds2}, and the RMSE results displayed in
+\textbf{?@tbl-ds2}, and the RMSE results displayed in
 Figure~\ref{fig-ds2error}. As for dataset 1, the kNN, missRanger and
 MIDASpy methods were all fast, with mice taking a significantly longer
 computational time. For dataset 2, mlim imputation was effectively
@@ -1229,7 +1236,7 @@ slightly worse at p = 0.7 than p = 0.05 (@fig-ds2error).
 dataset 1. The mice tests used the pmm algorithm. Mlim did not
 successfully impute this dataset; many errors were generated during
 computation, regardless of which algorithm was used (ELNET, XGB, a
-combination, etc.).}\label{tbl-ds2}\tabularnewline
+combination, etc.).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1367,7 +1374,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 \end{minipage} & 2 \\
 \end{longtable}
 
-\phantomsection\label{cell-fig-ds2error}
+\protect\phantomsection\label{cell-fig-ds2error}
 \begin{figure}[H]
 
 \centering{
@@ -1440,7 +1447,7 @@ available in Supplementary II.}
 data(set3)}\label{principal-component-dataset3}
 
 The MAR and MNAR imputation RMSE and time results are given in
-Table~\ref{tbl-ds3}, and the RMSE results displayed in
+\textbf{?@tbl-ds3}, and the RMSE results displayed in
 Figure~\ref{fig-ds3error}. All imputation tests took, what the author
 considers, a reasonable length of computational time for dataset 3,
 though mice and mlim again generally took longer than the other methods.
@@ -1468,7 +1475,7 @@ for MIDASpy and mice (@fig-ds3error).
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1. The mice tests used the pmm algorithm. *This result comes
 from rerunning the dataset at a later date; it is unclear why this error
-value is anomalous.}\label{tbl-ds3}\tabularnewline
+value is anomalous.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1633,7 +1640,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 \end{minipage} & 1 \\
 \end{longtable}
 
-\phantomsection\label{cell-fig-ds3error}
+\protect\phantomsection\label{cell-fig-ds3error}
 \begin{figure}[H]
 
 \centering{
@@ -1701,7 +1708,7 @@ methods are available in Supplementary II.}
 data(set4)}\label{traditional-morphometric-dataset4}
 
 The MAR and MNAR imputation RMSE and time results are given in
-Table~\ref{tbl-ds4}, and the RMSE results displayed in
+\textbf{?@tbl-ds4}, and the RMSE results displayed in
 Figure~\ref{fig-ds4error}. missRanger and mlim performed well, followed
 by kNN, then MIDASpy and mice were again worst performing. mlim and
 missRanger performed comparably across both MAR and MNAR data, though
@@ -1720,7 +1727,7 @@ results for mlim and missRanger (@fig-ds4error).
 \caption{RMSE values and time taken for each data imputation method for
 dataset 1. The mice tests used the pmm algorithm for the MAR data and
 the sample algorithm for the MNAR data. The mlim MNAR tests encountered
-multiple computational errors from p=0.4.}\label{tbl-ds4}\tabularnewline
+multiple computational errors from p=0.4.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -1887,7 +1894,7 @@ MIDASpy single & \begin{minipage}[t]{\linewidth}\raggedright
 \end{minipage} & 1 \\
 \end{longtable}
 
-\phantomsection\label{cell-fig-ds4error}
+\protect\phantomsection\label{cell-fig-ds4error}
 \begin{figure}[H]
 
 \centering{
@@ -1919,7 +1926,7 @@ and missRanger both imputed thoracic segment counts that did not exist
 in the original dataset, which could be problematic for data analysis
 (@fig-ds4segments).
 
-\phantomsection\label{cell-fig-ds4segments}
+\protect\phantomsection\label{cell-fig-ds4segments}
 \begin{figure}[H]
 
 \centering{
@@ -1950,7 +1957,7 @@ data are available in Supplementary II. These show comparable results to
 for the MAR data, though the mice result has slightly fewer outliers for
 the MNAR data.
 
-\phantomsection\label{cell-fig-ds4bodysize}
+\protect\phantomsection\label{cell-fig-ds4bodysize}
 \begin{figure}[H]
 
 \centering{
@@ -1989,7 +1996,7 @@ many computational errors (see Results). kNN in particular showed mixed
 performance, doing notably well with many datasets but less well with
 others (@tbl-summary). In general, the imputation methods did not
 greatly differ in performance with different types of missing data
-(except for a few specific results; Table~\ref{tbl-summary}); this is
+(except for a few specific results; \textbf{?@tbl-summary}); this is
 positive, as it hopefully means that the type of missing data is less of
 a consideration when using imputation of real incomplete datasets.
 Overall, based on the tests performed for this study and when
@@ -2010,7 +2017,7 @@ result, differing between the MAR and MNAR data or between different
 downstream analyses (see the Results section); \textsuperscript{3} N/A
 result for imputation of orders, but remainder of imputation completed;
 \textsuperscript{4} the best result, but reconsider imputing this type
-of data.}\label{tbl-summary}\tabularnewline
+of data.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Imputation method
@@ -2213,17 +2220,17 @@ might be improved by using higher computing power and more complex input
 parameters (e.g., more iterations for mice). MIDASpy is also
 particularly new, and the method might be ironed out with more
 development. Further, all of these methods (except kNN;
-Table~\ref{tbl-methods}) allow for multiple imputation, where the
-imputed datasets are modelled more than once, and a single summary or
-average dataset taken. Only single imputation was performed here to keep
-the tests feasible on a standard computer, given computing power and
-time required quickly increase with multiple imputation. Multiple
-imputation is likely to be a better choice than single if the required
-computing power is easily accessible as it should produce a more
-accurate result (REF). REF* suggested to carry out as many imputations
-as your proportion of missing data (obviously not followed here given
-the additional computing power and time required), but this might show
-some of the more complex methods like MIDASpy, mlim or mice in a better
+\textbf{?@tbl-methods}) allow for multiple imputation, where the imputed
+datasets are modelled more than once, and a single summary or average
+dataset taken. Only single imputation was performed here to keep the
+tests feasible on a standard computer, given computing power and time
+required quickly increase with multiple imputation. Multiple imputation
+is likely to be a better choice than single if the required computing
+power is easily accessible as it should produce a more accurate result
+(REF). REF* suggested to carry out as many imputations as your
+proportion of missing data (obviously not followed here given the
+additional computing power and time required), but this might show some
+of the more complex methods like MIDASpy, mlim or mice in a better
 light.
 
 \subsection{Uses of data imputation}\label{uses-of-data-imputation}
@@ -2366,7 +2373,7 @@ preservational regimes.
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
 
-\phantomsection\label{refs}
+\protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{0}
 \vspace{1em}
 
@@ -2379,7 +2386,7 @@ data. \emph{Communications Biology}, \emph{5}(1), 1--4.
 
 \bibitem[\citeproctext]{ref-bonhomme2014}
 Bonhomme, V., Picq, S., Gaucherel, C., \& Claude, J. (2014). Momocs:
-Outline Analysis Using R. \emph{Journal of Statistical Software},
+Outline analysis using r. \emph{Journal of Statistical Software},
 \emph{56}, 1--24. \url{https://doi.org/10.18637/jss.v056.i13}
 
 \bibitem[\citeproctext]{ref-danielj.stekhovenMissForestNonparametricMissing2011}
@@ -2447,7 +2454,7 @@ Van Buuren, S., \& Groothuis-Oudshoorn, K. (2006, April). Mice:
 Archive Network. \url{https://doi.org/10.32614/CRAN.package.mice}
 
 \bibitem[\citeproctext]{ref-wickham2016}
-Wickham, H. (2016). \emph{ggplot2: Elegant Graphics for Data Analysis}.
+Wickham, H. (2016). \emph{ggplot2: Elegant graphics for data analysis}.
 New York: Springer-Verlag. Retrieved from
 \url{https://ggplot2.tidyverse.org/}
 

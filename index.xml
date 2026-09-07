@@ -23,8 +23,8 @@ and Interchange DTD v1.2 20190208//EN" "JATS-archivearticle1.dtd">
 
 
 <title-group>
-<article-title>Palaeontological data imputation performance using
-standard computing power</article-title>
+<article-title>Palaeontological data imputation and method performance
+using standard computing power</article-title>
 </title-group>
 
 <contrib-group>
@@ -36,12 +36,26 @@ standard computing power</article-title>
 </name>
 <string-name>Harriet B. Drage</string-name>
 
-<email>harriet.drage@unil.ch</email>
+<email>harriet.drage@unige.ch</email>
 <xref ref-type="aff" rid="aff-1">a</xref>
+<xref ref-type="aff" rid="aff-2">b</xref>
 <xref ref-type="corresp" rid="cor-1">&#x002A;</xref>
 </contrib>
 </contrib-group>
 <aff id="aff-1">
+<institution-wrap>
+<institution>Department of Earth Sciences, University of Geneva,
+Switzerland</institution>
+</institution-wrap>
+
+
+
+
+
+
+
+</aff>
+<aff id="aff-2">
 <institution-wrap>
 <institution>Institute of Earth Sciences, University of Lausanne,
 Switzerland</institution>
@@ -55,13 +69,13 @@ Switzerland</institution>
 
 </aff>
 <author-notes>
-<corresp id="cor-1">harriet.drage@unil.ch</corresp>
+<corresp id="cor-1">harriet.drage@unige.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2025-08-21">
-<year>2025</year>
-<month>8</month>
-<day>21</day>
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-09-07">
+<year>2026</year>
+<month>9</month>
+<day>7</day>
 </pub-date>
 
 
@@ -255,7 +269,7 @@ which data completeness is a constant concern.</p>
         the raw data used for geometric morphometric analyses, obtained
         from dividing curves into semilandmarks (256 total for each
         specimen) that represent the cephalic outline of 597 trilobite
-        specimens, originally published by H. B. Drage and Pates
+        specimens, originally published by Drage and Pates
         (<xref alt="2024" rid="ref-drage2024" ref-type="bibr">2024</xref>).
         The dataset also contains columns for geological Period, order,
         family, genus, and species assignment.</p>
@@ -265,8 +279,8 @@ which data completeness is a constant concern.</p>
         coordinates</bold> - the principal component coordinates (for
         principal components 1 and 2) derived from each cephalic outline
         in dataset 2, following Procrustes superimposition and principal
-        components analysis, also originally published by H. B. Drage
-        and Pates
+        components analysis, also originally published by Drage and
+        Pates
         (<xref alt="2024" rid="ref-drage2024" ref-type="bibr">2024</xref>).
         The dataset is otherwise the same as for dataset 2, containing
         the same columns for 597 specimens.</p>
@@ -277,9 +291,9 @@ which data completeness is a constant concern.</p>
         traditional morphometric (e.g., body size measurements)
         morphological data, along with taxonomic, geographic and
         temporal data. Dataset modified from that originally published
-        by H. Drage
+        by Drage
         (<xref alt="2019" rid="ref-drage2019" ref-type="bibr">2019</xref>)
-        and H. Drage
+        and Drage
         (<xref alt="2024" rid="ref-drage2024a" ref-type="bibr">2024</xref>).
         Only complete entries (i.e., with no missing data) were kept,
         leaving a dataset of 225 specimens. The categorical variables
@@ -322,68 +336,66 @@ which data completeness is a constant concern.</p>
     multivariate, with the majority of dataset variables having missing
     data generated in line with those variables that might be incomplete
     for palaeontological data. The variables that contained artificial
-    missing data are outlined in
-    <xref alt="Table 1" rid="tbl-mdata">Table 1</xref>. Different
+    missing data are outlined in <bold>?@tbl-mdata</bold>. Different
     proportions of missing data were generated and tested for imputation
     methods; these included 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, and 0.7
     proportions of missingness.</p>
-    <fig id="tbl-mdata">
-      <caption><p>Table 1: Variables in each dataset for which data was
-      designated as missing (MAR or MNAR).</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="19%" />
-            <col width="49%" />
-            <col width="32%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th align="left">Dataset</th>
-              <th align="left">Complete variables</th>
-              <th align="left">Variables with artificially missing
-              data</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td align="left">1: occurrence data</td>
-              <td align="left">genus<break/>species<break/>appearance
-              geological Stage</td>
-              <td align="left">order<break/>family<break/>country<break/>latitude<break/>longitude<break/>maximum
-              Ma<break/>minimum Ma</td>
-            </tr>
-            <tr>
-              <td align="left">2: semilandmark outlines</td>
-              <td align="left">genus<break/>species<break/>geological
-              Period<break/>order<break/>family</td>
-              <td align="left">all 256 semilandmarks</td>
-            </tr>
-            <tr>
-              <td align="left">3: PC coordinates</td>
-              <td align="left">genus<break/>species<break/>geological
-              Period<break/>order<break/>family</td>
-              <td align="left">PC1<break/>PC2</td>
-            </tr>
-            <tr>
-              <td align="left">4: traditional morphometric data</td>
-              <td align="left">genus<break/>species<break/>pygidium
-              width (due to an error with the variable - missing data
-              generation impossible)</td>
-              <td align="left">order<break/>family<break/>country<break/>geological
-              Series<break/>pygidium type<break/>facial suture
-              type<break/>genal spine length<break/>presence of axial
-              spines, presence of pygidial species<break/>eye
-              type<break/>thoracic segment count<break/>thorax
-              width<break/>thorax length<break/>anterior thorax
-              width<break/>pygidium length<break/>cranidium
-              width<break/>cranidium length<break/>total body
-              length</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>Variables in each dataset for which data was designated as
+        missing (MAR or MNAR).</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="19%" />
+          <col width="49%" />
+          <col width="32%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th align="left">Dataset</th>
+            <th align="left">Complete variables</th>
+            <th align="left">Variables with artificially missing
+            data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">1: occurrence data</td>
+            <td align="left">genus<break/>species<break/>appearance
+            geological Stage</td>
+            <td align="left">order<break/>family<break/>country<break/>latitude<break/>longitude<break/>maximum
+            Ma<break/>minimum Ma</td>
+          </tr>
+          <tr>
+            <td align="left">2: semilandmark outlines</td>
+            <td align="left">genus<break/>species<break/>geological
+            Period<break/>order<break/>family</td>
+            <td align="left">all 256 semilandmarks</td>
+          </tr>
+          <tr>
+            <td align="left">3: PC coordinates</td>
+            <td align="left">genus<break/>species<break/>geological
+            Period<break/>order<break/>family</td>
+            <td align="left">PC1<break/>PC2</td>
+          </tr>
+          <tr>
+            <td align="left">4: traditional morphometric data</td>
+            <td align="left">genus<break/>species<break/>pygidium width
+            (due to an error with the variable - missing data generation
+            impossible)</td>
+            <td align="left">order<break/>family<break/>country<break/>geological
+            Series<break/>pygidium type<break/>facial suture
+            type<break/>genal spine length<break/>presence of axial
+            spines, presence of pygidial species<break/>eye
+            type<break/>thoracic segment count<break/>thorax
+            width<break/>thorax length<break/>anterior thorax
+            width<break/>pygidium length<break/>cranidium
+            width<break/>cranidium length<break/>total body length</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
   </sec>
   <sec id="data-imputation-methods">
     <title>2.3 Data imputation methods</title>
@@ -412,8 +424,8 @@ which data completeness is a constant concern.</p>
     number of categories. These imputation methods vary widely in their
     underlying methodology, the data they can handle, the required
     computational power, and the benefits they provide; these are
-    summarised in <xref alt="Table 2" rid="tbl-methods">Table 2</xref>,
-    with more detail available in the original literature cited.</p>
+    summarised in <bold>?@tbl-methods</bold>, with more detail available
+    in the original literature cited.</p>
     <p>As an exercise designed to compare imputation methods for the
     ‘average palaeontologist’, all imputation analyses were carried out
     on a MacBook Pro (2020, 2.3 GHz quad-core i7, 16 GB RAM) rather than
@@ -429,108 +441,105 @@ which data completeness is a constant concern.</p>
     imputations for p = 0.2; van buuren book); this is computationally
     unfeasible in the majority of cases without using a high-end
     computer or computer cluster.</p>
-    <fig id="tbl-methods">
-      <caption><p>Table 2: A brief comparison of the data imputation
-      methods used here; detailed information on the methods and their
-      underlying algorithms can be found at the cited
-      works.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="31%" />
-            <col width="19%" />
-            <col width="32%" />
-            <col width="17%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th align="left">Name</th>
-              <th align="left">Publication</th>
-              <th align="left">Method</th>
-              <th align="left">Variables able to impute</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td align="left">kNN (<italic>k</italic> nearest
-              neighbour, using R package VIM)</td>
-              <td align="left"><p>Templ et al.
-              (<xref alt="2012" rid="ref-templVIMVisualizationImputation2012" ref-type="bibr">2012</xref>)</p>
-              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link></p></td>
-              <td align="left"><p>single imputation</p>
-              <p>nearest neighbour, using extension of Gower
-              distance</p>
-              <p>aggregation of <italic>k</italic> values using an
-              average (continuous) or most occurrences
-              (categorical)</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">mice (Multivariate Imputation by Chained
-              Equations, using R package mice)</td>
-              <td align="left">Van Buuren and Groothuis-Oudshoorn
-              (<xref alt="2006" rid="ref-vanbuurenMiceMultivariateImputation2006" ref-type="bibr">2006</xref>)</td>
-              <td align="left"><p>multiple imputation</p>
-              <p>Fully Conditional Specification - each incomplete
-              variable is imputed by a separate model, uses MCMC</p>
-              <p>various univariate imputation methods possible</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">mlim (Single and Multiple Imputation with
-              Automated Machine Learning, using R package mlim)</td>
-              <td align="left">Haghish, E. F.
-              (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">2022</xref>)</td>
-              <td align="left"><p>multiple imputation</p>
-              <p>automated machine learning; model can set own
-              parameters for separately imputing variables</p>
-              <p>pre-imputation by different algorithms; post-imputation
-              possible</p>
-              <p>various machine learning models possible</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">missRanger</td>
-              <td align="left"><p>Mayer
-              (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017" ref-type="bibr">2017</xref>)</p>
-              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.1093%2Fbioinformatics%2Fbtr597">https://doi.org/10.1093%2Fbioinformatics%2Fbtr597</ext-link></p></td>
-              <td align="left"><p>MissForest algorithm that chains
-              random forest iterations</p>
-              <p>optional predictive mean matching, allowing multiple
-              imputation</p>
-              <p>alternative to missForest
-              (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011" ref-type="bibr">Daniel
-              J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
-              2011</xref>), but can handle more categories</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">MIDAS (Multiple Imputation with Denoising
-              Autoencoders, using Python package MIDASpy, also available
-              for R)</td>
-              <td align="left"><p>Lall and Robinson
-              (<xref alt="2022" rid="ref-lallMIDASTouchAccurate2022" ref-type="bibr">2022</xref>)</p>
-              <p>Lall and Robinson
-              (<xref alt="2023" rid="ref-lallEfficientMultipleImputation2023" ref-type="bibr">2023</xref>)</p></td>
-              <td align="left"><p>multiple imputation</p>
-              <p>unsupervised neural network (denoising autoencoder)</p>
-              <p>nonparametric model</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>A brief comparison of the data imputation methods used here;
+        detailed information on the methods and their underlying
+        algorithms can be found at the cited works.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="31%" />
+          <col width="19%" />
+          <col width="32%" />
+          <col width="17%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th align="left">Name</th>
+            <th align="left">Publication</th>
+            <th align="left">Method</th>
+            <th align="left">Variables able to impute</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">kNN (<italic>k</italic> nearest neighbour,
+            using R package VIM)</td>
+            <td align="left"><p>Templ et al.
+            (<xref alt="2012" rid="ref-templVIMVisualizationImputation2012" ref-type="bibr">2012</xref>)</p>
+            <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link></p></td>
+            <td align="left"><p>single imputation</p>
+            <p>nearest neighbour, using extension of Gower distance</p>
+            <p>aggregation of <italic>k</italic> values using an average
+            (continuous) or most occurrences (categorical)</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">mice (Multivariate Imputation by Chained
+            Equations, using R package mice)</td>
+            <td align="left">Van Buuren and Groothuis-Oudshoorn
+            (<xref alt="2006" rid="ref-vanbuurenMiceMultivariateImputation2006" ref-type="bibr">2006</xref>)</td>
+            <td align="left"><p>multiple imputation</p>
+            <p>Fully Conditional Specification - each incomplete
+            variable is imputed by a separate model, uses MCMC</p>
+            <p>various univariate imputation methods possible</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">mlim (Single and Multiple Imputation with
+            Automated Machine Learning, using R package mlim)</td>
+            <td align="left">Haghish, E. F.
+            (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">2022</xref>)</td>
+            <td align="left"><p>multiple imputation</p>
+            <p>automated machine learning; model can set own parameters
+            for separately imputing variables</p>
+            <p>pre-imputation by different algorithms; post-imputation
+            possible</p>
+            <p>various machine learning models possible</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">missRanger</td>
+            <td align="left"><p>Mayer
+            (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017" ref-type="bibr">2017</xref>)</p>
+            <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.1093%2Fbioinformatics%2Fbtr597">https://doi.org/10.1093%2Fbioinformatics%2Fbtr597</ext-link></p></td>
+            <td align="left"><p>MissForest algorithm that chains random
+            forest iterations</p>
+            <p>optional predictive mean matching, allowing multiple
+            imputation</p>
+            <p>alternative to missForest
+            (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011" ref-type="bibr">Daniel
+            J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
+            2011</xref>), but can handle more categories</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">MIDAS (Multiple Imputation with Denoising
+            Autoencoders, using Python package MIDASpy, also available
+            for R)</td>
+            <td align="left"><p>Lall and Robinson
+            (<xref alt="2022" rid="ref-lallMIDASTouchAccurate2022" ref-type="bibr">2022</xref>)</p>
+            <p>Lall and Robinson
+            (<xref alt="2023" rid="ref-lallEfficientMultipleImputation2023" ref-type="bibr">2023</xref>)</p></td>
+            <td align="left"><p>multiple imputation</p>
+            <p>unsupervised neural network (denoising autoencoder)</p>
+            <p>nonparametric model</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <p>For kNN imputation all settings were left as the defaults,
     including using the default of median for <italic>k</italic> values
     aggregation of continuous variables. 100 trees were used for
@@ -709,22 +718,21 @@ which data completeness is a constant concern.</p>
   <sec id="occurrence-dataset1">
     <title>3.2 Occurrence data(set1)</title>
     <p>The root mean square error (RMSE) values for dataset 1 imputation
-    of MAR and MNAR data are given in
-    <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>, and displayed in
+    of MAR and MNAR data are given in <bold>?@tbl-ds1</bold>, and
+    displayed in
     <xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>. For the MAR
     data imputation, MIDASpy and mice had higher RMSE values across all
     missingness proportions, suggesting poorer performance (particularly
     by MIDASpy) as the post-imputation datasets were less similar to the
     complete datasets. In comparison, kNN, missRanger and mlim showed
     lower, and very comparable, RMSEs, with missRanger performing very
-    slightly better based on the RMSE values
-    (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). Interestingly,
-    RMSE did not increase in line with the proportion of missing data
-    for the kNN, missRanger and mlim tests, with the RMSE consistently
-    slightly lower at p = 0.7 than at 0.05. The RMSE results were
-    similar for MNAR data imputation, with all methods (including mice)
-    performing comparably well except for MIDASpy
-    (<xref alt="Table 3" rid="tbl-ds1">Table 3</xref>;
+    slightly better based on the RMSE values (<bold>?@tbl-ds1</bold>).
+    Interestingly, RMSE did not increase in line with the proportion of
+    missing data for the kNN, missRanger and mlim tests, with the RMSE
+    consistently slightly lower at p = 0.7 than at 0.05. The RMSE
+    results were similar for MNAR data imputation, with all methods
+    (including mice) performing comparably well except for MIDASpy
+    (<bold>?@tbl-ds1</bold>;
     <xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>), and with
     similar RMSE values to the best-performing methods imputing MAR
     data. If anything, the RMSE values were slightly lower in general
@@ -732,80 +740,80 @@ which data completeness is a constant concern.</p>
     RMSE did not show an increasing trend with missingness proportion,
     except for the worst-performing method MIDASpy
     (<xref alt="Figure 3" rid="fig-ds1error">Figure 3</xref>).</p>
-    <fig id="tbl-ds1">
-      <caption><p>Table 3: Root mean square error (RMSE) values and time
-      taken for each data imputation method for dataset 1 (PBDB
-      occurrence data), for both Missing at Random (MAR) and Missing Not
-      at Random (MNAR) data. The mlim tests used the XGB algorithm
-      rather than the standard ELNET algorithm because it resulted in
-      fewer errors, though took a longer time to complete. The MNAR mice
-      tests used the sample algorithm rather than pmm (used for the MAR
-      tests) for the same reason.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="16%" />
-            <col width="7%" />
-            <col width="28%" />
-            <col width="7%" />
-            <col width="28%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
-              <td>4</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
-              <td>4</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
-              <td>1</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
-              <td>&gt;700<break/>(i.e., &gt;1 day)</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
-              <td>488</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
-              <td>42</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
-              <td>355</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
-              <td>27</td>
-              <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
-              <td>33</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>Root mean square error (RMSE) values and time taken for each
+        data imputation method for dataset 1 (PBDB occurrence data), for
+        both Missing at Random (MAR) and Missing Not at Random (MNAR)
+        data. The mlim tests used the XGB algorithm rather than the
+        standard ELNET algorithm because it resulted in fewer errors,
+        though took a longer time to complete. The MNAR mice tests used
+        the sample algorithm rather than pmm (used for the MAR tests)
+        for the same reason.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="12%" />
+          <col width="16%" />
+          <col width="7%" />
+          <col width="28%" />
+          <col width="7%" />
+          <col width="28%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+            <th>MNAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
+            <td>4</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
+            <td>1</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
+            <td>&gt;700<break/>(i.e., &gt;1 day)</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
+            <td>488</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
+            <td>42</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
+            <td>355</td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
+            <td>27</td>
+            <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
+            <td>33</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <fig id="fig-ds1error">
       <caption><p>Figure 3: Root mean square error (RMSE) values for
       each data imputation method for dataset 1 (PBDB occurrence data)
@@ -824,11 +832,10 @@ which data completeness is a constant concern.</p>
     for all data types in the package instructions, presumably
     explaining their higher RMSE values (particularly for the MAR data,
     for which there were more non-imputed values;
-    <xref alt="Table 3" rid="tbl-ds1">Table 3</xref>). This means, for
-    the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not
-    have order assignments, and 10 occurrences did not for the MNAR
-    dataset, and so the mice datasets are not included in this
-    comparison in
+    <bold>?@tbl-ds1</bold>). This means, for the p = 0.1 MAR dataset,
+    616 occurrences (out of 22,480) did not have order assignments, and
+    10 occurrences did not for the MNAR dataset, and so the mice
+    datasets are not included in this comparison in
     <xref alt="Figure 4" rid="fig-ds1orders">Figure 4</xref>. However,
     the mice-imputed datasets are otherwise comparable in their
     downstream palaeolatitude and diversity results.</p>
@@ -925,8 +932,7 @@ which data completeness is a constant concern.</p>
   <sec id="semilandmark-dataset2">
     <title>3.3 Semilandmark data(set2)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
-    <xref alt="Table 4" rid="tbl-ds2">Table 4</xref>, and the RMSE
-    results displayed in
+    <bold>?@tbl-ds2</bold>, and the RMSE results displayed in
     <xref alt="Figure 7" rid="fig-ds2error">Figure 7</xref>. As for
     dataset 1, the kNN, missRanger and MIDASpy methods were all fast,
     with mice taking a significantly longer computational time. For
@@ -948,78 +954,77 @@ which data completeness is a constant concern.</p>
     missRanger and MIDASpy were reasonably consistent across all
     missingness levels, performing only slightly worse at p = 0.7 than p
     = 0.05 (@fig-ds2error).</p>
-    <fig id="tbl-ds2">
-      <caption><p>Table 4: RMSE values and time taken for each data
-      imputation method for dataset 1. The mice tests used the pmm
-      algorithm. Mlim did not successfully impute this dataset; many
-      errors were generated during computation, regardless of which
-      algorithm was used (ELNET, XGB, a combination,
-      etc.).</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="15%" />
-            <col width="8%" />
-            <col width="27%" />
-            <col width="8%" />
-            <col width="27%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
-              <td>1</td>
-              <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0583<break/>0.0871</td>
-              <td>2</td>
-              <td>0.0374<break/><bold>0.0410</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
-              <td>2</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
-              <td>145</td>
-              <td>0.0607<break/><bold>0.0594</bold><break/>0.0671<break/>0.0767<break/>0.0989<break/>0.208<break/>1.54</td>
-              <td>155</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.314<break/><bold>0.307</bold><break/>0.316<break/>0.319<break/>0.325<break/>0.323<break/>0.328</td>
-              <td>2</td>
-              <td>0.362<break/><bold>0.361</bold><break/>0.365<break/>0.373<break/>0.396<break/>0.503<break/>0.577</td>
-              <td>2</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>RMSE values and time taken for each data imputation method
+        for dataset 1. The mice tests used the pmm algorithm. Mlim did
+        not successfully impute this dataset; many errors were generated
+        during computation, regardless of which algorithm was used
+        (ELNET, XGB, a combination, etc.).</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="12%" />
+          <col width="15%" />
+          <col width="8%" />
+          <col width="27%" />
+          <col width="8%" />
+          <col width="27%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+            <th>MNAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
+            <td>1</td>
+            <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0583<break/>0.0871</td>
+            <td>2</td>
+            <td>0.0374<break/><bold>0.0410</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
+            <td>145</td>
+            <td>0.0607<break/><bold>0.0594</bold><break/>0.0671<break/>0.0767<break/>0.0989<break/>0.208<break/>1.54</td>
+            <td>155</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.314<break/><bold>0.307</bold><break/>0.316<break/>0.319<break/>0.325<break/>0.323<break/>0.328</td>
+            <td>2</td>
+            <td>0.362<break/><bold>0.361</bold><break/>0.365<break/>0.373<break/>0.396<break/>0.503<break/>0.577</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <fig id="fig-ds2error">
       <caption><p>Figure 7: RMSE values for each data imputation method
       for dataset 2 MAR and MNAR (PBDB occurrence data) performed on a
@@ -1077,8 +1082,7 @@ which data completeness is a constant concern.</p>
   <sec id="principal-component-dataset3">
     <title>3.4 Principal Component data(set3)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
-    <xref alt="Table 5" rid="tbl-ds3">Table 5</xref>, and the RMSE
-    results displayed in
+    <bold>?@tbl-ds3</bold>, and the RMSE results displayed in
     <xref alt="Figure 9" rid="fig-ds3error">Figure 9</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
@@ -1097,79 +1101,78 @@ which data completeness is a constant concern.</p>
     increases with missingness for kNN, mlim and missRanger, but the
     RMSE results are quite sporadic for MIDASpy and mice
     (@fig-ds3error).</p>
-    <fig id="tbl-ds3">
-      <caption><p>Table 5: RMSE values and time taken for each data
-      imputation method for dataset 1. The mice tests used the pmm
-      algorithm. *This result comes from rerunning the dataset at a
-      later date; it is unclear why this error value is
-      anomalous.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="11%" />
-            <col width="15%" />
-            <col width="8%" />
-            <col width="28%" />
-            <col width="7%" />
-            <col width="29%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th><bold>Approx. time taken (min) at p = 0.1 for
-              MAR</bold></th>
-              <th>MNAR RMSE</th>
-              <th><bold>Approx. time taken (min) at p = 0.1 for
-              MNAR</bold></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.600<break/><bold>1.03*</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
-              <td>1</td>
-              <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
-              <td>1</td>
-              <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
-              <td>30<break/>(but very variable in tests across p)</td>
-              <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.665<break/><bold>0.696</bold><break/>0.645<break/>0.760<break/>0.765<break/>0.768<break/>0.819</td>
-              <td>46</td>
-              <td>0.558<break/><bold>0.726</bold><break/>0.745<break/>0.774<break/>0.904<break/>0.944<break/>1.37</td>
-              <td>37</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
-              <td>1</td>
-              <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
-              <td>1</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>RMSE values and time taken for each data imputation method
+        for dataset 1. The mice tests used the pmm algorithm. *This
+        result comes from rerunning the dataset at a later date; it is
+        unclear why this error value is anomalous.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="11%" />
+          <col width="15%" />
+          <col width="8%" />
+          <col width="28%" />
+          <col width="7%" />
+          <col width="29%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th><bold>Approx. time taken (min) at p = 0.1 for
+            MAR</bold></th>
+            <th>MNAR RMSE</th>
+            <th><bold>Approx. time taken (min) at p = 0.1 for
+            MNAR</bold></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.600<break/><bold>1.03*</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
+            <td>1</td>
+            <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
+            <td>1</td>
+            <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
+            <td>30<break/>(but very variable in tests across p)</td>
+            <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.665<break/><bold>0.696</bold><break/>0.645<break/>0.760<break/>0.765<break/>0.768<break/>0.819</td>
+            <td>46</td>
+            <td>0.558<break/><bold>0.726</bold><break/>0.745<break/>0.774<break/>0.904<break/>0.944<break/>1.37</td>
+            <td>37</td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
+            <td>1</td>
+            <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
+            <td>1</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <fig id="fig-ds3error">
       <caption><p>Figure 9: RMSE values for each data imputation method
       for dataset 3 MAR and MNAR (PBDB occurrence data) performed on a
@@ -1218,8 +1221,7 @@ which data completeness is a constant concern.</p>
   <sec id="traditional-morphometric-dataset4">
     <title>3.5 Traditional morphometric data(set4)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
-    <xref alt="Table 6" rid="tbl-ds4">Table 6</xref>, and the RMSE
-    results displayed in
+    <bold>?@tbl-ds4</bold>, and the RMSE results displayed in
     <xref alt="Figure 11" rid="fig-ds4error">Figure 11</xref>.
     missRanger and mlim performed well, followed by kNN, then MIDASpy
     and mice were again worst performing. mlim and missRanger performed
@@ -1228,79 +1230,78 @@ which data completeness is a constant concern.</p>
     general, RMSE did increase with missingness proportion for this
     dataset, except for mice with both data types and the 0.7 results
     for mlim and missRanger (@fig-ds4error).</p>
-    <fig id="tbl-ds4">
-      <caption><p>Table 6: RMSE values and time taken for each data
-      imputation method for dataset 1. The mice tests used the pmm
-      algorithm for the MAR data and the sample algorithm for the MNAR
-      data. The mlim MNAR tests encountered multiple computational
-      errors from p=0.4.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="15%" />
-            <col width="8%" />
-            <col width="27%" />
-            <col width="8%" />
-            <col width="28%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
-              <td>1</td>
-              <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
-              <td>1</td>
-              <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
-              <td>7</td>
-              <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
-              <td>7</td>
-              <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
-              <td><p>&gt;700</p>
-              <p>(i.e., &gt;1 day)
-              </p></td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
-              <td>1</td>
-              <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
-              <td>1</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>RMSE values and time taken for each data imputation method
+        for dataset 1. The mice tests used the pmm algorithm for the MAR
+        data and the sample algorithm for the MNAR data. The mlim MNAR
+        tests encountered multiple computational errors from p=0.4.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="12%" />
+          <col width="15%" />
+          <col width="8%" />
+          <col width="27%" />
+          <col width="8%" />
+          <col width="28%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+            <th>MNAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
+            <td>1</td>
+            <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
+            <td>1</td>
+            <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
+            <td>7</td>
+            <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+            <td>11</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
+            <td>7</td>
+            <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
+            <td><p>&gt;700</p>
+            <p>(i.e., &gt;1 day)
+            </p></td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
+            <td>1</td>
+            <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
+            <td>1</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <fig id="fig-ds4error">
       <caption><p>Figure 11: RMSE values for each data imputation method
       for dataset 4 MAR and MNAR (PBDB occurrence data) performed on a
@@ -1368,217 +1369,216 @@ which data completeness is a constant concern.</p>
     well with many datasets but less well with others (@tbl-summary). In
     general, the imputation methods did not greatly differ in
     performance with different types of missing data (except for a few
-    specific results;
-    <xref alt="Table 7" rid="tbl-summary">Table 7</xref>); this is
-    positive, as it hopefully means that the type of missing data is
-    less of a consideration when using imputation of real incomplete
-    datasets. Overall, based on the tests performed for this study and
-    when considering computational time and performance across different
-    data types, missRanger is the final recommendation of a single
-    imputation method.</p>
-    <fig id="tbl-summary">
-      <caption><p>Table 7: Summary of results for this study.
-      <sup>1</sup> until p = 0.5, the 0.7 result being worse than this;
-      <sup>2</sup> mixed result, differing between the MAR and MNAR data
-      or between different downstream analyses (see the Results
-      section); <sup>3</sup> N/A result for imputation of orders, but
-      remainder of imputation completed; <sup>4</sup> the best result,
-      but reconsider imputing this type of data.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="10%" />
-            <col width="6%" />
-            <col width="19%" />
-            <col width="21%" />
-            <col width="21%" />
-            <col width="21%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Dataset</th>
-              <th>Computational time</th>
-              <th>RMSE</th>
-              <th>Downstream analysis result</th>
-              <th>Overall score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><bold>kNN</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
-              <sup>1</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>mice</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
-              <sup>3</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
-              <sup>1</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>MIDASpy</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>missRanger</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" />
-              <sup>4</sup></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>mlim</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
-              <sup>1</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    specific results; <bold>?@tbl-summary</bold>); this is positive, as
+    it hopefully means that the type of missing data is less of a
+    consideration when using imputation of real incomplete datasets.
+    Overall, based on the tests performed for this study and when
+    considering computational time and performance across different data
+    types, missRanger is the final recommendation of a single imputation
+    method.</p>
+    <table-wrap>
+      <caption>
+        <p>Summary of results for this study. <sup>1</sup> until p =
+        0.5, the 0.7 result being worse than this; <sup>2</sup> mixed
+        result, differing between the MAR and MNAR data or between
+        different downstream analyses (see the Results section);
+        <sup>3</sup> N/A result for imputation of orders, but remainder
+        of imputation completed; <sup>4</sup> the best result, but
+        reconsider imputing this type of data.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="10%" />
+          <col width="6%" />
+          <col width="19%" />
+          <col width="21%" />
+          <col width="21%" />
+          <col width="21%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Dataset</th>
+            <th>Computational time</th>
+            <th>RMSE</th>
+            <th>Downstream analysis result</th>
+            <th>Overall score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><bold>kNN</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+            <sup>1</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>mice</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+            <sup>3</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+            <sup>1</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>MIDASpy</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>missRanger</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" />
+            <sup>4</sup></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>mlim</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+            <sup>1</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <p>In some ways these results are quite surprising; we might expect
     the more recently developed methods that use deep ML techniques
     CHECK* (e.g., MIDASpy, mice) to perform best as they use more
@@ -1590,8 +1590,7 @@ which data completeness is a constant concern.</p>
     computing power and more complex input parameters (e.g., more
     iterations for mice). MIDASpy is also particularly new, and the
     method might be ironed out with more development. Further, all of
-    these methods (except kNN;
-    <xref alt="Table 2" rid="tbl-methods">Table 2</xref>) allow for
+    these methods (except kNN; <bold>?@tbl-methods</bold>) allow for
     multiple imputation, where the imputed datasets are modelled more
     than once, and a single summary or average dataset taken. Only
     single imputation was performed here to keep the tests feasible on a
@@ -1955,7 +1954,7 @@ which data completeness is a constant concern.</p>
       <person-group person-group-type="author">
         <name><surname>Wickham</surname><given-names>Hadley</given-names></name>
       </person-group>
-      <source>ggplot2: Elegant Graphics for Data Analysis</source>
+      <source>ggplot2: Elegant graphics for data analysis</source>
       <publisher-name>Springer-Verlag</publisher-name>
       <publisher-loc>New York</publisher-loc>
       <year iso-8601-date="2016">2016</year>
@@ -1970,7 +1969,7 @@ which data completeness is a constant concern.</p>
         <name><surname>Gaucherel</surname><given-names>Cédric</given-names></name>
         <name><surname>Claude</surname><given-names>Julien</given-names></name>
       </person-group>
-      <article-title>Momocs: Outline Analysis Using R</article-title>
+      <article-title>Momocs: Outline analysis using r</article-title>
       <source>Journal of Statistical Software</source>
       <year iso-8601-date="2014-02-18">2014</year><month>02</month><day>18</day>
       <volume>56</volume>
@@ -1986,8 +1985,8 @@ which data completeness is a constant concern.</p>
 <sub-article article-type="notebook" id="nb-4-nb-article">
 <front-stub>
 <title-group>
-<article-title>Palaeontological data imputation performance using
-standard computing power</article-title>
+<article-title>Palaeontological data imputation and method performance
+using standard computing power</article-title>
 </title-group>
 <contrib-group>
 <contrib contrib-type="author" corresp="yes">
@@ -1998,12 +1997,26 @@ standard computing power</article-title>
 </name>
 <string-name>Harriet B. Drage</string-name>
 
-<email>harriet.drage@unil.ch</email>
+<email>harriet.drage@unige.ch</email>
 <xref ref-type="aff" rid="aff-1-nb-article">a</xref>
+<xref ref-type="aff" rid="aff-2-nb-article">b</xref>
 <xref ref-type="corresp" rid="cor-1-nb-article">&#x002A;</xref>
 </contrib>
 </contrib-group>
 <aff id="aff-1-nb-article">
+<institution-wrap>
+<institution>Department of Earth Sciences, University of Geneva,
+Switzerland</institution>
+</institution-wrap>
+
+
+
+
+
+
+
+</aff>
+<aff id="aff-2-nb-article">
 <institution-wrap>
 <institution>Institute of Earth Sciences, University of Lausanne,
 Switzerland</institution>
@@ -2017,7 +2030,7 @@ Switzerland</institution>
 
 </aff>
 <author-notes>
-<corresp id="cor-1-nb-article">harriet.drage@unil.ch</corresp>
+<corresp id="cor-1-nb-article">harriet.drage@unige.ch</corresp>
 </author-notes>
 <abstract>
 <p>Missing data is a notorious problem when using palaeontological data
@@ -2186,7 +2199,7 @@ which data completeness is a constant concern.</p>
         the raw data used for geometric morphometric analyses, obtained
         from dividing curves into semilandmarks (256 total for each
         specimen) that represent the cephalic outline of 597 trilobite
-        specimens, originally published by H. B. Drage and Pates
+        specimens, originally published by Drage and Pates
         (<xref alt="2024" rid="ref-drage2024-nb-article" ref-type="bibr">2024</xref>).
         The dataset also contains columns for geological Period, order,
         family, genus, and species assignment.</p>
@@ -2196,8 +2209,8 @@ which data completeness is a constant concern.</p>
         coordinates</bold> - the principal component coordinates (for
         principal components 1 and 2) derived from each cephalic outline
         in dataset 2, following Procrustes superimposition and principal
-        components analysis, also originally published by H. B. Drage
-        and Pates
+        components analysis, also originally published by Drage and
+        Pates
         (<xref alt="2024" rid="ref-drage2024-nb-article" ref-type="bibr">2024</xref>).
         The dataset is otherwise the same as for dataset 2, containing
         the same columns for 597 specimens.</p>
@@ -2208,9 +2221,9 @@ which data completeness is a constant concern.</p>
         traditional morphometric (e.g., body size measurements)
         morphological data, along with taxonomic, geographic and
         temporal data. Dataset modified from that originally published
-        by H. Drage
+        by Drage
         (<xref alt="2019" rid="ref-drage2019-nb-article" ref-type="bibr">2019</xref>)
-        and H. Drage
+        and Drage
         (<xref alt="2024" rid="ref-drage2024a-nb-article" ref-type="bibr">2024</xref>).
         Only complete entries (i.e., with no missing data) were kept,
         leaving a dataset of 225 specimens. The categorical variables
@@ -2253,68 +2266,66 @@ which data completeness is a constant concern.</p>
     multivariate, with the majority of dataset variables having missing
     data generated in line with those variables that might be incomplete
     for palaeontological data. The variables that contained artificial
-    missing data are outlined in
-    <xref alt="Table 1" rid="tbl-mdata-nb-article">Table 1</xref>. Different
+    missing data are outlined in <bold>?@tbl-mdata</bold>. Different
     proportions of missing data were generated and tested for imputation
     methods; these included 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, and 0.7
     proportions of missingness.</p>
-    <fig id="tbl-mdata-nb-article">
-      <caption><p>Table 1: Variables in each dataset for which data was
-      designated as missing (MAR or MNAR).</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="19%" />
-            <col width="49%" />
-            <col width="32%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th align="left">Dataset</th>
-              <th align="left">Complete variables</th>
-              <th align="left">Variables with artificially missing
-              data</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td align="left">1: occurrence data</td>
-              <td align="left">genus<break/>species<break/>appearance
-              geological Stage</td>
-              <td align="left">order<break/>family<break/>country<break/>latitude<break/>longitude<break/>maximum
-              Ma<break/>minimum Ma</td>
-            </tr>
-            <tr>
-              <td align="left">2: semilandmark outlines</td>
-              <td align="left">genus<break/>species<break/>geological
-              Period<break/>order<break/>family</td>
-              <td align="left">all 256 semilandmarks</td>
-            </tr>
-            <tr>
-              <td align="left">3: PC coordinates</td>
-              <td align="left">genus<break/>species<break/>geological
-              Period<break/>order<break/>family</td>
-              <td align="left">PC1<break/>PC2</td>
-            </tr>
-            <tr>
-              <td align="left">4: traditional morphometric data</td>
-              <td align="left">genus<break/>species<break/>pygidium
-              width (due to an error with the variable - missing data
-              generation impossible)</td>
-              <td align="left">order<break/>family<break/>country<break/>geological
-              Series<break/>pygidium type<break/>facial suture
-              type<break/>genal spine length<break/>presence of axial
-              spines, presence of pygidial species<break/>eye
-              type<break/>thoracic segment count<break/>thorax
-              width<break/>thorax length<break/>anterior thorax
-              width<break/>pygidium length<break/>cranidium
-              width<break/>cranidium length<break/>total body
-              length</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>Variables in each dataset for which data was designated as
+        missing (MAR or MNAR).</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="19%" />
+          <col width="49%" />
+          <col width="32%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th align="left">Dataset</th>
+            <th align="left">Complete variables</th>
+            <th align="left">Variables with artificially missing
+            data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">1: occurrence data</td>
+            <td align="left">genus<break/>species<break/>appearance
+            geological Stage</td>
+            <td align="left">order<break/>family<break/>country<break/>latitude<break/>longitude<break/>maximum
+            Ma<break/>minimum Ma</td>
+          </tr>
+          <tr>
+            <td align="left">2: semilandmark outlines</td>
+            <td align="left">genus<break/>species<break/>geological
+            Period<break/>order<break/>family</td>
+            <td align="left">all 256 semilandmarks</td>
+          </tr>
+          <tr>
+            <td align="left">3: PC coordinates</td>
+            <td align="left">genus<break/>species<break/>geological
+            Period<break/>order<break/>family</td>
+            <td align="left">PC1<break/>PC2</td>
+          </tr>
+          <tr>
+            <td align="left">4: traditional morphometric data</td>
+            <td align="left">genus<break/>species<break/>pygidium width
+            (due to an error with the variable - missing data generation
+            impossible)</td>
+            <td align="left">order<break/>family<break/>country<break/>geological
+            Series<break/>pygidium type<break/>facial suture
+            type<break/>genal spine length<break/>presence of axial
+            spines, presence of pygidial species<break/>eye
+            type<break/>thoracic segment count<break/>thorax
+            width<break/>thorax length<break/>anterior thorax
+            width<break/>pygidium length<break/>cranidium
+            width<break/>cranidium length<break/>total body length</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
   </sec>
   <sec id="data-imputation-methods-nb-article">
     <title>2.3 Data imputation methods</title>
@@ -2343,8 +2354,8 @@ which data completeness is a constant concern.</p>
     number of categories. These imputation methods vary widely in their
     underlying methodology, the data they can handle, the required
     computational power, and the benefits they provide; these are
-    summarised in <xref alt="Table 2" rid="tbl-methods-nb-article">Table 2</xref>,
-    with more detail available in the original literature cited.</p>
+    summarised in <bold>?@tbl-methods</bold>, with more detail available
+    in the original literature cited.</p>
     <p>As an exercise designed to compare imputation methods for the
     ‘average palaeontologist’, all imputation analyses were carried out
     on a MacBook Pro (2020, 2.3 GHz quad-core i7, 16 GB RAM) rather than
@@ -2360,108 +2371,105 @@ which data completeness is a constant concern.</p>
     imputations for p = 0.2; van buuren book); this is computationally
     unfeasible in the majority of cases without using a high-end
     computer or computer cluster.</p>
-    <fig id="tbl-methods-nb-article">
-      <caption><p>Table 2: A brief comparison of the data imputation
-      methods used here; detailed information on the methods and their
-      underlying algorithms can be found at the cited
-      works.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="31%" />
-            <col width="19%" />
-            <col width="32%" />
-            <col width="17%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th align="left">Name</th>
-              <th align="left">Publication</th>
-              <th align="left">Method</th>
-              <th align="left">Variables able to impute</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td align="left">kNN (<italic>k</italic> nearest
-              neighbour, using R package VIM)</td>
-              <td align="left"><p>Templ et al.
-              (<xref alt="2012" rid="ref-templVIMVisualizationImputation2012-nb-article" ref-type="bibr">2012</xref>)</p>
-              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link></p></td>
-              <td align="left"><p>single imputation</p>
-              <p>nearest neighbour, using extension of Gower
-              distance</p>
-              <p>aggregation of <italic>k</italic> values using an
-              average (continuous) or most occurrences
-              (categorical)</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">mice (Multivariate Imputation by Chained
-              Equations, using R package mice)</td>
-              <td align="left">Van Buuren and Groothuis-Oudshoorn
-              (<xref alt="2006" rid="ref-vanbuurenMiceMultivariateImputation2006-nb-article" ref-type="bibr">2006</xref>)</td>
-              <td align="left"><p>multiple imputation</p>
-              <p>Fully Conditional Specification - each incomplete
-              variable is imputed by a separate model, uses MCMC</p>
-              <p>various univariate imputation methods possible</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">mlim (Single and Multiple Imputation with
-              Automated Machine Learning, using R package mlim)</td>
-              <td align="left">Haghish, E. F.
-              (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">2022</xref>)</td>
-              <td align="left"><p>multiple imputation</p>
-              <p>automated machine learning; model can set own
-              parameters for separately imputing variables</p>
-              <p>pre-imputation by different algorithms; post-imputation
-              possible</p>
-              <p>various machine learning models possible</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">missRanger</td>
-              <td align="left"><p>Mayer
-              (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017-nb-article" ref-type="bibr">2017</xref>)</p>
-              <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.1093%2Fbioinformatics%2Fbtr597">https://doi.org/10.1093%2Fbioinformatics%2Fbtr597</ext-link></p></td>
-              <td align="left"><p>MissForest algorithm that chains
-              random forest iterations</p>
-              <p>optional predictive mean matching, allowing multiple
-              imputation</p>
-              <p>alternative to missForest
-              (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article" ref-type="bibr">Daniel
-              J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
-              2011</xref>), but can handle more categories</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-            <tr>
-              <td align="left">MIDAS (Multiple Imputation with Denoising
-              Autoencoders, using Python package MIDASpy, also available
-              for R)</td>
-              <td align="left"><p>Lall and Robinson
-              (<xref alt="2022" rid="ref-lallMIDASTouchAccurate2022-nb-article" ref-type="bibr">2022</xref>)</p>
-              <p>Lall and Robinson
-              (<xref alt="2023" rid="ref-lallEfficientMultipleImputation2023-nb-article" ref-type="bibr">2023</xref>)</p></td>
-              <td align="left"><p>multiple imputation</p>
-              <p>unsupervised neural network (denoising autoencoder)</p>
-              <p>nonparametric model</p></td>
-              <td align="left"><p>binary, categorical, ordered,
-              continuous, semi-continuous</p>
-              <p>multivariate mixed datasets</p></td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>A brief comparison of the data imputation methods used here;
+        detailed information on the methods and their underlying
+        algorithms can be found at the cited works.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="31%" />
+          <col width="19%" />
+          <col width="32%" />
+          <col width="17%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th align="left">Name</th>
+            <th align="left">Publication</th>
+            <th align="left">Method</th>
+            <th align="left">Variables able to impute</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td align="left">kNN (<italic>k</italic> nearest neighbour,
+            using R package VIM)</td>
+            <td align="left"><p>Templ et al.
+            (<xref alt="2012" rid="ref-templVIMVisualizationImputation2012-nb-article" ref-type="bibr">2012</xref>)</p>
+            <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.18637/jss.v074.i07">10.18637/jss.v074.i07</ext-link></p></td>
+            <td align="left"><p>single imputation</p>
+            <p>nearest neighbour, using extension of Gower distance</p>
+            <p>aggregation of <italic>k</italic> values using an average
+            (continuous) or most occurrences (categorical)</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">mice (Multivariate Imputation by Chained
+            Equations, using R package mice)</td>
+            <td align="left">Van Buuren and Groothuis-Oudshoorn
+            (<xref alt="2006" rid="ref-vanbuurenMiceMultivariateImputation2006-nb-article" ref-type="bibr">2006</xref>)</td>
+            <td align="left"><p>multiple imputation</p>
+            <p>Fully Conditional Specification - each incomplete
+            variable is imputed by a separate model, uses MCMC</p>
+            <p>various univariate imputation methods possible</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">mlim (Single and Multiple Imputation with
+            Automated Machine Learning, using R package mlim)</td>
+            <td align="left">Haghish, E. F.
+            (<xref alt="2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">2022</xref>)</td>
+            <td align="left"><p>multiple imputation</p>
+            <p>automated machine learning; model can set own parameters
+            for separately imputing variables</p>
+            <p>pre-imputation by different algorithms; post-imputation
+            possible</p>
+            <p>various machine learning models possible</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">missRanger</td>
+            <td align="left"><p>Mayer
+            (<xref alt="2017" rid="ref-mayerMissRangerFastImputation2017-nb-article" ref-type="bibr">2017</xref>)</p>
+            <p>@<ext-link ext-link-type="uri" xlink:href="https://doi.org/10.1093%2Fbioinformatics%2Fbtr597">https://doi.org/10.1093%2Fbioinformatics%2Fbtr597</ext-link></p></td>
+            <td align="left"><p>MissForest algorithm that chains random
+            forest iterations</p>
+            <p>optional predictive mean matching, allowing multiple
+            imputation</p>
+            <p>alternative to missForest
+            (<xref alt="Daniel J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt; 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article" ref-type="bibr">Daniel
+            J. Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
+            2011</xref>), but can handle more categories</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+          <tr>
+            <td align="left">MIDAS (Multiple Imputation with Denoising
+            Autoencoders, using Python package MIDASpy, also available
+            for R)</td>
+            <td align="left"><p>Lall and Robinson
+            (<xref alt="2022" rid="ref-lallMIDASTouchAccurate2022-nb-article" ref-type="bibr">2022</xref>)</p>
+            <p>Lall and Robinson
+            (<xref alt="2023" rid="ref-lallEfficientMultipleImputation2023-nb-article" ref-type="bibr">2023</xref>)</p></td>
+            <td align="left"><p>multiple imputation</p>
+            <p>unsupervised neural network (denoising autoencoder)</p>
+            <p>nonparametric model</p></td>
+            <td align="left"><p>binary, categorical, ordered,
+            continuous, semi-continuous</p>
+            <p>multivariate mixed datasets</p></td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <p>For kNN imputation all settings were left as the defaults,
     including using the default of median for <italic>k</italic> values
     aggregation of continuous variables. 100 trees were used for
@@ -2698,22 +2706,21 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
   <sec id="occurrence-dataset1-nb-article">
     <title>3.2 Occurrence data(set1)</title>
     <p>The root mean square error (RMSE) values for dataset 1 imputation
-    of MAR and MNAR data are given in
-    <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>, and displayed in
+    of MAR and MNAR data are given in <bold>?@tbl-ds1</bold>, and
+    displayed in
     <xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>. For the MAR
     data imputation, MIDASpy and mice had higher RMSE values across all
     missingness proportions, suggesting poorer performance (particularly
     by MIDASpy) as the post-imputation datasets were less similar to the
     complete datasets. In comparison, kNN, missRanger and mlim showed
     lower, and very comparable, RMSEs, with missRanger performing very
-    slightly better based on the RMSE values
-    (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). Interestingly,
-    RMSE did not increase in line with the proportion of missing data
-    for the kNN, missRanger and mlim tests, with the RMSE consistently
-    slightly lower at p = 0.7 than at 0.05. The RMSE results were
-    similar for MNAR data imputation, with all methods (including mice)
-    performing comparably well except for MIDASpy
-    (<xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>;
+    slightly better based on the RMSE values (<bold>?@tbl-ds1</bold>).
+    Interestingly, RMSE did not increase in line with the proportion of
+    missing data for the kNN, missRanger and mlim tests, with the RMSE
+    consistently slightly lower at p = 0.7 than at 0.05. The RMSE
+    results were similar for MNAR data imputation, with all methods
+    (including mice) performing comparably well except for MIDASpy
+    (<bold>?@tbl-ds1</bold>;
     <xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>), and with
     similar RMSE values to the best-performing methods imputing MAR
     data. If anything, the RMSE values were slightly lower in general
@@ -2721,80 +2728,80 @@ grid.arrange(timePBDBplot, timeOutlineplot, timePCplot, timeMoultplot, nrow = 2,
     RMSE did not show an increasing trend with missingness proportion,
     except for the worst-performing method MIDASpy
     (<xref alt="Figure 3" rid="fig-ds1error-nb-article">Figure 3</xref>).</p>
-    <fig id="tbl-ds1-nb-article">
-      <caption><p>Table 3: Root mean square error (RMSE) values and time
-      taken for each data imputation method for dataset 1 (PBDB
-      occurrence data), for both Missing at Random (MAR) and Missing Not
-      at Random (MNAR) data. The mlim tests used the XGB algorithm
-      rather than the standard ELNET algorithm because it resulted in
-      fewer errors, though took a longer time to complete. The MNAR mice
-      tests used the sample algorithm rather than pmm (used for the MAR
-      tests) for the same reason.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="16%" />
-            <col width="7%" />
-            <col width="28%" />
-            <col width="7%" />
-            <col width="28%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
-              <td>4</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
-              <td>4</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
-              <td>1</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
-              <td>&gt;700<break/>(i.e., &gt;1 day)</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
-              <td>488</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
-              <td>42</td>
-              <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
-              <td>355</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
-              <td>27</td>
-              <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
-              <td>33</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>Root mean square error (RMSE) values and time taken for each
+        data imputation method for dataset 1 (PBDB occurrence data), for
+        both Missing at Random (MAR) and Missing Not at Random (MNAR)
+        data. The mlim tests used the XGB algorithm rather than the
+        standard ELNET algorithm because it resulted in fewer errors,
+        though took a longer time to complete. The MNAR mice tests used
+        the sample algorithm rather than pmm (used for the MAR tests)
+        for the same reason.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="12%" />
+          <col width="16%" />
+          <col width="7%" />
+          <col width="28%" />
+          <col width="7%" />
+          <col width="28%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+            <th>MNAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.45<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.42<break/>1.41<break/>1.40</td>
+            <td>4</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.40<break/>1.42<break/>1.40<break/>1.42<break/>1.35</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.44<break/><bold>1.42</bold><break/>1.42<break/>1.43<break/>1.41<break/>1.41<break/>1.39</td>
+            <td>1</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.43<break/>1.31</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.48<break/><bold>1.52</bold><break/>1.61<break/>1.69<break/>1.79<break/>1.92<break/>1.94</td>
+            <td>&gt;700<break/>(i.e., &gt;1 day)</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.43<break/>1.42<break/>1.43<break/>1.41</td>
+            <td>488</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.44<break/><bold>1.42</bold><break/>1.43<break/>1.43<break/>1.42<break/>1.42<break/>1.40</td>
+            <td>42</td>
+            <td>1.38<break/><bold>1.38</bold><break/>1.41<break/>1.44<break/>1.42<break/>1.44<break/>1.34</td>
+            <td>355</td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>1.60<break/><bold>1.68</bold><break/>1.87<break/>2.03<break/>2.17<break/>2.33<break/>3.07</td>
+            <td>27</td>
+            <td>1.74<break/><bold>1.92</bold><break/>2.65<break/>2.90<break/>3.42<break/>4.24<break/>8.71</td>
+            <td>33</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <sec id="cell-fig-ds1error-nb-article" specific-use="notebook-content">
     <code language="r script">library(ggplot2)
 library(geomtextpath)
@@ -2830,11 +2837,10 @@ grid.arrange(errorMAR1, errorMNAR1, nrow = 2, ncol = 1) </code>
     for all data types in the package instructions, presumably
     explaining their higher RMSE values (particularly for the MAR data,
     for which there were more non-imputed values;
-    <xref alt="Table 3" rid="tbl-ds1-nb-article">Table 3</xref>). This means, for
-    the p = 0.1 MAR dataset, 616 occurrences (out of 22,480) did not
-    have order assignments, and 10 occurrences did not for the MNAR
-    dataset, and so the mice datasets are not included in this
-    comparison in
+    <bold>?@tbl-ds1</bold>). This means, for the p = 0.1 MAR dataset,
+    616 occurrences (out of 22,480) did not have order assignments, and
+    10 occurrences did not for the MNAR dataset, and so the mice
+    datasets are not included in this comparison in
     <xref alt="Figure 4" rid="fig-ds1orders-nb-article">Figure 4</xref>. However,
     the mice-imputed datasets are otherwise comparable in their
     downstream palaeolatitude and diversity results.</p>
@@ -2857,36 +2863,23 @@ grid.arrange(errorMAR1, errorMNAR1, nrow = 2, ncol = 1) </code>
     <sec id="cell-fig-ds1orders-nb-article" specific-use="notebook-content">
     <code language="r script">library(plyr)
 library(dplyr)</code>
-    <boxed-text>
-      <preformat>
+    <preformat>
 Attaching package: 'dplyr'</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>The following objects are masked from 'package:plyr':
+    <preformat>The following objects are masked from 'package:plyr':
 
-    arrange, count, desc, failwith, id, mutate, rename, summarise,
-    summarize</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>The following object is masked from 'package:gridExtra':
+    arrange, count, desc, mutate, rename, summarise, summarize</preformat>
+    <preformat>The following object is masked from 'package:gridExtra':
 
     combine</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>The following objects are masked from 'package:stats':
+    <preformat>The following objects are masked from 'package:stats':
 
     filter, lag</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>The following objects are masked from 'package:base':
+    <preformat>The following objects are masked from 'package:base':
 
     intersect, setdiff, setequal, union</preformat>
-    </boxed-text>
     <code language="r script">library(ggplot2)
 library(viridis)</code>
-    <boxed-text>
-      <preformat>Loading required package: viridisLite</preformat>
-    </boxed-text>
+    <preformat>Loading required package: viridisLite</preformat>
     <code language="r script">data1ordersplottingMAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MAR.csv&quot;)
 data1ordersplottingMNAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_PBDB_ordercounts_MNAR.csv&quot;)
 
@@ -3017,30 +3010,18 @@ diversityplotMNAR &lt;- ggplot(diversitydataMNAR, aes(x = bin_midpoint, y = valu
   scale_fill_brewer(palette = &quot;Set2&quot;) + theme_bw() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16), axis.text.x = element_text(angle = 90, hjust = 1), legend.position = &quot;inside&quot;, legend.position.inside = c(0.9,0.8), legend.text = element_text(size = 14), legend.title = element_blank()) + scale_x_continuous(name = &quot;Time (Ma)&quot;, breaks = seq(440,500,by=5), limits = c(435,500)) + scale_y_continuous(name = &quot;Occurrence count&quot;, breaks = seq(0,8000,by=2000), limits = c(0,8000)) + geom_textline(aes(label = L1), hjust = 1, vjust = 1.3, size = 5, show.legend = FALSE) + ggtitle(&quot;MNAR data&quot;)
 
 grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) </code>
-    <boxed-text>
-      <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
 (`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
 (`geom_line()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 26 rows containing missing values or values outside the scale range
 (`geom_textline()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
 (`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
 (`geom_line()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 57 rows containing missing values or values outside the scale range
 (`geom_textline()`).</preformat>
-    </boxed-text>
     <fig id="fig-ds1diversity-nb-article">
       <caption><p>Figure 5: Diversity through the Ordovician,
       reconstructed for each dataset (see legend). Occurrence data is
@@ -3083,26 +3064,16 @@ plotknnMNARplace &lt;- ggplot(data1knnMNARplace) + geom_point(aes(x = max_ma, y 
 plotmidasMNARplace &lt;- ggplot(data1midasMNARplace) + geom_point(aes(x = max_ma, y = p_lat)) + coord_geo(dat = &quot;stages&quot;, xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 14), axis.title = element_text(size = 14), plot.title = element_text(size = 16)) + ylab(&quot;Palaeolatitude (\u00B0)&quot;) + xlab(&quot;Time (Ma)&quot;) + ggtitle(&quot;MIDASpy MNAR data&quot;)
 
 grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARplace, plotmidasMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(NA,1,1,NA),c(2,2,4,4),c(3,3,5,5))) </code>
-    <boxed-text>
-      <preformat>Warning: Removed 437 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 437 rows containing missing values or values outside the scale range
 (`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 500 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 500 rows containing missing values or values outside the scale range
 (`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 2028 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 2028 rows containing missing values or values outside the scale range
 (`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 883 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 883 rows containing missing values or values outside the scale range
 (`geom_point()`).</preformat>
-    </boxed-text>
-    <boxed-text>
-      <preformat>Warning: Removed 2412 rows containing missing values or values outside the scale range
+    <preformat>Warning: Removed 2412 rows containing missing values or values outside the scale range
 (`geom_point()`).</preformat>
-    </boxed-text>
     <fig id="fig-ds1geog-nb-article">
       <caption><p>Figure 6: Palaeogeography of occurrences through the
       Ordovician, reconstructed for each dataset (see titles of each
@@ -3115,8 +3086,7 @@ grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARp
   <sec id="semilandmark-dataset2-nb-article">
     <title>3.3 Semilandmark data(set2)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
-    <xref alt="Table 4" rid="tbl-ds2-nb-article">Table 4</xref>, and the RMSE
-    results displayed in
+    <bold>?@tbl-ds2</bold>, and the RMSE results displayed in
     <xref alt="Figure 7" rid="fig-ds2error-nb-article">Figure 7</xref>. As for
     dataset 1, the kNN, missRanger and MIDASpy methods were all fast,
     with mice taking a significantly longer computational time. For
@@ -3138,78 +3108,77 @@ grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARp
     missRanger and MIDASpy were reasonably consistent across all
     missingness levels, performing only slightly worse at p = 0.7 than p
     = 0.05 (@fig-ds2error).</p>
-    <fig id="tbl-ds2-nb-article">
-      <caption><p>Table 4: RMSE values and time taken for each data
-      imputation method for dataset 1. The mice tests used the pmm
-      algorithm. Mlim did not successfully impute this dataset; many
-      errors were generated during computation, regardless of which
-      algorithm was used (ELNET, XGB, a combination,
-      etc.).</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="15%" />
-            <col width="8%" />
-            <col width="27%" />
-            <col width="8%" />
-            <col width="27%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
-              <td>1</td>
-              <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0583<break/>0.0871</td>
-              <td>2</td>
-              <td>0.0374<break/><bold>0.0410</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
-              <td>2</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
-              <td>145</td>
-              <td>0.0607<break/><bold>0.0594</bold><break/>0.0671<break/>0.0767<break/>0.0989<break/>0.208<break/>1.54</td>
-              <td>155</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.314<break/><bold>0.307</bold><break/>0.316<break/>0.319<break/>0.325<break/>0.323<break/>0.328</td>
-              <td>2</td>
-              <td>0.362<break/><bold>0.361</bold><break/>0.365<break/>0.373<break/>0.396<break/>0.503<break/>0.577</td>
-              <td>2</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>RMSE values and time taken for each data imputation method
+        for dataset 1. The mice tests used the pmm algorithm. Mlim did
+        not successfully impute this dataset; many errors were generated
+        during computation, regardless of which algorithm was used
+        (ELNET, XGB, a combination, etc.).</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="12%" />
+          <col width="15%" />
+          <col width="8%" />
+          <col width="27%" />
+          <col width="8%" />
+          <col width="27%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+            <th>MNAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.113<break/><bold>0.129</bold><break/>0.152<break/>0.178<break/>0.205<break/>0.276<break/>1.19</td>
+            <td>1</td>
+            <td>0.150<break/><bold>0.173</bold><break/>0.219<break/>0.253<break/>0.435<break/>0.619<break/>0.776</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.0323<break/><bold>0.0345</bold><break/>0.0384<break/>0.0424<break/>0.0495<break/>0.0583<break/>0.0871</td>
+            <td>2</td>
+            <td>0.0374<break/><bold>0.0410</bold><break/>0.0499<break/>0.0625<break/>0.0807<break/>0.115<break/>0.295</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.0494<break/><bold>0.0495</bold><break/>0.0516<break/>0.0543<break/>0.0595<break/>0.0673<break/>1.69</td>
+            <td>145</td>
+            <td>0.0607<break/><bold>0.0594</bold><break/>0.0671<break/>0.0767<break/>0.0989<break/>0.208<break/>1.54</td>
+            <td>155</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.314<break/><bold>0.307</bold><break/>0.316<break/>0.319<break/>0.325<break/>0.323<break/>0.328</td>
+            <td>2</td>
+            <td>0.362<break/><bold>0.361</bold><break/>0.365<break/>0.373<break/>0.396<break/>0.503<break/>0.577</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <sec id="cell-fig-ds2error-nb-article" specific-use="notebook-content">
     <code language="r script">library(ggplot2)
 library(geomtextpath)
@@ -3284,8 +3253,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
   <sec id="principal-component-dataset3-nb-article">
     <title>3.4 Principal Component data(set3)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
-    <xref alt="Table 5" rid="tbl-ds3-nb-article">Table 5</xref>, and the RMSE
-    results displayed in
+    <bold>?@tbl-ds3</bold>, and the RMSE results displayed in
     <xref alt="Figure 9" rid="fig-ds3error-nb-article">Figure 9</xref>. All
     imputation tests took, what the author considers, a reasonable
     length of computational time for dataset 3, though mice and mlim
@@ -3304,79 +3272,78 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     increases with missingness for kNN, mlim and missRanger, but the
     RMSE results are quite sporadic for MIDASpy and mice
     (@fig-ds3error).</p>
-    <fig id="tbl-ds3-nb-article">
-      <caption><p>Table 5: RMSE values and time taken for each data
-      imputation method for dataset 1. The mice tests used the pmm
-      algorithm. *This result comes from rerunning the dataset at a
-      later date; it is unclear why this error value is
-      anomalous.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="11%" />
-            <col width="15%" />
-            <col width="8%" />
-            <col width="28%" />
-            <col width="7%" />
-            <col width="29%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th><bold>Approx. time taken (min) at p = 0.1 for
-              MAR</bold></th>
-              <th>MNAR RMSE</th>
-              <th><bold>Approx. time taken (min) at p = 0.1 for
-              MNAR</bold></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.600<break/><bold>1.03*</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
-              <td>1</td>
-              <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
-              <td>1</td>
-              <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
-              <td>30<break/>(but very variable in tests across p)</td>
-              <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.665<break/><bold>0.696</bold><break/>0.645<break/>0.760<break/>0.765<break/>0.768<break/>0.819</td>
-              <td>46</td>
-              <td>0.558<break/><bold>0.726</bold><break/>0.745<break/>0.774<break/>0.904<break/>0.944<break/>1.37</td>
-              <td>37</td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
-              <td>1</td>
-              <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
-              <td>1</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>RMSE values and time taken for each data imputation method
+        for dataset 1. The mice tests used the pmm algorithm. *This
+        result comes from rerunning the dataset at a later date; it is
+        unclear why this error value is anomalous.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="11%" />
+          <col width="15%" />
+          <col width="8%" />
+          <col width="28%" />
+          <col width="7%" />
+          <col width="29%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th><bold>Approx. time taken (min) at p = 0.1 for
+            MAR</bold></th>
+            <th>MNAR RMSE</th>
+            <th><bold>Approx. time taken (min) at p = 0.1 for
+            MNAR</bold></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.600<break/><bold>1.03*</bold><break/>0.608<break/>0.756<break/>0.738<break/>0.752<break/>0.782</td>
+            <td>1</td>
+            <td>1.21<break/><bold>0.963</bold><break/>0.877<break/>1.00<break/>1.04<break/>1.16<break/>1.24</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.657<break/><bold>0.684</bold><break/>0.649<break/>0.738<break/>0.721<break/>0.740<break/>0.821</td>
+            <td>1</td>
+            <td>0.693<break/><bold>0.694</bold><break/>0.719<break/>0.796<break/>0.912<break/>0.909<break/>0.950</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>3.01<break/><bold>3.29</bold><break/>3.02<break/>3.22<break/>2.95<break/>2.98<break/>2.45</td>
+            <td>30<break/>(but very variable in tests across p)</td>
+            <td>1.39<break/><bold>1.32</bold><break/>1.87<break/>1.50<break/>1.71<break/>1.26<break/>1.45</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.665<break/><bold>0.696</bold><break/>0.645<break/>0.760<break/>0.765<break/>0.768<break/>0.819</td>
+            <td>46</td>
+            <td>0.558<break/><bold>0.726</bold><break/>0.745<break/>0.774<break/>0.904<break/>0.944<break/>1.37</td>
+            <td>37</td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.970<break/><bold>0.997</bold><break/>0.958<break/>0.968<break/>0.975<break/>0.974<break/>0.973</td>
+            <td>1</td>
+            <td>1.76<break/><bold>1.32</bold><break/>1.78<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
+            <td>1</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <sec id="cell-fig-ds3error-nb-article" specific-use="notebook-content">
     <code language="r script">library(ggplot2)
 library(geomtextpath)
@@ -3442,8 +3409,7 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
   <sec id="traditional-morphometric-dataset4-nb-article">
     <title>3.5 Traditional morphometric data(set4)</title>
     <p>The MAR and MNAR imputation RMSE and time results are given in
-    <xref alt="Table 6" rid="tbl-ds4-nb-article">Table 6</xref>, and the RMSE
-    results displayed in
+    <bold>?@tbl-ds4</bold>, and the RMSE results displayed in
     <xref alt="Figure 11" rid="fig-ds4error-nb-article">Figure 11</xref>.
     missRanger and mlim performed well, followed by kNN, then MIDASpy
     and mice were again worst performing. mlim and missRanger performed
@@ -3452,79 +3418,78 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     general, RMSE did increase with missingness proportion for this
     dataset, except for mice with both data types and the 0.7 results
     for mlim and missRanger (@fig-ds4error).</p>
-    <fig id="tbl-ds4-nb-article">
-      <caption><p>Table 6: RMSE values and time taken for each data
-      imputation method for dataset 1. The mice tests used the pmm
-      algorithm for the MAR data and the sample algorithm for the MNAR
-      data. The mlim MNAR tests encountered multiple computational
-      errors from p=0.4.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="12%" />
-            <col width="15%" />
-            <col width="8%" />
-            <col width="27%" />
-            <col width="8%" />
-            <col width="28%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Proportion missing data</th>
-              <th>MAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MAR</th>
-              <th>MNAR RMSE</th>
-              <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>kNN</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
-              <td>1</td>
-              <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>missRanger</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
-              <td>1</td>
-              <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>mice single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
-              <td>7</td>
-              <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
-              <td>11</td>
-            </tr>
-            <tr>
-              <td>mlim single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
-              <td>7</td>
-              <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
-              <td><p>&gt;700</p>
-              <p>(i.e., &gt;1 day)
-              </p></td>
-            </tr>
-            <tr>
-              <td>MIDASpy single</td>
-              <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
-              <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
-              <td>1</td>
-              <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
-              <td>1</td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    <table-wrap>
+      <caption>
+        <p>RMSE values and time taken for each data imputation method
+        for dataset 1. The mice tests used the pmm algorithm for the MAR
+        data and the sample algorithm for the MNAR data. The mlim MNAR
+        tests encountered multiple computational errors from p=0.4.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="12%" />
+          <col width="15%" />
+          <col width="8%" />
+          <col width="27%" />
+          <col width="8%" />
+          <col width="28%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Proportion missing data</th>
+            <th>MAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MAR</th>
+            <th>MNAR RMSE</th>
+            <th>Approx. time taken (min) at p = 0.1 for MNAR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>kNN</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.425<break/><bold>0.485</bold><break/>0.537<break/>0.608<break/>0.700<break/>0.748<break/>0.840</td>
+            <td>1</td>
+            <td>0.794<break/><bold>0.839</bold><break/>0.739<break/>0.824<break/>0.850<break/>0.920<break/>0.976</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>missRanger</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.238<break/><bold>0.276</bold><break/>0.309<break/>0.317<break/>0.330<break/>0.370<break/>0.449</td>
+            <td>1</td>
+            <td>0.214<break/><bold>0.297</bold><break/>0.346<break/>0.396<break/>0.403<break/>0.494<break/>0.452</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>mice single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>2.45<break/><bold>2.67</bold><break/>2.29<break/>2.53<break/>2.27<break/>2.00<break/>2.12</td>
+            <td>7</td>
+            <td>1.31<break/><bold>1.43</bold><break/>1.48<break/>1.40<break/>1.39<break/>1.37<break/>1.39</td>
+            <td>11</td>
+          </tr>
+          <tr>
+            <td>mlim single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.206<break/><bold>0.216</bold><break/>0.230<break/>0.296<break/>0.327<break/>0.352<break/>0.471</td>
+            <td>7</td>
+            <td>0.290<break/><bold>0.309</bold><break/>0.332<break/>0.426<break/>0.421<break/>0.603<break/>0.474</td>
+            <td><p>&gt;700</p>
+            <p>(i.e., &gt;1 day)
+            </p></td>
+          </tr>
+          <tr>
+            <td>MIDASpy single</td>
+            <td>0.05<break/><bold>0.1</bold><break/>0.2<break/>0.3<break/>0.4<break/>0.5<break/>0.7</td>
+            <td>0.927<break/><bold>0.952</bold><break/>0.889<break/>0.885<break/>0.934<break/>1.04<break/>1.12</td>
+            <td>1</td>
+            <td>0.885<break/><bold>1.00</bold><break/>1.11<break/>1.64<break/>1.68<break/>1.74<break/>1.89</td>
+            <td>1</td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <sec id="cell-fig-ds4error-nb-article" specific-use="notebook-content">
     <code language="r script">library(ggplot2)
 library(geomtextpath)
@@ -3631,217 +3596,216 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
     well with many datasets but less well with others (@tbl-summary). In
     general, the imputation methods did not greatly differ in
     performance with different types of missing data (except for a few
-    specific results;
-    <xref alt="Table 7" rid="tbl-summary-nb-article">Table 7</xref>); this is
-    positive, as it hopefully means that the type of missing data is
-    less of a consideration when using imputation of real incomplete
-    datasets. Overall, based on the tests performed for this study and
-    when considering computational time and performance across different
-    data types, missRanger is the final recommendation of a single
-    imputation method.</p>
-    <fig id="tbl-summary-nb-article">
-      <caption><p>Table 7: Summary of results for this study.
-      <sup>1</sup> until p = 0.5, the 0.7 result being worse than this;
-      <sup>2</sup> mixed result, differing between the MAR and MNAR data
-      or between different downstream analyses (see the Results
-      section); <sup>3</sup> N/A result for imputation of orders, but
-      remainder of imputation completed; <sup>4</sup> the best result,
-      but reconsider imputing this type of data.</p></caption>
-      <table-wrap>
-        <table>
-          <colgroup>
-            <col width="10%" />
-            <col width="6%" />
-            <col width="19%" />
-            <col width="21%" />
-            <col width="21%" />
-            <col width="21%" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Imputation method</th>
-              <th>Dataset</th>
-              <th>Computational time</th>
-              <th>RMSE</th>
-              <th>Downstream analysis result</th>
-              <th>Overall score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><bold>kNN</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
-              <sup>1</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>mice</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
-              <sup>3</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
-              <sup>1</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>MIDASpy</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
-              <sup>2</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>missRanger</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" />
-              <sup>4</sup></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
-            </tr>
-            <tr>
-              <td><bold>mlim</bold></td>
-              <td>1</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>2</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td>N/A</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>3</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
-              <sup>1</sup></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>4</td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
-              <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
-            </tr>
-          </tbody>
-        </table>
-      </table-wrap>
-    </fig>
+    specific results; <bold>?@tbl-summary</bold>); this is positive, as
+    it hopefully means that the type of missing data is less of a
+    consideration when using imputation of real incomplete datasets.
+    Overall, based on the tests performed for this study and when
+    considering computational time and performance across different data
+    types, missRanger is the final recommendation of a single imputation
+    method.</p>
+    <table-wrap>
+      <caption>
+        <p>Summary of results for this study. <sup>1</sup> until p =
+        0.5, the 0.7 result being worse than this; <sup>2</sup> mixed
+        result, differing between the MAR and MNAR data or between
+        different downstream analyses (see the Results section);
+        <sup>3</sup> N/A result for imputation of orders, but remainder
+        of imputation completed; <sup>4</sup> the best result, but
+        reconsider imputing this type of data.</p>
+      </caption>
+      <table>
+        <colgroup>
+          <col width="10%" />
+          <col width="6%" />
+          <col width="19%" />
+          <col width="21%" />
+          <col width="21%" />
+          <col width="21%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Imputation method</th>
+            <th>Dataset</th>
+            <th>Computational time</th>
+            <th>RMSE</th>
+            <th>Downstream analysis result</th>
+            <th>Overall score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><bold>kNN</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+            <sup>1</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>mice</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+            <sup>3</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+            <sup>1</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>MIDASpy</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal3.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" />
+            <sup>2</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>missRanger</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" />
+            <sup>4</sup></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal1.png" /></td>
+          </tr>
+          <tr>
+            <td><bold>mlim</bold></td>
+            <td>1</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>2</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/skull.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>3</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/2power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" />
+            <sup>1</sup></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>4</td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/1power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/3power.png" /></td>
+            <td><inline-graphic mimetype="image" mime-subtype="png" xlink:href="images/medal2.png" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </table-wrap>
     <p>In some ways these results are quite surprising; we might expect
     the more recently developed methods that use deep ML techniques
     CHECK* (e.g., MIDASpy, mice) to perform best as they use more
@@ -3853,8 +3817,7 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
     computing power and more complex input parameters (e.g., more
     iterations for mice). MIDASpy is also particularly new, and the
     method might be ironed out with more development. Further, all of
-    these methods (except kNN;
-    <xref alt="Table 2" rid="tbl-methods-nb-article">Table 2</xref>) allow for
+    these methods (except kNN; <bold>?@tbl-methods</bold>) allow for
     multiple imputation, where the imputed datasets are modelled more
     than once, and a single summary or average dataset taken. Only
     single imputation was performed here to keep the tests feasible on a
@@ -4220,7 +4183,7 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
       <person-group person-group-type="author">
         <name><surname>Wickham</surname><given-names>Hadley</given-names></name>
       </person-group>
-      <source>ggplot2: Elegant Graphics for Data Analysis</source>
+      <source>ggplot2: Elegant graphics for data analysis</source>
       <publisher-name>Springer-Verlag</publisher-name>
       <publisher-loc>New York</publisher-loc>
       <year iso-8601-date="2016">2016</year>
@@ -4235,7 +4198,7 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
         <name><surname>Gaucherel</surname><given-names>Cédric</given-names></name>
         <name><surname>Claude</surname><given-names>Julien</given-names></name>
       </person-group>
-      <article-title>Momocs: Outline Analysis Using R</article-title>
+      <article-title>Momocs: Outline analysis using r</article-title>
       <source>Journal of Statistical Software</source>
       <year iso-8601-date="2014-02-18">2014</year><month>02</month><day>18</day>
       <volume>56</volume>
