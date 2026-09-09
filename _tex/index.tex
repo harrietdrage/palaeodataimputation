@@ -226,7 +226,7 @@ Missing data is a notorious problem when using palaeontological data for
 broad-scale analyses of, for example, diversity trends or morphological
 evolution in deep time. Mathematical solutions for data imputation offer
 a solution to wholesale deletion of incomplete data entries, allowing
-analysis of larger and more diverse datasets. However, imputation
+analysis of larger and more comprehensive datasets. However, imputation
 methods are very infrequently used for palaeontological data and, due to
 their diverse methodologies, can greatly differ in performance. I
 compare several commonly used methods of data imputation, plus two
@@ -241,9 +241,9 @@ then imputed using the five different methods, and the results compared
 against the original, complete datasets to estimate the performance of
 the different methods under different metrics. Several imputation
 methods performed well and quickly completed imputation across all the
-datasets, particularly missRanger, but the more computationally complex
+datasets, notably missRanger, but the more computationally complex
 methods generally performed less well in both error values and
-downstream analyses. Using these imputed datasets in downstream analyses
+downstream analyses. Using imputed datasets in downstream analyses
 (e.g., diversity plots, morphospaces) compared to the original results
 demonstrate that data imputation on palaeontological datasets is not
 only feasible, but can produce high quality results usable for
@@ -257,17 +257,22 @@ which data completeness is a constant concern.
 
 \section{Introduction}\label{introduction}
 
-Data imputation is the process of using observed data that is incomplete
-to create a model for the data, then using that model to generate
-predictions for the missing data. The methods to create the models and
-generate data predictions can be simple or complex, up to more
-contemporary methods that use sophisticated automated machine learning
-processes (REFS). Simple data imputation is used frequently, such as
-taking averages for closely related data points, or in the Paleobiology
-Database (PBDB) where missing ecological modes for species are filled in
-from higher taxonomic level data. However, it is also/more* common in
-palaeontological research, particularly in broad-scale studies, to
-remove incomplete data entries rather than impute data (REFS).
+Incomplete data is a recurrent problem for analyses in all research
+fields, and the impact of missing data, or of wholesale deleting entries
+to create `perfect' data, has long been remarked upon. Data imputation
+is the process of using observed data that is incomplete to create a
+model for the data, then using that model to generate predictions for
+the missing data. The methods to create the models and generate data
+predictions can be simple or complex, up to more contemporary methods
+that use sophisticated automated machine learning processes. Simple data
+imputation is used frequently, such as taking averages for closely
+related data points, or in the Paleobiology Database (PBDB) where
+unknown ecological modes for species are filled in from higher taxonomic
+level data (@uhenPaleobiologyDatabaseUser2026). However, it is common in
+palaeontological research, particularly in broad-scale and morphological
+studies, to remove incomplete data entries (or variables) rather than
+impute data (@straussDeterminingBestComplete2006,
+@clavelMissingDataEstimation2014).
 
 Figure(The process in which we can use data imputation fig-process.)
 {[}***input data\textgreater train model\textgreater impute missing
@@ -276,47 +281,66 @@ data\ldots{]}
 Why would palaeontologists want to deal with missing data, rather than
 removing incomplete data entries from analyses? Missing data is a
 frequent concern in palaeontological analyses, given the incomplete
-nature of the fossil record. This is a result of many biases, such as
-variation in preservation potential (REF), unequal global outcrop
-exposure (REF), and unequal sampling effort (i.e., lower in the Global
-South; REF; see REFS for reviews on sampling). In some cases removing
-entries (e.g., specimen records) with missing data might be the only
-sensible option, such as in descriptive works where we only have
-incomplete specimens with which to erect a new taxon. However, in other
-cases we may prefer to impute our missing data, particularly if we are
-working with large datasets and trying to reconstruct broad-scale
-evolutionary patterns. Imputing missing data means that we have more
-data available for broad-scale analyses, and are able to retain more
-data entries; this can help ensure the end-dataset and analyses are
-actually more representative of the real-world. Additionally, some
+nature of the fossil record (@clavelMissingDataEstimation2014). This is
+a result of many biases, such as variation in preservation potential
+(REF), unequal global outcrop exposure (REF), and unequal sampling
+effort (i.e., lower in the Global South; REF; see REFS for reviews on
+sampling). In some cases removing entries (e.g., specimen records) with
+missing data might be the only sensible option, such as in descriptive
+works where we only have incomplete specimens with which to erect a new
+taxon. However, datasets with high rates of missing data are common in
+palaeontology, and so we may prefer to impute our missing data,
+particularly if we are working with large datasets and trying to
+reconstruct broad-scale evolutionary patterns. Imputing missing data
+means that we have more data available for broad-scale analyses, and are
+able to retain more data entries; this can help ensure the end-dataset
+and analyses are actually more representative of the real-world
+(@straussDeterminingBestComplete2006). Additionally, multivariate
 analyses commonly used in palaeontological research, such as geometric
-morphometrics analyses like Principal Components Analysis, cannot handle
-incomplete data entries, and so these must be removed before analysis
-regardless of their incompleteness. {[}any other reasons\ldots, enough
-data for statistical power, can cause systematic biases not just biases
-at random, as can removing incomplete data entries - removing missing
-values is often called Complete Case Analysis (CCA){]} {[}Replacing with
-the mean can be problematic such as underestimating variance, adding
-biases; see van Buuren book. Could also use prediction by regression,
-which can be less biased but can artificially increase correlations and
-overestimate p-values, so can be very harmful for statistical
-analyses.{]}
+morphometrics analyses like Principal Component Analysis, statistically
+cannot handle incomplete data entries, and so these must be removed
+before analysis regardless of their level of incompleteness
+(@clavelMissingDataEstimation2014). Removal of data entries or variables
+for analyses, often called Complete Case Analysis (CCA) or listwise
+deletion, causes a reduction of statistical power and can cause
+systematic biases (Van Buuren (2018)) because fossil preservation biases
+do not equally impact all taxa (@clavelMissingDataEstimation2014).
+
+Missing data may be dealt with in ways other than imputation, for
+example, Strauss \& Atanassov (2006) developed a technique to determine
+the subset of data that provides the most stable statistical results.
+Other multivariate techniques may be used that allow for inclusion of
+incomplete data entries, such as some ordination methods, however, these
+may have less statistical power. Basic imputation is straightforward,
+for example replacing missing continuous variables with a relevant mean
+(or mode for categorical variables), but these can be problematic, such
+as the mean often underestimating variance or adding biases (Van Buuren
+(2018)). Regression imputation may also be used, but this can
+artificially inflate correlations and overestimate p-values (Van Buuren
+(2018)). See Van Buuren (2018) for a discussion of other single
+imputation solutions. More sophisticated computational imputation
+methods have therefore been developed, which directly estimate missing
+values, and which are generally shown to be less biased
+(@clavelMissingDataEstimation2014). Multiple imputation methods have
+also been developed, which run multiple imputations of the same dataset,
+then pool these into a final single estimate, and the resulting variance
+provides a measure of uncertainty in the final estimate. However, these
+more sophisticated methods are frequently more computationally
+intensive, and each dataset is different in their acceptable limit of
+data missingness proportion (@clavelMissingDataEstimation2014).
 
 Many appropriate palaeontological studies have used some form of data
 imputation. For example, X using this, X using that\ldots{} (e.g.,
-Benson et al. (2022). However, it remains unclear the extent of
+Benson et al. (2022)). However, it remains unclear the extent of
 palaeontological data to which imputation methods are applicable, the
 trade-offs inherent in the available imputation methods, and the best
 methods to choose for palaeontological data. {[}more here***{]}
 
-What is single and multiple? {[}have to compare the variance in error at
-the end really, as it generates multiple imputed datasets{]} Introduce
-the trade offs\ldots{}
-
 In this paper, I explore some of the most common methods for data
-imputation using R and Python. I test these different methods by
-application to imputation of artificially generated missing data across
-several types of palaeontological dataset. These datasets were chosen to
+imputation using R and Python, including methods using
+regression\ldots{} \ldots. I test these different methods by application
+to imputation of artificially generated missing data across several
+types of palaeontological dataset. These datasets were chosen to
 represent some of the most common data palaeontologists work with, but
 that are likely to be impacted by the incompleteness of the fossil
 record or our imperfect sampling of it. I also test these methods for
@@ -428,12 +452,16 @@ artificially generating missing data (i.e., masking observed data) in
 complete datasets is that we are able to compare the post-imputation
 datasets to the original complete datasets to evaluate efficacy of
 imputation. Missing data can be of three different types (see Van Buuren
-(2018)): Missing Completely at Random (MCAR), \ldots; Missing at Random
-(MAR), \ldots; and Missing not at Random (MNAR),\ldots{} . I tested
-datasets (1--4) made incomplete by both MAR data and MNAR data; MAR data
-was generated by using the mlim R package (Haghish, E. F., 2022), and
-MNAR using the missMethods package (Rockel, 2020). MNAR data was
-generated with the following settings\ldots{}
+(2018)): Missing Completely at Random (MCAR), where all data have the
+same probability of being missing (which is generally unrealistic);
+Missing at Random (MAR), where the probability of data being missing is
+related to the group to which the observed data belongs, and is the same
+within these groups; and Missing Not at Random (MNAR), where the
+probability of data being missing is unknown to us. I tested datasets
+(1--4) made incomplete by both MAR data and MNAR data; MAR data was
+generated by using the mlim R package (Haghish, E. F., 2022), and MNAR
+using the missMethods package (Rockel, 2020). MNAR data was generated
+with the following settings\ldots{}
 
 For each of datasets 1--4, missing data generation was multivariate,
 with the majority of dataset variables having missing data generated in
@@ -2364,11 +2392,14 @@ steps and parameter choices you make (Jones et al.~(2025 REF). Ideally,
 this includes presenting the results, such as occupation of a
 morphometric space, produced with both the original incomplete dataset
 and the imputed dataset, to allow examination of the differences so that
-spurious conclusions are not made. Overall, this study demonstrates that
-imputation is possible of even large datasets regardless of available
-computing power, which can support data access equity in palaeontology
-and the inclusion of more global data, including from less-ideal
-preservational regimes.
+spurious conclusions are not made. This should be done regardless of
+whether imputation is used; even removal of missing data, such as by
+listwise deletion, frequently goes unreported
+(@vanbuurenFlexibleImputationMissing2018). Overall, this study
+demonstrates that imputation is possible of even large datasets
+regardless of available computing power, which can support data access
+equity in palaeontology and the inclusion of more global data, including
+from less-ideal preservational regimes.
 
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
@@ -2437,6 +2468,13 @@ Values}. Comprehensive R Archive Network.
 Rockel, T. (2020, April). {missMethods}: {Methods} for {Missing Data}.
 Comprehensive R Archive Network.
 \url{https://doi.org/10.32614/CRAN.package.missMethods}
+
+\bibitem[\citeproctext]{ref-straussDeterminingBestComplete2006}
+Strauss, R. E., \& Atanassov, M. N. (2006). Determining best complete
+subsets of specimens and characters for multivariate morphometric
+studies in the presence of large amounts of missing data.
+\emph{Biological Journal of the Linnean Society}, \emph{88}(2),
+309--328. \url{https://doi.org/10.1111/j.1095-8312.2006.00671.x}
 
 \bibitem[\citeproctext]{ref-templVIMVisualizationImputation2012}
 Templ, M., Kowarik, A., Alfons, A., De Cillia, G., \& Rannetbauer, W.
