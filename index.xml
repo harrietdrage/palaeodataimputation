@@ -72,10 +72,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unige.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-09-09">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-10-22">
 <year>2026</year>
-<month>9</month>
-<day>9</day>
+<month>10</month>
+<day>22</day>
 </pub-date>
 
 
@@ -213,30 +213,77 @@ concern.</p>
   multiple imputations of the same dataset, then pool these into a final
   single estimate, and the resulting variance provides a measure of
   uncertainty in the final estimate. However, these more sophisticated
-  methods are frequently more computationally intensive, and each
-  dataset is different in their acceptable limit of data missingness
-  proportion (@clavelMissingDataEstimation2014).</p>
-  <p>Many appropriate palaeontological studies have used some form of
-  data imputation. For example, X using this, X using that… (e.g.,
-  Benson et al.
-  (<xref alt="2022" rid="ref-bensonReconstructedEvolutionaryPatterns2022" ref-type="bibr">2022</xref>)).
-  However, it remains unclear the extent of palaeontological data to
-  which imputation methods are applicable, the trade-offs inherent in
-  the available imputation methods, and the best methods to choose for
-  palaeontological data. [more here***]</p>
+  methods are frequently computationally intensive, and each dataset is
+  different in their acceptable limit of data missingness proportion
+  (@clavelMissingDataEstimation2014).</p>
+  <p>A number of palaeontological studies have used some form of data
+  imputation. Many, such as
+  @bensonReconstructedEvolutionaryPatterns2022, Brocklehurst et al.
+  (<xref alt="2016" rid="ref-brocklehurstPrincipalComponentAnalysis2016" ref-type="bibr">2016</xref>),
+  Türtscher et al.
+  (<xref alt="2024" rid="ref-turtscherRostralBodyShape2024" ref-type="bibr">2024</xref>)
+  amongst others, used iterative imputation during Principal Components
+  Analysis. Random forest imputation (e.g., using MissForest, Daniel J.
+  Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
+  (<xref alt="2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011" ref-type="bibr">2011</xref>))
+  is also occassionally used, such as by Aguilar-Pedrayes et al.
+  (<xref alt="2024" rid="ref-aguilar-pedrayesCoevolutionRostralKeratin2024" ref-type="bibr">2024</xref>)
+  for missing morphological characters. Brown et al.
+  (<xref alt="2012" rid="ref-brownTestingEffectMissing2012" ref-type="bibr">2012</xref>)
+  tested the impact of different imputation techniques on PCA results of
+  extant crocodilian skulls, also finding the biases of missing data
+  (taxonomic versus anatomical) were crucial to the results. Couette and
+  White
+  (<xref alt="2010" rid="ref-couette3DGeometricMorphometrics2010" ref-type="bibr">2010</xref>)
+  analysed the impact of imputation on 3D geometric morphometric results
+  for primate skulls at varying levels of missing data. Phylogenetic
+  information is commonly used to impute missing biological data, though
+  this is not powerful in all contexts, such as for ecological traits
+  that can have lesser phylogenetic signal. For example,
+  @burinDynamicAdaptiveLandscape2023 used phylogenetically-informed
+  imputation to estimate trait values such as total body length, and
+  tested the quality of their method by creating artificially incomplete
+  datasets and comparing their imputed values to the empirical values.
+  Botha and Angielczyk
+  (<xref alt="2007" rid="ref-bothaIntegrativeApproachDistinguishing2007" ref-type="bibr">2007</xref>)
+  applied multiple imputation for missing fossil specimen measurement
+  data, using an early general-purpose multiple imputation model by
+  (<xref alt="kingAnalyzingIncompletePolitical2001?" rid="ref-kingAnalyzingIncompletePolitical2001" ref-type="bibr"><bold>kingAnalyzingIncompletePolitical2001?</bold></xref>).
+  Later studies (e.g., Hansford and Turvey
+  (<xref alt="2018" rid="ref-hansfordUnexpectedDiversityExtinct2018" ref-type="bibr">2018</xref>))
+  have also employed multiple imputation using expectation maximisation
+  algorithms. As an alternative to imputation for qualitative data
+  matrices, Dececchi et al.
+  (<xref alt="2015" rid="ref-dececchiSynthesizingOurKnowledge2015" ref-type="bibr">2015</xref>)
+  developed a new technique to reconstruct certain missing data based on
+  a detailed dataset ontology and predefined logical axioms. Also to
+  reconstruct missing categorical data, Gendre et al.
+  (<xref alt="2024" rid="ref-gendreBenchmarkingImputationMethods2024" ref-type="bibr">2024</xref>)
+  compared and benchmarked various imputation methods</p>
+  <p>However, it remains unclear the extent of palaeontological
+  quantitative and qualitative data to which imputation methods are
+  applicable, the trade-offs inherent in the available imputation
+  methods, and the best methods to choose for palaeontological data.
+  This means that data imputation remains generally underused by the
+  palaeontological community, despite its potential advantages. Data
+  imputation methods have also developed significantly within recent
+  years, as has personal computing power.</p>
   <p>In this paper, I explore some of the most common methods for data
-  imputation using R and Python, including methods using regression… ….
-  I test these different methods by application to imputation of
-  artificially generated missing data across several types of
-  palaeontological dataset. These datasets were chosen to represent some
-  of the most common data palaeontologists work with, but that are
-  likely to be impacted by the incompleteness of the fossil record or
-  our imperfect sampling of it. I also test these methods for several
-  types of missing data (at random and not at random). I evaluate the
-  data imputation methods for speed, computing power required, and
-  ‘success’, with success being evaluated in terms of both error
-  measures and impact on downstream analyses. Specifically, I wanted to
-  answer the following questions:</p>
+  imputation using R and Python, including methods using regression,
+  MCMC, neural networks, and machine learning methods. I test these
+  different methods by application to imputation of artificially
+  generated missing data (for a review see
+  <named-content content-type="nocase">Santos and et al.</named-content>
+  (<xref alt="n.d." rid="ref-santosGeneratingSyntheticMissing" ref-type="bibr">n.d.</xref>))
+  across several types of palaeontological dataset. These datasets were
+  chosen to represent some of the most common data palaeontologists work
+  with, but that are likely to be impacted by the incompleteness of the
+  fossil record or our imperfect sampling of it. I also test these
+  methods for several types of missing data (at random and not at
+  random). I evaluate the data imputation methods for speed, computing
+  power required, and ‘success’, with success being evaluated in terms
+  of both error measures and impact on downstream analyses.
+  Specifically, I will answer the following questions:</p>
   <list list-type="order">
     <list-item>
       <p>Do more complex data imputation methods (particularly using
@@ -273,59 +320,66 @@ concern.</p>
   <title>2. Data &amp; Methods</title>
   <sec id="original-data">
     <title>2.1 Original data</title>
-    <p>Five datasets were used for imputation testing, chosen because
+    <p>Five datasets were used for imputation comparison, chosen because
     they represent typical data formats and analytical objectives that
-    palaeontologists frequently come across. All datasets comprised
-    trilobite data, in keeping with the expertise of the author,
-    enabling better evaluation of the post-imputation data quality.
-    However, the study results and recommendations are equally
-    applicable to other taxonomic groups and geological times. The
-    datasets are:</p>
+    palaeontologists frequently come across. All datasets comprised data
+    for Trilobita, a group of extinct arthropods (~521–252 Ma) with a
+    global range, high diversity and disparity, and broad occupation of
+    ecological niches; trilobites are thereby frequently used in
+    broad-scale palaeontological analyses. This is in-keeping with the
+    expertise of the author, enabling better evaluation of the
+    post-imputation data quality. However, the study results and
+    recommendations are equally applicable to other taxonomic groups and
+    geological times. The datasets are:</p>
     <list list-type="order">
       <list-item>
         <p><bold>Occurrence data</bold> - a typical occurrence dataset
         that might be used for analyses of palaeobiodiversity,
         biogeography, dispersal, etc., downloaded from the Paleobiology
-        Database (PBDB) on 6.11.24. This contains all PBDB records of
-        Ordovician trilobites, totalling 22572/22480???*** occurrences.
+        Database (PBDB;
+        (<xref alt="uhenPaleobiologyDatabaseUser2026?" rid="ref-uhenPaleobiologyDatabaseUser2026" ref-type="bibr"><bold>uhenPaleobiologyDatabaseUser2026?</bold></xref>))
+        on 6.11.24. This contains all PBDB-entered records of Ordovician
+        trilobites, totalling 22563 (after cleaning, below) occurrences.
         To reduce dataset size and focus only data columns genus,
         species, early geological interval (appearance Stage), maximum
-        age in Ma, minimum age in Ma, order, family, country, latitude,
-        and longitude were retained, and any entries with missing data
-        were removed wholesale. Entries not assigned down to at least
-        genus level and uncertain taxonomic assignments (e.g., ‘aff.’,
-        genus ‘n. sp.’, ‘cf’, etc.) were also deleted. A file
-        representing this dataset but containing the PBDB occurrence
-        numbers is included in Supplementary Data I.</p>
+        age in millions of years (Ma), minimum age in Ma, order, family,
+        country, latitude, and longitude were retained, and any entries
+        with missing data were removed wholesale. Entries not assigned
+        to at least genus level and uncertain taxonomic assignments
+        (e.g., ‘aff.’, genus ‘n. sp.’, ‘cf’, etc.) were also deleted. A
+        file representing this dataset but containing the PBDB
+        occurrence numbers (not included in the analyses) for
+        transparency is included in Supplementary Data I.</p>
       </list-item>
       <list-item>
-        <p><bold>Geometric morphometric landmark coordinates</bold> –
-        the raw data used for geometric morphometric analyses, obtained
-        from dividing curves into semilandmarks (256 total for each
-        specimen) that represent the cephalic outline of 597 trilobite
-        specimens, originally published by Drage and Pates
+        <p><bold>Geometric morphometric semilandmark coordinates</bold>
+        – the raw data used for geometric morphometric analyses.
+        Obtained from dividing curves into semilandmarks (256 total for
+        each specimen) that represent the cephalic outline of 597
+        trilobite specimens, originally published by Drage and Pates
         (<xref alt="2024" rid="ref-drage2024" ref-type="bibr">2024</xref>).
-        The dataset also contains columns for geological Period, order,
-        family, genus, and species assignment.</p>
+        The dataset also contains columns for categorical data entries
+        of geological Series, order, family, genus, and species.</p>
       </list-item>
       <list-item>
         <p><bold>Geometric morphometric principal component
-        coordinates</bold> - the principal component coordinates (for
+        coordinates</bold> - roughly, the results from a geometric
+        morphometric analysis. The principal component coordinates (for
         principal components 1 and 2) derived from each cephalic outline
         in dataset 2, following Procrustes superimposition and principal
         components analysis, also originally published by Drage and
         Pates
         (<xref alt="2024" rid="ref-drage2024" ref-type="bibr">2024</xref>).
         The dataset is otherwise the same as for dataset 2, containing
-        the same columns for 597 specimens.</p>
+        the same additional categorical data columns for 597
+        specimens.</p>
       </list-item>
       <list-item>
         <p><bold>Traditional morphometric data</bold> - data used for
         studies of evolutionary patterns, recording categorical and
-        traditional morphometric (e.g., body size measurements)
-        morphological data, along with taxonomic, geographic and
-        temporal data. Dataset modified from that originally published
-        by Drage
+        traditional morphometric data (e.g., body size measurements),
+        along with taxonomic, geographic and temporal data. Dataset
+        modified from that originally published by Drage
         (<xref alt="2019" rid="ref-drage2019" ref-type="bibr">2019</xref>)
         and Drage
         (<xref alt="2024" rid="ref-drage2024a" ref-type="bibr">2024</xref>).
@@ -342,21 +396,28 @@ concern.</p>
     </list>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
     artificially generated; this enables quantification of the success
-    of the different data imputation methods. All pre-imputation
+    of the different data imputation methods (@. All pre-imputation
     datasets are available in Supplementary Data I.</p>
-    <p>*I want to have a flow chart which goes through the entire
-    methods process…</p>
+    <p>**FIGURE 1
+    *I want to have a flow chart which goes through the entire methods
+    process…</p>
   </sec>
   <sec id="generation-of-missing-data">
     <title>2.2 Generation of missing data</title>
-    <p>To test different imputation methods for palaeontological data of
-    different types, we need some missing data to impute. The benefit of
-    artificially generating missing data (i.e., masking observed data)
-    in complete datasets is that we are able to compare the
-    post-imputation datasets to the original complete datasets to
-    evaluate efficacy of imputation. Missing data can be of three
-    different types (see Van Buuren
-    (<xref alt="2018" rid="ref-vanbuuren2018" ref-type="bibr">2018</xref>)):
+    <p>To test imputation methods for palaeontological data of different
+    types we need missing data to impute. The benefit of artificially
+    generating missing data (i.e., masking empirical data) is that we
+    are able to compare the post-imputation datasets to the original
+    complete versions to evaluate the efficacy of imputation. This is
+    common procedure for developing or testing data imputation methods
+    (see <named-content content-type="nocase">Santos and et
+    al.</named-content>
+    (<xref alt="n.d." rid="ref-santosGeneratingSyntheticMissing" ref-type="bibr">n.d.</xref>)).
+    Missing data can be of three different types (see Van Buuren
+    (<xref alt="2018" rid="ref-vanbuuren2018" ref-type="bibr">2018</xref>);
+    <named-content content-type="nocase">Santos and et
+    al.</named-content>
+    (<xref alt="n.d." rid="ref-santosGeneratingSyntheticMissing" ref-type="bibr">n.d.</xref>)):
     Missing Completely at Random (MCAR), where all data have the same
     probability of being missing (which is generally unrealistic);
     Missing at Random (MAR), where the probability of data being missing
@@ -631,11 +692,11 @@ concern.</p>
         test.</p>
       </list-item>
       <list-item>
-        <p>Calculating values of Root Mean Square Error (RMSE) - this
-        compares the post-imputation dataset to the original dataset,
-        calculating a RMSE error that is closer to 0 the more similar
-        the two datasets are. The RMSE calculations were carried out
-        using mlim
+        <p>Calculating values of Root Mean Square Error (RMSE; quality
+        of imputation) - this compares the post-imputation dataset to
+        the original dataset, calculating a RMSE error that is closer to
+        0 the more similar the two datasets are. The RMSE calculations
+        were carried out using mlim
         (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022" ref-type="bibr">Haghish,
         E. F. 2022</xref>). RMSE values are only comparable between
         tests for the same dataset; the absolute values are highly
@@ -644,9 +705,9 @@ concern.</p>
       <list-item>
         <p>Using the resulting imputed datasets for downstream
         palaeontological analyses, then comparing these results to the
-        original results from the non-imputed datasets. The imputed
-        datasets at a missingness proportion of 0.2 were used for this
-        evaluation criterion.</p>
+        original results from the non-imputed datasets (groundtruthing
+        of imputation). The imputed datasets at a missingness proportion
+        of 0.2 were used for this evaluation criterion.</p>
       </list-item>
     </list>
     <p>We cannot rely solely on criterion 2 above for evaluating the
@@ -654,9 +715,11 @@ concern.</p>
     comparatively, or generally, low RMSE, it does not mean the imputed
     data is of the necessary quality for carrying into downstream
     analyses. Consequently, we must also explore the impact of data
-    imputation on the results of downstream analyses (criterion 3). For
-    criterion 3, all downstream analyses were performed in R with
-    visualisations using ggplot2
+    imputation on the results of downstream analyses (criterion 3).
+    These are commonly used approaches to evaluate the success of
+    imputation (@santosGeneratingSyntheticMissing). For criterion 3, all
+    downstream analyses were performed in R with visualisations using
+    ggplot2
     (<xref alt="Wickham 2016" rid="ref-wickham2016" ref-type="bibr">Wickham
     2016</xref>). Efficacy of imputation methods for dataset 1 were
     compared by plotting counts for various categorical variables,
@@ -1787,32 +1850,130 @@ concern.</p>
   datasets regardless of available computing power, which can support
   data access equity in palaeontology and the inclusion of more global
   data, including from less-ideal preservational regimes.</p>
+  <p>[***ANSWER THE INTRODUCTORY QUESTIONS:]</p>
+  <list list-type="order">
+    <list-item>
+      <p>Do more complex data imputation methods (particularly using
+      neural networks) perform better than simpler methods?</p>
+    </list-item>
+    <list-item>
+      <p>Do different imputation methods perform better for different
+      types of palaeontological data?</p>
+    </list-item>
+    <list-item>
+      <p>At what point can we consider data imputation to be
+      ‘successful’ for palaeontological data?</p>
+    </list-item>
+    <list-item>
+      <p>Are categorical and continuous variables imputed with equal
+      success?</p>
+    </list-item>
+    <list-item>
+      <p>Can complex data types (e.g., shape coordinates) be imputed
+      successfully?</p>
+    </list-item>
+    <list-item>
+      <p>How much missing data is too much for successful
+      imputation?</p>
+    </list-item>
+  </list>
 </sec>
 </body>
 
 <back>
 <ref-list>
   <title>References</title>
-  <ref id="ref-bensonReconstructedEvolutionaryPatterns2022">
+  <ref id="ref-aguilar-pedrayesCoevolutionRostralKeratin2024">
     <element-citation publication-type="article-journal">
       <person-group person-group-type="author">
-        <name><surname>Benson</surname><given-names>Roger B. J.</given-names></name>
-        <name><surname>Godoy</surname><given-names>Pedro</given-names></name>
-        <name><surname>Bronzati</surname><given-names>Mario</given-names></name>
-        <name><surname>Butler</surname><given-names>Richard J.</given-names></name>
-        <name><surname>Gearty</surname><given-names>William</given-names></name>
+        <name><surname>Aguilar-Pedrayes</surname><given-names>Isaura</given-names></name>
+        <name><surname>Gardner</surname><given-names>Jacob D.</given-names></name>
+        <name><surname>Organ</surname><given-names>Chris L.</given-names></name>
       </person-group>
-      <article-title>Reconstructed evolutionary patterns for crocodile-line archosaurs demonstrate impact of failure to log-transform body size data</article-title>
-      <source>Communications Biology</source>
-      <publisher-name>Nature Publishing Group</publisher-name>
-      <year iso-8601-date="2022-02">2022</year><month>02</month>
+      <article-title>The coevolution of rostral keratin and tooth distribution in dinosaurs</article-title>
+      <source>Proceedings of the Royal Society B: Biological Sciences</source>
+      <publisher-name>Royal Society</publisher-name>
+      <year iso-8601-date="2024-01">2024</year><month>01</month>
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
-      <volume>5</volume>
-      <issue>1</issue>
-      <issn>2399-3642</issn>
-      <pub-id pub-id-type="doi">10.1038/s42003-022-03071-y</pub-id>
-      <fpage>1</fpage>
-      <lpage>4</lpage>
+      <volume>291</volume>
+      <issue>2015</issue>
+      <pub-id pub-id-type="doi">10.1098/rspb.2023.1713</pub-id>
+      <fpage>20231713</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-bothaIntegrativeApproachDistinguishing2007">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Botha</surname><given-names>J.</given-names></name>
+        <name><surname>Angielczyk</surname><given-names>K. D.</given-names></name>
+      </person-group>
+      <article-title>An Integrative Approach to Distinguishing the Late Permian Dicynodont Species Oudenodon Bainii and Tropidostoma Microtrema (therapsida: Anomodontia)</article-title>
+      <source>Palaeontology</source>
+      <year iso-8601-date="2007">2007</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>50</volume>
+      <issue>5</issue>
+      <issn>1475-4983</issn>
+      <pub-id pub-id-type="doi">10.1111/j.1475-4983.2007.00697.x</pub-id>
+      <fpage>1175</fpage>
+      <lpage>1209</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-brocklehurstPrincipalComponentAnalysis2016">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Brocklehurst</surname><given-names>Neil</given-names></name>
+        <name><surname>Romano</surname><given-names>Marco</given-names></name>
+        <name><surname>Fröbisch</surname><given-names>Jörg</given-names></name>
+      </person-group>
+      <article-title>Principal component analysis as an alternative treatment for morphometric characters: Phylogeny of caseids as a case study</article-title>
+      <source>Palaeontology</source>
+      <year iso-8601-date="2016">2016</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>59</volume>
+      <issue>6</issue>
+      <issn>1475-4983</issn>
+      <pub-id pub-id-type="doi">10.1111/pala.12264</pub-id>
+      <fpage>877</fpage>
+      <lpage>886</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-brownTestingEffectMissing2012">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Brown</surname><given-names>Caleb Marshall</given-names></name>
+        <name><surname>Arbour</surname><given-names>Jessica H.</given-names></name>
+        <name><surname>Jackson</surname><given-names>Donald A.</given-names></name>
+      </person-group>
+      <article-title>Testing of the Effect of Missing Data Estimation and Distribution in Morphometric Multivariate Data Analyses</article-title>
+      <source>Systematic Biology</source>
+      <year iso-8601-date="2012-12">2012</year><month>12</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>61</volume>
+      <issue>6</issue>
+      <issn>1063-5157</issn>
+      <pub-id pub-id-type="doi">10.1093/sysbio/sys047</pub-id>
+      <fpage>941</fpage>
+      <lpage>954</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-couette3DGeometricMorphometrics2010">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Couette</surname><given-names>Sébastien</given-names></name>
+        <name><surname>White</surname><given-names>Jess</given-names></name>
+      </person-group>
+      <article-title>3D geometric morphometrics and missing-data. Can extant taxa give clues for the analysis of fossil primates?</article-title>
+      <source>Comptes Rendus Palevol</source>
+      <year iso-8601-date="2010-09">2010</year><month>09</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>9</volume>
+      <issue>6</issue>
+      <issn>1631-0683</issn>
+      <pub-id pub-id-type="doi">10.1016/j.crpv.2010.07.002</pub-id>
+      <fpage>423</fpage>
+      <lpage>433</lpage>
     </element-citation>
   </ref>
   <ref id="ref-danielj.stekhovenMissForestNonparametricMissing2011">
@@ -1829,6 +1990,26 @@ concern.</p>
       <lpage></lpage>
     </element-citation>
   </ref>
+  <ref id="ref-dececchiSynthesizingOurKnowledge2015">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Dececchi</surname><given-names>T. Alexander</given-names></name>
+        <name><surname>Balhoff</surname><given-names>James P.</given-names></name>
+        <name><surname>Lapp</surname><given-names>Hilmar</given-names></name>
+        <name><surname>Mabee</surname><given-names>Paula M.</given-names></name>
+      </person-group>
+      <article-title>Toward Synthesizing Our Knowledge of Morphology: Using Ontologies and Machine Reasoning to Extract Presence/Absence Evolutionary Phenotypes across Studies</article-title>
+      <source>Systematic Biology</source>
+      <year iso-8601-date="2015-11">2015</year><month>11</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>64</volume>
+      <issue>6</issue>
+      <issn>1063-5157</issn>
+      <pub-id pub-id-type="doi">10.1093/sysbio/syv031</pub-id>
+      <fpage>936</fpage>
+      <lpage>952</lpage>
+    </element-citation>
+  </ref>
   <ref id="ref-e.f.haghishMlimSingleMultiple2022">
     <element-citation>
       <person-group person-group-type="author">
@@ -1840,6 +2021,44 @@ concern.</p>
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
       <pub-id pub-id-type="doi">10.32614/CRAN.package.mlim</pub-id>
       <fpage>0.3.0</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-gendreBenchmarkingImputationMethods2024">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Gendre</surname><given-names>Matthieu</given-names></name>
+        <name><surname>Hauffe</surname><given-names>Torsten</given-names></name>
+        <name><surname>Pimiento</surname><given-names>Catalina</given-names></name>
+        <name><surname>Silvestro</surname><given-names>Daniele</given-names></name>
+      </person-group>
+      <article-title>Benchmarking imputation methods for categorical biological data</article-title>
+      <source>Methods in Ecology and Evolution</source>
+      <year iso-8601-date="2024">2024</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>15</volume>
+      <issue>9</issue>
+      <issn>2041-210X</issn>
+      <pub-id pub-id-type="doi">10.1111/2041-210X.14339</pub-id>
+      <fpage>1624</fpage>
+      <lpage>1638</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-hansfordUnexpectedDiversityExtinct2018">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Hansford</surname><given-names>James P.</given-names></name>
+        <name><surname>Turvey</surname><given-names>Samuel T.</given-names></name>
+      </person-group>
+      <article-title>Unexpected diversity within the extinct elephant birds (Aves: Aepyornithidae) and a new identity for the world’s largest bird</article-title>
+      <source>Royal Society Open Science</source>
+      <publisher-name>Royal Society</publisher-name>
+      <year iso-8601-date="2018-09">2018</year><month>09</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>5</volume>
+      <issue>9</issue>
+      <pub-id pub-id-type="doi">10.1098/rsos.181295</pub-id>
+      <fpage>181295</fpage>
       <lpage></lpage>
     </element-citation>
   </ref>
@@ -1905,6 +2124,19 @@ concern.</p>
       <lpage></lpage>
     </element-citation>
   </ref>
+  <ref id="ref-santosGeneratingSyntheticMissing">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Santos</surname><given-names>M. S.</given-names></name>
+        <string-name>et al.</string-name>
+      </person-group>
+      <article-title>Generating Synthetic Missing Data: A Review by Missing Mechanism</article-title>
+      <source>IEEE Access</source>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>7</volume>
+      <pub-id pub-id-type="doi">10.1109/ACCESS.2019.2891360</pub-id>
+    </element-citation>
+  </ref>
   <ref id="ref-straussDeterminingBestComplete2006">
     <element-citation publication-type="article-journal">
       <person-group person-group-type="author">
@@ -1938,6 +2170,31 @@ concern.</p>
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
       <pub-id pub-id-type="doi">10.32614/CRAN.package.VIM</pub-id>
       <fpage>6.2.2</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-turtscherRostralBodyShape2024">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Türtscher</surname><given-names>Julia</given-names></name>
+        <name><surname>Jambura</surname><given-names>Patrick L.</given-names></name>
+        <name><surname>Villalobos-Segura</surname><given-names>Eduardo</given-names></name>
+        <name><surname>López-Romero</surname><given-names>Faviel A.</given-names></name>
+        <name><surname>Underwood</surname><given-names>Charlie J.</given-names></name>
+        <name><surname>Thies</surname><given-names>Detlev</given-names></name>
+        <name><surname>Lauer</surname><given-names>Bruce</given-names></name>
+        <name><surname>Lauer</surname><given-names>René</given-names></name>
+        <name><surname>Kriwet</surname><given-names>Jürgen</given-names></name>
+      </person-group>
+      <article-title>Rostral and body shape analyses reveal cryptic diversity of Late Jurassic batomorphs (Chondrichthyes, Elasmobranchii) from Europe</article-title>
+      <source>Papers in Palaeontology</source>
+      <year iso-8601-date="2024">2024</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>10</volume>
+      <issue>2</issue>
+      <issn>2056-2802</issn>
+      <pub-id pub-id-type="doi">10.1002/spp2.1552</pub-id>
+      <fpage>e1552</fpage>
       <lpage></lpage>
     </element-citation>
   </ref>
@@ -2202,30 +2459,77 @@ concern.</p>
   multiple imputations of the same dataset, then pool these into a final
   single estimate, and the resulting variance provides a measure of
   uncertainty in the final estimate. However, these more sophisticated
-  methods are frequently more computationally intensive, and each
-  dataset is different in their acceptable limit of data missingness
-  proportion (@clavelMissingDataEstimation2014).</p>
-  <p>Many appropriate palaeontological studies have used some form of
-  data imputation. For example, X using this, X using that… (e.g.,
-  Benson et al.
-  (<xref alt="2022" rid="ref-bensonReconstructedEvolutionaryPatterns2022-nb-article" ref-type="bibr">2022</xref>)).
-  However, it remains unclear the extent of palaeontological data to
-  which imputation methods are applicable, the trade-offs inherent in
-  the available imputation methods, and the best methods to choose for
-  palaeontological data. [more here***]</p>
+  methods are frequently computationally intensive, and each dataset is
+  different in their acceptable limit of data missingness proportion
+  (@clavelMissingDataEstimation2014).</p>
+  <p>A number of palaeontological studies have used some form of data
+  imputation. Many, such as
+  @bensonReconstructedEvolutionaryPatterns2022, Brocklehurst et al.
+  (<xref alt="2016" rid="ref-brocklehurstPrincipalComponentAnalysis2016-nb-article" ref-type="bibr">2016</xref>),
+  Türtscher et al.
+  (<xref alt="2024" rid="ref-turtscherRostralBodyShape2024-nb-article" ref-type="bibr">2024</xref>)
+  amongst others, used iterative imputation during Principal Components
+  Analysis. Random forest imputation (e.g., using MissForest, Daniel J.
+  Stekhoven &lt;stekhoven@stat.math.ethz.ch&gt;
+  (<xref alt="2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article" ref-type="bibr">2011</xref>))
+  is also occassionally used, such as by Aguilar-Pedrayes et al.
+  (<xref alt="2024" rid="ref-aguilar-pedrayesCoevolutionRostralKeratin2024-nb-article" ref-type="bibr">2024</xref>)
+  for missing morphological characters. Brown et al.
+  (<xref alt="2012" rid="ref-brownTestingEffectMissing2012-nb-article" ref-type="bibr">2012</xref>)
+  tested the impact of different imputation techniques on PCA results of
+  extant crocodilian skulls, also finding the biases of missing data
+  (taxonomic versus anatomical) were crucial to the results. Couette and
+  White
+  (<xref alt="2010" rid="ref-couette3DGeometricMorphometrics2010-nb-article" ref-type="bibr">2010</xref>)
+  analysed the impact of imputation on 3D geometric morphometric results
+  for primate skulls at varying levels of missing data. Phylogenetic
+  information is commonly used to impute missing biological data, though
+  this is not powerful in all contexts, such as for ecological traits
+  that can have lesser phylogenetic signal. For example,
+  @burinDynamicAdaptiveLandscape2023 used phylogenetically-informed
+  imputation to estimate trait values such as total body length, and
+  tested the quality of their method by creating artificially incomplete
+  datasets and comparing their imputed values to the empirical values.
+  Botha and Angielczyk
+  (<xref alt="2007" rid="ref-bothaIntegrativeApproachDistinguishing2007-nb-article" ref-type="bibr">2007</xref>)
+  applied multiple imputation for missing fossil specimen measurement
+  data, using an early general-purpose multiple imputation model by
+  (<xref alt="kingAnalyzingIncompletePolitical2001?" rid="ref-kingAnalyzingIncompletePolitical2001-nb-article" ref-type="bibr"><bold>kingAnalyzingIncompletePolitical2001?</bold></xref>).
+  Later studies (e.g., Hansford and Turvey
+  (<xref alt="2018" rid="ref-hansfordUnexpectedDiversityExtinct2018-nb-article" ref-type="bibr">2018</xref>))
+  have also employed multiple imputation using expectation maximisation
+  algorithms. As an alternative to imputation for qualitative data
+  matrices, Dececchi et al.
+  (<xref alt="2015" rid="ref-dececchiSynthesizingOurKnowledge2015-nb-article" ref-type="bibr">2015</xref>)
+  developed a new technique to reconstruct certain missing data based on
+  a detailed dataset ontology and predefined logical axioms. Also to
+  reconstruct missing categorical data, Gendre et al.
+  (<xref alt="2024" rid="ref-gendreBenchmarkingImputationMethods2024-nb-article" ref-type="bibr">2024</xref>)
+  compared and benchmarked various imputation methods</p>
+  <p>However, it remains unclear the extent of palaeontological
+  quantitative and qualitative data to which imputation methods are
+  applicable, the trade-offs inherent in the available imputation
+  methods, and the best methods to choose for palaeontological data.
+  This means that data imputation remains generally underused by the
+  palaeontological community, despite its potential advantages. Data
+  imputation methods have also developed significantly within recent
+  years, as has personal computing power.</p>
   <p>In this paper, I explore some of the most common methods for data
-  imputation using R and Python, including methods using regression… ….
-  I test these different methods by application to imputation of
-  artificially generated missing data across several types of
-  palaeontological dataset. These datasets were chosen to represent some
-  of the most common data palaeontologists work with, but that are
-  likely to be impacted by the incompleteness of the fossil record or
-  our imperfect sampling of it. I also test these methods for several
-  types of missing data (at random and not at random). I evaluate the
-  data imputation methods for speed, computing power required, and
-  ‘success’, with success being evaluated in terms of both error
-  measures and impact on downstream analyses. Specifically, I wanted to
-  answer the following questions:</p>
+  imputation using R and Python, including methods using regression,
+  MCMC, neural networks, and machine learning methods. I test these
+  different methods by application to imputation of artificially
+  generated missing data (for a review see
+  <named-content content-type="nocase">Santos and et al.</named-content>
+  (<xref alt="n.d." rid="ref-santosGeneratingSyntheticMissing-nb-article" ref-type="bibr">n.d.</xref>))
+  across several types of palaeontological dataset. These datasets were
+  chosen to represent some of the most common data palaeontologists work
+  with, but that are likely to be impacted by the incompleteness of the
+  fossil record or our imperfect sampling of it. I also test these
+  methods for several types of missing data (at random and not at
+  random). I evaluate the data imputation methods for speed, computing
+  power required, and ‘success’, with success being evaluated in terms
+  of both error measures and impact on downstream analyses.
+  Specifically, I will answer the following questions:</p>
   <list list-type="order">
     <list-item>
       <p>Do more complex data imputation methods (particularly using
@@ -2262,59 +2566,66 @@ concern.</p>
   <title>2. Data &amp; Methods</title>
   <sec id="original-data-nb-article">
     <title>2.1 Original data</title>
-    <p>Five datasets were used for imputation testing, chosen because
+    <p>Five datasets were used for imputation comparison, chosen because
     they represent typical data formats and analytical objectives that
-    palaeontologists frequently come across. All datasets comprised
-    trilobite data, in keeping with the expertise of the author,
-    enabling better evaluation of the post-imputation data quality.
-    However, the study results and recommendations are equally
-    applicable to other taxonomic groups and geological times. The
-    datasets are:</p>
+    palaeontologists frequently come across. All datasets comprised data
+    for Trilobita, a group of extinct arthropods (~521–252 Ma) with a
+    global range, high diversity and disparity, and broad occupation of
+    ecological niches; trilobites are thereby frequently used in
+    broad-scale palaeontological analyses. This is in-keeping with the
+    expertise of the author, enabling better evaluation of the
+    post-imputation data quality. However, the study results and
+    recommendations are equally applicable to other taxonomic groups and
+    geological times. The datasets are:</p>
     <list list-type="order">
       <list-item>
         <p><bold>Occurrence data</bold> - a typical occurrence dataset
         that might be used for analyses of palaeobiodiversity,
         biogeography, dispersal, etc., downloaded from the Paleobiology
-        Database (PBDB) on 6.11.24. This contains all PBDB records of
-        Ordovician trilobites, totalling 22572/22480???*** occurrences.
+        Database (PBDB;
+        (<xref alt="uhenPaleobiologyDatabaseUser2026?" rid="ref-uhenPaleobiologyDatabaseUser2026-nb-article" ref-type="bibr"><bold>uhenPaleobiologyDatabaseUser2026?</bold></xref>))
+        on 6.11.24. This contains all PBDB-entered records of Ordovician
+        trilobites, totalling 22563 (after cleaning, below) occurrences.
         To reduce dataset size and focus only data columns genus,
         species, early geological interval (appearance Stage), maximum
-        age in Ma, minimum age in Ma, order, family, country, latitude,
-        and longitude were retained, and any entries with missing data
-        were removed wholesale. Entries not assigned down to at least
-        genus level and uncertain taxonomic assignments (e.g., ‘aff.’,
-        genus ‘n. sp.’, ‘cf’, etc.) were also deleted. A file
-        representing this dataset but containing the PBDB occurrence
-        numbers is included in Supplementary Data I.</p>
+        age in millions of years (Ma), minimum age in Ma, order, family,
+        country, latitude, and longitude were retained, and any entries
+        with missing data were removed wholesale. Entries not assigned
+        to at least genus level and uncertain taxonomic assignments
+        (e.g., ‘aff.’, genus ‘n. sp.’, ‘cf’, etc.) were also deleted. A
+        file representing this dataset but containing the PBDB
+        occurrence numbers (not included in the analyses) for
+        transparency is included in Supplementary Data I.</p>
       </list-item>
       <list-item>
-        <p><bold>Geometric morphometric landmark coordinates</bold> –
-        the raw data used for geometric morphometric analyses, obtained
-        from dividing curves into semilandmarks (256 total for each
-        specimen) that represent the cephalic outline of 597 trilobite
-        specimens, originally published by Drage and Pates
+        <p><bold>Geometric morphometric semilandmark coordinates</bold>
+        – the raw data used for geometric morphometric analyses.
+        Obtained from dividing curves into semilandmarks (256 total for
+        each specimen) that represent the cephalic outline of 597
+        trilobite specimens, originally published by Drage and Pates
         (<xref alt="2024" rid="ref-drage2024-nb-article" ref-type="bibr">2024</xref>).
-        The dataset also contains columns for geological Period, order,
-        family, genus, and species assignment.</p>
+        The dataset also contains columns for categorical data entries
+        of geological Series, order, family, genus, and species.</p>
       </list-item>
       <list-item>
         <p><bold>Geometric morphometric principal component
-        coordinates</bold> - the principal component coordinates (for
+        coordinates</bold> - roughly, the results from a geometric
+        morphometric analysis. The principal component coordinates (for
         principal components 1 and 2) derived from each cephalic outline
         in dataset 2, following Procrustes superimposition and principal
         components analysis, also originally published by Drage and
         Pates
         (<xref alt="2024" rid="ref-drage2024-nb-article" ref-type="bibr">2024</xref>).
         The dataset is otherwise the same as for dataset 2, containing
-        the same columns for 597 specimens.</p>
+        the same additional categorical data columns for 597
+        specimens.</p>
       </list-item>
       <list-item>
         <p><bold>Traditional morphometric data</bold> - data used for
         studies of evolutionary patterns, recording categorical and
-        traditional morphometric (e.g., body size measurements)
-        morphological data, along with taxonomic, geographic and
-        temporal data. Dataset modified from that originally published
-        by Drage
+        traditional morphometric data (e.g., body size measurements),
+        along with taxonomic, geographic and temporal data. Dataset
+        modified from that originally published by Drage
         (<xref alt="2019" rid="ref-drage2019-nb-article" ref-type="bibr">2019</xref>)
         and Drage
         (<xref alt="2024" rid="ref-drage2024a-nb-article" ref-type="bibr">2024</xref>).
@@ -2331,21 +2642,28 @@ concern.</p>
     </list>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
     artificially generated; this enables quantification of the success
-    of the different data imputation methods. All pre-imputation
+    of the different data imputation methods (@. All pre-imputation
     datasets are available in Supplementary Data I.</p>
-    <p>*I want to have a flow chart which goes through the entire
-    methods process…</p>
+    <p>**FIGURE 1
+    *I want to have a flow chart which goes through the entire methods
+    process…</p>
   </sec>
   <sec id="generation-of-missing-data-nb-article">
     <title>2.2 Generation of missing data</title>
-    <p>To test different imputation methods for palaeontological data of
-    different types, we need some missing data to impute. The benefit of
-    artificially generating missing data (i.e., masking observed data)
-    in complete datasets is that we are able to compare the
-    post-imputation datasets to the original complete datasets to
-    evaluate efficacy of imputation. Missing data can be of three
-    different types (see Van Buuren
-    (<xref alt="2018" rid="ref-vanbuuren2018-nb-article" ref-type="bibr">2018</xref>)):
+    <p>To test imputation methods for palaeontological data of different
+    types we need missing data to impute. The benefit of artificially
+    generating missing data (i.e., masking empirical data) is that we
+    are able to compare the post-imputation datasets to the original
+    complete versions to evaluate the efficacy of imputation. This is
+    common procedure for developing or testing data imputation methods
+    (see <named-content content-type="nocase">Santos and et
+    al.</named-content>
+    (<xref alt="n.d." rid="ref-santosGeneratingSyntheticMissing-nb-article" ref-type="bibr">n.d.</xref>)).
+    Missing data can be of three different types (see Van Buuren
+    (<xref alt="2018" rid="ref-vanbuuren2018-nb-article" ref-type="bibr">2018</xref>);
+    <named-content content-type="nocase">Santos and et
+    al.</named-content>
+    (<xref alt="n.d." rid="ref-santosGeneratingSyntheticMissing-nb-article" ref-type="bibr">n.d.</xref>)):
     Missing Completely at Random (MCAR), where all data have the same
     probability of being missing (which is generally unrealistic);
     Missing at Random (MAR), where the probability of data being missing
@@ -2620,11 +2938,11 @@ concern.</p>
         test.</p>
       </list-item>
       <list-item>
-        <p>Calculating values of Root Mean Square Error (RMSE) - this
-        compares the post-imputation dataset to the original dataset,
-        calculating a RMSE error that is closer to 0 the more similar
-        the two datasets are. The RMSE calculations were carried out
-        using mlim
+        <p>Calculating values of Root Mean Square Error (RMSE; quality
+        of imputation) - this compares the post-imputation dataset to
+        the original dataset, calculating a RMSE error that is closer to
+        0 the more similar the two datasets are. The RMSE calculations
+        were carried out using mlim
         (<xref alt="Haghish, E. F. 2022" rid="ref-e.f.haghishMlimSingleMultiple2022-nb-article" ref-type="bibr">Haghish,
         E. F. 2022</xref>). RMSE values are only comparable between
         tests for the same dataset; the absolute values are highly
@@ -2633,9 +2951,9 @@ concern.</p>
       <list-item>
         <p>Using the resulting imputed datasets for downstream
         palaeontological analyses, then comparing these results to the
-        original results from the non-imputed datasets. The imputed
-        datasets at a missingness proportion of 0.2 were used for this
-        evaluation criterion.</p>
+        original results from the non-imputed datasets (groundtruthing
+        of imputation). The imputed datasets at a missingness proportion
+        of 0.2 were used for this evaluation criterion.</p>
       </list-item>
     </list>
     <p>We cannot rely solely on criterion 2 above for evaluating the
@@ -2643,9 +2961,11 @@ concern.</p>
     comparatively, or generally, low RMSE, it does not mean the imputed
     data is of the necessary quality for carrying into downstream
     analyses. Consequently, we must also explore the impact of data
-    imputation on the results of downstream analyses (criterion 3). For
-    criterion 3, all downstream analyses were performed in R with
-    visualisations using ggplot2
+    imputation on the results of downstream analyses (criterion 3).
+    These are commonly used approaches to evaluate the success of
+    imputation (@santosGeneratingSyntheticMissing). For criterion 3, all
+    downstream analyses were performed in R with visualisations using
+    ggplot2
     (<xref alt="Wickham 2016" rid="ref-wickham2016-nb-article" ref-type="bibr">Wickham
     2016</xref>). Efficacy of imputation methods for dataset 1 were
     compared by plotting counts for various categorical variables,
@@ -4073,6 +4393,33 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
   datasets regardless of available computing power, which can support
   data access equity in palaeontology and the inclusion of more global
   data, including from less-ideal preservational regimes.</p>
+  <p>[***ANSWER THE INTRODUCTORY QUESTIONS:]</p>
+  <list list-type="order">
+    <list-item>
+      <p>Do more complex data imputation methods (particularly using
+      neural networks) perform better than simpler methods?</p>
+    </list-item>
+    <list-item>
+      <p>Do different imputation methods perform better for different
+      types of palaeontological data?</p>
+    </list-item>
+    <list-item>
+      <p>At what point can we consider data imputation to be
+      ‘successful’ for palaeontological data?</p>
+    </list-item>
+    <list-item>
+      <p>Are categorical and continuous variables imputed with equal
+      success?</p>
+    </list-item>
+    <list-item>
+      <p>Can complex data types (e.g., shape coordinates) be imputed
+      successfully?</p>
+    </list-item>
+    <list-item>
+      <p>How much missing data is too much for successful
+      imputation?</p>
+    </list-item>
+  </list>
 </sec>
 </body>
 
@@ -4081,26 +4428,97 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
 <back>
 <ref-list>
   <title>References</title>
-  <ref id="ref-bensonReconstructedEvolutionaryPatterns2022-nb-article">
+  <ref id="ref-aguilar-pedrayesCoevolutionRostralKeratin2024-nb-article">
     <element-citation publication-type="article-journal">
       <person-group person-group-type="author">
-        <name><surname>Benson</surname><given-names>Roger B. J.</given-names></name>
-        <name><surname>Godoy</surname><given-names>Pedro</given-names></name>
-        <name><surname>Bronzati</surname><given-names>Mario</given-names></name>
-        <name><surname>Butler</surname><given-names>Richard J.</given-names></name>
-        <name><surname>Gearty</surname><given-names>William</given-names></name>
+        <name><surname>Aguilar-Pedrayes</surname><given-names>Isaura</given-names></name>
+        <name><surname>Gardner</surname><given-names>Jacob D.</given-names></name>
+        <name><surname>Organ</surname><given-names>Chris L.</given-names></name>
       </person-group>
-      <article-title>Reconstructed evolutionary patterns for crocodile-line archosaurs demonstrate impact of failure to log-transform body size data</article-title>
-      <source>Communications Biology</source>
-      <publisher-name>Nature Publishing Group</publisher-name>
-      <year iso-8601-date="2022-02">2022</year><month>02</month>
+      <article-title>The coevolution of rostral keratin and tooth distribution in dinosaurs</article-title>
+      <source>Proceedings of the Royal Society B: Biological Sciences</source>
+      <publisher-name>Royal Society</publisher-name>
+      <year iso-8601-date="2024-01">2024</year><month>01</month>
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
-      <volume>5</volume>
-      <issue>1</issue>
-      <issn>2399-3642</issn>
-      <pub-id pub-id-type="doi">10.1038/s42003-022-03071-y</pub-id>
-      <fpage>1</fpage>
-      <lpage>4</lpage>
+      <volume>291</volume>
+      <issue>2015</issue>
+      <pub-id pub-id-type="doi">10.1098/rspb.2023.1713</pub-id>
+      <fpage>20231713</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-bothaIntegrativeApproachDistinguishing2007-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Botha</surname><given-names>J.</given-names></name>
+        <name><surname>Angielczyk</surname><given-names>K. D.</given-names></name>
+      </person-group>
+      <article-title>An Integrative Approach to Distinguishing the Late Permian Dicynodont Species Oudenodon Bainii and Tropidostoma Microtrema (therapsida: Anomodontia)</article-title>
+      <source>Palaeontology</source>
+      <year iso-8601-date="2007">2007</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>50</volume>
+      <issue>5</issue>
+      <issn>1475-4983</issn>
+      <pub-id pub-id-type="doi">10.1111/j.1475-4983.2007.00697.x</pub-id>
+      <fpage>1175</fpage>
+      <lpage>1209</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-brocklehurstPrincipalComponentAnalysis2016-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Brocklehurst</surname><given-names>Neil</given-names></name>
+        <name><surname>Romano</surname><given-names>Marco</given-names></name>
+        <name><surname>Fröbisch</surname><given-names>Jörg</given-names></name>
+      </person-group>
+      <article-title>Principal component analysis as an alternative treatment for morphometric characters: Phylogeny of caseids as a case study</article-title>
+      <source>Palaeontology</source>
+      <year iso-8601-date="2016">2016</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>59</volume>
+      <issue>6</issue>
+      <issn>1475-4983</issn>
+      <pub-id pub-id-type="doi">10.1111/pala.12264</pub-id>
+      <fpage>877</fpage>
+      <lpage>886</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-brownTestingEffectMissing2012-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Brown</surname><given-names>Caleb Marshall</given-names></name>
+        <name><surname>Arbour</surname><given-names>Jessica H.</given-names></name>
+        <name><surname>Jackson</surname><given-names>Donald A.</given-names></name>
+      </person-group>
+      <article-title>Testing of the Effect of Missing Data Estimation and Distribution in Morphometric Multivariate Data Analyses</article-title>
+      <source>Systematic Biology</source>
+      <year iso-8601-date="2012-12">2012</year><month>12</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>61</volume>
+      <issue>6</issue>
+      <issn>1063-5157</issn>
+      <pub-id pub-id-type="doi">10.1093/sysbio/sys047</pub-id>
+      <fpage>941</fpage>
+      <lpage>954</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-couette3DGeometricMorphometrics2010-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Couette</surname><given-names>Sébastien</given-names></name>
+        <name><surname>White</surname><given-names>Jess</given-names></name>
+      </person-group>
+      <article-title>3D geometric morphometrics and missing-data. Can extant taxa give clues for the analysis of fossil primates?</article-title>
+      <source>Comptes Rendus Palevol</source>
+      <year iso-8601-date="2010-09">2010</year><month>09</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>9</volume>
+      <issue>6</issue>
+      <issn>1631-0683</issn>
+      <pub-id pub-id-type="doi">10.1016/j.crpv.2010.07.002</pub-id>
+      <fpage>423</fpage>
+      <lpage>433</lpage>
     </element-citation>
   </ref>
   <ref id="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article">
@@ -4117,6 +4535,26 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
       <lpage></lpage>
     </element-citation>
   </ref>
+  <ref id="ref-dececchiSynthesizingOurKnowledge2015-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Dececchi</surname><given-names>T. Alexander</given-names></name>
+        <name><surname>Balhoff</surname><given-names>James P.</given-names></name>
+        <name><surname>Lapp</surname><given-names>Hilmar</given-names></name>
+        <name><surname>Mabee</surname><given-names>Paula M.</given-names></name>
+      </person-group>
+      <article-title>Toward Synthesizing Our Knowledge of Morphology: Using Ontologies and Machine Reasoning to Extract Presence/Absence Evolutionary Phenotypes across Studies</article-title>
+      <source>Systematic Biology</source>
+      <year iso-8601-date="2015-11">2015</year><month>11</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>64</volume>
+      <issue>6</issue>
+      <issn>1063-5157</issn>
+      <pub-id pub-id-type="doi">10.1093/sysbio/syv031</pub-id>
+      <fpage>936</fpage>
+      <lpage>952</lpage>
+    </element-citation>
+  </ref>
   <ref id="ref-e.f.haghishMlimSingleMultiple2022-nb-article">
     <element-citation>
       <person-group person-group-type="author">
@@ -4128,6 +4566,44 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
       <pub-id pub-id-type="doi">10.32614/CRAN.package.mlim</pub-id>
       <fpage>0.3.0</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-gendreBenchmarkingImputationMethods2024-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Gendre</surname><given-names>Matthieu</given-names></name>
+        <name><surname>Hauffe</surname><given-names>Torsten</given-names></name>
+        <name><surname>Pimiento</surname><given-names>Catalina</given-names></name>
+        <name><surname>Silvestro</surname><given-names>Daniele</given-names></name>
+      </person-group>
+      <article-title>Benchmarking imputation methods for categorical biological data</article-title>
+      <source>Methods in Ecology and Evolution</source>
+      <year iso-8601-date="2024">2024</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>15</volume>
+      <issue>9</issue>
+      <issn>2041-210X</issn>
+      <pub-id pub-id-type="doi">10.1111/2041-210X.14339</pub-id>
+      <fpage>1624</fpage>
+      <lpage>1638</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-hansfordUnexpectedDiversityExtinct2018-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Hansford</surname><given-names>James P.</given-names></name>
+        <name><surname>Turvey</surname><given-names>Samuel T.</given-names></name>
+      </person-group>
+      <article-title>Unexpected diversity within the extinct elephant birds (Aves: Aepyornithidae) and a new identity for the world’s largest bird</article-title>
+      <source>Royal Society Open Science</source>
+      <publisher-name>Royal Society</publisher-name>
+      <year iso-8601-date="2018-09">2018</year><month>09</month>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>5</volume>
+      <issue>9</issue>
+      <pub-id pub-id-type="doi">10.1098/rsos.181295</pub-id>
+      <fpage>181295</fpage>
       <lpage></lpage>
     </element-citation>
   </ref>
@@ -4193,6 +4669,19 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
       <lpage></lpage>
     </element-citation>
   </ref>
+  <ref id="ref-santosGeneratingSyntheticMissing-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Santos</surname><given-names>M. S.</given-names></name>
+        <string-name>et al.</string-name>
+      </person-group>
+      <article-title>Generating Synthetic Missing Data: A Review by Missing Mechanism</article-title>
+      <source>IEEE Access</source>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>7</volume>
+      <pub-id pub-id-type="doi">10.1109/ACCESS.2019.2891360</pub-id>
+    </element-citation>
+  </ref>
   <ref id="ref-straussDeterminingBestComplete2006-nb-article">
     <element-citation publication-type="article-journal">
       <person-group person-group-type="author">
@@ -4226,6 +4715,31 @@ ggplot(bodysizeMAR, aes(x = Thorax_Width, y = TBL, colour = test, group = test))
       <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
       <pub-id pub-id-type="doi">10.32614/CRAN.package.VIM</pub-id>
       <fpage>6.2.2</fpage>
+      <lpage></lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-turtscherRostralBodyShape2024-nb-article">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Türtscher</surname><given-names>Julia</given-names></name>
+        <name><surname>Jambura</surname><given-names>Patrick L.</given-names></name>
+        <name><surname>Villalobos-Segura</surname><given-names>Eduardo</given-names></name>
+        <name><surname>López-Romero</surname><given-names>Faviel A.</given-names></name>
+        <name><surname>Underwood</surname><given-names>Charlie J.</given-names></name>
+        <name><surname>Thies</surname><given-names>Detlev</given-names></name>
+        <name><surname>Lauer</surname><given-names>Bruce</given-names></name>
+        <name><surname>Lauer</surname><given-names>René</given-names></name>
+        <name><surname>Kriwet</surname><given-names>Jürgen</given-names></name>
+      </person-group>
+      <article-title>Rostral and body shape analyses reveal cryptic diversity of Late Jurassic batomorphs (Chondrichthyes, Elasmobranchii) from Europe</article-title>
+      <source>Papers in Palaeontology</source>
+      <year iso-8601-date="2024">2024</year>
+      <date-in-citation content-type="access-date"><year iso-8601-date="2025-02-13">2025</year><month>02</month><day>13</day></date-in-citation>
+      <volume>10</volume>
+      <issue>2</issue>
+      <issn>2056-2802</issn>
+      <pub-id pub-id-type="doi">10.1002/spp2.1552</pub-id>
+      <fpage>e1552</fpage>
       <lpage></lpage>
     </element-citation>
   </ref>
