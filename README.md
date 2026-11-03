@@ -1,4 +1,11 @@
-## A Quarto Manuscript Template
+R project containing the draft manuscript, code, and data for:
+Drage, H.B. 2026. Palaeontological data imputation and method performance using standard computing power
 
-This is a template repo for generating a manuscript from Quarto that accompanies the tutorial at: [Quarto Manuscripts: RStudio](https://quarto.org/docs/manuscripts/authoring/rstudio.html)
+Data files:
+-
+
+Supplementary files:
+- 
+
+
 
