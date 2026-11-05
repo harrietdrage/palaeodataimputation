@@ -274,10 +274,20 @@ palaeontological research, particularly in broad-scale and morphological
 studies, to remove incomplete data entries (or variables) rather than
 impute data (Clavel et al., 2014; Strauss \& Atanassov, 2006).
 
-Figure 1(The process in which we can use data imputation fig-process.)
-{[}***input data\textgreater train model\textgreater impute missing
-data\ldots{]}*I want to have a flow chart which goes through the entire
-methods process\ldots{}
+\begin{figure}[H]
+
+{\centering \includegraphics[width=8in,height=10in]{images/fig1.pdf}
+
+}
+
+\caption{Process of data imputation and evaluation employed in this
+study. See methods for details about each imputation method named. Each
+imputation method is evaluated for each of the four datasets analysed by
+(1) computational time taken, (2) root mean square error (RMSE), and (3)
+success of downstream analyses as compared to those undertaken with the
+original datasets.}
+
+\end{figure}%
 
 Why would palaeontologists want to deal with missing data, rather than
 removing incomplete data entries from analyses? Missing data is a
@@ -322,7 +332,7 @@ inflate correlations and overestimate p-values (Van Buuren, 2018). See
 Van Buuren (2018) for a discussion of other single imputation solutions.
 More sophisticated computational imputation methods have therefore been
 developed, which directly estimate missing values, and which are
-generally shown to be less biased {[}Clavel et al. (2014){]}. Multiple
+generally shown to be less biased (Clavel et al., 2014). Multiple
 imputation methods have also been developed, which run multiple
 imputations of the same dataset, then pool these into a final single
 estimate, and the resulting variance provides a measure of uncertainty
@@ -335,30 +345,30 @@ A number of palaeontological studies have used some form of data
 imputation. Many, such as Benson et al. (2022), Brocklehurst et al.
 (2016), and Türtscher et al. (2024) amongst others, used iterative
 imputation during Principal Components Analysis. Random forest
-imputation {[}e.g., Stekhoven (2011){]} is also occasionally used, such
-as by Aguilar-Pedrayes et al. (2024) for missing morphological
-characters. Brown et al. (2012) tested the impact of different
-imputation techniques on PCA results of extant crocodilian skulls, also
-finding the biases of missing data (taxonomic versus anatomical) were
-crucial to the results. Couette \& White (2010) analysed the impact of
-imputation on 3D geometric morphometric results for primate skulls at
-varying levels of missing data. Phylogenetic information is commonly
-used to impute missing biological data, though this is not powerful in
-all contexts, such as for ecological traits that can have lesser
-phylogenetic signal. For example, Burin et al. (2023) used
-phylogenetically-informed imputation to estimate trait values such as
-total body length, and tested the quality of their method by creating
-artificially incomplete datasets and comparing their imputed values to
-the empirical values. Botha \& Angielczyk (2007) applied multiple
-imputation for missing fossil specimen measurement data, using an early
-general-purpose multiple imputation model by King et al. (2001). Later
-studies (e.g., Hansford \& Turvey, 2018) have also employed multiple
-imputation using expectation maximisation algorithms. As an alternative
-to imputation for qualitative data matrices, Dececchi et al. (2015)
-developed a new technique to reconstruct certain missing data based on a
-detailed dataset ontology and predefined logical axioms. Also to
-reconstruct missing categorical data, Gendre et al. (2024) compared and
-benchmarked various imputation methods
+imputation (e.g., Stekhoven, 2011) is also occasionally used, such as by
+Aguilar-Pedrayes et al. (2024) for missing morphological characters.
+Brown et al. (2012) tested the impact of different imputation techniques
+on PCA results of extant crocodilian skulls, also finding the biases of
+missing data (taxonomic versus anatomical) were crucial to the results.
+Couette \& White (2010) analysed the impact of imputation on 3D
+geometric morphometric results for primate skulls at varying levels of
+missing data. Phylogenetic information is commonly used to impute
+missing biological data, though this is not powerful in all contexts,
+such as for ecological traits that can have lesser phylogenetic signal.
+For example, Burin et al. (2023) used phylogenetically-informed
+imputation to estimate trait values such as total body length, and
+tested the quality of their method by creating artificially incomplete
+datasets and comparing their imputed values to the empirical values.
+Botha \& Angielczyk (2007) applied multiple imputation for missing
+fossil specimen measurement data, using an early general-purpose
+multiple imputation model by King et al. (2001). Later studies (e.g.,
+Hansford \& Turvey, 2018) have also employed multiple imputation using
+expectation maximisation algorithms. As an alternative to imputation for
+qualitative data matrices, Dececchi et al. (2015) developed a new
+technique to reconstruct certain missing data based on a detailed
+dataset ontology and predefined logical axioms. Also to reconstruct
+missing categorical data, Gendre et al. (2024) compared and benchmarked
+various imputation methods
 
 However, it remains unclear the extent of palaeontological quantitative
 and qualitative data to which imputation methods are applicable, the

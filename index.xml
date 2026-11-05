@@ -72,10 +72,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unige.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-11-04">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-11-05">
 <year>2026</year>
 <month>11</month>
-<day>4</day>
+<day>5</day>
 </pub-date>
 
 
@@ -157,10 +157,16 @@ which data completeness is a constant concern.</p>
   et al., 2014</xref>;
   <xref alt="Strauss &amp; Atanassov, 2006" rid="ref-straussDeterminingBestComplete2006" ref-type="bibr">Strauss
   &amp; Atanassov, 2006</xref>).</p>
-  <p>Figure 1(The process in which we can use data imputation
-  fig-process.) [***input data&gt;train model&gt;impute missing data…]*I
-  want to have a flow chart which goes through the entire methods
-  process…</p>
+  <fig>
+    <caption><p>Process of data imputation and evaluation employed in
+    this study. See methods for details about each imputation method
+    named. Each imputation method is evaluated for each of the four
+    datasets analysed by (1) computational time taken, (2) root mean
+    square error (RMSE), and (3) success of downstream analyses as
+    compared to those undertaken with the original
+    datasets.</p></caption>
+    <graphic mimetype="application" mime-subtype="pdf" xlink:href="images/fig1.pdf" />
+  </fig>
   <p>Why would palaeontologists want to deal with missing data, rather
   than removing incomplete data entries from analyses? Missing data is a
   frequent concern in palaeontological analyses, given the incomplete
@@ -225,14 +231,15 @@ which data completeness is a constant concern.</p>
   for a discussion of other single imputation solutions. More
   sophisticated computational imputation methods have therefore been
   developed, which directly estimate missing values, and which are
-  generally shown to be less biased [Clavel et al.
-  (<xref alt="2014" rid="ref-clavelMissingDataEstimation2014" ref-type="bibr">2014</xref>)].
-  Multiple imputation methods have also been developed, which run
-  multiple imputations of the same dataset, then pool these into a final
-  single estimate, and the resulting variance provides a measure of
-  uncertainty in the final estimate. However, these more sophisticated
-  methods are frequently computationally intensive, and each dataset is
-  different in their acceptable limit of data missingness proportion
+  generally shown to be less biased
+  (<xref alt="Clavel et al., 2014" rid="ref-clavelMissingDataEstimation2014" ref-type="bibr">Clavel
+  et al., 2014</xref>). Multiple imputation methods have also been
+  developed, which run multiple imputations of the same dataset, then
+  pool these into a final single estimate, and the resulting variance
+  provides a measure of uncertainty in the final estimate. However,
+  these more sophisticated methods are frequently computationally
+  intensive, and each dataset is different in their acceptable limit of
+  data missingness proportion
   (<xref alt="Clavel et al., 2014" rid="ref-clavelMissingDataEstimation2014" ref-type="bibr">Clavel
   et al., 2014</xref>).</p>
   <p>A number of palaeontological studies have used some form of data
@@ -243,9 +250,10 @@ which data completeness is a constant concern.</p>
   and Türtscher et al.
   (<xref alt="2024" rid="ref-turtscherRostralBodyShape2024" ref-type="bibr">2024</xref>)
   amongst others, used iterative imputation during Principal Components
-  Analysis. Random forest imputation [e.g., Stekhoven
-  (<xref alt="2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011" ref-type="bibr">2011</xref>)]
-  is also occasionally used, such as by Aguilar-Pedrayes et al.
+  Analysis. Random forest imputation (e.g.,
+  <xref alt="Stekhoven, 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011" ref-type="bibr">Stekhoven,
+  2011</xref>) is also occasionally used, such as by Aguilar-Pedrayes et
+  al.
   (<xref alt="2024" rid="ref-aguilar-pedrayesCoevolutionRostralKeratin2024" ref-type="bibr">2024</xref>)
   for missing morphological characters. Brown et al.
   (<xref alt="2012" rid="ref-brownTestingEffectMissing2012" ref-type="bibr">2012</xref>)
@@ -2846,10 +2854,16 @@ which data completeness is a constant concern.</p>
   et al., 2014</xref>;
   <xref alt="Strauss &amp; Atanassov, 2006" rid="ref-straussDeterminingBestComplete2006-nb-article" ref-type="bibr">Strauss
   &amp; Atanassov, 2006</xref>).</p>
-  <p>Figure 1(The process in which we can use data imputation
-  fig-process.) [***input data&gt;train model&gt;impute missing data…]*I
-  want to have a flow chart which goes through the entire methods
-  process…</p>
+  <fig>
+    <caption><p>Process of data imputation and evaluation employed in
+    this study. See methods for details about each imputation method
+    named. Each imputation method is evaluated for each of the four
+    datasets analysed by (1) computational time taken, (2) root mean
+    square error (RMSE), and (3) success of downstream analyses as
+    compared to those undertaken with the original
+    datasets.</p></caption>
+    <graphic mimetype="application" mime-subtype="pdf" xlink:href="images/fig1.pdf" />
+  </fig>
   <p>Why would palaeontologists want to deal with missing data, rather
   than removing incomplete data entries from analyses? Missing data is a
   frequent concern in palaeontological analyses, given the incomplete
@@ -2914,14 +2928,15 @@ which data completeness is a constant concern.</p>
   for a discussion of other single imputation solutions. More
   sophisticated computational imputation methods have therefore been
   developed, which directly estimate missing values, and which are
-  generally shown to be less biased [Clavel et al.
-  (<xref alt="2014" rid="ref-clavelMissingDataEstimation2014-nb-article" ref-type="bibr">2014</xref>)].
-  Multiple imputation methods have also been developed, which run
-  multiple imputations of the same dataset, then pool these into a final
-  single estimate, and the resulting variance provides a measure of
-  uncertainty in the final estimate. However, these more sophisticated
-  methods are frequently computationally intensive, and each dataset is
-  different in their acceptable limit of data missingness proportion
+  generally shown to be less biased
+  (<xref alt="Clavel et al., 2014" rid="ref-clavelMissingDataEstimation2014-nb-article" ref-type="bibr">Clavel
+  et al., 2014</xref>). Multiple imputation methods have also been
+  developed, which run multiple imputations of the same dataset, then
+  pool these into a final single estimate, and the resulting variance
+  provides a measure of uncertainty in the final estimate. However,
+  these more sophisticated methods are frequently computationally
+  intensive, and each dataset is different in their acceptable limit of
+  data missingness proportion
   (<xref alt="Clavel et al., 2014" rid="ref-clavelMissingDataEstimation2014-nb-article" ref-type="bibr">Clavel
   et al., 2014</xref>).</p>
   <p>A number of palaeontological studies have used some form of data
@@ -2932,9 +2947,10 @@ which data completeness is a constant concern.</p>
   and Türtscher et al.
   (<xref alt="2024" rid="ref-turtscherRostralBodyShape2024-nb-article" ref-type="bibr">2024</xref>)
   amongst others, used iterative imputation during Principal Components
-  Analysis. Random forest imputation [e.g., Stekhoven
-  (<xref alt="2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article" ref-type="bibr">2011</xref>)]
-  is also occasionally used, such as by Aguilar-Pedrayes et al.
+  Analysis. Random forest imputation (e.g.,
+  <xref alt="Stekhoven, 2011" rid="ref-danielj.stekhovenMissForestNonparametricMissing2011-nb-article" ref-type="bibr">Stekhoven,
+  2011</xref>) is also occasionally used, such as by Aguilar-Pedrayes et
+  al.
   (<xref alt="2024" rid="ref-aguilar-pedrayesCoevolutionRostralKeratin2024-nb-article" ref-type="bibr">2024</xref>)
   for missing morphological characters. Brown et al.
   (<xref alt="2012" rid="ref-brownTestingEffectMissing2012-nb-article" ref-type="bibr">2012</xref>)
