@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
     <meta name="author" content="Harriet B. Drage">
-    <meta name="dcterms.date" content="2026-11-05">
+    <meta name="dcterms.date" content="2026-11-26">
     <meta name="keywords" content="data imputation, missing data, trilobites, data access equity, occurrence data, machine learning, morphometrics">
 
     <title>Palaeontological data imputation and method performance using standard computing power</title>
@@ -194,7 +194,7 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27e7aecbfd76940d03b8e4778a6b0ae4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-626d3ff3d81993033c4aad4ffaff0dc1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -209,10 +209,10 @@
 ">
 <meta name="citation_keywords" content="data imputation,missing data,trilobites,data access equity,occurrence data,machine learning,morphometrics">
 <meta name="citation_author" content="Harriet B. Drage">
-<meta name="citation_publication_date" content="2026-11-05">
-<meta name="citation_cover_date" content="2026-11-05">
+<meta name="citation_publication_date" content="2026-11-26">
+<meta name="citation_cover_date" content="2026-11-26">
 <meta name="citation_year" content="2026">
-<meta name="citation_online_date" content="2026-11-05">
+<meta name="citation_online_date" content="2026-11-26">
 <meta name="citation_language" content="en">
 <meta name="citation_journal_title" content="BioRxiv">
 <meta name="citation_reference" content="citation_title=The coevolution of rostral keratin and tooth distribution in dinosaurs; citation_abstract=Teeth evolved early in vertebrate evolution, and their morphology reflects important specializations in diet and ecology among species. The toothless jaws (edentulism) in extant birds likely coevolved with beak keratin, which functionally replaced teeth. However, extinct dinosaurs lost teeth multiple times independently and exhibited great variation in toothrow distribution and rhamphotheca-like keratin structures. Here, we use rostral jawbone surface texture as a proxy for rostral keratin covering and phylogenetic comparative models to test for the influence of rostral keratin on toothrow distribution in Mesozoic dinosaurs. We find that the evolution of rostral keratin covering explains partial toothrow reduction but not jaw toothlessness. Toothrow reduction preceded the evolution of rostral keratin cover in theropods. Non-theropod dinosaurs evolved continuous toothrows despite evolving rostral keratin covers (e.g. some ornithischians and sauropodomorphs). We also show that rostral keratin covers did not significantly increase the evolutionary rate of tooth loss, which further delineates the antagonistic relationship between these structures. Our results suggest that the evolution of rostral keratin had a limited effect on suppressing tooth development. Independent changes in jaw development may have facilitated further tooth loss. Furthermore, the evolution of strong chemical digestion, a gizzard, and a dietary shift to omnivory or herbivory likely alleviated selective pressures for tooth development.; citation_author=Isaura Aguilar-Pedrayes; citation_author=Jacob D. Gardner; citation_author=Chris L. Organ; citation_publication_date=2024-01; citation_cover_date=2024-01; citation_year=2024; citation_issue=2015; citation_doi=10.1098/rspb.2023.1713; citation_volume=291; citation_firstpage=20231713; citation_journal_title=Proceedings of the Royal Society B: Biological Sciences; citation_publisher=Royal Society;">
@@ -300,7 +300,7 @@
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">November 5, 2026</p>
+              <p class="date">November 26, 2026</p>
             </div>
           </div>
           
@@ -397,7 +397,7 @@
 <li><p><strong>Occurrence data</strong> - a typical occurrence dataset that might be used for analyses of palaeobiodiversity, biogeography, dispersal, etc., downloaded from the Paleobiology Database <span class="citation" data-cites="uhenPaleobiologyDatabaseUser2026">(<a href="#ref-uhenPaleobiologyDatabaseUser2026" role="doc-biblioref">Uhen et al., 2026</a>)</span> on 6.11.24. This contains all PBDB-entered records of Ordovician trilobites, totalling 22563 (after cleaning, below) occurrences. To reduce dataset size and focus only data columns genus, species, early geological interval (appearance Stage), maximum age in millions of years (Ma), minimum age in Ma, order, family, country, latitude, and longitude were retained, and any entries with missing data were removed wholesale. Entries not assigned to at least genus level and uncertain taxonomic assignments (e.g., ‘aff.’, genus ‘n.&nbsp;sp.’, ‘cf’, etc.) were also deleted. A file representing this dataset but containing the PBDB occurrence numbers (not included in the analyses) for transparency is included in Supplementary Data I.</p></li>
 <li><p><strong>Geometric morphometric semilandmark coordinates</strong> – the raw data used for geometric morphometric analyses. Obtained from dividing curves into semilandmarks (256 total for each specimen) that represent the cephalic outline of 597 trilobite specimens, originally published by <span class="citation" data-cites="drageDistinctCausesUnderlie2024">Drage &amp; Pates (<a href="#ref-drageDistinctCausesUnderlie2024" role="doc-biblioref">2024</a>)</span>. The dataset also contains columns for categorical data entries of geological Series, order, family, genus, and species.</p></li>
 <li><p><strong>Geometric morphometric principal component coordinates</strong> - roughly, the results from a geometric morphometric analysis. The principal component coordinates (for principal components 1 and 2) derived from each cephalic outline in dataset 2, following Procrustes superimposition and principal components analysis, also originally published by <span class="citation" data-cites="drageDistinctCausesUnderlie2024">Drage &amp; Pates (<a href="#ref-drageDistinctCausesUnderlie2024" role="doc-biblioref">2024</a>)</span>. The dataset is otherwise the same as for dataset 2, containing the same additional categorical data columns for 597 specimens.</p></li>
-<li><p><strong>Traditional morphometric data</strong> - data used for studies of evolutionary patterns, recording categorical and traditional morphometric data (e.g., body size measurements), along with taxonomic, geographic and temporal data. Dataset modified from that originally published by <span class="citation" data-cites="drageQuantifyingIntraInterspecific2019a">Drage (<a href="#ref-drageQuantifyingIntraInterspecific2019a" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="drageTrilobiteMoultingBehaviour2024a">Drage (<a href="#ref-drageTrilobiteMoultingBehaviour2024a" role="doc-biblioref">2024</a>)</span>. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium length, cranidium width, cranidium length, and total body length.</p></li>
+<li><p><strong>Traditional morphometric data</strong> - data used for studies of evolutionary patterns, recording categorical and traditional morphometric data (e.g., body size measurements), along with taxonomic, geographic and temporal data. Dataset modified from that originally published by <span class="citation" data-cites="drageQuantifyingIntraInterspecific2019a">Drage (<a href="#ref-drageQuantifyingIntraInterspecific2019a" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="drageTrilobiteMoultingBehaviour2024a">Drage (<a href="#ref-drageTrilobiteMoultingBehaviour2024a" role="doc-biblioref">2024</a>)</span> recording trilobite moult data. Only complete entries (i.e., with no missing data) were kept, leaving a dataset of 225 specimens. The categorical variables recorded for each specimen were: order, family, genus, species, country, geological Series, pygidium type, facial suture type, genal spine length, presence of axial spines, presence of pygidial species, and eye type. The continuous variables recorded for each specimen were: thoracic segment count, thorax width, thorax length, anterior thorax width, pygidium length, cranidium width, cranidium length, and total body length.</p></li>
 </ol>
 <p>Datasets 1–4 are 100% complete, and will have their missing data artificially generated; this enables quantification of the success of the different data imputation methods (see below). All pre-imputation datasets are available in Supplementary Data I.</p>
 </section>

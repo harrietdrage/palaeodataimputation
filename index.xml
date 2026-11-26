@@ -72,10 +72,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unige.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-11-05">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-11-26">
 <year>2026</year>
 <month>11</month>
-<day>5</day>
+<day>26</day>
 </pub-date>
 
 
@@ -410,16 +410,17 @@ which data completeness is a constant concern.</p>
         modified from that originally published by Drage
         (<xref alt="2019" rid="ref-drageQuantifyingIntraInterspecific2019a" ref-type="bibr">2019</xref>)
         and Drage
-        (<xref alt="2024" rid="ref-drageTrilobiteMoultingBehaviour2024a" ref-type="bibr">2024</xref>).
-        Only complete entries (i.e., with no missing data) were kept,
-        leaving a dataset of 225 specimens. The categorical variables
-        recorded for each specimen were: order, family, genus, species,
-        country, geological Series, pygidium type, facial suture type,
-        genal spine length, presence of axial spines, presence of
-        pygidial species, and eye type. The continuous variables
-        recorded for each specimen were: thoracic segment count, thorax
-        width, thorax length, anterior thorax width, pygidium length,
-        cranidium width, cranidium length, and total body length.</p>
+        (<xref alt="2024" rid="ref-drageTrilobiteMoultingBehaviour2024a" ref-type="bibr">2024</xref>)
+        recording trilobite moult data. Only complete entries (i.e.,
+        with no missing data) were kept, leaving a dataset of 225
+        specimens. The categorical variables recorded for each specimen
+        were: order, family, genus, species, country, geological Series,
+        pygidium type, facial suture type, genal spine length, presence
+        of axial spines, presence of pygidial species, and eye type. The
+        continuous variables recorded for each specimen were: thoracic
+        segment count, thorax width, thorax length, anterior thorax
+        width, pygidium length, cranidium width, cranidium length, and
+        total body length.</p>
       </list-item>
     </list>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
@@ -3107,16 +3108,17 @@ which data completeness is a constant concern.</p>
         modified from that originally published by Drage
         (<xref alt="2019" rid="ref-drageQuantifyingIntraInterspecific2019a-nb-article" ref-type="bibr">2019</xref>)
         and Drage
-        (<xref alt="2024" rid="ref-drageTrilobiteMoultingBehaviour2024a-nb-article" ref-type="bibr">2024</xref>).
-        Only complete entries (i.e., with no missing data) were kept,
-        leaving a dataset of 225 specimens. The categorical variables
-        recorded for each specimen were: order, family, genus, species,
-        country, geological Series, pygidium type, facial suture type,
-        genal spine length, presence of axial spines, presence of
-        pygidial species, and eye type. The continuous variables
-        recorded for each specimen were: thoracic segment count, thorax
-        width, thorax length, anterior thorax width, pygidium length,
-        cranidium width, cranidium length, and total body length.</p>
+        (<xref alt="2024" rid="ref-drageTrilobiteMoultingBehaviour2024a-nb-article" ref-type="bibr">2024</xref>)
+        recording trilobite moult data. Only complete entries (i.e.,
+        with no missing data) were kept, leaving a dataset of 225
+        specimens. The categorical variables recorded for each specimen
+        were: order, family, genus, species, country, geological Series,
+        pygidium type, facial suture type, genal spine length, presence
+        of axial spines, presence of pygidial species, and eye type. The
+        continuous variables recorded for each specimen were: thoracic
+        segment count, thorax width, thorax length, anterior thorax
+        width, pygidium length, cranidium width, cranidium length, and
+        total body length.</p>
       </list-item>
     </list>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
