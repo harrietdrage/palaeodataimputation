@@ -23,8 +23,8 @@ and Interchange DTD v1.2 20190208//EN" "JATS-archivearticle1.dtd">
 
 
 <title-group>
-<article-title>Palaeontological data imputation and method performance
-using standard computing power</article-title>
+<article-title>Palaeontological data imputation method performance using
+standard computing power</article-title>
 </title-group>
 
 <contrib-group>
@@ -72,10 +72,10 @@ Switzerland</institution>
 <corresp id="cor-1">harriet.drage@unige.ch</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-11-26">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-11-27">
 <year>2026</year>
 <month>11</month>
-<day>26</day>
+<day>27</day>
 </pub-date>
 
 
@@ -376,8 +376,8 @@ which data completeness is a constant concern.</p>
         and uncertain taxonomic assignments (e.g., ‘aff.’, genus
         ‘n. sp.’, ‘cf’, etc.) were also deleted. A file representing
         this dataset but containing the PBDB occurrence numbers (not
-        included in the analyses) for transparency is included in
-        Supplementary Data I.</p>
+        included in the analyses) for transparency is included in the
+        Supplementary.</p>
       </list-item>
       <list-item>
         <p><bold>Geometric morphometric semilandmark coordinates</bold>
@@ -426,7 +426,7 @@ which data completeness is a constant concern.</p>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
     artificially generated; this enables quantification of the success
     of the different data imputation methods (see below). All
-    pre-imputation datasets are available in Supplementary Data I.</p>
+    pre-imputation datasets are available in the Supplementary.</p>
   </sec>
   <sec id="generation-of-missing-data">
     <title>2.2 Generation of missing data</title>
@@ -711,8 +711,8 @@ which data completeness is a constant concern.</p>
     of ‘None’ as ‘NA’, meaning they were subject to imputation
     erroneously: these had to be converted in the original datasets to
     ‘N’ to prevent this. All R and Python code for missing data
-    generation and data imputation is available in Supplementary Data
-    II.</p>
+    generation and data imputation is available in the
+    Supplementary.</p>
   </sec>
   <sec id="evaluation-criteria">
     <title>2.4 Evaluation criteria</title>
@@ -770,7 +770,7 @@ which data completeness is a constant concern.</p>
     these were plotted on a morphospace using ggplot2. Counts of
     categorical and continuous variables were compared for dataset 4,
     also using ggplot2. R code for these evaluations is available in the
-    same files as for data imputation, in Supplementary Data II.</p>
+    same file as for data imputation, in the Supplementary.</p>
   </sec>
 </sec>
 <sec id="sec-results">
@@ -1048,14 +1048,14 @@ which data completeness is a constant concern.</p>
     imputed datasets show much more noise, though slightly less for kNN
     than for MIDASpy. Only kNN and MIDASpy imputed datasets have been
     plotted here as examples of the extremes of imputation method
-    performance, however, the results for the mice, missForest, and mlim
+    performance, however, the results for the mice, missRanger, and mlim
     imputed datasets for the MAR and MNAR data are available in
-    Supplementary II. </p>
+    Supplementary Figures 1 and 2. </p>
     <fig id="fig-ds1geog">
       <caption><p>Figure 6: Palaeogeography of occurrences through the
       Ordovician, reconstructed for each dataset (see titles of each
       plot). The remaining plots for the imputation methods are
-      available in Supplementary II.</p></caption>
+      available in Supplementary Figures 1 and 2.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1geog-1.png" />
     </fig>
   </sec>
@@ -1176,7 +1176,7 @@ which data completeness is a constant concern.</p>
     dataset. Again, only the extremes of the imputation method
     performances are displayed (the results for missRanger and MIDASpy)
     to limit the number of plots displayed, but all other results are
-    given in Supplementary II. It is clear from
+    given in Supplementary Figures 1 and 2. It is clear from
     <xref alt="Figure 8" rid="fig-ds2outlines">Figure 8</xref> that the
     differences in the RMSE values
     (<xref alt="Figure 7" rid="fig-ds2error">Figure 7</xref>) reflect
@@ -1191,16 +1191,17 @@ which data completeness is a constant concern.</p>
     it is clear from the plotted outlines that these low RMSE values do
     not reflect a dataset useful for downstream analyses; most of the
     cephalon outlines show some anomalies in coordinate placement, and
-    many of the outlines are nonsensical (Supplementary II). This
-    problem is magnified in the kNN results, which vaguely represent
-    trilobite cephalon shapes but none of which would be usable for
-    morphometric analyses (Supplementary II). MIDASpy clearly produced
-    the worst cephalon outlines, with all shapes being almost
-    unrecognisable as trilobite cephala
+    many of the outlines are nonsensical (Supplementary Figures 3 and
+    4). This problem is magnified in the kNN results, which vaguely
+    represent trilobite cephalon shapes but none of which would be
+    usable for morphometric analyses (Supplementary Figures 3 and 4).
+    MIDASpy clearly produced the worst cephalon outlines, with the
+    shapes being almost unrecognisable as trilobite cephala
     (<xref alt="Figure 8" rid="fig-ds2outlines">Figure 8</xref>). There
     was little difference between the imputed results for the MAR and
     MNAR data, though at least for the mice dataset the MNAR outlines
-    seem to better replicate the original data (Supplementary II).</p>
+    seem to better replicate the original data (Supplementary Figure
+    4).</p>
     <fig id="fig-ds2outlines">
       <caption><p>Figure 8: Trilobite cephalic outlines reconstructed
       from semilandmark coordinates first published in Drage &amp; Pates
@@ -1210,8 +1211,8 @@ which data completeness is a constant concern.</p>
       The other datasets have data imputed at p = 0.1 by the methods
       given in the plot titles. Outline panels have been cut in half to
       save space; the full plots and the remaining plots for the other
-      imputation methods are available in Supplementary
-      II.</p></caption>
+      imputation methods are available in Supplementary Figures 3 and
+      4.</p></caption>
       <graphic mimetype="application" mime-subtype="pdf" xlink:href="datasets/Results-comparisonplots/DS2outlinespanel.pdf" />
     </fig>
   </sec>
@@ -1333,20 +1334,20 @@ which data completeness is a constant concern.</p>
     the MNAR morphospace is almost identical to the original
     (<xref alt="Figure 10" rid="fig-ds3PCs">Figure 10</xref>). The mlim
     morphospaces also replicated the original well for both data types
-    (Supplementary II). kNN performed comparably well to these other two
-    methods for the MAR data, and slightly worse for the MNAR data
-    although the differences to the original convex hulls are not major
-    (Supplementary II). The MIDASpy MAR result is still quite closely
-    comparable to the original, however, the MNAR result, as the much
-    higher RMSE suggests
+    (Supplementary Figures 5 and 6). kNN performed comparably well to
+    these other two methods for the MAR data, and slightly worse for the
+    MNAR data although the differences to the original convex hulls are
+    not major (Supplementary Figures 5 and 6). The MIDASpy MAR result is
+    still quite closely comparable to the original (Supplementary Figure
+    5), however, the MNAR result, as the much higher RMSE suggests
     (<xref alt="Table 5" rid="tbl-ds3">Table 5</xref>), has clear
     differences to the original. For example, they differ at the lower
-    values of PC2 and in the top-left quadrant (Supplementary II). mice
-    clearly performed worst with dataset 3; the MNAR PCA result is quite
-    similar to the original morphospace though with evident differences
-    in plotting for some of the orders, but the MAR result is the only
-    one of all imputation methods that bears very little resemblance to
-    the original morphospace
+    values of PC2 and in the top-left quadrant (Supplementary Figure 6).
+    mice clearly performed worst with dataset 3; the MNAR PCA result is
+    quite similar to the original morphospace though with evident
+    differences in plotting for some of the orders, but the MAR result
+    is the only one of all imputation methods that bears very little
+    resemblance to the original morphospace
     (<xref alt="Figure 10" rid="fig-ds3PCs">Figure 10</xref>).</p>
     <fig id="fig-ds3PCs">
       <caption><p>Figure 10</p></caption>
@@ -1359,7 +1360,7 @@ which data completeness is a constant concern.</p>
       by the methods given in the plot titles. Plots are only given for
       the original PC coordinates, and those imputed by missRanger and
       mice; the remaining plots for the other imputation methods are
-      available in Supplementary II.</p>
+      available in Supplementary Figures 5 and 6.</p>
       <p specific-use="wrapper">
       </p>
     </fig>
@@ -1494,9 +1495,9 @@ which data completeness is a constant concern.</p>
     both the x- and y-axes.
     <xref alt="Figure 13" rid="fig-ds4bodysize">Figure 13</xref> shows
     only the results for the MAR data, but the results for the MNAR data
-    are available in Supplementary II. These show comparable results to
-    the MAR data, though the mice result has slightly fewer outliers for
-    the MNAR data.</p>
+    are available in Supplementary Figure 7. These show comparable
+    results to the MAR data, though the mice result has slightly fewer
+    outliers for the MNAR data.</p>
     <fig id="fig-ds4bodysize">
       <caption><p>Figure 13: Thoracic width against total body length
       (both in mm) for each trilobite specimen in dataset 4. The imputed
@@ -2753,8 +2754,8 @@ which data completeness is a constant concern.</p>
 <sub-article article-type="notebook" id="nb-4-nb-article">
 <front-stub>
 <title-group>
-<article-title>Palaeontological data imputation and method performance
-using standard computing power</article-title>
+<article-title>Palaeontological data imputation method performance using
+standard computing power</article-title>
 </title-group>
 <contrib-group>
 <contrib contrib-type="author" corresp="yes">
@@ -3074,8 +3075,8 @@ which data completeness is a constant concern.</p>
         and uncertain taxonomic assignments (e.g., ‘aff.’, genus
         ‘n. sp.’, ‘cf’, etc.) were also deleted. A file representing
         this dataset but containing the PBDB occurrence numbers (not
-        included in the analyses) for transparency is included in
-        Supplementary Data I.</p>
+        included in the analyses) for transparency is included in the
+        Supplementary.</p>
       </list-item>
       <list-item>
         <p><bold>Geometric morphometric semilandmark coordinates</bold>
@@ -3124,7 +3125,7 @@ which data completeness is a constant concern.</p>
     <p>Datasets 1–4 are 100% complete, and will have their missing data
     artificially generated; this enables quantification of the success
     of the different data imputation methods (see below). All
-    pre-imputation datasets are available in Supplementary Data I.</p>
+    pre-imputation datasets are available in the Supplementary.</p>
   </sec>
   <sec id="generation-of-missing-data-nb-article">
     <title>2.2 Generation of missing data</title>
@@ -3409,8 +3410,8 @@ which data completeness is a constant concern.</p>
     of ‘None’ as ‘NA’, meaning they were subject to imputation
     erroneously: these had to be converted in the original datasets to
     ‘N’ to prevent this. All R and Python code for missing data
-    generation and data imputation is available in Supplementary Data
-    II.</p>
+    generation and data imputation is available in the
+    Supplementary.</p>
   </sec>
   <sec id="evaluation-criteria-nb-article">
     <title>2.4 Evaluation criteria</title>
@@ -3468,7 +3469,7 @@ which data completeness is a constant concern.</p>
     these were plotted on a morphospace using ggplot2. Counts of
     categorical and continuous variables were compared for dataset 4,
     also using ggplot2. R code for these evaluations is available in the
-    same files as for data imputation, in Supplementary Data II.</p>
+    same file as for data imputation, in the Supplementary.</p>
   </sec>
 </sec>
 <sec id="sec-results-nb-article">
@@ -3940,9 +3941,9 @@ grid.arrange(diversityplotMAR, diversityplotMNAR, nrow = 2, ncol = 1) </code>
     imputed datasets show much more noise, though slightly less for kNN
     than for MIDASpy. Only kNN and MIDASpy imputed datasets have been
     plotted here as examples of the extremes of imputation method
-    performance, however, the results for the mice, missForest, and mlim
+    performance, however, the results for the mice, missRanger, and mlim
     imputed datasets for the MAR and MNAR data are available in
-    Supplementary II. </p>
+    Supplementary Figures 1 and 2. </p>
     <sec id="cell-fig-ds1geog-nb-article" specific-use="notebook-content">
     <code language="r script">data1originalplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_original_paleomap.csv&quot;)
 data1knnMARplace &lt;- read.csv(&quot;./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv&quot;)
@@ -3976,7 +3977,7 @@ grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARp
       <caption><p>Figure 6: Palaeogeography of occurrences through the
       Ordovician, reconstructed for each dataset (see titles of each
       plot). The remaining plots for the imputation methods are
-      available in Supplementary II.</p></caption>
+      available in Supplementary Figures 1 and 2.</p></caption>
       <graphic mimetype="image" mime-subtype="png" xlink:href="index_files/figure-jats/fig-ds1geog-1.png" />
     </fig>
     </sec>
@@ -4115,7 +4116,7 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     dataset. Again, only the extremes of the imputation method
     performances are displayed (the results for missRanger and MIDASpy)
     to limit the number of plots displayed, but all other results are
-    given in Supplementary II. It is clear from
+    given in Supplementary Figures 1 and 2. It is clear from
     <xref alt="Figure 8" rid="fig-ds2outlines-nb-article">Figure 8</xref> that the
     differences in the RMSE values
     (<xref alt="Figure 7" rid="fig-ds2error-nb-article">Figure 7</xref>) reflect
@@ -4130,16 +4131,17 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
     it is clear from the plotted outlines that these low RMSE values do
     not reflect a dataset useful for downstream analyses; most of the
     cephalon outlines show some anomalies in coordinate placement, and
-    many of the outlines are nonsensical (Supplementary II). This
-    problem is magnified in the kNN results, which vaguely represent
-    trilobite cephalon shapes but none of which would be usable for
-    morphometric analyses (Supplementary II). MIDASpy clearly produced
-    the worst cephalon outlines, with all shapes being almost
-    unrecognisable as trilobite cephala
+    many of the outlines are nonsensical (Supplementary Figures 3 and
+    4). This problem is magnified in the kNN results, which vaguely
+    represent trilobite cephalon shapes but none of which would be
+    usable for morphometric analyses (Supplementary Figures 3 and 4).
+    MIDASpy clearly produced the worst cephalon outlines, with the
+    shapes being almost unrecognisable as trilobite cephala
     (<xref alt="Figure 8" rid="fig-ds2outlines-nb-article">Figure 8</xref>). There
     was little difference between the imputed results for the MAR and
     MNAR data, though at least for the mice dataset the MNAR outlines
-    seem to better replicate the original data (Supplementary II).</p>
+    seem to better replicate the original data (Supplementary Figure
+    4).</p>
     <fig id="fig-ds2outlines-nb-article">
       <caption><p>Figure 8: Trilobite cephalic outlines reconstructed
       from semilandmark coordinates first published in Drage &amp; Pates
@@ -4149,8 +4151,8 @@ grid.arrange(errorMAR2, errorMNAR2, nrow = 2, ncol = 1) </code>
       The other datasets have data imputed at p = 0.1 by the methods
       given in the plot titles. Outline panels have been cut in half to
       save space; the full plots and the remaining plots for the other
-      imputation methods are available in Supplementary
-      II.</p></caption>
+      imputation methods are available in Supplementary Figures 3 and
+      4.</p></caption>
       <graphic mimetype="application" mime-subtype="pdf" xlink:href="datasets/Results-comparisonplots/DS2outlinespanel.pdf" />
     </fig>
   </sec>
@@ -4289,20 +4291,20 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
     the MNAR morphospace is almost identical to the original
     (<xref alt="Figure 10" rid="fig-ds3PCs-nb-article">Figure 10</xref>). The mlim
     morphospaces also replicated the original well for both data types
-    (Supplementary II). kNN performed comparably well to these other two
-    methods for the MAR data, and slightly worse for the MNAR data
-    although the differences to the original convex hulls are not major
-    (Supplementary II). The MIDASpy MAR result is still quite closely
-    comparable to the original, however, the MNAR result, as the much
-    higher RMSE suggests
+    (Supplementary Figures 5 and 6). kNN performed comparably well to
+    these other two methods for the MAR data, and slightly worse for the
+    MNAR data although the differences to the original convex hulls are
+    not major (Supplementary Figures 5 and 6). The MIDASpy MAR result is
+    still quite closely comparable to the original (Supplementary Figure
+    5), however, the MNAR result, as the much higher RMSE suggests
     (<xref alt="Table 5" rid="tbl-ds3-nb-article">Table 5</xref>), has clear
     differences to the original. For example, they differ at the lower
-    values of PC2 and in the top-left quadrant (Supplementary II). mice
-    clearly performed worst with dataset 3; the MNAR PCA result is quite
-    similar to the original morphospace though with evident differences
-    in plotting for some of the orders, but the MAR result is the only
-    one of all imputation methods that bears very little resemblance to
-    the original morphospace
+    values of PC2 and in the top-left quadrant (Supplementary Figure 6).
+    mice clearly performed worst with dataset 3; the MNAR PCA result is
+    quite similar to the original morphospace though with evident
+    differences in plotting for some of the orders, but the MAR result
+    is the only one of all imputation methods that bears very little
+    resemblance to the original morphospace
     (<xref alt="Figure 10" rid="fig-ds3PCs-nb-article">Figure 10</xref>).</p>
     <fig id="fig-ds3PCs-nb-article">
       <caption><p>Figure 10</p></caption>
@@ -4315,7 +4317,7 @@ grid.arrange(errorMAR3, errorMNAR3, nrow = 2, ncol = 1) </code>
       by the methods given in the plot titles. Plots are only given for
       the original PC coordinates, and those imputed by missRanger and
       mice; the remaining plots for the other imputation methods are
-      available in Supplementary II.</p>
+      available in Supplementary Figures 5 and 6.</p>
       <p specific-use="wrapper">
       </p>
     </fig>
@@ -4483,9 +4485,9 @@ grid.arrange(segmentMARplot, segmentMNARplot, nrow = 2, ncol = 1) </code>
     both the x- and y-axes.
     <xref alt="Figure 13" rid="fig-ds4bodysize-nb-article">Figure 13</xref> shows
     only the results for the MAR data, but the results for the MNAR data
-    are available in Supplementary II. These show comparable results to
-    the MAR data, though the mice result has slightly fewer outliers for
-    the MNAR data.</p>
+    are available in Supplementary Figure 7. These show comparable
+    results to the MAR data, though the mice result has slightly fewer
+    outliers for the MNAR data.</p>
     <sec id="cell-fig-ds4bodysize-nb-article" specific-use="notebook-content">
     <code language="r script">bodysizeMAR &lt;- read.csv(&quot;./datasets/Results-comparisonplots/bodysizeMARplots.csv&quot;)
 
