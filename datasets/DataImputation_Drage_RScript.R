@@ -30,6 +30,7 @@ library(geomtextpath)
 library(ggrepel)
 
 library(geomorph)
+install.packages("momocs") #will be replaced by momocs2
 library(Momocs)
 library(abind)
 
@@ -313,25 +314,25 @@ data1midasMARplace <- palaeorotate(occdf = data1midasMAR, age = "max_ma", lng = 
 data1knnMNARplace <- palaeorotate(occdf = data1knnMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
 data1midasMNARplace <- palaeorotate(occdf = data1midasMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
 
+data1miceMARplace <- palaeorotate(occdf = data1miceMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1mlimMARplace <- palaeorotate(occdf = data1mlimMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1mrangerMARplace <- palaeorotate(occdf = data1mrangerMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1miceMNARplace <- palaeorotate(occdf = data1miceMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1mlimMNARplace <- palaeorotate(occdf = data1mlimMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+data1mrangerMNARplace <- palaeorotate(occdf = data1mrangerMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
+
 write.csv(data1originalplace, "./datasets/Results-comparisonplots/Dataset1_original_paleomap.csv")
 write.csv(data1knnMARplace, "./datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv")
 write.csv(data1midasMARplace, "./datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv")
 write.csv(data1knnMNARplace, "./datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv")
 write.csv(data1midasMNARplace, "./datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv")
 
-data1mrangerMARplace <- palaeorotate(occdf = data1mrangerMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-data1mrangerMNARplace <- palaeorotate(occdf = data1mrangerMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-data1mlimMARplace <- palaeorotate(occdf = data1mlimMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-data1mlimMNARplace <- palaeorotate(occdf = data1mlimMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-data1miceMARplace <- palaeorotate(occdf = data1miceMAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-data1miceMNARplace <- palaeorotate(occdf = data1miceMNAR, age = "max_ma", lng = "lng", lat = "lat", method = "point", model = "PALEOMAP")
-
-write.csv(data1mrangerMARplace, "./datasets/Results-comparisonplots/Dataset1_mrangerMAR_paleomap.csv")
-write.csv(data1mrangerMNARplace, "./datasets/Results-comparisonplots/Dataset1_mrangerMNAR_paleomap.csv")
-write.csv(data1mlimMARplace, "./datasets/Results-comparisonplots/Dataset1_mlimMAR_paleomap.csv")
-write.csv(data1mlimMNARplace, "./datasets/Results-comparisonplots/Dataset1_mlimMNAR_paleomap.csv")
 write.csv(data1miceMARplace, "./datasets/Results-comparisonplots/Dataset1_miceMAR_paleomap.csv")
+write.csv(data1mlimMARplace, "./datasets/Results-comparisonplots/Dataset1_mlimMAR_paleomap.csv")
+write.csv(data1mrangerMARplace, "./datasets/Results-comparisonplots/Dataset1_mrangerMAR_paleomap.csv")
 write.csv(data1miceMNARplace, "./datasets/Results-comparisonplots/Dataset1_miceMNAR_paleomap.csv")
+write.csv(data1mlimMNARplace, "./datasets/Results-comparisonplots/Dataset1_mlimMNAR_paleomap.csv")
+write.csv(data1mrangerMNARplace, "./datasets/Results-comparisonplots/Dataset1_mrangerMNAR_paleomap.csv")
 
 #example plot
 plot(x = data1mrangerMNARplace$max_ma,
@@ -348,6 +349,19 @@ plot(x = data1mrangerMNARplace$max_ma,
 axis_geo(side = 1, intervals = "periods")
 
 
+data1miceMARplace <- ggplot(data1miceMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("kNN MAR data")
+
+data1mlimMARplace <- ggplot(data1mlimMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MAR data")
+
+data1mrangerMARplace <- ggplot(data1mrangerMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("kNN MNAR data")
+
+data1miceMNARplace <- ggplot(data1miceMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MNAR data")
+
+data1mlimMNARplace <- ggplot(data1mlimMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MNAR data")
+
+data1mrangerMARplace <- ggplot(data1midasMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MNAR data")
+
+grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARplace, plotmidasMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(NA,1,1,NA),c(2,2,4,4),c(3,3,5,5))) 
 
 ###DATASET 2
 

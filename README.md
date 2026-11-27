@@ -44,18 +44,22 @@ All details for dataset type, missingness proportion, imputation method, and res
 .csv files collating the RMSE values calculated for each imputation method at each missingness proportion for each of the 4 datasets, for both MAR and MNAR data.
 
 - .datasets/Results-comparisonplots/bodysizeMARplots.csv
+  .datasets/Results-comparisonplots/bodysizeMNARplots.csv
 Collated data for thoracic width and total body length (in mm) for dataset 4. 
-Contains results for the original complete dataset and results for each imputation method on the MAR incomplete dataset.
+Contains results for the original complete dataset and results for each imputation method on the MAR and MNAR incomplete datasets.
 
 - .datasets/Results-comparisonplots/Dataset1_kNNMAR_paleomap.csv
   .datasets/Results-comparisonplots/Dataset1_kNNMNAR_paleomap.csv
-Results of palaeogeographical analysis of dataset 1 using palaeoverse package - contains sampled coordinates and palaeorotated coordinates using PALEOMAP model.
-Result files for the MAR and MNAR dataset 1, imputed using kNN.
-
-- .datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv
+  .datasets/Results-comparisonplots/Dataset1_midasMAR_paleomap.csv
   .datasets/Results-comparisonplots/Dataset1_midasMNAR_paleomap.csv
+  .datasets/Results-comparisonplots/Dataset1_miceMAR_paleomap.csv
+  .datasets/Results-comparisonplots/Dataset1_miceMNAR_paleomap.csv
+  .datasets/Results-comparisonplots/Dataset1_mlimMAR_paleomap.csv
+  .datasets/Results-comparisonplots/Dataset1_mlimMNAR_paleomap.csv
+  .datasets/Results-comparisonplots/Dataset1_mrangerMAR_paleomap.csv
+  .datasets/Results-comparisonplots/Dataset1_mrangerMNAR_paleomap.csv
 Results of palaeogeographical analysis of dataset 1 using palaeoverse package - contains sampled coordinates and palaeorotated coordinates using PALEOMAP model.
-Result files for the MAR and MNAR dataset 1, imputed using MIDASpy.
+Result files for the MAR and MNAR dataset 1, imputed using the 5 different methods (method in filename).
 
 - .datasets/Results-comparisonplots/Dataset1_original_paleomap.csv
 Results of palaeogeographical analysis of dataset 1 using palaeoverse package - contains sampled coordinates and palaeorotated coordinates using PALEOMAP model.
@@ -79,9 +83,35 @@ Presented in Figure X in the manuscript.
 Results for dataset 3 - original morphospace with plotted trilobite taxa and those imputed by missranger and mice for MAR and MNAR data.
 Presented in Figure X in the manuscript.
 
-- .datasets/Results-comparisonplots/
+- .datasets/...*** /SuppFig1.pdf
+Palaeogeography of occurrences in dataset 1 for the MAR data imputed by mice, mlim and missRanger.
 
-- .datasets/Results-comparisonplots/
+- .datasets/...*** /SuppFig2.pdf
+Palaeogeography of occurrences in dataset 1 for the MNAR data imputed by mice, mlim and missRanger.
 
-- .datasets/Results-comparisonplots/
+- .datasets/...*** /SuppFig3.pdf
+Reconstructed trilobite headshield outlines using dataset 2. 
+All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all methods except mlim (which was unsuccessful).
+Imputed data were Missing At Random (MAR).
+
+-. *** /SuppFig4.pdf
+Reconstructed trilobite headshield outlines using dataset 2. 
+All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all methods except mlim (which was unsuccessful).
+Imputed data were Missing Not At Random (MNAR).
+
+-. *** /SuppFig5.pdf
+Morphospaces with plotted principal component coordinates for components 1 and 2 for trilobite headshield outlines from dataset 3. 
+All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all 5 methods.
+Imputed data were Missing At Random (MAR).
+
+-. *** /SuppFig6.pdf
+Morphospaces with plotted principal component coordinates for components 1 and 2 for trilobite headshield outlines from dataset 3. 
+All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all 5 methods.
+Imputed data were Missing Not At Random (MNAR).
+
+-. *** /SuppFig7.pdf
+Thoracic width against total body length (both in mm) for dataset 4. 
+The imputed datasets have data Missing Not At Random (MNAR).
+
+
 
