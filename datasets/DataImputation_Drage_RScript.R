@@ -28,6 +28,7 @@ install.packages("deeptime")
 library(deeptime)
 library(geomtextpath)
 library(ggrepel)
+library(gridExtra)
 
 library(geomorph)
 install.packages("momocs") #will be replaced by momocs2
@@ -348,20 +349,19 @@ plot(x = data1mrangerMNARplace$max_ma,
      yaxp = c(-80, 20, 5))
 axis_geo(side = 1, intervals = "periods")
 
+data1miceMARplace <- ggplot(data1miceMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("mice MAR data")
 
-data1miceMARplace <- ggplot(data1miceMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("kNN MAR data")
+data1mlimMARplace <- ggplot(data1mlimMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("mlim MAR data")
 
-data1mlimMARplace <- ggplot(data1mlimMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MAR data")
+data1mrangerMARplace <- ggplot(data1mrangerMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("missRanger MAR data")
 
-data1mrangerMARplace <- ggplot(data1mrangerMARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("kNN MNAR data")
+data1miceMNARplace <- ggplot(data1miceMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("mice MNAR data")
 
-data1miceMNARplace <- ggplot(data1miceMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MNAR data")
+data1mlimMNARplace <- ggplot(data1mlimMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("mlim MNAR data")
 
-data1mlimMNARplace <- ggplot(data1mlimMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MNAR data")
+data1mrangerMNARplace <- ggplot(data1mrangerMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("missRanger MNAR data")
 
-data1mrangerMARplace <- ggplot(data1midasMNARplace) + geom_point(aes(x = max_ma, y = p_lat, alpha = 1/100)) + coord_geo(dat = "stages", xlim = c(443, 490), ylim = c(-90, 31)) + theme_classic() + theme(axis.text = element_text(size = 10), axis.title = element_text(size = 10), plot.title = element_text(size = 12), legend.position = "none") + ylab("Palaeolatitude (\u00B0)") + xlab("Time (Ma)") + ggtitle("MIDASpy MNAR data")
-
-grid.arrange(plotoriginalplace, plotknnMARplace, plotmidasMARplace, plotknnMNARplace, plotmidasMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(NA,1,1,NA),c(2,2,4,4),c(3,3,5,5))) 
+grid.arrange(data1miceMARplace, data1miceMNARplace, data1mlimMARplace, data1mlimMNARplace, data1mrangerMARplace, data1mrangerMNARplace, ncol = 2, nrow = 3, layout_matrix= rbind(c(1,1,2,2),c(3,3,4,4),c(5,5,6,6))) 
 
 ###DATASET 2
 

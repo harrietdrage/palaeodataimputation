@@ -77,39 +77,38 @@ Result files for the MAR and MNAR dataset 4.
 
 - .datasets/Results-comparisonplots/DS2outlinespanel.pdf
 Results for dataset 2 - original trilobite cephalon outlines and those imputed by missranger and MIDASpy for MAR and MNAR data.
-Presented in Figure X in the manuscript.
+Presented in Figure 9 in the manuscript.
 
 - .datasets/Results-comparisonplots/DS3pcplot.pdf
 Results for dataset 3 - original morphospace with plotted trilobite taxa and those imputed by missranger and mice for MAR and MNAR data.
-Presented in Figure X in the manuscript.
+Presented in Figure 10 in the manuscript.
 
-- .datasets/...*** /SuppFig1.pdf
-Palaeogeography of occurrences in dataset 1 for the MAR data imputed by mice, mlim and missRanger.
+Supplementary figures - hosted on Zenodo doi: 
 
-- .datasets/...*** /SuppFig2.pdf
-Palaeogeography of occurrences in dataset 1 for the MNAR data imputed by mice, mlim and missRanger.
+- SuppFig1.pdf
+Palaeogeography of occurrences in dataset 1 for the MAR and MNAR data imputed by mice, mlim and missRanger.
 
-- .datasets/...*** /SuppFig3.pdf
+- SuppFig2.pdf
 Reconstructed trilobite headshield outlines using dataset 2. 
 All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all methods except mlim (which was unsuccessful).
 Imputed data were Missing At Random (MAR).
 
--. *** /SuppFig4.pdf
+- SuppFig3.pdf
 Reconstructed trilobite headshield outlines using dataset 2. 
 All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all methods except mlim (which was unsuccessful).
 Imputed data were Missing Not At Random (MNAR).
 
--. *** /SuppFig5.pdf
+- SuppFig4.pdf
 Morphospaces with plotted principal component coordinates for components 1 and 2 for trilobite headshield outlines from dataset 3. 
 All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all 5 methods.
 Imputed data were Missing At Random (MAR).
 
--. *** /SuppFig6.pdf
+- SuppFig5.pdf
 Morphospaces with plotted principal component coordinates for components 1 and 2 for trilobite headshield outlines from dataset 3. 
 All results are presented, including the original data published by Drage & Pates (2024, doi: 10.1038/s42003-024-07221-2) and the data imputed by all 5 methods.
 Imputed data were Missing Not At Random (MNAR).
 
--. *** /SuppFig7.pdf
+- SuppFig6.pdf
 Thoracic width against total body length (both in mm) for dataset 4. 
 The imputed datasets have data Missing Not At Random (MNAR).
 
