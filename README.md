@@ -1,5 +1,6 @@
 R project containing the draft manuscript, code, and data for:
 Drage, H.B. 2026. Palaeontological data imputation and method performance using standard computing power.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24681086.svg)](https://doi.org/10.5281/zenodo.24681086)
 
 R script:
 - .datasets/DataImputation_Drage_RScript.R
