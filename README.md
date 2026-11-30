@@ -82,7 +82,7 @@ Presented in Figure 9 in the manuscript.
 
 - .datasets/Results-comparisonplots/DS3pcplot.pdf
 Results for dataset 3 - original morphospace with plotted trilobite taxa and those imputed by missranger and mice for MAR and MNAR data.
-Presented in Figure 10 in the manuscript.
+Presented in Figure 11 in the manuscript.
 
 Supplementary figures - hosted on Zenodo doi: 
 
