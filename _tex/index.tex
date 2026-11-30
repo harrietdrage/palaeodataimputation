@@ -274,18 +274,20 @@ palaeontological research, particularly in broad-scale and morphological
 studies, to remove incomplete data entries (or variables) rather than
 impute data (Clavel et al., 2014; Strauss \& Atanassov, 2006).
 
-\begin{figure}[H]
+\begin{figure}
 
-{\centering \includegraphics[width=8in,height=10in]{images/fig1.pdf}
+\centering{
+
+\includegraphics[width=9in,height=9in]{images/fig1.pdf}
 
 }
 
-\caption{Process of data imputation and evaluation employed in this
-study. See methods for details about each imputation method named. Each
-imputation method is evaluated for each of the four datasets analysed by
-(1) computational time taken, (2) root mean square error (RMSE), and (3)
-success of downstream analyses as compared to those undertaken with the
-original datasets.}
+\caption{\label{fig-intro}Process of data imputation and evaluation
+employed in this study. See methods for details about each imputation
+method named. Each imputation method is evaluated for each of the four
+datasets analysed by (1) computational time taken, (2) root mean square
+error (RMSE), and (3) success of downstream analyses as compared to
+those undertaken with the original datasets.}
 
 \end{figure}%
 
@@ -384,14 +386,15 @@ imputation using R and Python, including methods using regression, MCMC,
 neural networks, and machine learning methods. I test these different
 methods by application to imputation of artificially generated missing
 data (for a review see Santos et al., 2019) across several types of
-palaeontological dataset. These datasets were chosen to represent some
-of the most common data palaeontologists work with, but that are likely
-to be impacted by the incompleteness of the fossil record or our
-imperfect sampling of it. I also test these methods for several types of
-missing data (at random and not at random). I evaluate the data
-imputation methods for speed, computing power required, and `success',
-with success being evaluated in terms of both error measures and impact
-on downstream analyses. Specifically, I will answer the following
+palaeontological dataset (Figure~\ref{fig-intro}). These datasets were
+chosen to represent some of the most common data palaeontologists work
+with, but that are likely to be impacted by the incompleteness of the
+fossil record or our imperfect sampling of it. I also test these methods
+for several types of missing data (at random and not at random). I
+evaluate the data imputation methods for speed, computing power
+required, and `success', with success being evaluated in terms of both
+error measures and impact on downstream analyses
+(Figure~\ref{fig-intro}). Specifically, I will answer the following
 questions:
 
 \begin{enumerate}
@@ -420,7 +423,7 @@ specifically for different types of palaeontological data, discusses
 their varying trade-offs, and gives suggestions for how palaeontological
 researchers might better integrate imputation in their data studies.
 
-\section{Data \& Methods}\label{data-methods}
+\section{Data \& methods}\label{data-methods}
 
 \subsection{Original data}\label{original-data}
 
@@ -640,13 +643,13 @@ Pro (2020, 2.3 GHz quad-core i7, 16 GB RAM) rather than a less
 accessible solution such as a high-powered cluster. This often rules out
 multiple imputation (though not always, this depends on the imputation
 method), and can be problematic even for single imputation for some of
-the more intensive methods, such as those using MCMC.
-@kowarikImputationPackageVIM2016 provide some useful discussions of the
-various trade-offs of different imputation methods. When carrying out
-multiple imputation, it is suggested to use the number of imputations
-that equate to the proportion of missing data {[}e.g., 20 imputations
-for p = 0.2; Van Buuren (2018){]}; this is computationally unfeasible in
-many cases without using a high-end computer or cluster.
+the more intensive methods, such as those using MCMC. Kowarik \& Templ
+(2016) provide some useful discussions of the various trade-offs of
+different imputation methods. When carrying out multiple imputation, it
+is suggested to use the number of imputations that equate to the
+proportion of missing data {[}e.g., 20 imputations for p = 0.2; Van
+Buuren (2018){]}; this is computationally unfeasible in many cases
+without using a high-end computer or cluster.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3915}}
@@ -898,7 +901,7 @@ indicates the method took \textgreater1 day to run.}
 \href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
-\subsection{Occurrence data(set1)}\label{occurrence-dataset1}
+\subsection{Dataset 1: occurrences}\label{dataset-1-occurrences}
 
 The root mean square error (RMSE) values for dataset 1 imputation of MAR
 and MNAR data are given in Table~\ref{tbl-ds1}, and displayed in
@@ -1238,7 +1241,11 @@ slightly less for kNN than for MIDASpy. Only kNN and MIDASpy imputed
 datasets have been plotted here as examples of the extremes of
 imputation method performance, however, the results for the mice,
 missRanger, and mlim imputed datasets for the MAR and MNAR data are
-available in Supplementary Figures 1 and 2.
+available in Supplementary Figure 1. The missRanger and mlim results are
+quite similar, even across the MAR and MNAR data, bearing a resemblance
+to the original dataset but with more noise. The mice MAR dataset also
+reasonably replicates the original dataset, but the mice MNAR dataset
+should much more noise (Supplementary Figure 1).
 
 \protect\phantomsection\label{cell-fig-ds1geog}
 \begin{figure}[H]
@@ -1252,7 +1259,7 @@ available in Supplementary Figures 1 and 2.
 \caption{\label{fig-ds1geog}Palaeogeography of occurrences through the
 Ordovician, reconstructed for each dataset (see titles of each plot).
 The remaining plots for the imputation methods are available in
-Supplementary Figures 1 and 2.}
+Supplementary Figure 1.}
 
 \end{figure}%
 
@@ -1260,7 +1267,8 @@ Supplementary Figures 1 and 2.}
 \href{https://harrietdrage.github.io/palaeodataimputation/index.qmd.html}{Article
 Notebook}}
 
-\subsection{Semilandmark data(set2)}\label{semilandmark-dataset2}
+\subsection{Dataset 2: semilandmark
+coordinates}\label{dataset-2-semilandmark-coordinates}
 
 The MAR and MNAR imputation RMSE and time results are given in
 Table~\ref{tbl-ds2}, and the RMSE results displayed in
@@ -1472,15 +1480,15 @@ as missRanger (Figure~\ref{fig-ds2error}), however, it is clear from the
 plotted outlines that these low RMSE values do not reflect a dataset
 useful for downstream analyses; most of the cephalon outlines show some
 anomalies in coordinate placement, and many of the outlines are
-nonsensical (Supplementary Figures 3 and 4). This problem is magnified
+nonsensical (Supplementary Figures 2 and 3). This problem is magnified
 in the kNN results, which vaguely represent trilobite cephalon shapes
 but none of which would be usable for morphometric analyses
-(Supplementary Figures 3 and 4). MIDASpy clearly produced the worst
+(Supplementary Figures 2 and 3). MIDASpy clearly produced the worst
 cephalon outlines, with the shapes being almost unrecognisable as
 trilobite cephala (Figure~\ref{fig-ds2outlines}). There was little
 difference between the imputed results for the MAR and MNAR data, though
 at least for the mice dataset the MNAR outlines seem to better replicate
-the original data (Supplementary Figure 4).
+the original data (Supplementary Figure 3).
 
 \begin{figure}
 
@@ -1497,12 +1505,12 @@ Pates (2024). The original dataset has complete cephalic outlines for
 other datasets have data imputed at p = 0.1 by the methods given in the
 plot titles. Outline panels have been cut in half to save space; the
 full plots and the remaining plots for the other imputation methods are
-available in Supplementary Figures 3 and 4.}
+available in Supplementary Figures 2 and 3.}
 
 \end{figure}%
 
-\subsection{Principal Component
-data(set3)}\label{principal-component-dataset3}
+\subsection{Dataset 3: Principal Component
+coordinates}\label{dataset-3-principal-component-coordinates}
 
 The MAR and MNAR imputation RMSE and time results are given in
 Table~\ref{tbl-ds3}, and the RMSE results displayed in
@@ -1729,15 +1737,15 @@ show comparable positions, shapes, and areas to in the original
 morphospace for both the MAR and MNAR data; the MNAR morphospace is
 almost identical to the original (Figure~\ref{fig-ds3PCs}). The mlim
 morphospaces also replicated the original well for both data types
-(Supplementary Figures 5 and 6). kNN performed comparably well to these
+(Supplementary Figures 4 and 5). kNN performed comparably well to these
 other two methods for the MAR data, and slightly worse for the MNAR data
 although the differences to the original convex hulls are not major
-(Supplementary Figures 5 and 6). The MIDASpy MAR result is still quite
-closely comparable to the original (Supplementary Figure 5), however,
+(Supplementary Figures 4 and 5). The MIDASpy MAR result is still quite
+closely comparable to the original (Supplementary Figure 4), however,
 the MNAR result, as the much higher RMSE suggests (Table~\ref{tbl-ds3}),
 has clear differences to the original. For example, they differ at the
 lower values of PC2 and in the top-left quadrant (Supplementary Figure
-6). mice clearly performed worst with dataset 3; the MNAR PCA result is
+5). mice clearly performed worst with dataset 3; the MNAR PCA result is
 quite similar to the original morphospace though with evident
 differences in plotting for some of the orders, but the MAR result is
 the only one of all imputation methods that bears very little
@@ -1749,22 +1757,20 @@ resemblance to the original morphospace (Figure~\ref{fig-ds3PCs}).
 
 \includegraphics[width=9in,height=10in]{datasets/Results-comparisonplots/DS3pcplot.pdf}
 
-Trilobite cephalic outline principal component coordinates plotted on
-morphospaces, derived from data first published in Drage \& Pates (2024)
-(see dataset 2). The imputed datasets have data imputed at p = 0.1 by
-the methods given in the plot titles. Plots are only given for the
-original PC coordinates, and those imputed by missRanger and mice; the
-remaining plots for the other imputation methods are available in
-Supplementary Figures 5 and 6.
-
 }
 
-\caption{\label{fig-ds3PCs}}
+\caption{\label{fig-ds3PCs}Trilobite cephalic outline principal
+component coordinates plotted on morphospaces, derived from data first
+published in Drage \& Pates (2024) (see dataset 2). The imputed datasets
+have data imputed at p = 0.1 by the methods given in the plot titles.
+Plots are only given for the original PC coordinates, and those imputed
+by missRanger and mice; the remaining plots for the other imputation
+methods are available in Supplementary Figures 4 and 5.}
 
 \end{figure}%
 
-\subsection{Traditional morphometric
-data(set4)}\label{traditional-morphometric-dataset4}
+\subsection{Dataset 4: traditional morphometric
+measurements}\label{dataset-4-traditional-morphometric-measurements}
 
 The MAR and MNAR imputation RMSE and time results are given in
 Table~\ref{tbl-ds4}, and the RMSE results displayed in
@@ -2017,7 +2023,7 @@ dataset, and the mice imputed dataset notably differs from the original,
 with many outliers along both the x- and y-axes.
 Figure~\ref{fig-ds4bodysize} shows only the results for the MAR data,
 but the results for the MNAR data are available in Supplementary Figure
-7. These show comparable results to the MAR data, though the mice result
+6. These show comparable results to the MAR data, though the mice result
 has slightly fewer outliers for the MNAR data.
 
 \protect\phantomsection\label{cell-fig-ds4bodysize}
@@ -2472,6 +2478,36 @@ Overall, this study demonstrates that imputation is possible of even
 large datasets regardless of available computing power, which can
 support data access equity in palaeontology and the inclusion of more
 global data, including from less-ideal preservational regimes.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+H.B.D. was employed under a Swiss National Science Foundation Sinergia
+grant (198691) during some of the work presented here, and latterly
+funded through award of a Horizon Europe ERC Starting Grant (101219676).
+
+Funded by the European Union. Views and opinions expressed are however
+those of the author only and do not necessarily reflect those of the
+European Union or Horizon Europe. Neither the European Union nor the
+granting authority can be held responsible for them.
+
+\section{Data availability}\label{data-availability}
+
+All data and code are freely available on GitHub and Zenodo (DOI***),
+with a readme file explaining the contents. Supplementary figures are
+available on Zenodo (DOI*).
+
+\section{Conflict of interest}\label{conflict-of-interest}
+
+The author declares no conflicts of interest.
+
+\section{Statement on inclusion}\label{statement-on-inclusion}
+
+This study used existing data that was either global or already
+published by the author. As such, there was no local data collection.
+The data analysed and the aims of the study are not related to any
+geographic regions. In publishing this study, the author aims to
+demonstrate how existing tools can help improve palaeontological data
+access equity globally to support researchers from all backgrounds.
 
 \section*{References}\label{references}
 \addcontentsline{toc}{section}{References}
